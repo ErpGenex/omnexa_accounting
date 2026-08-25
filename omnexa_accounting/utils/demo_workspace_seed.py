@@ -23,6 +23,7 @@ import frappe
 from frappe.utils import add_to_date, cint, get_table_name, now_datetime, today
 
 from omnexa_core.omnexa_core.feature_flags import is_feature_enabled
+from omnexa_accounting.utils.session_scope import resolve_effective_branch, resolve_effective_company
 
 DEMO_CUSTOMER_NAME = "Omnexa Demo Seed"
 DEMO_SUPPLIER_NAME = "Omnexa Demo Supplier"
@@ -54,25 +55,11 @@ def _ensure_uom() -> None:
 
 
 def _get_company() -> str | None:
-	try:
-		c = frappe.defaults.get_user_default("company")
-	except Exception:
-		c = None
-	if c and frappe.db.exists("Company", c):
-		return c
-	return frappe.db.get_value("Company", {}, "name", order_by="creation asc")
+	return resolve_effective_company()
 
 
 def _get_branch(company: str) -> str | None:
-	try:
-		b = frappe.defaults.get_user_default("branch")
-	except Exception:
-		b = None
-	if b and frappe.db.exists("Branch", b):
-		if frappe.db.get_value("Branch", b, "company") == company:
-			return b
-	return frappe.db.get_value("Branch", {"company": company
-	}, "name", order_by="creation asc")
+	return resolve_effective_branch(company)
 
 
 def _get_or_create_demo_revenue_gl(company: str) -> str:

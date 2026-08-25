@@ -1,6 +1,8 @@
 # Copyright (c) 2026, Omnexa and contributors
 # License: MIT. See license.txt
 
+from unittest.mock import patch
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
@@ -29,7 +31,11 @@ class TestDemoWorkspaceSeed(FrappeTestCase):
 		prev = frappe.db.get_default(DEFAULT_KEY_SEEDED)
 		try:
 			frappe.db.set_default(DEFAULT_KEY_SEEDED, "1")
-			ensure_demo_workspace_seed()
+			with patch(
+				"omnexa_accounting.utils.demo_workspace_seed._is_full_demo_present",
+				return_value=True,
+			):
+				ensure_demo_workspace_seed()
 		finally:
 			if prev is None:
 				frappe.db.set_default(DEFAULT_KEY_SEEDED, None)

@@ -5,6 +5,8 @@ import frappe
 from frappe import _
 from frappe.utils import flt
 
+from omnexa_core.i18n_helpers import format_msg
+
 
 def get_exchange_rate(company, from_currency, to_currency, exchange_date):
 	"""Return rate such that: amount_in_to = amount_in_from * rate. Same currency → 1.0."""
@@ -43,9 +45,12 @@ def apply_multi_currency_to_invoice(doc):
 				doc.conversion_rate = er
 			else:
 				frappe.throw(
-					_(
-						"Add a Currency Exchange Rate for {0} → {1} on or before {2}, or set Conversion Rate manually."
-					).format(doc.currency, comp_curr, doc.posting_date),
+					format_msg(
+						"Add a Currency Exchange Rate for {0} → {1} on or before {2}, or set Conversion Rate manually.",
+						doc.currency,
+						comp_curr,
+						doc.posting_date,
+					),
 					title=_("Currency"),
 				)
 	doc.base_net_total = flt(doc.net_total) * flt(doc.conversion_rate)

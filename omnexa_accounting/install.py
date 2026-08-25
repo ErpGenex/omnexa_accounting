@@ -943,3 +943,9 @@ def ensure_warehouse_stock_snapshot_fields_and_layout():
 		)
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Omnexa Accounting: ensure warehouse stock snapshot/list layout")
+
+
+def before_tests():
+	from omnexa_core.omnexa_core.test_data import prepare_test_suite
+
+	prepare_test_suite()

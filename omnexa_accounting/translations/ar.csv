@@ -18,10 +18,10 @@ Account Name (Arabic),حساب اسم (Arabic)
 Account Name (EN),حساب اسم (EN)
 Account name language,حساب اسم language
 Account Number,حساب رقم
-Account number mask is required: {0},حساب رقم mask is required: { 0 }
+Account number mask is required: {0},حساب رقم mask is required: {0}
 Account Number Masks,حساب رقم Masks
 Account number will be auto-generated from class mask on save.,حساب رقم will be auto - generated from class mask on save.
-Account Number {0} already exists for company {1},حساب رقم { 0 } already exists لـ شركة { 1 }
+Account Number {0} already exists for company {1},حساب رقم {0} already exists لـ شركة {1}
 Account Title,حساب عنوان
 Account Type,حساب نوع
 "Account Type must be Asset, Liability, Equity, Revenue, or Expense.","حساب نوع must be Asset, Liability, Equity, إيرادات, or مصروف."
@@ -39,7 +39,7 @@ Activity count,نشاط عدد
 Activity Type,نشاط نوع
 Actual,Actual
 Actual Funding,Actual Funding
-"Add a Currency Exchange Rate for {0} → {1} on or before {2}, or set Conversion Rate manually.","إضافة a Currency Exchange معدل لـ { 0 } → { 1 } on or before { 2 }, or set Conversion معدل manually."
+"Add a Currency Exchange Rate for {0} → {1} on or before {2}, or set Conversion Rate manually.","أضف سعر صرف من {0} إلى {1} بتاريخ {2} أو قبله، أو حدّد سعر التحويل يدوياً."
 Add at least one budget line.,إضافة at least one budget line.
 Add at least one landed cost charge line.,إضافة at least one landed تكلفة charge line.
 Add at least one line item.,إضافة at least one line صنف.
@@ -57,8 +57,8 @@ Aging Days,Aging Days
 "Aging from due date, or posting date if due date is empty. Unpaid supplier invoices only.","Aging from استحقاق تاريخ, or posting تاريخ if استحقاق تاريخ is empty. Unpaid مورد invoices only."
 All Branches,All Branches
 Allocated Amount,Allocated مبلغ
-Allocated Amount in row {0} exceeds outstanding reference amount.,Allocated مبلغ in row { 0 } exceeds outstanding reference مبلغ.
-Allocated Amount must be greater than zero in row {0}.,Allocated مبلغ must be greater than zero in row { 0 }.
+Allocated Amount in row {0} exceeds outstanding reference amount.,Allocated مبلغ in row {0} exceeds outstanding reference مبلغ.
+Allocated Amount must be greater than zero in row {0}.,Allocated مبلغ must be greater than zero in row {0}.
 Allocated GL value,Allocated GL value
 Allocation,Allocation
 Allow direct manual journal posting to this account.,Allow direct manual يومية posting إلى this حساب.
@@ -82,7 +82,7 @@ Approval,موافقة
 Approval Rule,موافقة Rule
 Approver Role,Approver دور
 "AR, AP & working capital (global)",المدينون والدائنون ورأس المال العامل (عام)
-As at {0},As at { 0 }
+As at {0},As at {0}
 As Of Date is required.,As Of تاريخ is required.
 Asset Mask,Asset Mask
 Assets,أصول
@@ -138,11 +138,11 @@ Branch filter is ignored when multiple companies are selected.,فرع filter is 
 Branch is required,فرع is required
 Branch is required — demo data is branch-scoped only,فرع is required — demo بيانات is فرع - scoped only
 Branch must match the Sales Order.,فرع must match the مبيعات Order.
-Branch {0} does not belong to Company {1}.,فرع { 0 } does not belong إلى شركة { 1 }.
-Branch {0} does not exist.,فرع { 0 } does not exist.
-Branch {0} has no company,فرع { 0 } has no شركة
-Branch {0} must belong to company {1},فرع { 0 } must belong إلى شركة { 1 }
-Branch {0} not found,فرع { 0 } not found
+Branch {0} does not belong to Company {1}.,فرع {0} does not belong إلى شركة {1}.
+Branch {0} does not exist.,فرع {0} does not exist.
+Branch {0} has no company,فرع {0} has no شركة
+Branch {0} must belong to company {1},فرع {0} must belong إلى شركة {1}
+Branch {0} not found,فرع {0} not found
 Budget,ميزانية
 Budget & inventory (financial view),الميزانية والمخزون (المنظور المالي)
 Budget Amount,Budget مبلغ
@@ -183,7 +183,7 @@ Category Name is required.,فئة اسم is required.
 Category Type,فئة نوع
 Change %,Change%
 Channel,Channel
-Charge row {0}: Amount must be greater than zero.,Charge row { 0 }: مبلغ must be greater than zero.
+Charge row {0}: Amount must be greater than zero.,Charge row {0}: مبلغ must be greater than zero.
 Charged to Customer,Charged إلى عميل
 Charges,Charges
 Chart of Accounts (GL Account),مخطط of حسابات (GL حساب)
@@ -216,14 +216,14 @@ Company is required.,شركة is required.
 Company must match the Sales Order.,شركة must match the مبيعات Order.
 Company Partner Legal Partner,شركة Partner Legal Partner
 Company Partner Legal Setup,شركة Partner Legal إعداد
-Company {0} not found,شركة { 0 } not found
+Company {0} not found,شركة {0} not found
 Compare Amount,Compare مبلغ
 Compare Cumulative,Compare Cumulative
 Compare Quotations,Compare Quotations
 Compare Value,Compare Value
 Compare Year,Compare Year
 Competency Level,Competency Level
-Complete Egypt ETA settings on Branch {0} (tab: Egypt ETA).,Complete Egypt ETA إعدادات on فرع { 0 } (tab: Egypt ETA).
+Complete Egypt ETA settings on Branch {0} (tab: Egypt ETA).,Complete Egypt ETA إعدادات on فرع {0} (tab: Egypt ETA).
 Component,Component
 Confirm Text,Confirm Text
 Consolidated and elimination rows use intercompany GL accounts and consolidation codes.,Consolidated و elimination rows use intercompany GL حسابات و consolidation codes.
@@ -246,10 +246,10 @@ Cost Center Name,تكلفة Center اسم
 Cost Center Name must be unique per company.,تكلفة Center اسم must be unique per شركة.
 Counted Qty,Counted Qty
 Country,Country
-Create a Company Partner Legal Setup for {0} first.,Create a شركة Partner Legal إعداد لـ { 0 } first.
+Create a Company Partner Legal Setup for {0} first.,Create a شركة Partner Legal إعداد لـ {0} first.
 Create PO from Best Quotations,Create PO from Best Quotations
 Create Shipment,Create Shipment
-"Created Purchase Orders: {0}"", [created.join("",","Created شراء Orders: { 0 } "", [ created. join ("","
+"Created Purchase Orders: {0}"", [created.join("",","Created شراء Orders: {0} "", [ created. join ("","
 Creating Purchase Orders...,Creating شراء Orders...
 Creating Purchase Request from reorder suggestions...,Creating شراء طلب from reorder suggestions...
 Credit,آجل
@@ -262,21 +262,21 @@ Credit limit override can only be approved by Accounts Manager or System Manager
 Credit Limit Override Reason,ائتمان Limit Override Reason
 Credit limit override reason is required.,ائتمان limit override reason is required.
 Credit note customer must match the original invoice customer.,ائتمان note عميل must match the original فاتورة عميل.
-Credit sales ({0} d),ائتمان مبيعات ({ 0 } d)
-Credits posted as settlement (Due From Partner account) for {0}.,Credits مرحل as settlement (استحقاق From Partner حساب) لـ { 0 }.
+Credit sales ({0} d),ائتمان مبيعات ({0} d)
+Credits posted as settlement (Due From Partner account) for {0}.,Credits مرحل as settlement (استحقاق From Partner حساب) لـ {0}.
 CRM Activity,CRM نشاط
 CRM Campaign,CRM Campaign
 CSV,CSV
-CSV contains duplicate account_number: {0},CSV contains duplicate حساب رقم: { 0 }
-CSV contains invalid account_type for account_number {0}.,CSV contains invalid حساب نوع لـ حساب رقم { 0 }.
-CSV contains invalid is_group for account_number {0}.,CSV contains invalid is group لـ حساب رقم { 0 }.
-CSV contains invalid is_stock_valuation for account_number {0}.,CSV contains invalid is stock valuation لـ حساب رقم { 0 }.
+CSV contains duplicate account_number: {0},CSV contains duplicate حساب رقم: {0}
+CSV contains invalid account_type for account_number {0}.,CSV contains invalid حساب نوع لـ حساب رقم {0}.
+CSV contains invalid is_group for account_number {0}.,CSV contains invalid is group لـ حساب رقم {0}.
+CSV contains invalid is_stock_valuation for account_number {0}.,CSV contains invalid is stock valuation لـ حساب رقم {0}.
 CSV is empty or invalid.,CSV is empty or invalid.
 CSV row missing account_number.,CSV row missing حساب رقم.
 Cumulative %,Cumulative%
 Cumulative Debt,Cumulative Debt
-Cumulative Recovery for {0},Cumulative Recovery لـ { 0 }
-Cumulative {0} Loss,Cumulative { 0 } Loss
+Cumulative Recovery for {0},Cumulative Recovery لـ {0}
+Cumulative {0} Loss,Cumulative {0} Loss
 Currency,Currency
 Currency Exchange Rate,Currency Exchange معدل
 Currency Mismatch,Currency Mismatch
@@ -293,7 +293,7 @@ Customer must match the selected Sales Quotation.,عميل must match the select
 Customer Name,عميل اسم
 Customer Name must be unique per company.,عميل اسم must be unique per شركة.
 Customer Statement,عميل Statement
-Customer {0} does not exist.,عميل { 0 } does not exist.
+Customer {0} does not exist.,عميل {0} does not exist.
 Cutover / opening balance entry; allowed to post when fiscal period is frozen (controlled),Cutover opening رصيد قيد; allowed إلى post when fiscal period is frozen (controlled)
 Date,التاريخ
 Date of Joining,تاريخ of Joining
@@ -316,7 +316,7 @@ Default tax treatment,افتراضي tax treatment
 Default To Date,افتراضي إلى تاريخ
 Default Warehouse,افتراضي Warehouse
 Delay (days vs expected),Delay (days vs expected)
-Delivered quantity exceeds remaining quantity on Sales Order for {0}.,Delivered quantity exceeds remaining quantity on مبيعات Order لـ { 0 }.
+Delivered quantity exceeds remaining quantity on Sales Order for {0}.,Delivered quantity exceeds remaining quantity on مبيعات Order لـ {0}.
 Delivery Note,Delivery Note
 Delivery Note customer/company must match this invoice.,Delivery Note عميل شركة must match this فاتورة.
 Delivery Note does not exist.,Delivery Note does not exist.
@@ -326,7 +326,7 @@ Delivery Note must belong to the same Sales Order linked on this invoice.,Delive
 Delivery Note requires at least one item.,Delivery Note requires at least one صنف.
 Delivery Term,Delivery Term
 Delivery Terms,Delivery Terms
-Demo mode must be 6m or 12m (got {0}),Demo mode must be 6m or 12m (got { 0 })
+Demo mode must be 6m or 12m (got {0}),Demo mode must be 6m or 12m (got {0})
 Department,Department
 Description,الوصف
 Designation,Designation
@@ -341,16 +341,16 @@ Display Mode,Display Mode
 DocStatus,Doc حالة
 DocType,نوع المستند
 Document,المستند
-Document not found in package: {0},مستند not found in package: { 0 }
+Document not found in package: {0},مستند not found in package: {0}
 Dry Run,Dry Run
 DSO (days; 0 if no sales in period),DSO (days; 0 if no مبيعات in period)
 Due Date,تاريخ الاستحقاق
 Due Date cannot be before Posting Date.,استحقاق تاريخ cannot be before Posting تاريخ.
 Due From Partner Account,استحقاق From Partner حساب
 Duplicate,Duplicate
-Duplicate Account Number in template: {0},Duplicate حساب رقم in template: { 0 }
+Duplicate Account Number in template: {0},Duplicate حساب رقم in template: {0}
 Duplicate budget line for the same GL / Cost Center / Month.,Duplicate budget line لـ the same GL تكلفة Center Month.
-Duplicate reference row for {0} {1}.,Duplicate reference row لـ { 0 } { 1 }.
+Duplicate reference row for {0} {1}.,Duplicate reference row لـ {0} {1}.
 Education Student (Optional Ref.),تعليم Student (Optional Ref.)
 Effective Rate,Effective معدل
 Egypt ETA,Egypt ETA
@@ -403,16 +403,16 @@ Final Amount Due,Final مبلغ استحقاق
 Finance Posting Rule,مالية Posting Rule
 Financial Consolidation (Consolidated Trial Balance),مالي Consolidation (Consolidated Trial رصيد)
 Financial KPI Summary,مالي KPI ملخص
-Financial statements for {0} — fiscal year {1}.,مالي statements لـ { 0 } — fiscal year { 1 }.
+Financial statements for {0} — fiscal year {1}.,مالي statements لـ {0} — fiscal year {1}.
 Financing,Financing
 Financing — bank JE (classified),Financing — بنك JE (classified)
 Financing — Journal Entry via bank GL (classified),Financing — يومية قيد via بنك GL (classified)
 First Receipt Date,First Receipt تاريخ
 Fiscal Year,Fiscal Year
 Fiscal Year is required,Fiscal Year is required
-Fiscal Year overlaps with {0},Fiscal Year overlaps with { 0 }
+Fiscal Year overlaps with {0},Fiscal Year overlaps with {0}
 Fiscal Year Period,Fiscal Year Period
-Fiscal Year {0},Fiscal Year { 0 }
+Fiscal Year {0},Fiscal Year {0}
 For Cash Flow Statement (Indirect): map balance-sheet accounts to working-capital lines (trade receivables / payables / inventory).,لـ نقدية تدفق Statement (Indirect): map رصيد - sheet حسابات إلى working - capital lines (trade receivables payables inventory).
 For Month,لـ Month
 From,From
@@ -438,11 +438,11 @@ GL Account,GL حساب
 GL Account doctype is not installed.,GL حساب doctype is not installed.
 GL Account must be a leaf account (not a group).,GL حساب must be a leaf حساب (not a group).
 GL Account must belong to the same company.,GL حساب must belong إلى the same شركة.
-GL Account {0} belongs to a different company.,GL حساب { 0 } belongs إلى a different شركة.
-GL Account {0} does not exist.,GL حساب { 0 } does not exist.
-GL Account {0} must be company-wide or belong to branch {1}.,GL حساب { 0 } must be شركة - wide or belong إلى فرع { 1 }.
-GL Account {0} must belong to company {1}.,GL حساب { 0 } must belong إلى شركة { 1 }.
-GL Account {0} not found for company {1},GL حساب { 0 } not found لـ شركة { 1 }
+GL Account {0} belongs to a different company.,GL حساب {0} belongs إلى a different شركة.
+GL Account {0} does not exist.,GL حساب {0} does not exist.
+GL Account {0} must be company-wide or belong to branch {1}.,GL حساب {0} must be شركة - wide or belong إلى فرع {1}.
+GL Account {0} must belong to company {1}.,GL حساب {0} must belong إلى شركة {1}.
+GL Account {0} not found for company {1},GL حساب {0} not found لـ شركة {1}
 GL Accounts Before,GL حسابات Before
 GL Accounts Deleted,GL حسابات Deleted
 Global ERP strict mode: Delivery Note is required when invoicing stock items.,Global ERP strict mode: Delivery Note is required when invoicing stock items.
@@ -493,10 +493,10 @@ Intercompany Account,Intercompany حساب
 Intercompany accounts require Group Reporting Tag by policy.,Intercompany حسابات require Group Reporting Tag حسب سياسة.
 Intercompany Elimination,Intercompany Elimination
 Intercompany offset,Intercompany offset
-Intercompany {0} → {1},Intercompany { 0 } → { 1 }
+Intercompany {0} → {1},Intercompany {0} → {1}
 Invalid Account,Invalid حساب
 Invalid Category Type.,Invalid فئة نوع.
-Invalid hierarchy: child Account Class {0} must match parent Account Class {1}.,Invalid hierarchy: child حساب Class { 0 } must match parent حساب Class { 1 }.
+Invalid hierarchy: child Account Class {0} must match parent Account Class {1}.,Invalid hierarchy: child حساب Class {0} must match parent حساب Class {1}.
 Invalid Purchase Request.,Invalid شراء طلب.
 Invalid Working Capital Bucket.,Invalid Working Capital Bucket.
 Inventory & Warehouses,Inventory & Warehouses
@@ -512,12 +512,12 @@ Investing — bank JE (classified),Investing — بنك JE (classified)
 Investing — Journal Entry via bank GL (classified),Investing — يومية قيد via بنك GL (classified)
 Invoice,فاتورة
 Invoice Doctype,فاتورة Doctype
-Invoice item {0} is not present in Purchase Order.,فاتورة صنف { 0 } is not present in شراء Order.
+Invoice item {0} is not present in Purchase Order.,فاتورة صنف {0} is not present in شراء Order.
 Invoice link is missing.,فاتورة link is missing.
 Invoice not found.,فاتورة not found.
-Invoice Qty exceeds ordered Qty for item {0}.,فاتورة Qty exceeds ordered Qty لـ صنف { 0 }.
-Invoice Qty exceeds received Qty for item {0}.,فاتورة Qty exceeds received Qty لـ صنف { 0 }.
-Invoice Rate exceeds PO Rate for item {0}.,فاتورة معدل exceeds PO معدل لـ صنف { 0 }.
+Invoice Qty exceeds ordered Qty for item {0}.,فاتورة Qty exceeds ordered Qty لـ صنف {0}.
+Invoice Qty exceeds received Qty for item {0}.,فاتورة Qty exceeds received Qty لـ صنف {0}.
+Invoice Rate exceeds PO Rate for item {0}.,فاتورة معدل exceeds PO معدل لـ صنف {0}.
 Invoices,Invoices
 Is Active,Is نشط
 Is Bank Account,Is بنك حساب
@@ -541,12 +541,12 @@ Item Code must be unique per company.,صنف كود must be unique per شركة.
 Item master (stock ↔ GL account mapping),إدارة الأصناف (ربط المخزون ↔ الأستاذ العام)
 Item Movements,حركات الصنف
 Item Name,صنف اسم
-Item on this delivery note does not match any line on the Sales Order ({0}).,صنف on this delivery note does not match any line on the مبيعات Order ({ 0 }).
+Item on this delivery note does not match any line on the Sales Order ({0}).,صنف on this delivery note does not match any line on the مبيعات Order ({0}).
 Items,Items
 Items and Totals,Items و Totals
 Items Grid,Items Grid
 Items Subtotal,إجمالي البنود قبل الضريبة
-Journal Entries for Fiscal Year {0},يومية Entries لـ Fiscal Year { 0 }
+Journal Entries for Fiscal Year {0},يومية Entries لـ Fiscal Year {0}
 Journal Entry,قيد يومية
 Journal Entry Account,يومية قيد حساب
 Journal header,يومية header
@@ -601,7 +601,7 @@ Manufacturing,التصنيع
 Manufacturing Role,تصنيع دور
 Mapping used in indirect cash flow and working-capital analytics.,Mapping used in indirect نقدية تدفق و working - capital تحليلات.
 Mark leaf inventory GL used for aggregate stock valuation / allocation in Inventory Valuation (GL) report.,Mark leaf inventory GL used لـ aggregate stock valuation allocation in Inventory Valuation (GL) تقرير.
-Mask {0} must contain at least one x placeholder.,Mask { 0 } must contain at least one x placeholder.
+Mask {0} must contain at least one x placeholder.,Mask {0} must contain at least one x placeholder.
 Match Score,Match درجة
 Match Status,Match حالة
 Matched Payment Entry,Matched دفعة قيد
@@ -611,11 +611,11 @@ Max Amount cannot be less than Min Amount.,أقصى مبلغ cannot be less than
 Max Amount must be greater than zero.,أقصى مبلغ must be greater than zero.
 Metric,Metric
 "Microlab company seeded (minimal chart, litigation reports ready).","Microlab شركة seeded (minimal مخطط, litigation تقارير ready)."
-Microlab seed started in background (job {0}).,Microlab seed started in background (job { 0 }).
+Microlab seed started in background (job {0}).,Microlab seed started in background (job {0}).
 Min Amount,Min مبلغ
 Min Amount cannot be negative.,Min مبلغ cannot be negative.
 Min Qty,Min Qty
-Missing GL mapping for roles: {0}. Set Company defaults or omnexa_fs_gl_role_accounts in site_config.,Missing GL mapping لـ roles: { 0 }. Set شركة defaults or omnexa fs gl دور حسابات in موقع config.
+Missing GL mapping for roles: {0}. Set Company defaults or omnexa_fs_gl_role_accounts in site_config.,Missing GL mapping لـ roles: {0}. Set شركة defaults or omnexa fs gl دور حسابات in موقع config.
 Mode Name,Mode اسم
 Mode Name must be unique per company.,Mode اسم must be unique per شركة.
 Mode of Payment,طريقة الدفع
@@ -664,7 +664,7 @@ Not Found,Not Found
 Not permitted,Not permitted
 Note,Note
 Notes,Notes
-Official journal from {0} to {1},Official يومية from { 0 } إلى { 1 }
+Official journal from {0} to {1},Official يومية from {0} إلى {1}
 Old Parent,Old Parent
 Omnexa Accounting,Omnexa محاسبة
 Omnexa Accounting Settings,Omnexa محاسبة إعدادات
@@ -720,7 +720,7 @@ P&L Bucket,P & L Bucket
 "P&L Bucket for Expense must be empty, COGS, Operating Expense, or Other Expense.","P & L Bucket لـ مصروف must be empty, COGS, Operating مصروف, or Other مصروف."
 "P&L Bucket for Income must be empty, Revenue, or Other Income.","P & L Bucket لـ دخل must be empty, إيرادات, or Other دخل."
 Paid Amount,مدفوع مبلغ
-Paid by {0},مدفوع حسب { 0 }
+Paid by {0},مدفوع حسب {0}
 Parent Account,Parent حساب
 Parent Account must be a Header/Group account.,Parent حساب must be a Header Group حساب.
 Parent Account Number,Parent حساب رقم
@@ -768,7 +768,7 @@ Period Dr,Period Dr
 Period Movement,Period Movement
 Period Name,Period اسم
 Period start must be on or before end.,Period بداية must be on or before نهاية.
-Period {0} must fall within fiscal year dates.,Period { 0 } must fall within fiscal year dates.
+Period {0} must fall within fiscal year dates.,Period {0} must fall within fiscal year dates.
 Periods,Periods
 Permission,Permission
 Permission rows,Permission rows
@@ -828,7 +828,7 @@ Purchase Invoice belongs to a different company.,شراء فاتورة belongs �
 Purchase Invoice has no items to distribute landed cost on.,شراء فاتورة has no items إلى distribute landed تكلفة on.
 Purchase Invoice Item,شراء فاتورة صنف
 Purchase Invoice reference requires Party Type Supplier.,شراء فاتورة reference requires Party نوع مورد.
-Purchase Invoice {0} not found.,شراء فاتورة { 0 } not found.
+Purchase Invoice {0} not found.,شراء فاتورة {0} not found.
 Purchase Order,شراء Order
 Purchase Order company/supplier mismatch with invoice.,شراء Order شركة مورد mismatch with فاتورة.
 Purchase Order Item,شراء Order صنف
@@ -895,7 +895,7 @@ Remittance Ref,Remittance Ref
 Remittance Reference,Remittance Reference
 Remittance Reference is required when remittance metadata is set.,Remittance Reference is required when remittance metadata is set.
 Replace existing lines,Replace existing lines
-Report {0} is not enabled for unified Excel export.,تقرير { 0 } is not enabled لـ unified Excel export.
+Report {0} is not enabled for unified Excel export.,تقرير {0} is not enabled لـ unified Excel export.
 Reporting entity,Reporting entity
 Request Date,طلب تاريخ
 Requester,Requester
@@ -935,41 +935,41 @@ Reverse charge,Reverse charge
 Reverse charge (B2B services / intra-EU etc.),Reverse charge (B2B خدمات intra - EU etc.)
 Right,Right
 Roles allowed to manually override account numbering (one role per line).,Roles allowed إلى manually override حساب numbering (one دور per line).
-Row {0}: Account belongs to a different company.,Row { 0 }: حساب belongs إلى a different شركة.
-Row {0}: Account {1} currency {2} mismatches company currency {3}.,Row { 0 }: حساب { 1 } currency { 2 } mismatches شركة currency { 3 }.
-Row {0}: Account {1} is frozen and cannot accept new postings.,Row { 0 }: حساب { 1 } is frozen و cannot accept جديد postings.
-Row {0}: account {1} must belong to company {2}.,Row { 0 }: حساب { 1 } must belong إلى شركة { 2 }.
-Row {0}: Budget amount cannot be negative.,Row { 0 }: Budget مبلغ cannot be negative.
-Row {0}: Budget lines may only reference Income or Expense accounts.,Row { 0 }: Budget lines may only reference دخل or مصروف حسابات.
-Row {0}: Cost Center belongs to a different company.,Row { 0 }: تكلفة Center belongs إلى a different شركة.
-Row {0}: Cost Center is required for account {1}.,Row { 0 }: تكلفة Center is required لـ حساب { 1 }.
-Row {0}: Cost Center must belong to the same company.,Row { 0 }: تكلفة Center must belong إلى the same شركة.
-Row {0}: Direct posting is not allowed for account {1}.,Row { 0 }: Direct posting is not allowed لـ حساب { 1 }.
-Row {0}: For Month must fall between Budget From Date and To Date.,Row { 0 }: لـ Month must fall between Budget From تاريخ و إلى تاريخ.
-Row {0}: GL Account company mismatch.,Row { 0 }: GL حساب شركة mismatch.
-Row {0}: GL Account must be a leaf account.,Row { 0 }: GL حساب must be a leaf حساب.
-Row {0}: GL Account must belong to the same company.,Row { 0 }: GL حساب must belong إلى the same شركة.
-Row {0}: Invalid GL Account.,Row { 0 }: Invalid GL حساب.
-Row {0}: Item belongs to a different company.,Row { 0 }: صنف belongs إلى a different شركة.
-Row {0}: Item cannot be purchased (Is Purchase Item is off).,Row { 0 }: صنف cannot be purchased (Is شراء صنف is off).
-Row {0}: Item cannot be sold (Is Sales Item is off).,Row { 0 }: صنف cannot be sold (Is مبيعات صنف is off).
-Row {0}: Item Code must match the selected Item.,Row { 0 }: صنف كود must match the selected صنف.
-Row {0}: Item is disabled.,Row { 0 }: صنف is disabled.
-Row {0}: Item is not a stock item.,Row { 0 }: صنف is not a stock صنف.
-Row {0}: Item is required.,Row { 0 }: صنف is required.
-Row {0}: missing inventory GL mapping for source warehouse/item.,Row { 0 }: missing inventory GL mapping لـ source warehouse صنف.
-Row {0}: missing inventory GL mapping for target warehouse/item.,Row { 0 }: missing inventory GL mapping لـ target warehouse صنف.
-Row {0}: missing stock adjustment GL mapping for receipt warehouse/company.,Row { 0 }: missing stock adjustment GL mapping لـ receipt warehouse شركة.
-Row {0}: Project is required for account {1}.,Row { 0 }: مشروع is required لـ حساب { 1 }.
-Row {0}: Qty must be greater than zero.,Row { 0 }: Qty must be greater than zero.
-Row {0}: Rate cannot be negative.,Row { 0 }: معدل cannot be negative.
-Row {0}: Receipt Qty cannot exceed Purchase Order Qty for item {1}.,Row { 0 }: Receipt Qty cannot exceed شراء Order Qty لـ صنف { 1 }.
-Row {0}: Set Item or Item Code.,Row { 0 }: Set صنف or صنف كود.
-Row {0}: Source and Target Warehouse are required for Material Transfer.,Row { 0 }: Source و Target Warehouse are required لـ Material Transfer.
-Row {0}: Source Warehouse is required for Material Issue.,Row { 0 }: Source Warehouse is required لـ Material Issue.
-Row {0}: Target Warehouse is required for Material Receipt.,Row { 0 }: Target Warehouse is required لـ Material Receipt.
-Row {0}: Tax Rule {1} is not valid on posting date.,Row { 0 }: Tax Rule { 1 } is not valid on posting تاريخ.
-Row {0}: Tax Rule {1} is not valid on transaction date.,Row { 0 }: Tax Rule { 1 } is not valid on معاملة تاريخ.
+Row {0}: Account belongs to a different company.,Row {0}: حساب belongs إلى a different شركة.
+Row {0}: Account {1} currency {2} mismatches company currency {3}.,Row {0}: حساب {1} currency {2} mismatches شركة currency {3}.
+Row {0}: Account {1} is frozen and cannot accept new postings.,Row {0}: حساب {1} is frozen و cannot accept جديد postings.
+Row {0}: account {1} must belong to company {2}.,Row {0}: حساب {1} must belong إلى شركة {2}.
+Row {0}: Budget amount cannot be negative.,Row {0}: Budget مبلغ cannot be negative.
+Row {0}: Budget lines may only reference Income or Expense accounts.,Row {0}: Budget lines may only reference دخل or مصروف حسابات.
+Row {0}: Cost Center belongs to a different company.,Row {0}: تكلفة Center belongs إلى a different شركة.
+Row {0}: Cost Center is required for account {1}.,Row {0}: تكلفة Center is required لـ حساب {1}.
+Row {0}: Cost Center must belong to the same company.,Row {0}: تكلفة Center must belong إلى the same شركة.
+Row {0}: Direct posting is not allowed for account {1}.,Row {0}: Direct posting is not allowed لـ حساب {1}.
+Row {0}: For Month must fall between Budget From Date and To Date.,Row {0}: لـ Month must fall between Budget From تاريخ و إلى تاريخ.
+Row {0}: GL Account company mismatch.,Row {0}: GL حساب شركة mismatch.
+Row {0}: GL Account must be a leaf account.,Row {0}: GL حساب must be a leaf حساب.
+Row {0}: GL Account must belong to the same company.,Row {0}: GL حساب must belong إلى the same شركة.
+Row {0}: Invalid GL Account.,Row {0}: Invalid GL حساب.
+Row {0}: Item belongs to a different company.,Row {0}: صنف belongs إلى a different شركة.
+Row {0}: Item cannot be purchased (Is Purchase Item is off).,Row {0}: صنف cannot be purchased (Is شراء صنف is off).
+Row {0}: Item cannot be sold (Is Sales Item is off).,Row {0}: صنف cannot be sold (Is مبيعات صنف is off).
+Row {0}: Item Code must match the selected Item.,Row {0}: صنف كود must match the selected صنف.
+Row {0}: Item is disabled.,Row {0}: صنف is disabled.
+Row {0}: Item is not a stock item.,Row {0}: صنف is not a stock صنف.
+Row {0}: Item is required.,Row {0}: صنف is required.
+Row {0}: missing inventory GL mapping for source warehouse/item.,Row {0}: missing inventory GL mapping لـ source warehouse صنف.
+Row {0}: missing inventory GL mapping for target warehouse/item.,Row {0}: missing inventory GL mapping لـ target warehouse صنف.
+Row {0}: missing stock adjustment GL mapping for receipt warehouse/company.,Row {0}: missing stock adjustment GL mapping لـ receipt warehouse شركة.
+Row {0}: Project is required for account {1}.,Row {0}: مشروع is required لـ حساب {1}.
+Row {0}: Qty must be greater than zero.,Row {0}: Qty must be greater than zero.
+Row {0}: Rate cannot be negative.,Row {0}: معدل cannot be negative.
+Row {0}: Receipt Qty cannot exceed Purchase Order Qty for item {1}.,Row {0}: Receipt Qty cannot exceed شراء Order Qty لـ صنف {1}.
+Row {0}: Set Item or Item Code.,Row {0}: Set صنف or صنف كود.
+Row {0}: Source and Target Warehouse are required for Material Transfer.,Row {0}: Source و Target Warehouse are required لـ Material Transfer.
+Row {0}: Source Warehouse is required for Material Issue.,Row {0}: Source Warehouse is required لـ Material Issue.
+Row {0}: Target Warehouse is required for Material Receipt.,Row {0}: Target Warehouse is required لـ Material Receipt.
+Row {0}: Tax Rule {1} is not valid on posting date.,Row {0}: Tax Rule {1} is not valid on posting تاريخ.
+Row {0}: Tax Rule {1} is not valid on transaction date.,Row {0}: Tax Rule {1} is not valid on معاملة تاريخ.
 Rule Name,Rule اسم
 Rule Name is required.,Rule اسم is required.
 Sales,المبيعات
@@ -977,7 +977,7 @@ Sales chain,مبيعات chain
 Sales Invoice,فاتورة بيع
 Sales Invoice Item,مبيعات فاتورة صنف
 Sales Invoice reference requires Party Type Customer.,مبيعات فاتورة reference requires Party نوع عميل.
-Sales Invoice {0} not found.,مبيعات فاتورة { 0 } not found.
+Sales Invoice {0} not found.,مبيعات فاتورة {0} not found.
 Sales Order,مبيعات Order
 Sales Order customer/company must match this invoice.,مبيعات Order عميل شركة must match this فاتورة.
 Sales Order does not exist.,مبيعات Order does not exist.
@@ -1063,8 +1063,8 @@ Stock Value,Stock Value
 Sub Account Type,Sub حساب نوع
 Subcontract Work Order (Optional Ref.),Subcontract Work Order (Optional Ref.)
 Subject,Subject
-Submit requires role {0} based on purchase approval matrix.,اعتماد requires دور { 0 } based on شراء موافقة مصفوفة.
-Submitted Landed Cost Voucher already exists for this Purchase Invoice: {0},Submitted Landed تكلفة Voucher already exists لـ this شراء فاتورة: { 0 }
+Submit requires role {0} based on purchase approval matrix.,اعتماد requires دور {0} based on شراء موافقة مصفوفة.
+Submitted Landed Cost Voucher already exists for this Purchase Invoice: {0},Submitted Landed تكلفة Voucher already exists لـ this شراء فاتورة: {0}
 Subsequent events,Subsequent events
 Summary JSON,ملخص JSON
 Supplier,المورد
@@ -1078,7 +1078,7 @@ Supplier Contract requires at least one item row.,مورد عقد requires at le
 Supplier Ledger,مورد دفتر أستاذ
 Supplier Name,مورد اسم
 Supplier Name must be unique per company.,مورد اسم must be unique per شركة.
-Supplier {0} does not exist.,مورد { 0 } does not exist.
+Supplier {0} does not exist.,مورد {0} does not exist.
 System Qty,النظام Qty
 Tag used for group and consolidation reporting packs.,Tag used لـ group و consolidation reporting packs.
 Target Warehouse,Target Warehouse
@@ -1097,7 +1097,7 @@ Tax Rate (%),نسبة الضريبة (%)
 Tax Rate cannot be negative.,نسبة الضريبة لا يمكن أن تكون سالبة.
 Tax rule,Tax rule
 Tax Rule,Tax Rule
-Tax Rule date range overlaps with {0},Tax Rule تاريخ range overlaps with { 0 }
+Tax Rule date range overlaps with {0},Tax Rule تاريخ range overlaps with {0}
 Tax Total,إجمالي الضريبة
 Tax Type,Tax نوع
 Template and Company are required.,Template و شركة are required.
@@ -1154,9 +1154,9 @@ Type RESET COA to confirm.,نوع RESET COA إلى confirm.
 Unbalanced,Unbalanced
 Unit cost (last PI rate),Unit تكلفة (last PI معدل)
 Unknown,Unknown
-Unknown company: {0},Unknown شركة: { 0 }
+Unknown company: {0},Unknown شركة: {0}
 Unnamed Account,Unnamed حساب
-Unsupported document kind: {0},Unsupported مستند kind: { 0 }
+Unsupported document kind: {0},Unsupported مستند kind: {0}
 UOM,UOM
 UOM Name,UOM اسم
 UOM Name must be unique.,UOM اسم must be unique.
@@ -1194,7 +1194,7 @@ Warehouse belongs to a different company.,Warehouse belongs إلى a different �
 Warehouse Code,Warehouse كود
 Warehouse Name,Warehouse اسم
 Warehouse Product Balances,Warehouse منتج Balances
-WC — {0},WC — { 0 }
+WC — {0},WC — {0}
 Weighted Amount,Weighted مبلغ
 Weighted avg days (open invoices),Weighted متوسط days (مفتوح invoices)
 Weighted days (posting → as of),Weighted days (posting → as of)
@@ -1212,15 +1212,15 @@ Year Start Date,Year بداية تاريخ
 Year start must be on or before year end.,Year بداية must be on or before year نهاية.
 Year Total,Year إجمالي
 Yes,Yes
-{0} bucket requires Asset account type.,{ 0 } bucket requires Asset حساب نوع.
-{0} Debt,{ 0 } Debt
-{0} Debt (year),{ 0 } Debt (year)
-{0} must be unique. Existing record: {1},{ 0 } must be unique. Existing سجل: { 1 }
-{0} must match format {1}{2} (example: {1}{3}).,{ 0 } must match format { 1 } { 2 } (example: { 1 } { 3 }).
-{0} Paid,{ 0 } مدفوع
-{0} Share,{ 0 } Share
-{0} Share After Debt,{ 0 } Share After Debt
-{0} Share Before Debt,{ 0 } Share Before Debt
-{0} share of cumulative losses.,{ 0 } share of cumulative losses.
-{0} unpaid expense share across funded expenses.,{ 0 } unpaid مصروف share across funded expenses.
-{0} unpaid ownership share of funding.,{ 0 } unpaid ownership share of funding.
+{0} bucket requires Asset account type.,{0} bucket requires Asset حساب نوع.
+{0} Debt,{0} Debt
+{0} Debt (year),{0} Debt (year)
+{0} must be unique. Existing record: {1},{0} must be unique. Existing سجل: {1}
+{0} must match format {1}{2} (example: {1}{3}).,{0} must match format {1} {2} (example: {1} {3}).
+{0} Paid,{0} مدفوع
+{0} Share,{0} Share
+{0} Share After Debt,{0} Share After Debt
+{0} Share Before Debt,{0} Share Before Debt
+{0} share of cumulative losses.,{0} share of cumulative losses.
+{0} unpaid expense share across funded expenses.,{0} unpaid مصروف share across funded expenses.
+{0} unpaid ownership share of funding.,{0} unpaid ownership share of funding.
