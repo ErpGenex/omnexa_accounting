@@ -1,1226 +1,1686 @@
-(Consolidated),(Consolidated)
-(Elimination Matrix),(Elimination مصفوفة)
-(Elimination),(Elimination)
-(Unspecified),(Unspecified)
-A. Cash flows from operating activities,A. نقدية flows from operating activities
-ABC Class,ABC Class
-Account,حساب
-Account Class,حساب Class
-"Account Class must be Asset, Liability, Equity, Revenue, or Expense.","حساب Class must be Asset, Liability, Equity, إيرادات, or مصروف."
-Account Currency,حساب Currency
-Account Currency is invalid.,حساب Currency is invalid.
-Account Head,حساب Head
-Account Hierarchy,حساب Hierarchy
-Account Label,حساب Label
-Account Name,حساب اسم
-Account Name (AR),حساب اسم (عربي)
-Account Name (Arabic),حساب اسم (Arabic)
-Account Name (EN),حساب اسم (EN)
-Account name language,حساب اسم language
-Account Number,حساب رقم
-Account number mask is required: {0},حساب رقم mask is required: {0}
-Account Number Masks,حساب رقم Masks
-Account number will be auto-generated from class mask on save.,حساب رقم will be auto - generated from class mask on save.
-Account Number {0} already exists for company {1},حساب رقم {0} already exists لـ شركة {1}
-Account Title,حساب عنوان
-Account Type,حساب نوع
-"Account Type must be Asset, Liability, Equity, Revenue, or Expense.","حساب نوع must be Asset, Liability, Equity, إيرادات, or مصروف."
+  WC — {0},WC — {0}
+(Consolidated),بند واجهة
+(Elimination Matrix),بند واجهة
+(Elimination),بند واجهة
+(Unspecified),بند واجهة
+1 unit of From Currency equals this many units of To Currency,بند واجهة
+A. Cash flows from operating activities,بند واجهة
+ABC Analysis Report,تقرير بند واجهة
+ABC Class,بند واجهة
+Access Control Summary,ملخص الوصول التحكم
+Account,بند واجهة
+Account Class,بند واجهة
+"Account Class must be Asset, Liability, Equity, Revenue, or Expense.",يجب أن بند واجهة بند واجهة.
+Account Currency,بند واجهة
+Account Currency is invalid.,بند واجهة
+Account Head,بند واجهة
+Account Hierarchy,بند واجهة
+Account Label,بند واجهة
+Account Name,بند واجهة
+Account Name (AR),AR — بند واجهة
+Account Name (Arabic),بند واجهة
+Account Name (EN),بند واجهة
+Account Number,بند واجهة
+Account number mask is required: {0},بند واجهة
+Account Number Masks,بند واجهة
+Account Number {0} already exists for company {1},بند واجهة
+Account Title,بند واجهة
+Account Type,بند واجهة
+"Account Type must be Asset, Liability, Equity, Revenue, or Expense.",يجب أن بند واجهة بند واجهة.
 Accounting,المحاسبة
-Accounting settings,إعدادات المحاسبة
-Accounting Settings,محاسبة إعدادات
-Accounts,حسابات
-Accounts Grid,حسابات Grid
-Accounts resolved via Company defaults → CoA account_number → name patterns. Sources shown per row.,حسابات resolved via شركة defaults → Co A حساب رقم → اسم patterns. Sources shown per row.
+Accounts,بند واجهة
+Accounts Grid,بند واجهة
+Accounts Manager,بند واجهة
+Accounts Payable,الذمم الدائنة
+Accounts Receivable,الذمم المدينة
+Accounts resolved via Company defaults → CoA account_number → name patterns. Sources shown per row.,بند واجهة
+Accounts User,بند واجهة
+Accruals,بند واجهة
 Action,إجراء
 Actions,إجراءات
 Active,نشط
-Activity,نشاط
-Activity count,نشاط عدد
-Activity Type,نشاط نوع
-Actual,Actual
-Actual Funding,Actual Funding
-"Add a Currency Exchange Rate for {0} → {1} on or before {2}, or set Conversion Rate manually.","أضف سعر صرف من {0} إلى {1} بتاريخ {2} أو قبله، أو حدّد سعر التحويل يدوياً."
-Add at least one budget line.,إضافة at least one budget line.
-Add at least one landed cost charge line.,إضافة at least one landed تكلفة charge line.
-Add at least one line item.,إضافة at least one line صنف.
-Add at least one stock reconciliation item.,إضافة at least one stock reconciliation صنف.
+Activity,النشاط
+Activity count,بند واجهة
+Activity Type,النشاط النوع
+Actual,بند واجهة
+Actual Funding,بند واجهة
+Add at least one budget line.,بند واجهة
+Add at least one landed cost charge line.,بند واجهة
+Add at least one line item.,بند واجهة
+Add at least one stock reconciliation item.,بند واجهة
 Address,العنوان
-Adjusted Closing Cr,Adjusted Closing Cr
-Adjusted Closing Dr,Adjusted Closing Dr
-Adjustment Cr,Adjustment Cr
-Adjustment Dr,Adjustment Dr
-Adjustments — working capital,Adjustments — working capital
-Aging bucket,Aging bucket
-Aging Bucket,Aging Bucket
-Aging Days,Aging Days
-"Aging days from due date, or posting date if due date is empty. Open invoices only.","Aging days from استحقاق تاريخ, or posting تاريخ if استحقاق تاريخ is empty. مفتوح invoices only."
-"Aging from due date, or posting date if due date is empty. Unpaid supplier invoices only.","Aging from استحقاق تاريخ, or posting تاريخ if استحقاق تاريخ is empty. Unpaid مورد invoices only."
-All Branches,All Branches
-Allocated Amount,Allocated مبلغ
-Allocated Amount in row {0} exceeds outstanding reference amount.,Allocated مبلغ in row {0} exceeds outstanding reference مبلغ.
-Allocated Amount must be greater than zero in row {0}.,Allocated مبلغ must be greater than zero in row {0}.
-Allocated GL value,Allocated GL value
-Allocation,Allocation
-Allow direct manual journal posting to this account.,Allow direct manual يومية posting إلى this حساب.
-Allow Direct Posting,Allow Direct Posting
-Allow Direct Posting Default,Allow Direct Posting افتراضي
-Allow manual account numbering override (restricted by role).,Allow manual حساب numbering override (restricted حسب دور).
-Amended From,Amended From
-Amount,مبلغ
-Amount cannot be negative.,مبلغ cannot be negative.
-An account cannot be both Bank and Cash at the same time.,An حساب cannot be both بنك و نقدية at the same time.
-"An exchange rate for this company, date, and currency pair already exists.","An exchange معدل لـ this شركة, تاريخ, و currency pair already exists."
-Annual Leave Days,Annual Leave Days
-Annual Leave Days cannot be negative.,Annual Leave Days cannot be negative.
-API Base URL,API Base URL
-API Key,API مفتاح
-API Secret,API Secret
-Apply,Apply
-Apply COA to Company,Apply COA إلى شركة
-Apply to Company,Apply إلى شركة
+Adjusted Closing Cr,بند واجهة
+Adjusted Closing Dr,بند واجهة
+Adjusted Trial Balance,بند واجهة
+Adjustment,تسوية
+Adjustment Cr,تسوية Cr
+Adjustment Dr,تسوية Dr
+Adjustment Reason,تسوية السبب
+Adjustments — working capital,بند واجهة — بند واجهة
+Administrator,المسؤول
+Ads,بند واجهة
+Advanced,بند واجهة
+Aging Bucket,بند واجهة
+Aging bucket,بند واجهة
+Aging Days,بند واجهة
+"Aging days from due date, or posting date if due date is empty. Open invoices only.",بند واجهة
+"Aging from due date, or posting date if due date is empty. Unpaid supplier invoices only.",بند واجهة
+Agriculture,الزراعة
+AI & Intelligence,الذكاء الاصطناعي والتحليلات
+All,الكل
+All activities,كل الأنشطة
+All branches,كل الفروع
+Allocated Amount,مخصص المبلغ
+Allocated Amount in row {0} exceeds outstanding reference amount.,بند واجهة
+Allocated Amount must be greater than zero in row {0}.,يجب أن مخصص المبلغ بند واجهة.
+Allocated GL value,GL — بند واجهة
+Allocation,بند واجهة
+Allow Direct Posting,بند واجهة
+Allow Direct Posting Default,بند واجهة
+Allow manual account numbering override (restricted by role).,بند واجهة
+ALM,إدارة الأصول والخصوم
+Amended From,معدّل من
+Amortization,بند واجهة
+Amount,المبلغ
+Amount cannot be negative.,بند واجهة
+An account cannot be both Bank and Cash at the same time.,بند واجهة
+"An exchange rate for this company, date, and currency pair already exists.",بند واجهة
+Annual Leave Days,بند واجهة
+Annual Leave Days cannot be negative.,بند واجهة
+API,واجهة API
+API Base URL,API URL — بند واجهة
+API Key,API — بند واجهة
+API Secret,API — بند واجهة
 Approval,موافقة
-Approval Rule,موافقة Rule
-Approver Role,Approver دور
-"AR, AP & working capital (global)",المدينون والدائنون ورأس المال العامل (عام)
-As at {0},As at {0}
-As Of Date is required.,As Of تاريخ is required.
-Asset Mask,Asset Mask
-Assets,أصول
-Assets vs Liabilities vs Equity,أصول vs Liabilities vs Equity
-Assigned To,Assigned إلى
-At least one bank statement line is required.,At least one بنك statement line is required.
-At least one stock line is required.,At least one stock line is required.
-At least one transfer row is required.,At least one transfer row is required.
-Audit Engagement (Optional Ref.),تدقيق Engagement (Optional Ref.)
-Auto coding,Auto coding
-Auto from company,Auto from شركة
-Auto Match Lines,Auto Match Lines
-Auto PO creation is disabled (feature flag).,Auto PO creation is disabled (feature flag).
-Auto Reorder PR,Auto Reorder PR
-Auto-matching statement lines...,Auto - matching statement lines...
-Avg invoice (base),متوسط فاتورة (base)
-B. Cash flows from investing activities,B. نقدية flows from investing activities
-Backup File,نسخ احتياطي File
-Balance,الرصيد
-Balance Sheet,رصيد Sheet
-Bank / cash GL — Journal Entry (net debit − credit),بنك نقدية GL — يومية قيد (net debit − ائتمان)
-Bank Account,بنك حساب
-Bank Account belongs to a different company.,بنك حساب belongs إلى a different شركة.
-Bank Account currency must match the company default currency (MVP).,بنك حساب currency must match the شركة افتراضي currency (MVP).
-Bank Account does not exist.,بنك حساب does not exist.
-Bank Account is required for bank remittance modes.,بنك حساب is required لـ بنك remittance modes.
-Bank Name,بنك اسم
-Bank Reconciliation,بنك Reconciliation
-Bank Ref,بنك Ref
-Bank Statement,بنك Statement
-Bank Statement Import,بنك Statement Import
-Bank Statement Line,بنك Statement Line
-Base Grand Total,Base Grand إجمالي
-Base Net Total,Base Net إجمالي
-Base Tax Total,Base Tax إجمالي
-Basis of preparation,Basis of preparation
-Batch No.,Batch No.
-Best Offers,Best Offers
-Billable Amount,Billable مبلغ
-Billing Rate,فوترة معدل
-Billing Rate cannot be negative.,فوترة معدل cannot be negative.
-Billing Type,فوترة نوع
-Blocked Reason,Blocked Reason
-Book Closing Balance,Book Closing رصيد
-Book Period Cr,Book Period Cr
-Book Period Dr,Book Period Dr
+Approval Reference,موافقة المرجع
+Approval Rule,موافقة قاعدة
+Approvals,الموافقات
+Approved,معتمد
+Approved By User,معتمد By مستخدم
+Approver Role,بند واجهة
+As at {0},As في {0}
+As Of Date is required.,As Of التاريخ is مطلوب.
+Asset,بند واجهة
+Asset Insurance,تأمين الأصول
+Asset Mask,بند واجهة
+Assets,بند واجهة
+Assets vs Liabilities vs Equity,بند واجهة
+Assigned To,مُسند إلى
+Assigned To Me,المُسند إليّ
+At least one bank statement line is required.,بند واجهة
+At least one stock line is required.,بند واجهة
+At least one transfer row is required.,بند واجهة
+Attachments,المرفقات
+Audit,التدقيق
+Audit Engagement (Optional Ref.),بند واجهة
+Audit Trail Summary,ملخص بند واجهة
+Auto coding,بند واجهة
+Avg invoice (base),بند واجهة
+B. Cash flows from investing activities,بند واجهة
+Backup File,بند واجهة
+Balance,بند واجهة
+Balance Sheet,الميزانية العمومية
+Bank,بند واجهة
+Bank / cash GL — Journal Entry (net debit − credit),Bank / cash GL — قيد يومية (net debit − credit)
+Bank Account,بند واجهة
+Bank Account belongs to a different company.,بند واجهة
+Bank Account currency must match the company default currency (MVP).,يجب أن بند واجهة بند واجهة.
+Bank Account does not exist.,بند واجهة
+Bank Account is required for bank remittance modes.,بند واجهة
+Bank Balance Summary,ملخص بند واجهة
+Bank Name,بند واجهة
+Bank Reconciliation,بند واجهة
+Bank Reconciliation Suggestions,بند واجهة
+Bank Ref,بند واجهة
+Bank Statement,بند واجهة
+Bank Statement Import,بند واجهة
+Bank Statement Line,بند واجهة
+Bank Unmatched Statement Lines,بنود كشف بنك غير مطابقة
+Banking Controls,بند واجهة
+Barcode,بند واجهة
+Base,بند واجهة
+Base Grand Total,بند واجهة
+Base Net Total,بند واجهة
+Base Tax Total,بند واجهة
+Basis of preparation,بند واجهة
+Batch No.,بند واجهة
+Best Offers,بند واجهة
+Billable Amount,بند واجهة
+Billing & collections,الفوترة والتحصيل
+Billing Rate,الفوترة السعر
+Billing Rate cannot be negative.,بند واجهة
+Billing Type,الفوترة النوع
+blocked,بند واجهة
+Blocked Reason,بند واجهة
+Book Closing Balance,بند واجهة
+Book Period Cr,بند واجهة
+Book Period Dr,بند واجهة
+Booked,بند واجهة
+Bookings & registration,الحجوزات والتسجيل
+BOQ,جدول الكميات
+BOQ Cost Code,جدول الكميات التكلفة الرمز
+BOQ Item,جدول الكميات الصنف
+Borrowings,بند واجهة
 Branch,الفرع
-Branch (optional),فرع (optional)
-Branch belongs to a different company.,فرع belongs إلى a different شركة.
-Branch Code,فرع كود
-Branch does not belong to this company,فرع does not belong إلى this شركة
-Branch filter is ignored when multiple companies are selected.,فرع filter is ignored when multiple companies are selected.
-Branch is required,فرع is required
-Branch is required — demo data is branch-scoped only,فرع is required — demo بيانات is فرع - scoped only
-Branch must match the Sales Order.,فرع must match the مبيعات Order.
-Branch {0} does not belong to Company {1}.,فرع {0} does not belong إلى شركة {1}.
-Branch {0} does not exist.,فرع {0} does not exist.
-Branch {0} has no company,فرع {0} has no شركة
-Branch {0} must belong to company {1},فرع {0} must belong إلى شركة {1}
-Branch {0} not found,فرع {0} not found
-Budget,ميزانية
-Budget & inventory (financial view),الميزانية والمخزون (المنظور المالي)
-Budget Amount,Budget مبلغ
-Budget is required.,Budget is required.
-Budget Line,Budget Line
-Budget Lines,Budget Lines
-Budget vs Actual,Budget vs Actual
-Business Context Links,روابط سياق الأعمال
-By,حسب
-C. Cash flows from financing activities,C. نقدية flows from financing activities
-Cadence,Cadence
-Campaign Name,Campaign اسم
-Can Be Manufactured,Can Be Manufactured
-Cannot distribute landed cost because invoice base total is zero.,Cannot distribute landed تكلفة because فاتورة base إجمالي is zero.
-Cannot move stage after opportunity is closed (Won/Lost).,Cannot move stage after opportunity is مغلق (Won Lost).
-Cannot return against another credit note (MVP).,Cannot return against another ائتمان note (MVP).
-Cannot return against another debit note (MVP).,Cannot return against another debit note (MVP).
-Cannot submit a quotation marked as Lost.,Cannot اعتماد a quotation marked as Lost.
-Cannot use a Lost Sales Quotation.,Cannot use a Lost مبيعات Quotation.
-Capital Contribution Deficiency,Capital Contribution Deficiency
-Carrier,Carrier
-Carrier Code,Carrier كود
-Carrier Name,Carrier اسم
+Branch belongs to a different company.,الفرع ينتمي لشركة أخرى.
+Branch Code,الفرع الرمز
+Branch does not belong to this company,بند واجهة
+Branch filter is ignored when multiple companies are selected.,بند واجهة
+Branch is required,الفرع is مطلوب
+Branch is required — demo data is branch-scoped only,الفرع is مطلوب — بند واجهة
+Branch must match the Sales Order.,يجب أن الفرع بند واجهة.
+Branch {0} does not belong to Company {1}.,بند واجهة
+Branch {0} does not exist.,الفرع {0} غير موجود.
+Branch {0} has no company,بند واجهة
+Branch {0} must belong to company {1},الفرع {0} يجب ينتمي إلى الشركة {1}
+Branch {0} not found,بند واجهة
+Budget,بند واجهة
+Budget & cost control,الميزانية وضبط التكلفة
+Budget Amount,بند واجهة
+Budget is required.,بند واجهة
+Budget Line,بند واجهة
+Budget Lines,بند واجهة
+Budget vs Actual,بند واجهة
+Business Context Links,بند واجهة
+Buy,المشتريات
+C. Cash flows from financing activities,بند واجهة
+Cadence,بند واجهة
+Call,بند واجهة
+CAM & recoveries,المصاريف المشتركة والاستردادات
+CAM Budget,ميزانية المصاريف المشتركة
+Campaign,بند واجهة
+Campaign Name,بند واجهة
+Campaign ROI,عائد الحملة
+Can Be Manufactured,بند واجهة
+Cancel,إلغاء
+Cancelled,ملغى
+Cannot distribute landed cost because invoice base total is zero.,بند واجهة
+Cannot move stage after opportunity is closed (Won/Lost).,بند واجهة
+Cannot return against another credit note (MVP).,بند واجهة
+Cannot return against another debit note (MVP).,بند واجهة
+Cannot submit a quotation marked as Lost.,بند واجهة
+Cannot use a Lost Sales Quotation.,بند واجهة
+Capacity (Qty),السعة (الكمية)
+Capital,بند واجهة
+Capital Contribution Deficiency,بند واجهة
+Car Rental,تأجير السيارات
+Card,بند واجهة
+Card Break,قسم
+Carrier,بند واجهة
+Carrier Code,بند واجهة
+Carrier Name,بند واجهة
 Cash,نقدي
-Cash Activity Summary,نقدية نشاط ملخص
-Cash flow & liquidity (global),التدفقات النقدية والسيولة (عام)
-Cash Flow (Simplified),نقدية تدفق (Simplified)
-Cash Flow Section,نقدية تدفق Section
-"Cash Flow Section must be empty, Exclude, Operating Activities, Investing Activities, or Financing Activities.","نقدية تدفق Section must be empty, Exclude, Operating Activities, Investing Activities, or Financing Activities."
-Cash Flow Statement (Indirect),نقدية تدفق Statement (Indirect)
-Cash Flow Statement (Structured),نقدية تدفق Statement (Structured)
-Cash invoice cannot contain a payment schedule.,فاتورة النقدي لا يمكن أن تحتوي على جدول سداد.
-Cash mode: Due Date = Posting Date,وضع النقدي: تاريخ الاستحقاق = تاريخ القيد
-Category code,فئة كود
-Category Name,فئة اسم
-Category Name (Arabic),فئة اسم (Arabic)
-Category Name is required.,فئة اسم is required.
-Category Type,فئة نوع
-Change %,Change%
-Channel,Channel
-Charge row {0}: Amount must be greater than zero.,Charge row {0}: مبلغ must be greater than zero.
-Charged to Customer,Charged إلى عميل
-Charges,Charges
-Chart of Accounts (GL Account),مخطط of حسابات (GL حساب)
-"Chart of accounts, company & dimensions",دليل الحسابات والشركة والأبعاد
-Classification Code,Classification كود
-Close,Close
-Closing Balance,Closing رصيد
-Closing Cr,Closing Cr
-Closing Date,Closing تاريخ
-Closing Date is required for Won/Lost stage.,Closing تاريخ is required لـ Won Lost stage.
-Closing Dr,Closing Dr
-COA Reset Audit Log,COA Reset تدقيق سجل
-CoA Settings,Co A إعدادات
-COA Template,COA Template
-COA Template CSV,COA Template CSV
-COA Template Line,COA Template Line
-COA Template Line: Account Number is required.,COA Template Line: حساب رقم is required.
-Code / name,كود اسم
-COGS,COGS
-COGS (tagged accounts),COGS (tagged حسابات)
+Cash Activity Summary,ملخص نقدي النشاط
+Cash Flow (Simplified),بند واجهة
+Cash Flow Section,بند واجهة
+"Cash Flow Section must be empty, Exclude, Operating Activities, Investing Activities, or Financing Activities.",يجب أن بند واجهة بند واجهة.
+Cash Flow Statement (Indirect),بند واجهة
+Cash Flow Statement Structured,بند واجهة
+Cash invoice cannot contain a payment schedule.,بند واجهة
+Category code,الفئة الرمز
+Category Name,الفئة الاسم
+Category Name (Arabic),بند واجهة
+Category Name is required.,الفئة الاسم is مطلوب.
+Category Type,الفئة النوع
+CFO,بند واجهة
+Change %,بند واجهة
+Channel,قناة
+Charge row {0}: Amount must be greater than zero.,يجب أن بند واجهة بند واجهة.
+Charged to Customer,بند واجهة
+Charges,بند واجهة
+Chart,مخطط
+Chart of Accounts,دليل الحسابات
+Cheque,بند واجهة
+Cheque Date,بند واجهة
+Cheque No.,بند واجهة
+Classification Code,رمز التصنيف
+Closed,مغلق
+Closing,بند واجهة
+Closing Balance,بند واجهة
+Closing Cr,بند واجهة
+Closing Date,تاريخ الإغلاق
+Closing Date is required for Won/Lost stage.,بند واجهة
+Closing Dr,بند واجهة
+COA Reset Audit Log,بند واجهة
+CoA Settings,إعدادات بند واجهة
+COA Template,بند واجهة
+COA Template Line,بند واجهة
+COA Template Line: Account Number is required.,بند واجهة
+Code / name,الرمز / الاسم
+COGS,بند واجهة
+COGS (tagged accounts),بند واجهة
+Commission Accrual,استحقاق العمولات
+Commission Schedule,جدول العمولات
 Company,الشركة
-Company and Account are required.,شركة و حساب are required.
-Company and Bank Account filters are required.,شركة و بنك حساب filters are required.
-Company Code,شركة كود
-Company does not exist.,شركة does not exist.
-Company filter is required.,شركة filter is required.
-Company is required,شركة is required
-Company is required on Customer.,شركة is required on عميل.
-Company is required.,شركة is required.
-Company must match the Sales Order.,شركة must match the مبيعات Order.
-Company Partner Legal Partner,شركة Partner Legal Partner
-Company Partner Legal Setup,شركة Partner Legal إعداد
-Company {0} not found,شركة {0} not found
-Compare Amount,Compare مبلغ
-Compare Cumulative,Compare Cumulative
-Compare Quotations,Compare Quotations
-Compare Value,Compare Value
-Compare Year,Compare Year
-Competency Level,Competency Level
-Complete Egypt ETA settings on Branch {0} (tab: Egypt ETA).,Complete Egypt ETA إعدادات on فرع {0} (tab: Egypt ETA).
-Component,Component
-Confirm Text,Confirm Text
-Consolidated and elimination rows use intercompany GL accounts and consolidation codes.,Consolidated و elimination rows use intercompany GL حسابات و consolidation codes.
-Consolidated Group,Consolidated Group
-Consolidation Account Code,Consolidation حساب كود
-Consolidation elimination — intercompany movement,Consolidation elimination — intercompany movement
-Contact Email,اتصال بريد إلكتروني
-Contract Items,عقد Items
-Contract Terms,عقد Terms
-Contract Type,عقد نوع
-Control,تحكم
-Control Account must be marked as Reconcilable.,تحكم حساب must be marked as Reconcilable.
-Control GL,تحكم GL
-Conversion Rate,Conversion معدل
-Conversion rate must be positive.,Conversion معدل must be positive.
-Core financial operations,العمليات المالية الأساسية
+Company and Account are required.,بند واجهة
+Company and Bank Account filters are required.,بند واجهة
+Company Code,الشركة الرمز
+Company does not exist.,بند واجهة
+Company filter is required.,الشركة تصفية is مطلوب .
+Company is required,الشركة is مطلوب
+Company is required.,الشركة is مطلوب.
+Company must match the Sales Order.,يجب أن الشركة بند واجهة.
+Company Partner Legal Partner,بند واجهة
+Company Partner Legal Setup,بند واجهة
+Company {0} not found,بند واجهة
+Compare Amount,بند واجهة
+Compare Cumulative,بند واجهة
+Compare Value,بند واجهة
+Compare Year,بند واجهة
+Competency Level,بند واجهة
+Complete Egypt ETA settings on Branch {0} (tab: Egypt ETA).,ETA ETA — بند واجهة
+Completed,مكتمل
+completed,مكتمل
+Compliance checks complete,اكتملت فحوصات الامتثال
+Compliance Exceptions,استثناءات الامتثال
+Compliance Exceptions (IFRS),استثناءات الامتثال (IFRS)
+Compliance Exceptions (Tax),استثناءات الامتثال (ضريبي)
+Compliance Exceptions Dashboard,لوحة استثناءات الامتثال
+Compliance Reports,تقارير الامتثال
+Component,بند واجهة
+Configuration Change Summary,ملخص بند واجهة
+Confirm Text,بند واجهة
+Consolidated and elimination rows use intercompany GL accounts and consolidation codes.,GL — بند واجهة
+Consolidated Financial Statements,بند واجهة
+Consolidated Group,بند واجهة
+Consolidated Trial Balance,بند واجهة
+Consolidation Account Code,بند واجهة
+Consolidation elimination — intercompany movement,بند واجهة — بند واجهة
+Construction,المقاولات
+Construction & Engineering,المقاولات والهندسة
+Consumable,بند واجهة
+Consumer Finance,التمويل الاستهلاكي
+Contact Email,جهة اتصال البريد الإلكتروني
+Contract,بند واجهة
+Contract Items,بند واجهة
+Contract Terms,بند واجهة
+Contract Type,بند واجهة
+Control,التحكم
+Control Account,بند واجهة
+Control Account must be marked as Reconcilable.,يجب أن بند واجهة بند واجهة.
+Control GL,التحكم GL
+Conversion Rate,بند واجهة
+Conversion rate must be positive.,يجب أن بند واجهة بند واجهة.
+Core ERP,ERP الأساسي
+Cost Amount,التكلفة المبلغ
 Cost Center,مركز التكلفة
-Cost Center belongs to a different company.,تكلفة Center belongs إلى a different شركة.
-Cost Center Name,تكلفة Center اسم
-Cost Center Name must be unique per company.,تكلفة Center اسم must be unique per شركة.
-Counted Qty,Counted Qty
-Country,Country
-Create a Company Partner Legal Setup for {0} first.,Create a شركة Partner Legal إعداد لـ {0} first.
-Create PO from Best Quotations,Create PO from Best Quotations
-Create Shipment,Create Shipment
-"Created Purchase Orders: {0}"", [created.join("",","Created شراء Orders: {0} "", [ created. join ("","
-Creating Purchase Orders...,Creating شراء Orders...
-Creating Purchase Request from reorder suggestions...,Creating شراء طلب from reorder suggestions...
-Credit,آجل
-Credit Days,ائتمان Days
-Credit Days cannot be negative.,ائتمان Days cannot be negative.
-Credit Limit,ائتمان Limit
-Credit limit cannot be negative.,ائتمان limit cannot be negative.
-Credit Limit Override Approved,ائتمان Limit Override معتمد
-Credit limit override can only be approved by Accounts Manager or System Manager.,ائتمان limit override can only be معتمد حسب حسابات مدير or النظام مدير.
-Credit Limit Override Reason,ائتمان Limit Override Reason
-Credit limit override reason is required.,ائتمان limit override reason is required.
-Credit note customer must match the original invoice customer.,ائتمان note عميل must match the original فاتورة عميل.
-Credit sales ({0} d),ائتمان مبيعات ({0} d)
-Credits posted as settlement (Due From Partner account) for {0}.,Credits مرحل as settlement (استحقاق From Partner حساب) لـ {0}.
-CRM Activity,CRM نشاط
-CRM Campaign,CRM Campaign
+Cost Center belongs to a different company.,بند واجهة
+Cost Center Name,بند واجهة
+Cost Center Name must be unique per company.,يجب أن بند واجهة بند واجهة.
+Cost Rate / Hour,التكلفة السعر / بند واجهة
+Counted Qty,بند واجهة
+Country,الدولة
+Create,إنشاء
+Create a Company Partner Legal Setup for {0} first.,بند واجهة
+Create or review your first **Company Partner Legal Setup** record from this workspace.,أنشئ أو راجع أول سجل **بند واجهة** من مساحة العمل هذه.
+Create or review your first **Cost Center** record from this workspace.,أنشئ أو راجع أول سجل **مركز التكلفة** من مساحة العمل هذه.
+Create or review your first **GL Account** record from this workspace.,أنشئ أو راجع أول سجل **حساب GL** من مساحة العمل هذه.
+Create or review your first **Journal Entry** record from this workspace.,أنشئ أو راجع أول سجل **قيد يومية** من مساحة العمل هذه.
+Create or review your first **Payment Entry** record from this workspace.,أنشئ أو راجع أول سجل **سند قبض/صرف** من مساحة العمل هذه.
+Credit,بند واجهة
+Credit Days,بند واجهة
+Credit Days cannot be negative.,بند واجهة
+Credit Engine,محرك الائتمان
+Credit Limit,بند واجهة
+Credit limit cannot be negative.,بند واجهة
+Credit Limit Override Approved,بند واجهة
+Credit limit override can only be approved by Accounts Manager or System Manager.,بند واجهة
+Credit Limit Override Reason,بند واجهة
+Credit limit override reason is required.,بند واجهة
+Credit note customer must match the original invoice customer.,يجب أن بند واجهة بند واجهة.
+Credit Risk,مخاطر الائتمان
+Credit sales ({0} d),بند واجهة
+Credits posted as settlement (Due From Partner account) for {0}.,بند واجهة
+CRM,إدارة العملاء
+CRM Activity,إدارة العملاء النشاط
+CRM Campaign,CRM — بند واجهة
+Cross-module operations,عمليات متكاملة
 CSV,CSV
-CSV contains duplicate account_number: {0},CSV contains duplicate حساب رقم: {0}
-CSV contains invalid account_type for account_number {0}.,CSV contains invalid حساب نوع لـ حساب رقم {0}.
-CSV contains invalid is_group for account_number {0}.,CSV contains invalid is group لـ حساب رقم {0}.
-CSV contains invalid is_stock_valuation for account_number {0}.,CSV contains invalid is stock valuation لـ حساب رقم {0}.
-CSV is empty or invalid.,CSV is empty or invalid.
-CSV row missing account_number.,CSV row missing حساب رقم.
-Cumulative %,Cumulative%
-Cumulative Debt,Cumulative Debt
-Cumulative Recovery for {0},Cumulative Recovery لـ {0}
-Cumulative {0} Loss,Cumulative {0} Loss
-Currency,Currency
-Currency Exchange Rate,Currency Exchange معدل
-Currency Mismatch,Currency Mismatch
-Current Qty,Current Qty
-Current Stock Qty,Current Stock Qty
+CSV contains duplicate account_number: {0},CSV — بند واجهة
+CSV contains invalid account_type for account_number {0}.,CSV — بند واجهة
+CSV contains invalid is_group for account_number {0}.,CSV — بند واجهة
+CSV contains invalid is_stock_valuation for account_number {0}.,CSV — بند واجهة
+CSV is empty or invalid.,CSV — بند واجهة
+CSV row missing account_number.,CSV — بند واجهة
+Cumulative %,بند واجهة
+Cumulative Debt,بند واجهة
+Cumulative Recovery for {0},بند واجهة
+Cumulative {0} Loss,بند واجهة
+Currency,العملة
+Currency Exchange Rate,بند واجهة
+Currency Mismatch,بند واجهة
+Current Assets,بند واجهة
+Current Liabilities,بند واجهة
+Current Qty,بند واجهة
+Current Stock Qty,بند واجهة
+Custom Documents,المستندات المخصصة
 Customer,العميل
-Customer and Company must match the Sales Order.,عميل و شركة must match the مبيعات Order.
-Customer belongs to a different company.,عميل belongs إلى a different شركة.
-Customer Code,عميل كود
-Customer Code must be unique per company.,عميل كود must be unique per شركة.
-Customer Ledger,دفتر أستاذ العملاء
-Customer must match the Sales Order.,عميل must match the مبيعات Order.
-Customer must match the selected Sales Quotation.,عميل must match the selected مبيعات Quotation.
-Customer Name,عميل اسم
-Customer Name must be unique per company.,عميل اسم must be unique per شركة.
-Customer Statement,عميل Statement
-Customer {0} does not exist.,عميل {0} does not exist.
-Cutover / opening balance entry; allowed to post when fiscal period is frozen (controlled),Cutover opening رصيد قيد; allowed إلى post when fiscal period is frozen (controlled)
+Customer Advances,بند واجهة
+Customer and Company must match the Sales Order.,يجب أن العميل و الشركة بند واجهة.
+Customer belongs to a different company.,بند واجهة
+Customer Code,العميل الرمز
+Customer Code must be unique per company.,يجب أن العميل الرمز بند واجهة.
+Customer Ledger,بند واجهة
+Customer must match the Sales Order.,يجب أن العميل بند واجهة.
+Customer must match the selected Sales Quotation.,يجب أن العميل بند واجهة.
+Customer Name,العميل الاسم
+Customer Name must be unique per company.,يجب أن العميل الاسم بند واجهة.
+Customer Receipt,العميل الإيصال
+Customer {0} does not exist.,بند واجهة
+Cutover / opening balance entry; allowed to post when fiscal period is frozen (controlled),بند واجهة / بند واجهة
+Dashboard,لوحة معلومات
 Date,التاريخ
-Date of Joining,تاريخ of Joining
-Dates,Dates
-Debit,Debit
-Debit note supplier must match the original invoice supplier.,Debit note مورد must match the original فاتورة مورد.
-decimal,decimal
-Default Billing Rate,افتراضي فوترة معدل
-Default Billing Rate cannot be negative.,افتراضي فوترة معدل cannot be negative.
-Default COGS/OPEX GL is required on Company for stock accounting.,افتراضي COGS OPEX GL is required on شركة لـ stock محاسبة.
-Default Consolidation View,افتراضي Consolidation View
-Default From Date,افتراضي From تاريخ
-Default Income Account,افتراضي دخل حساب
-Default Income Account belongs to a different company.,افتراضي دخل حساب belongs إلى a different شركة.
-Default Mode of Payment,افتراضي Mode of دفعة
-Default Tax Rule,قاعدة الضريبة الافتراضية
-Default Tax Rule must belong to the same company.,قاعدة الضريبة الافتراضية يجب أن تتبع نفس الشركة.
-Default Tax Rule Tax Category must match invoice Tax Category.,فئة الضريبة في القاعدة الافتراضية يجب أن تطابق فئة الضريبة في الفاتورة.
-Default tax treatment,افتراضي tax treatment
-Default To Date,افتراضي إلى تاريخ
-Default Warehouse,افتراضي Warehouse
-Delay (days vs expected),Delay (days vs expected)
-Delivered quantity exceeds remaining quantity on Sales Order for {0}.,Delivered quantity exceeds remaining quantity on مبيعات Order لـ {0}.
-Delivery Note,Delivery Note
-Delivery Note customer/company must match this invoice.,Delivery Note عميل شركة must match this فاتورة.
-Delivery Note does not exist.,Delivery Note does not exist.
-Delivery Note Item,Delivery Note صنف
-Delivery Note must be submitted.,Delivery Note must be submitted.
-Delivery Note must belong to the same Sales Order linked on this invoice.,Delivery Note must belong إلى the same مبيعات Order linked on this فاتورة.
-Delivery Note requires at least one item.,Delivery Note requires at least one صنف.
-Delivery Term,Delivery Term
-Delivery Terms,Delivery Terms
-Demo mode must be 6m or 12m (got {0}),Demo mode must be 6m or 12m (got {0})
-Department,Department
+Date of Joining,بند واجهة
+Dates,بند واجهة
+Dead Stock Report,تقرير بند واجهة
+Debit,بند واجهة
+Debit note supplier must match the original invoice supplier.,يجب أن بند واجهة بند واجهة.
+decimal,بند واجهة
+Default Billing Rate,بند واجهة
+Default Billing Rate cannot be negative.,بند واجهة
+Default COGS/OPEX GL is required on Company for stock accounting.,GL — بند واجهة
+Default Consolidation View,بند واجهة
+Default Cost Center (payroll),بند واجهة
+Default From Date,بند واجهة
+Default Income Account,بند واجهة
+Default Income Account belongs to a different company.,بند واجهة
+Default Mode of Payment,بند واجهة
+Default Purchase Account,بند واجهة
+Default Sales Account,بند واجهة
+Default Tax Rule,بند واجهة
+Default Tax Rule must belong to the same company.,يجب أن بند واجهة ينتمي إلى نفس الشركة.
+Default Tax Rule Tax Category must match invoice Tax Category.,يجب أن بند واجهة بند واجهة.
+Default tax treatment,بند واجهة
+Default To Date,بند واجهة
+Default Warehouse,بند واجهة
+Deferred Income,بند واجهة
+Deferred Revenue,بند واجهة
+Delay (days vs expected),بند واجهة
+Delete,حذف
+Delivered,بند واجهة
+Delivered quantity exceeds remaining quantity on Sales Order for {0}.,بند واجهة
+Delivery Note,بند واجهة
+Delivery Note customer/company must match this invoice.,يجب أن بند واجهة مطابقة هذا فاتورة.
+Delivery Note does not exist.,بند واجهة
+Delivery Note Item,بند واجهة
+Delivery Note must be submitted.,يجب أن بند واجهة be مُرسل.
+Delivery Note must belong to the same Sales Order linked on this invoice.,يجب أن بند واجهة بند واجهة.
+Delivery Note requires at least one item.,يتطلب بند واجهة بند واجهة.
+Delivery Schedule Date,بند واجهة
+Delivery Term,بند واجهة
+Delivery Terms,بند واجهة
+Demo mode must be 6m or 12m (got {0}),بند واجهة
+Department,بند واجهة
+Depreciation,بند واجهة
 Description,الوصف
-Designation,Designation
+Design & quantities (BOQ),التصميم والكميات (جدول الكميات)
+Designation,بند واجهة
+Desk,المكتب
+Desk User,المكتب مستخدم
 Details,التفاصيل
-Difference,Difference
-Difference Amount,Difference مبلغ
-Disabled,Disabled
-Disclosure,Disclosure
-Discount %,Discount%
-Display Code,Display كود
-Display Mode,Display Mode
-DocStatus,Doc حالة
+Development Budget,ميزانية التطوير
+Development Project,مشروع تطوير
+Development Project Register,سجل مشاريع التطوير
+Development project register,سجل مشاريع التطوير
+Difference,بند واجهة
+Difference Amount,بند واجهة
+Digital Channel,رقمي قناة
+Direct Labor,بند واجهة
+Direct Materials,بند واجهة
+Disabled,معطّل
+Disclosure,بند واجهة
+Discount %,بند واجهة
+Discounts & Returns,بند واجهة و بند واجهة
+Display Code,بند واجهة
+DocStatus,بند واجهة
 DocType,نوع المستند
-Document,المستند
-Document not found in package: {0},مستند not found in package: {0}
-Dry Run,Dry Run
-DSO (days; 0 if no sales in period),DSO (days; 0 if no مبيعات in period)
+Document,مستند
+Document not found in package: {0},بند واجهة
+Documents & Integration,المستندات والتكامل
+Draft,مسودة
+Dry Run,بند واجهة
+DSO (days; 0 if no sales in period),بند واجهة
 Due Date,تاريخ الاستحقاق
-Due Date cannot be before Posting Date.,استحقاق تاريخ cannot be before Posting تاريخ.
-Due From Partner Account,استحقاق From Partner حساب
-Duplicate,Duplicate
-Duplicate Account Number in template: {0},Duplicate حساب رقم in template: {0}
-Duplicate budget line for the same GL / Cost Center / Month.,Duplicate budget line لـ the same GL تكلفة Center Month.
-Duplicate reference row for {0} {1}.,Duplicate reference row لـ {0} {1}.
-Education Student (Optional Ref.),تعليم Student (Optional Ref.)
-Effective Rate,Effective معدل
-Egypt ETA,Egypt ETA
+Due Date cannot be before Posting Date.,بند واجهة
+Due From Partner Account,بند واجهة
+Duplicate,نسخ
+Duplicate Account Number in template: {0},بند واجهة
+Duplicate budget line for the same GL / Cost Center / Month.,GL — بند واجهة / مركز التكلفة / بند واجهة
+Duplicate reference row for {0} {1}.,بند واجهة
+E-Invoice,الفاتورة الإلكترونية
+E-Receipt,الإيصال الإلكتروني
+"e.g. Net 30 — if Credit Days is 0, ""Net N"" here sets default invoice due date",بند واجهة — بند واجهة
+"e.g. Net 45 — if Credit Days is 0, ""Net N"" here sets default bill due date",بند واجهة — بند واجهة
+Economy,بند واجهة
+Edit,تعديل
+Education,التعليم
+Effective Rate,بند واجهة
+Egypt ETA,ETA — بند واجهة
 Email,البريد الإلكتروني
 Employee,الموظف
-Employee belongs to a different company.,موظف belongs إلى a different شركة.
-Employee cannot be their own manager.,موظف cannot be their own مدير.
-Employee Code,موظف كود
-Employee Code must be unique per company.,موظف كود must be unique per شركة.
-Employee Ledger,موظف دفتر أستاذ
-Employee Name,موظف اسم
-Employee Photo,موظف Photo
-Enable Numbering Engine,Enable Numbering محرك
-End Date,تاريخ الانتهاء
-Enforce Account Currency Match,Enforce حساب Currency Match
-Enter at least one company code.,Enter at least one شركة كود.
-Entry Type,قيد نوع
-Entry Type (optional),قيد نوع (optional)
-Equity,Equity
-Equity Account,Equity حساب
-Equity Mask,Equity Mask
-Equity Snapshot (book),Equity لقطة (book)
-Estimated Hours,Estimated Hours
+Employee belongs to a different company.,بند واجهة
+Employee cannot be their own manager.,بند واجهة
+Employee Code,الموظف الرمز
+Employee Code must be unique per company.,يجب أن الموظف الرمز بند واجهة.
+Employee Ledger,بند واجهة
+Employee Name,الموظف الاسم
+Employee Name (Arabic),بند واجهة
+Employee Photo,بند واجهة
+Employment Type,بند واجهة
+Enable Numbering Engine,بند واجهة
+End Date,النهاية التاريخ
+Enforce Account Currency Match,بند واجهة
+Engineering Consulting,الاستشارات الهندسية
+Enter at least one company code.,بند واجهة
+Enterprise Inventory,بند واجهة
+Enterprise Procurement,بند واجهة
+Enterprise Warehouse,بند واجهة
+Entry Type,بند واجهة
+Entry Type (optional),بند واجهة
+Equity,بند واجهة
+Equity Account,بند واجهة
+Equity Mask,بند واجهة
+Equity Snapshot (book),بند واجهة
+Erpgenex Property Mgmt,إدارة العقارات
+Erpgenex Realestate Dev,التطوير العقاري
+Erpgenex Realestate Sales,التسويق العقاري
+ERPGENEX — Core ERP,ERPGENEX — ERP الأساسي
+ERPGENEX — Dashboard,ERPGENEX — لوحة المعلومات
+Escalation Rule,قاعدة تصعيد الإيجار
+Estimated Hours,بند واجهة
 ETA,ETA
-Event,Event
-Exactly one partner must be marked as Funding Partner.,Exactly one partner must be marked as Funding Partner.
-"Example: Opening, Closing, Adjustment, Customer Receipt","Example: Opening, Closing, Adjustment, عميل Receipt"
-Exchange Rate,Exchange معدل
-Exchange rate must be positive.,Exchange معدل must be positive.
-Execute Transfer,Execute Transfer
-Executed By,Executed حسب
-Executed On,Executed On
-Executed Stock Entry,Executed Stock قيد
-Executing stock transfer...,Executing stock transfer...
-Execution failed.,Execution فشل.
-Executive KPIs (global),مؤشرات الأداء التنفيذية (عام)
-Expected Delivery,Expected Delivery
-Expected Delivery Date,Expected Delivery تاريخ
-Expected Delivery Date cannot be before Order Date.,Expected Delivery تاريخ cannot be before Order تاريخ.
-Expense Account,مصروف حساب
-Expense Contribution Deficiency,مصروف Contribution Deficiency
-Expense Mask,مصروف Mask
-Expense Type,مصروف نوع
-Expiry Date,Expiry تاريخ
-Export CSV,Export CSV
-External Reference,مرجع خارجي
-Fallback: Frappe Version table (Event Audit Log not available).,Fallback: Frappe إصدار table (Event تدقيق سجل not متاح).
-Filters,Filters
-Final Amount Due,Final مبلغ استحقاق
-Finance Posting Rule,مالية Posting Rule
-Financial Consolidation (Consolidated Trial Balance),مالي Consolidation (Consolidated Trial رصيد)
-Financial KPI Summary,مالي KPI ملخص
-Financial statements for {0} — fiscal year {1}.,مالي statements لـ {0} — fiscal year {1}.
-Financing,Financing
-Financing — bank JE (classified),Financing — بنك JE (classified)
-Financing — Journal Entry via bank GL (classified),Financing — يومية قيد via بنك GL (classified)
-First Receipt Date,First Receipt تاريخ
-Fiscal Year,Fiscal Year
-Fiscal Year is required,Fiscal Year is required
-Fiscal Year overlaps with {0},Fiscal Year overlaps with {0}
-Fiscal Year Period,Fiscal Year Period
-Fiscal Year {0},Fiscal Year {0}
-For Cash Flow Statement (Indirect): map balance-sheet accounts to working-capital lines (trade receivables / payables / inventory).,لـ نقدية تدفق Statement (Indirect): map رصيد - sheet حسابات إلى working - capital lines (trade receivables payables inventory).
-For Month,لـ Month
-From,From
-From and To currency must be different.,From و إلى currency must be different.
-From Currency,From Currency
-From Date,From تاريخ
-From Date and To Date are required,From تاريخ و إلى تاريخ are required
-From Date and To Date are required.,From تاريخ و إلى تاريخ are required.
-From Date cannot be after To Date.,From تاريخ cannot be after إلى تاريخ.
-From Warehouse,From Warehouse
-From Warehouse and To Warehouse cannot be the same.,From Warehouse و إلى Warehouse cannot be the same.
-Frozen,Frozen
-Frozen account cannot change core structure fields.,Frozen حساب cannot change أساسي structure fields.
-Frozen Period,Frozen Period
-FS GL Posting,FS GL Posting
-Funding Partner,Funding Partner
-Further,Further
-General Journal,عام يومية
-General Ledger,عام دفتر أستاذ
-Generate Professional COA,Generate Professional COA
+Event,حدث
+Exactly one partner must be marked as Funding Partner.,يجب أن بند واجهة بند واجهة.
+"Example: Opening, Closing, Adjustment, Customer Receipt",بند واجهة
+Exception,استثناء
+Exchange Rate,بند واجهة
+Exchange rate must be positive.,يجب أن بند واجهة بند واجهة.
+Exclude,بند واجهة
+Executed By,بند واجهة
+Executed On,بند واجهة
+Executed Stock Entry,بند واجهة
+Executive Dashboard,لوحة المدير التنفيذية
+exempt,بند واجهة
+Expected Delivery,بند واجهة
+Expected Delivery Date,بند واجهة
+Expected Delivery Date cannot be before Order Date.,بند واجهة
+Expense,المصروف
+Expense Account,بند واجهة
+Expense Contribution Deficiency,بند واجهة
+Expense Mask,بند واجهة
+Expense Type,المصروف النوع
+Expenses,بند واجهة
+Expired,منتهي
+Expiring Soon,بند واجهة
+Expiry Date,تاريخ الانتهاء
+Expiry Report,تقرير بند واجهة
+Explore this workspace,استكشف مساحة العمل
+Express,بند واجهة
+External Reference,بند واجهة
+Factoring,التخصيم
+Failed,فشل
+failed,فشل
+Fallback: Frappe Version table (Event Audit Log not available).,Frappe — بند واجهة
+Field PWA,تطبيق الميدان
+FIFO,بند واجهة
+Filters,المرشحات
+Final Amount Due,بند واجهة
+Finance Control Exceptions,استثناءات الضوابط المالية
+Finance Control Violations,مخالفات الضوابط المالية
+Finance Controls,الضوابط المالية
+Finance Costs,بند واجهة
+Finance Engine,محرك التمويل
+Finance Group,المجموعة المالية
+Finance Posting Rule,بند واجهة
+Finance SoD Blocks,حظر فصل المهام (SoD)
+Finance Workcenter,مركز عمل المالية
+Financial KPI Summary,ملخص KPI — بند واجهة
+Financial statements for {0} — fiscal year {1}.,بند واجهة — بند واجهة
+Financing,بند واجهة
+Financing Activities,بند واجهة
+Financing — bank JE (classified),بند واجهة — بند واجهة
+Financing — Journal Entry via bank GL (classified),بند واجهة — GL — بند واجهة
+Finished Good,بند واجهة
+First Receipt Date,أول الإيصال التاريخ
+Fiscal Year,بند واجهة
+Fiscal Year is required,بند واجهة
+Fiscal Year overlaps with {0},بند واجهة
+Fiscal Year Period,بند واجهة
+Fiscal Year {0},بند واجهة
+Fixed Assets,الأصول الثابتة
+Fleet Manager,بند واجهة
+For Cash Flow Statement (Indirect): map balance-sheet accounts to working-capital lines (trade receivables / payables / inventory).,بند واجهة / بند واجهة / بند واجهة
+For Month,بند واجهة
+Forecast,بند واجهة
+Form,نموذج
+Foundation,بند واجهة
+Framework,بند واجهة
+Freelancer,بند واجهة
+From,من
+From and To currency must be different.,يجب أن من و إلى العملة بند واجهة.
+From Currency,من العملة
+From Date,من التاريخ
+From Date and To Date are required,بند واجهة
+From Date and To Date are required.,بند واجهة
+From Date cannot be after To Date.,بند واجهة
+From Warehouse,من المستودع
+From Warehouse and To Warehouse cannot be the same.,بند واجهة
+Frozen,بند واجهة
+Frozen account cannot change core structure fields.,بند واجهة
+Frozen Period,بند واجهة
+FS GL Posting,FS GL ترحيل
+Full-time,بند واجهة
+Funding Partner,بند واجهة
+Further,المزيد
+General & Administrative,عام و إداري
+General Journal,بند واجهة
+General Ledger,دفتر الأستاذ العام
+Generate COA,بند واجهة
+Get started with Company Partner Legal Setup,بند واجهة
+Get started with Cost Center,بند واجهة
+Get started with GL Account,GL — بند واجهة
+Get started with Journal Entry,بند واجهة
+Get started with Payment Entry,بند واجهة
 GL,GL
-GL Account,GL حساب
-GL Account doctype is not installed.,GL حساب doctype is not installed.
-GL Account must be a leaf account (not a group).,GL حساب must be a leaf حساب (not a group).
-GL Account must belong to the same company.,GL حساب must belong إلى the same شركة.
-GL Account {0} belongs to a different company.,GL حساب {0} belongs إلى a different شركة.
-GL Account {0} does not exist.,GL حساب {0} does not exist.
-GL Account {0} must be company-wide or belong to branch {1}.,GL حساب {0} must be شركة - wide or belong إلى فرع {1}.
-GL Account {0} must belong to company {1}.,GL حساب {0} must belong إلى شركة {1}.
-GL Account {0} not found for company {1},GL حساب {0} not found لـ شركة {1}
-GL Accounts Before,GL حسابات Before
-GL Accounts Deleted,GL حسابات Deleted
-Global ERP strict mode: Delivery Note is required when invoicing stock items.,Global ERP strict mode: Delivery Note is required when invoicing stock items.
-Global ERP strict mode: Goods Receipt Reference is required when purchase invoicing stock items.,Global ERP strict mode: Goods Receipt Reference is required when شراء invoicing stock items.
-Global ERP strict mode: link a Pipeline Opportunity before saving the quotation.,Global ERP strict mode: link a Pipeline Opportunity before saving the quotation.
-Global ERP strict mode: Sales Order is required on this invoice.,Global ERP strict mode: مبيعات Order is required on this فاتورة.
-Global registers & ledgers,السجلات ودفاتر الأستاذ العالمية
-Goods Receipt company/supplier mismatch with invoice.,Goods Receipt شركة مورد mismatch with فاتورة.
-Goods Receipt does not reference the selected Purchase Order.,Goods Receipt does not reference the selected شراء Order.
-Goods Receipt Reference,Goods Receipt Reference
-Grand Total,الإجمالي النهائي
-Gross margin %,Gross margin%
-Gross margin % (÷ Revenue bucket),Gross margin% (÷ إيرادات bucket)
-Gross profit,Gross profit
-Gross profit (Revenue − COGS),Gross profit (إيرادات − COGS)
-Group Reporting Tag,Group Reporting Tag
-Header maps to group accounts; Posting/Control are leaf posting accounts.,Header maps إلى group حسابات; Posting تحكم are leaf posting حسابات.
-Healthcare Patient (Optional Ref.),رعاية صحية Patient (Optional Ref.)
-Historical Liquidation Snapshot,Historical Liquidation لقطة
-Hours,Hours
-Hours must be greater than zero.,Hours must be greater than zero.
+GL Account,حساب GL
+GL Account doctype is not installed.,GL — بند واجهة
+GL Account must be a leaf account (not a group).,يجب أن حساب GL بند واجهة.
+GL Account must belong to the same company.,يجب أن حساب GL ينتمي إلى نفس الشركة.
+GL Account {0} belongs to a different company.,GL — بند واجهة
+GL Account {0} does not exist.,GL — بند واجهة
+GL Account {0} must be company-wide or belong to branch {1}.,يجب أن GL — بند واجهة بند واجهة.
+GL Account {0} must belong to company {1}.,يجب أن GL — بند واجهة ينتمي إلى الشركة {1}.
+GL Account {0} not found for company {1},GL — بند واجهة
+GL Accounts Before,GL — بند واجهة
+GL Accounts Deleted,GL — بند واجهة
+Global Defaults,الإعدادات العامة
+Global ERP strict mode: Delivery Note is required when invoicing stock items.,ERP — بند واجهة
+Global ERP strict mode: Goods Receipt Reference is required when purchase invoicing stock items.,ERP — بند واجهة
+Global ERP strict mode: link a Pipeline Opportunity before saving the quotation.,ERP — بند واجهة
+Global ERP strict mode: Sales Order is required on this invoice.,ERP — بند واجهة
+Goods Receipt company/supplier mismatch with invoice.,بند واجهة
+Goods Receipt does not reference the selected Purchase Order.,بند واجهة
+Goods Receipt Reference,بضائع الإيصال المرجع
+Governance,الحوكمة
+Governance Audit Trail,بند واجهة
+Governance Overview,نظرة عامة على الحوكمة
+Grand Total,بند واجهة
+Gross margin %,بند واجهة
+Gross margin % (÷ Revenue bucket),بند واجهة
+Gross profit,بند واجهة
+Gross profit (Revenue − COGS),بند واجهة
+Group Reporting Tag,بند واجهة
+Guest,زائر
+Handover & defects (snagging),التسليم والعيوب
+Handover Package,حزمة التسليم
+Header,بند واجهة
+Header maps to group accounts; Posting/Control are leaf posting accounts.,بند واجهة
+Healthcare,الرعاية الصحية
+Help,مساعدة
+Historical Liquidation Snapshot,بند واجهة
+Home,الرئيسية
+Hours,بند واجهة
+Hours must be greater than zero.,يجب أن بند واجهة بند واجهة.
+HR,الموارد البشرية
+HR Identity,HR — بند واجهة
 IBAN,IBAN
-IC net / elimination,IC net elimination
-"If enabled, each posting row must include a Cost Center.","If enabled, each posting row must include a تكلفة Center."
-"If enabled, each posting row must include a Project.","If enabled, each posting row must include a مشروع."
-"If enabled, financial reports open in consolidation grouping by default.","If enabled, مالي تقارير مفتوح in consolidation grouping حسب افتراضي."
-Import,Import
-Import Chart Template,Import مخطط Template
-Import COA Template CSV,Import COA Template CSV
-Import CSV,Import CSV
-Import Source,Import Source
-In company currency,بعملة الشركة
-In Qty,In Qty
-Include submitted transactions,Include submitted transactions
-Income Account,دخل حساب
-Income Statement,دخل Statement
-Income Statement by Year,دخل Statement حسب Year
-Indicative total,Indicative إجمالي
-Indicative total (PE net + bank JE net),Indicative إجمالي (PE net + بنك JE net)
-Industry Tag,Industry Tag
-Input / Output VAT Position,Input Output VAT Position
-Input VAT,Input VAT
-Input VAT Recoverable,Input VAT Recoverable
+IC net / elimination,بند واجهة / بند واجهة
+"If set (>0), a single submitted invoice cannot exceed this amount (MVP check)",بند واجهة
+"If set, this line budget applies only to that calendar month (posting_date) and must fall inside the Budget From–To range.",يجب أن بند واجهة بند واجهة.
+IFRS 16 Liability,التزام الإيجار IFRS 16
+Ignored,بند واجهة
+Impairment & Provisions,بند واجهة و بند واجهة
+Import Source,استيراد المصدر
+In company currency,في الشركة العملة
+In Progress,قيد التنفيذ
+In Qty,In الكمية
+In Transit,بند واجهة
+Inactive,غير نشط
+Income,بند واجهة
+Income Account,بند واجهة
+Income Statement,بند واجهة
+Income Statement by Year,بند واجهة
+Indicative total,بند واجهة
+Indicative total (PE net + bank JE net),بند واجهة
+Industry Solutions,حلول القطاعات
+Industry Tag,بند واجهة
+Input / Output VAT Position,بند واجهة / VAT — بند واجهة
+Input VAT,VAT — بند واجهة
+Input VAT Recoverable,VAT — بند واجهة
+Insights,رؤى وتحليلات
 Installment,تقسيط
-Installment mode requires at least 2 schedule rows.,وضع التقسيط يتطلب سطرين على الأقل في جدول السداد.
-Installment mode: add at least 2 rows in Payment Schedule,وضع التقسيط: أضف سطرين على الأقل في جدول السداد
-Intercompany Account,Intercompany حساب
-Intercompany accounts require Group Reporting Tag by policy.,Intercompany حسابات require Group Reporting Tag حسب سياسة.
-Intercompany Elimination,Intercompany Elimination
-Intercompany offset,Intercompany offset
-Intercompany {0} → {1},Intercompany {0} → {1}
-Invalid Account,Invalid حساب
-Invalid Category Type.,Invalid فئة نوع.
-Invalid hierarchy: child Account Class {0} must match parent Account Class {1}.,Invalid hierarchy: child حساب Class {0} must match parent حساب Class {1}.
-Invalid Purchase Request.,Invalid شراء طلب.
-Invalid Working Capital Bucket.,Invalid Working Capital Bucket.
-Inventory & Warehouses,Inventory & Warehouses
-Inventory Control GL,Inventory تحكم GL
-Inventory Control GL must be a leaf account.,Inventory تحكم GL must be a leaf حساب.
-Inventory Control GL must belong to the same company.,Inventory تحكم GL must belong إلى the same شركة.
-Inventory GL,Inventory GL
-Inventory Valuation (GL),Inventory Valuation (GL)
-Inventory Valuation Summary,Inventory Valuation ملخص
-Inventory value,Inventory value
-Investing,Investing
-Investing — bank JE (classified),Investing — بنك JE (classified)
-Investing — Journal Entry via bank GL (classified),Investing — يومية قيد via بنك GL (classified)
+Installment mode requires at least 2 schedule rows.,يتطلب بند واجهة بند واجهة.
+Intangible,بند واجهة
+Intangible Assets,بند واجهة
+Intangibles,بند واجهة
+Intercompany Account,بند واجهة
+Intercompany accounts require Group Reporting Tag by policy.,بند واجهة
+Intercompany Elimination,بند واجهة
+Intercompany offset,بند واجهة
+Intercompany {0} → {1},بند واجهة
+Interest Income,بند واجهة
+Intermediate,بند واجهة
+Internal Transfer,بند واجهة
+International,بند واجهة
+Invalid Account,بند واجهة
+Invalid Category Type.,بند واجهة
+Invalid hierarchy: child Account Class {0} must match parent Account Class {1}.,يجب أن بند واجهة بند واجهة.
+Invalid Purchase Request.,بند واجهة
+Invalid Working Capital Bucket.,بند واجهة
+Inventory,بند واجهة
+Inventory & development context,المخزون وسياق التطوير
+Inventory & Warehouses,بند واجهة و بند واجهة
+Inventory Control GL,GL — بند واجهة
+Inventory Control GL must be a leaf account.,يجب أن GL — بند واجهة بند واجهة.
+Inventory Control GL must belong to the same company.,يجب أن GL — بند واجهة ينتمي إلى نفس الشركة.
+Inventory Controls,بند واجهة
+Inventory GL,GL — بند واجهة
+Inventory GL Account,GL — بند واجهة
+Inventory KPI Dashboard,لوحة مؤشرات المخزون
+Inventory KPIs,مؤشرات المخزون
+Inventory Low Stock Items,أصناف منخفضة المخزون
+Inventory Reorder Needed,أصناف تحتاج إعادة طلب
+Inventory Stock Items,أصناف المخزون
+Inventory Valuation (GL),GL — بند واجهة
+Inventory Valuation Summary,ملخص بند واجهة
+Inventory value,بند واجهة
+Investing,بند واجهة
+Investing Activities,بند واجهة
+Investing — bank JE (classified),بند واجهة — بند واجهة
+Investing — Journal Entry via bank GL (classified),بند واجهة — GL — بند واجهة
+Investments,بند واجهة
 Invoice,فاتورة
-Invoice Doctype,فاتورة Doctype
-Invoice item {0} is not present in Purchase Order.,فاتورة صنف {0} is not present in شراء Order.
-Invoice link is missing.,فاتورة link is missing.
-Invoice not found.,فاتورة not found.
-Invoice Qty exceeds ordered Qty for item {0}.,فاتورة Qty exceeds ordered Qty لـ صنف {0}.
-Invoice Qty exceeds received Qty for item {0}.,فاتورة Qty exceeds received Qty لـ صنف {0}.
-Invoice Rate exceeds PO Rate for item {0}.,فاتورة معدل exceeds PO معدل لـ صنف {0}.
-Invoices,Invoices
+Invoice Doctype,فاتورة نوع المستند
+Invoice item {0} is not present in Purchase Order.,بند واجهة
+Invoice not found.,بند واجهة
+Invoice Qty exceeds ordered Qty for item {0}.,بند واجهة
+Invoice Qty exceeds received Qty for item {0}.,بند واجهة
+Invoice Rate exceeds PO Rate for item {0}.,PO — بند واجهة
+Invoices,بند واجهة
 Is Active,Is نشط
-Is Bank Account,Is بنك حساب
-Is Best,Is Best
-Is Billable,Is Billable
-Is Cash Account,Is نقدية حساب
-Is Frozen,Is Frozen
-Is Group,Is Group
-Is Inventory Account,Is Inventory حساب
-Is Opening Entry,Is Opening قيد
-Is Purchase Item,Is شراء صنف
-Is Reconcilable,Is Reconcilable
-Is Return (Credit Note),مرتجع (إشعار دائن)
-Is Return (Debit Note),مرتجع (إشعار مدين)
-Is Sales Item,Is مبيعات صنف
-Is Stock Item,Is Stock صنف
-Is Tax Account,Is Tax حساب
-Item,صنف
-Item Code,صنف كود
-Item Code must be unique per company.,صنف كود must be unique per شركة.
-Item master (stock ↔ GL account mapping),إدارة الأصناف (ربط المخزون ↔ الأستاذ العام)
-Item Movements,حركات الصنف
-Item Name,صنف اسم
-Item on this delivery note does not match any line on the Sales Order ({0}).,صنف on this delivery note does not match any line on the مبيعات Order ({0}).
-Items,Items
-Items and Totals,Items و Totals
-Items Grid,Items Grid
-Items Subtotal,إجمالي البنود قبل الضريبة
-Journal Entries for Fiscal Year {0},يومية Entries لـ Fiscal Year {0}
+Is Bank Account,بند واجهة
+Is Best,بند واجهة
+Is Billable,بند واجهة
+Is Cash Account,بند واجهة
+Is Frozen,بند واجهة
+Is Group,بند واجهة
+Is Inventory Account,بند واجهة
+Is Opening Entry,بند واجهة
+Is POS,Is نقطة البيع
+Is Purchase Item,Is شراء الصنف
+Is Reconcilable,بند واجهة
+Is Return (Credit Note),بند واجهة
+Is Return (Debit Note),بند واجهة
+Is Sales Item,بند واجهة
+Is Stock Item,Is مخزون الصنف
+Is Tax Account,بند واجهة
+Item,الصنف
+Item Code,الصنف الرمز
+Item Code must be unique per company.,يجب أن الصنف الرمز بند واجهة.
+Item Name,الصنف الاسم
+Item Name (Arabic),بند واجهة
+Item on this delivery note does not match any line on the Sales Order ({0}).,بند واجهة
+Item Stock Balance,بند واجهة
+Items,بند واجهة
+Items and Totals,بند واجهة
+Items Grid,بند واجهة
+Items Subtotal,بند واجهة
+Journal Entries for Fiscal Year {0},بند واجهة
 Journal Entry,قيد يومية
-Journal Entry Account,يومية قيد حساب
-Journal header,يومية header
+Journal Entry Account,بند واجهة
+Journal header,بند واجهة
+Jump to the **Close Dashboard** page.,انتقل إلى صفحة **لوحة إغلاق**.
+Jump to the **Executive Dashboard** page.,انتقل إلى صفحة **لوحة المدير التنفيذية**.
+Jump to the **طباعة المستندات القانونية** page.,انتقل إلى صفحة **طباعة المستندات القانونية**.
+Kit,بند واجهة
 KPI,KPI
-Landed Cost,Landed تكلفة
-Landed Cost Amount,Landed تكلفة مبلغ
-Landed Cost Charge,Landed تكلفة Charge
-Landed Cost Voucher,Landed تكلفة Voucher
-Landed Cost Voucher requires a submitted Purchase Invoice.,Landed تكلفة Voucher requires a submitted شراء فاتورة.
-Landed Rate,Landed معدل
-Last Movement Date,Last Movement تاريخ
-Last Rate,Last معدل
-Last Reconciliation,Last Reconciliation
-Last Stock Reconciliation Date,Last Stock Reconciliation تاريخ
-Latest Production Seed Logs,Latest Production Seed Logs
-Lead,عميل محتمل
-Lead belongs to a different company.,عميل محتمل belongs إلى a different شركة.
-Lead Name,عميل محتمل اسم
-Leave Policy,Leave سياسة
-Leave Policy belongs to a different company.,Leave سياسة belongs إلى a different شركة.
-Left,Left
-Legal Case Reference,Legal حالة Reference
-Legal Claim Statement,Legal Claim Statement
-Legal Notes,Legal Notes
-Liabilities,Liabilities
-Liability Mask,Liability Mask
-License Expiry Date,License Expiry تاريخ
-License Expiry Date cannot be before License Issue Date.,License Expiry تاريخ cannot be before License Issue تاريخ.
-License Issue Date,License Issue تاريخ
-License Number,License رقم
-License Status,License حالة
-Limit,Limit
-Line,Line
-Line Amount,Line مبلغ
-Line Cost Center,Line تكلفة Center
-Line Item,Line صنف
-Lines,Lines
-Linked Purchase Order must be submitted.,Linked شراء Order must be submitted.
-Liquidation,Liquidation
-Liquidation Costs,Liquidation Costs
-Loading...,Loading...
-Log ID,سجل معرف
-Loss Allocation,Loss Allocation
-Main Account Type,Main حساب نوع
-Management to document events after year-end before issuance.,إدارة إلى مستند events after year - نهاية before issuance.
-Manager,مدير
-Manager belongs to a different company.,مدير belongs إلى a different شركة.
-Manual Number Override,Manual رقم Override
-Manual number override requires Accounts Manager or System Manager role.,Manual رقم override requires حسابات مدير or النظام مدير دور.
-Manual Number Override Roles,Manual رقم Override Roles
+Land & project charter,الأرض وميثاق المشروع
+Land Parcel,قطعة أرض
+Landed Cost,بند واجهة
+Landed Cost Amount,بند واجهة
+Landed Cost Charge,بند واجهة
+Landed Cost Voucher,بند واجهة
+Landed Cost Voucher requires a submitted Purchase Invoice.,يتطلب بند واجهة a مُرسل شراء فاتورة.
+Landed Rate,بند واجهة
+Language,اللغة
+Last Month,الشهر الماضي
+Last Movement Date,بند واجهة
+Last Rate,بند واجهة
+Last Reconciliation,بند واجهة
+Last Stock Reconciliation Date,بند واجهة
+Last Week,الأسبوع الماضي
+Lead,بند واجهة
+Lead acquisition & qualification,اكتساب العملاء وتأهيلهم
+Lead belongs to a different company.,بند واجهة
+Lead Name,بند واجهة
+Lease,بند واجهة
+Lease Liabilities,بند واجهة
+Leases,بند واجهة
+Leasing & occupancy (IFRS 16 / IPSAS rent),التأجير والإشغال (IFRS 16 / IPSAS)
+Leasing Finance,التمويل التأجيري
+Leasing Mandate,تفويض تأجير
+Leave Policy,بند واجهة
+Leave Policy belongs to a different company.,بند واجهة
+Left,بند واجهة
+Legal Case Reference,بند واجهة
+Legal Claim Statement,بند واجهة
+Legal Notes,القانون ملاحظات
+Liabilities,بند واجهة
+Liability,بند واجهة
+Liability Mask,بند واجهة
+License Expiry Date,بند واجهة
+License Expiry Date cannot be before License Issue Date.,بند واجهة
+License Issue Date,بند واجهة
+License Number,ترخيص الرقم
+License Status,ترخيص الحالة
+Line,بند واجهة
+Line Amount,بند واجهة
+Line Cost Center,بند واجهة
+Line Item,بند واجهة
+Lines,البنود
+Linked Purchase Order must be submitted.,يجب أن بند واجهة be مُرسل.
+Liquidation,بند واجهة
+Liquidation Costs,بند واجهة
+Liquidation Historical Report,تقرير بند واجهة
+List,قائمة
+Local,محلي
+Location/Bin Code,بند واجهة
+Login,تسجيل الدخول
+Logout,تسجيل الخروج
+Loss Allocation,بند واجهة
+Lost,بند واجهة
+Low Stock,منخفض مخزون
+Main,رئيسي
+Main Account Type,بند واجهة
+Maintenance — service requests,الصيانة — طلبات الخدمة
+Management Agreement,اتفاقية إدارة
+Management to document events after year-end before issuance.,بند واجهة
+Manager,بند واجهة
+Manager belongs to a different company.,بند واجهة
+Manual,يدوي
+Manual Number Override,بند واجهة
+Manual number override requires Accounts Manager or System Manager role.,يتطلب بند واجهة بند واجهة.
+Manual Number Override Roles,بند واجهة
 Manufacturing,التصنيع
-Manufacturing Role,تصنيع دور
-Mapping used in indirect cash flow and working-capital analytics.,Mapping used in indirect نقدية تدفق و working - capital تحليلات.
-Mark leaf inventory GL used for aggregate stock valuation / allocation in Inventory Valuation (GL) report.,Mark leaf inventory GL used لـ aggregate stock valuation allocation in Inventory Valuation (GL) تقرير.
-Mask {0} must contain at least one x placeholder.,Mask {0} must contain at least one x placeholder.
-Match Score,Match درجة
-Match Status,Match حالة
-Matched Payment Entry,Matched دفعة قيد
-Matrix lines are unbalanced,مصفوفة lines are unbalanced
-Max Amount,أقصى مبلغ
-Max Amount cannot be less than Min Amount.,أقصى مبلغ cannot be less than Min مبلغ.
-Max Amount must be greater than zero.,أقصى مبلغ must be greater than zero.
-Metric,Metric
-"Microlab company seeded (minimal chart, litigation reports ready).","Microlab شركة seeded (minimal مخطط, litigation تقارير ready)."
-Microlab seed started in background (job {0}).,Microlab seed started in background (job {0}).
-Min Amount,Min مبلغ
-Min Amount cannot be negative.,Min مبلغ cannot be negative.
-Min Qty,Min Qty
-Missing GL mapping for roles: {0}. Set Company defaults or omnexa_fs_gl_role_accounts in site_config.,Missing GL mapping لـ roles: {0}. Set شركة defaults or omnexa fs gl دور حسابات in موقع config.
-Mode Name,Mode اسم
-Mode Name must be unique per company.,Mode اسم must be unique per شركة.
-Mode of Payment,طريقة الدفع
-Mode of Payment belongs to a different company.,Mode of دفعة belongs إلى a different شركة.
-Mode of Payment is required when remittance metadata is set.,Mode of دفعة is required when remittance metadata is set.
-More,More
-Movements in Period,Movements in Period
-Net,Net
-Net (Income − Expense),Net (دخل − مصروف)
-Net before tax (base),Net before tax (base)
-Net cash from financing activities,Net نقدية from financing activities
-Net cash from investing activities,Net نقدية from investing activities
-Net cash from operating activities,Net نقدية from operating activities
-Net change,Net change
-Net change in cash (indicative),Net change in نقدية (indicative)
-Net from Payment Entry (receipts − payments),Net from دفعة قيد (receipts − payments)
-Net income (Income − Expense),Net دخل (دخل − مصروف)
-Net increase (decrease) in cash and cash equivalents,Net increase (decrease) in نقدية و نقدية equivalents
-Net Liquidation Value,Net Liquidation Value
-Net liquidity movement (receipts − payments),Net liquidity movement (receipts − payments)
-Net margin %,Net margin%
-Net margin % (÷ total income),Net margin% (÷ إجمالي دخل)
-Net Profit / Loss,Net Profit Loss
-Net Qty,Net Qty
-Net Result,Net Result
-Net sales (base),Net مبيعات (base)
-Net Total,الإجمالي قبل الضريبة
-Net VAT,Net VAT
-Net VAT (Payable + / Recoverable -),Net VAT (Payable + Recoverable -)
-Next Follow Up Date,Next Follow Up تاريخ
-Next Follow Up Date is required for open pipeline stages.,Next Follow Up تاريخ is required لـ مفتوح pipeline stages.
-Next Reconciliation Date,Next Reconciliation تاريخ
-No,No
-No item rows found.,لا توجد بنود أصناف.
-No items with Inventory Control GL set.,No items with Inventory تحكم GL set.
-No lines on this budget.,No lines on this budget.
-No logs yet.,No logs yet.
-No Movement Days,No Movement Days
-No operation executed yet.,No operation executed yet.
-No posting Journal Entry found for this invoice.,لم يتم العثور على قيد يومية محاسبي لهذه الفاتورة.
-No posting lines,No posting lines
-No receipt,No receipt
-No stock balances found for this warehouse.,No stock balances found لـ this warehouse.
-No tax applied,لا توجد ضريبة مطبقة
-Not Found,Not Found
-Not permitted,Not permitted
-Note,Note
-Notes,Notes
-Official journal from {0} to {1},Official يومية from {0} إلى {1}
-Old Parent,Old Parent
-Omnexa Accounting,Omnexa محاسبة
-Omnexa Accounting Settings,Omnexa محاسبة إعدادات
-omnexa_accounting,omnexa محاسبة
-On time,On time
-One role per line allowed to use manual number override.,One دور per line allowed إلى use manual رقم override.
-Only Accounts Manager or System Manager can freeze fiscal periods.,Only حسابات مدير or النظام مدير can freeze fiscal periods.
-Only Administrator can run COA reset.,Only Administrator can run COA reset.
-Only Purchase Orders with Expected Delivery Date set are included.,Only شراء Orders with Expected Delivery تاريخ set are included.
-Only Sales/Purchase invoices can create shipments.,Only مبيعات شراء invoices can create shipments.
-Only System Manager can run full company wipe.,Only النظام مدير can run full شركة wipe.
+Manufacturing Overhead,بند واجهة
+Manufacturing Role,التصنيع الدور
+Mark leaf inventory GL used for aggregate stock valuation / allocation in Inventory Valuation (GL) report.,GL — بند واجهة / GL — بند واجهة
+Mask {0} must contain at least one x placeholder.,يجب أن بند واجهة بند واجهة.
+Match Score,بند واجهة
+Match Status,مطابقة الحالة
+Matched,بند واجهة
+Matched Payment Entry,بند واجهة
+Material Issue,بند واجهة
+Material Receipt,بند واجهة
+Material Transfer,بند واجهة
+Matrix lines are unbalanced,بند واجهة
+Max Amount,بند واجهة
+Max Amount cannot be less than Min Amount.,بند واجهة
+Max Amount must be greater than zero.,يجب أن بند واجهة بند واجهة.
+Meeting,بند واجهة
+Menu,القائمة
+Metric,بند واجهة
+"Microlab company seeded (minimal chart, litigation reports ready).",بند واجهة
+Microlab seed started in background (job {0}).,بند واجهة
+Min Amount,د المبلغ
+Min Amount cannot be negative.,بند واجهة
+Min Qty,د الكمية
+Missing GL mapping for roles: {0}. Set Company defaults or omnexa_fs_gl_role_accounts in site_config.,GL — بند واجهة
+Mode Name,بند واجهة
+Mode Name must be unique per company.,يجب أن بند واجهة بند واجهة.
+Mode of Payment,بند واجهة
+Mode of Payment belongs to a different company.,بند واجهة
+Mode of Payment is required when remittance metadata is set.,بند واجهة
+Monthly,شهري
+More,المزيد
+Mortgage Finance,التمويل العقاري
+Movements in Period,بند واجهة
+My work,عملي
+National ID,الرقم القومي
+Negotiation,بند واجهة
+Net,بند واجهة
+Net (Income − Expense),بند واجهة
+Net before tax (base),بند واجهة
+Net cash from financing activities,بند واجهة
+Net cash from investing activities,بند واجهة
+Net cash from operating activities,بند واجهة
+Net change,بند واجهة
+Net change in cash (indicative),بند واجهة
+Net from Payment Entry (receipts − payments),بند واجهة
+Net income (Income − Expense),بند واجهة
+Net increase (decrease) in cash and cash equivalents,بند واجهة
+Net Liquidation Value,بند واجهة
+Net liquidity movement (receipts − payments),بند واجهة
+Net margin %,بند واجهة
+Net margin % (÷ total income),بند واجهة
+Net Profit / Loss,بند واجهة / بند واجهة
+Net Qty,بند واجهة
+Net Result,بند واجهة
+Net sales (base),بند واجهة
+Net Total,بند واجهة
+Net VAT,VAT — بند واجهة
+Net VAT (Payable + / Recoverable -),VAT — بند واجهة / بند واجهة
+New,جديد
+Next Follow Up Date,بند واجهة
+Next Follow Up Date is required for open pipeline stages.,بند واجهة
+Next Reconciliation Date,بند واجهة
+No,لا
+No items with Inventory Control GL set.,GL — بند واجهة
+No lines on this budget.,بند واجهة
+No posting lines,لا ترحيل البنود
+No receipt,لا إيصال استلام
+No tax applied,بند واجهة
+Non-Current Assets,بند واجهة
+Non-Current Liabilities,بند واجهة
+None,لا شيء
+Not Found,بند واجهة
+Not permitted,بند واجهة
+Not Required,بند واجهة
+Note,ملاحظة
+Notes,ملاحظات
+Notes to Financial Statements,بند واجهة
+Notifications,الإشعارات
+Number Card,بطاقة رقمية
+Occupancy,الإشغال
+Official journal from {0} to {1},بند واجهة
+Old Parent,بند واجهة
+Omnexa Accounting Settings,إعدادات محاسبة Omnexa
+Omnexa Marketplace Settings,إعدادات سوق Omnexa
+Omnexa Purchase Settings,إعدادات مشتريات Omnexa
+Omnexa Sales Settings,إعدادات مبيعات Omnexa
+Omnexa Settings,إعدادات Omnexa
+Omnexa Stock Settings,إعدادات مخزون Omnexa
+On Leave,بند واجهة
+On time,بند واجهة
+One role per line allowed to use manual number override.,بند واجهة
+One-time,بند واجهة
+Only Accounts Manager or System Manager can freeze fiscal periods.,بند واجهة
+Only Administrator can run COA reset.,بند واجهة
+Only Purchase Orders with Expected Delivery Date set are included.,بند واجهة
+Only Sales/Purchase invoices can create shipments.,بند واجهة
+Only System Manager can run full company wipe.,بند واجهة
 Open,مفتوح
-Open AR,مفتوح عربي
-Open AR (as of date),مفتوح عربي (as of تاريخ)
-Open General Ledger,مفتوح عام دفتر أستاذ
-Open Invoice,مفتوح فاتورة
-Opening Balance,Opening رصيد
-Opening balance for selected period.,Opening رصيد لـ selected period.
-Opening Cr,Opening Cr
-Opening Dr,Opening Dr
-Opening Equity,Opening Equity
-Operating,Operating
-Operating expense (bucket),Operating مصروف (bucket)
-Operating total,Operating إجمالي
-Operating — bank JE (classified),Operating — بنك JE (classified)
-Operating — Journal Entry via bank GL (classified),Operating — يومية قيد via بنك GL (classified)
-Operating — net Payment Entry (receipts − payments),Operating — net دفعة قيد (receipts − payments)
-"Operating — payments to suppliers (Payment Entry, shown positive)","Operating — payments إلى suppliers (دفعة قيد, shown positive)"
-Operating — receipts from customers (Payment Entry),Operating — receipts from customers (دفعة قيد)
-Operation,Operation
-Opportunities,Opportunities
-Opportunity,Opportunity
-Opportunity Name,Opportunity اسم
-Optional leaf Asset GL used to allocate consolidated inventory value across items in Inventory Valuation (GL).,Optional leaf Asset GL used إلى allocate consolidated inventory value across items in Inventory Valuation (GL).
-Order Date,Order تاريخ
-Order Status,Order حالة
-Ordered Qty,Ordered Qty
-Original invoice must belong to the same company.,Original فاتورة must belong إلى the same شركة.
-Other expense (bucket),Other مصروف (bucket)
-Other income,Other دخل
-Out Qty,Out Qty
-Output VAT,Output VAT
-Output VAT Payable,Output VAT Payable
-Outstanding,Outstanding
-Outstanding Amount,الرصيد المستحق
-Outstanding by Aging Bucket,Outstanding حسب Aging Bucket
-Overlap,Overlap
+Open AR,فتح AR
+Open AR (as of date),فتح AR ( as من التاريخ )
+Open Close Dashboard,لوحة فتح إغلاق
+Open Executive Dashboard,لوحة بند واجهة
+Open Purchase Order Lines,فتح شراء أمر البنود
+Open report Compliance Exceptions Dashboard,فتح تقرير لوحة استثناءات الامتثال
+Open طباعة المستندات القانونية,فتح طباعة المستندات القانونية
+Opening,بند واجهة
+Opening Balance,بند واجهة
+Opening balance for selected period.,بند واجهة
+Opening Cr,بند واجهة
+Opening Dr,بند واجهة
+Opening Equity,بند واجهة
+Opening Stock,بند واجهة
+Operating,بند واجهة
+Operating Activities,بند واجهة
+Operating Expense,بند واجهة
+Operating expense (bucket),بند واجهة
+Operating Expenses,بند واجهة
+Operating Scenarios,سيناريوهات التشغيل
+Operating total,بند واجهة
+Operating — bank JE (classified),بند واجهة — بند واجهة
+Operating — Journal Entry via bank GL (classified),بند واجهة — GL — بند واجهة
+Operating — net Payment Entry (receipts − payments),بند واجهة — بند واجهة
+"Operating — payments to suppliers (Payment Entry, shown positive)",بند واجهة — بند واجهة
+Operating — receipts from customers (Payment Entry),Operating — receipts from customers (سند قبض/صرف)
+Operation,بند واجهة
+Operational Risk,المخاطر التشغيلية
+OPEX,بند واجهة
+Opportunities,بند واجهة
+Opportunity,بند واجهة
+Opportunity Name,بند واجهة
+Optional leaf Asset GL used to allocate consolidated inventory value across items in Inventory Valuation (GL).,GL GL — بند واجهة
+Order Date,أمر التاريخ
+Order Status,أمر الحالة
+Ordered,بند واجهة
+Ordered Qty,بند واجهة
+Original invoice must belong to the same company.,يجب أن بند واجهة ينتمي إلى نفس الشركة.
+Other,أخرى
+Other Expense,أخرى المصروف
+Other expense (bucket),بند واجهة
+Other Expenses,بند واجهة
+Other Income,بند واجهة
+Other income,بند واجهة
+Other Non-Operating Expenses,بند واجهة
+Other Non-Operating Income,بند واجهة
+Other Receivables,بند واجهة
+Other Working Capital,بند واجهة
+Out Qty,بند واجهة
+out_of_scope,بند واجهة
+Output VAT,VAT — بند واجهة
+Output VAT Payable,VAT — بند واجهة
+Outstanding,بند واجهة
+Outstanding Amount,بند واجهة
+Outstanding by Aging Bucket,بند واجهة
+Overdue,متأخر
+Overlap,بند واجهة
 Overview,نظرة عامة
-Overwrite existing account names,Overwrite existing حساب names
-Owner,Owner
-Ownership %,Ownership%
-P&L Bucket,P & L Bucket
-"P&L Bucket for Expense must be empty, COGS, Operating Expense, or Other Expense.","P & L Bucket لـ مصروف must be empty, COGS, Operating مصروف, or Other مصروف."
-"P&L Bucket for Income must be empty, Revenue, or Other Income.","P & L Bucket لـ دخل must be empty, إيرادات, or Other دخل."
-Paid Amount,مدفوع مبلغ
-Paid by {0},مدفوع حسب {0}
-Parent Account,Parent حساب
-Parent Account must be a Header/Group account.,Parent حساب must be a Header Group حساب.
-Parent Account Number,Parent حساب رقم
-Parent Warehouse,Parent Warehouse
-Parent Warehouse belongs to a different company.,Parent Warehouse belongs إلى a different شركة.
-Partner,Partner
-Partner Contribution Gap,Partner Contribution Gap
-Partner Current Account,Partner Current حساب
-Partner Debt Certificate amount.,Partner Debt Certificate مبلغ.
-Partner Debt — Cumulative,Partner Debt — Cumulative
-Partner legal setup must include one funding partner and one liable partner.,Partner legal إعداد must include one funding partner و one liable partner.
-Partner Name,Partner اسم
-Partner Name (Arabic),Partner اسم (Arabic)
-Partner Profit/Loss Allocation,Partner Profit Loss Allocation
-Partner Recovery Trend,Partner Recovery اتجاه
-Partner who funded company expenses (credited on partner current account).,Partner who funded شركة expenses (credited on partner current حساب).
-Partners,Partners
-Party,Party
-Party Type,Party نوع
-Passed through to Journal Entry lines when stock movements auto-post GL.,Passed through إلى يومية قيد lines when stock movements auto - post GL.
-Payable bucket requires Liability account type.,Payable bucket requires Liability حساب نوع.
-Payables Aging,Payables Aging
-payload must be a JSON object,payload must be a JSON object
-Payment,المدفوعات
-Payment Amount,دفعة مبلغ
-Payment Entry,دفعة قيد
-Payment Entry Reference,دفعة قيد Reference
-Payment Mode,طريقة السداد
-Payment Purpose,دفعة Purpose
-Payment Schedule,جدول السداد
-Payment Schedule Line,دفعة Schedule Line
-Payment Schedule row {0}: Due Date cannot be before Posting Date.,سطر جدول السداد {0}: تاريخ الاستحقاق لا يمكن أن يكون قبل تاريخ القيد.
-Payment Schedule row {0}: Payment Amount must be greater than zero.,سطر جدول السداد {0}: مبلغ الدفعة يجب أن يكون أكبر من صفر.
-Payment Schedule total must equal Grand Total.,إجمالي جدول السداد يجب أن يساوي الإجمالي النهائي.
-Payment Terms,دفعة Terms
-Payments,Payments
-Payments to suppliers (Payment Entry),Payments إلى suppliers (دفعة قيد)
-Pending Qty,معلق Qty
-Per-company detail only — enable Apply Eliminations for group totals.,Per - شركة detail only — enable Apply Eliminations لـ group totals.
-Performed By,Performed حسب
-Performed On,Performed On
-Period,Period
-Period Cr,Period Cr
-Period Dr,Period Dr
-Period Movement,Period Movement
-Period Name,Period اسم
-Period start must be on or before end.,Period بداية must be on or before نهاية.
-Period {0} must fall within fiscal year dates.,Period {0} must fall within fiscal year dates.
-Periods,Periods
-Permission,Permission
-Permission rows,Permission rows
-Phone,Phone
-Pipeline Lead,Pipeline عميل محتمل
-Pipeline Opportunity,Pipeline Opportunity
-PM WBS Task (Optional Ref.),PM WBS مهمة (Optional Ref.)
-PO Date,PO تاريخ
-PO Reference,PO Reference
-PO Reference and Goods Receipt Reference are required by the approval rule.,PO Reference و Goods Receipt Reference are required حسب the موافقة rule.
-Policy Controls,سياسة Controls
-Policy Name,سياسة اسم
-Policy Reference,سياسة Reference
-POS Profile,POS ملف
-Posted Movements,مرحل Movements
-Posting,Posting
-Posting Control,Posting تحكم
-Posting Date,تاريخ القيد
-Posting is blocked: fiscal period is frozen.,Posting is blocked: fiscal period is frozen.
-Posting Journal Entry,قيد اليومية المحاسبي
-Posting Stock Entry,قيد حركة المخزون
-Posting Type,Posting نوع
-Primary current account was not resolved.,Primary current حساب was not resolved.
-Primary License Type,Primary License نوع
-Primary License Type and License Number are required when license tracking is used.,Primary License نوع و License رقم are required when license tracking is used.
-Primary Partner,Primary Partner
-Probability,Probability
-Probability must be between 0 and 100.,Probability must be between 0 و 100.
-Product Type,منتج نوع
-Production Readiness Console,Production Readiness Console
-Production Seed Log,Production Seed سجل
-Products and Services,المنتجات والخدمات
-Profile Name,ملف اسم
-Project,المشروع
-Project Contract (Optional Ref.),مشروع عقد (Optional Ref.)
-Project Reference,مرجع المشروع
-Project Reference belongs to a different company.,مرجع المشروع يتبع شركة مختلفة.
-Project Reference does not exist.,مرجع المشروع غير موجود.
-Project Task Reference,مرجع مهمة المشروع
-Project Task Reference belongs to a different company.,مرجع مهمة المشروع يتبع شركة مختلفة.
-Project Task Reference does not exist.,مرجع مهمة المشروع غير موجود.
-Project Task Reference must belong to selected Project Reference.,مرجع مهمة المشروع يجب أن يتبع مرجع المشروع المحدد.
-Project Task Template,مشروع مهمة Template
-Project Template,مشروع Template
-Project Template belongs to a different company.,مشروع Template belongs إلى a different شركة.
-Project Template requires Customer for billable timesheet bridging.,مشروع Template requires عميل لـ billable timesheet bridging.
-Project Template requires Default Income Account for billable timesheet bridging.,مشروع Template requires افتراضي دخل حساب لـ billable timesheet bridging.
-Projected outstanding exceeds the customer's credit limit.,Projected outstanding exceeds the عميل ' s ائتمان limit.
-"Property, plant and equipment","Property, plant و equipment"
+Owner,المالك
+Owner reporting & trust accounting,تقارير الملاك والحسابات الائتمانية
+Owner Statement,كشف حساب المالك
+Ownership %,بند واجهة
+P&L Bucket,بند واجهة
+"P&L Bucket for Expense must be empty, COGS, Operating Expense, or Other Expense.",يجب أن بند واجهة بند واجهة.
+"P&L Bucket for Income must be empty, Revenue, or Other Income.",يجب أن بند واجهة بند واجهة.
+P&L Reserve,بند واجهة
+P&L Reserves,بند واجهة
+Paid Amount,المبلغ المدفوع
+Paid by {0},مدفوع by {0}
+Parent Account,بند واجهة
+Parent Account must be a Header/Group account.,يجب أن بند واجهة بند واجهة.
+Parent Account Number,بند واجهة
+Parent Warehouse,بند واجهة
+Parent Warehouse belongs to a different company.,بند واجهة
+Part-time,بند واجهة
+Partner,بند واجهة
+Partner Contribution Gap,بند واجهة
+Partner Contribution Report,تقرير بند واجهة
+Partner Current Account,بند واجهة
+Partner Debt Certificate amount.,بند واجهة
+Partner Debt Statement,بند واجهة
+Partner Debt — Cumulative,بند واجهة — بند واجهة
+Partner legal setup must include one funding partner and one liable partner.,يجب أن بند واجهة بند واجهة.
+Partner Loss Allocation Report,تقرير بند واجهة
+Partner Name,بند واجهة
+Partner Name (Arabic),بند واجهة
+Partner Profit/Loss Allocation,بند واجهة
+Partner Recovery Report,تقرير بند واجهة
+Partner Recovery Trend,بند واجهة
+Partner who funded company expenses (credited on partner current account).,بند واجهة
+Partners,بند واجهة
+Party,بند واجهة
+Party Type,بند واجهة
+Passed through to Journal Entry lines when stock movements auto-post GL.,GL — بند واجهة
+Passport Number,جواز سفر الرقم
+Patient (مريض),المريض (مريض)
+Paused,بند واجهة
+Payable,بند واجهة
+Payable bucket requires Liability account type.,يتطلب بند واجهة بند واجهة.
+Payables,بند واجهة
+Payables Aging,بند واجهة
+payload must be a JSON object,يجب أن تكون الحمولة كائن JSON
+Payment,السداد
+Payment Amount,السداد المبلغ
+Payment Entry,سند قبض/صرف
+Payment Entry Reference,بند واجهة
+Payment Mode,بند واجهة
+Payment Plan Item,بند خطة السداد
+Payment Purpose,بند واجهة
+Payment Schedule,السداد الجدول
+Payment Schedule Line,بند واجهة
+Payment Schedule row {0}: Due Date cannot be before Posting Date.,بند واجهة
+Payment Schedule row {0}: Payment Amount must be greater than zero.,يجب أن بند واجهة بند واجهة.
+Payment Schedule total must equal Grand Total.,يجب أن السداد الجدول الإجمالي بند واجهة.
+Payment Terms,بند واجهة
+Payments,بند واجهة
+Payments to suppliers (Payment Entry),Payments to suppliers (سند قبض/صرف)
+Payroll,بند واجهة
+Payroll Liabilities,بند واجهة
+Pending,قيد الانتظار
+Pending Qty,قيد الانتظار الكمية
+Per-company detail only — enable Apply Eliminations for group totals.,بند واجهة — بند واجهة
+Performance Rating (0-5),بند واجهة
+Performed By,بند واجهة
+Performed On,بند واجهة
+Period,الفترة
+Period Cr,الفترة Cr
+Period Dr,الفترة Dr
+Period Movement,بند واجهة
+Period Name,الفترة الاسم
+Period start must be on or before end.,يجب أن بداية الفترة بند واجهة.
+Period {0} must fall within fiscal year dates.,يجب أن الفترة {0} بند واجهة.
+Periods,بند واجهة
+Permission,صلاحية
+Permission rows,بند واجهة
+Permit Milestone,معلم التصريح
+Phone,الهاتف
+Picked Up,بند واجهة
+Pipeline Funnel,بند واجهة
+Pipeline Lead,بند واجهة
+Pipeline Opportunity,بند واجهة
+Planned,مخطط
+Platform & Administration,المنصة والإدارة
+PM WBS Task (Optional Ref.),PM — بند واجهة
+PMC Lease Liability Schedule,جدول التزام الإيجار IFRS 16
+PMC Leasing Mandate,تفويض تأجير
+PMC Management Agreement,اتفاقية إدارة
+PMC Management Fee Summary,ملخص رسوم الإدارة
+PMC Occupancy Summary,ملخص الإشغال
+PMC Owner Statement,كشف حساب المالك
+PMC Owner Statement Register,سجل كشوف الملاك
+PMC Property,عقار
+PMC Property Unit,وحدة عقارية
+PMC Rent Aging,أعمار الإيجارات
+PMC Rent Billing Register,سجل فوترة الإيجار
+PMC Rent Roll,سجل الإيجارات
+PMC Rental Contract Register,سجل عقود الإيجار
+PO Date,أمر شراء التاريخ
+PO Reference,أمر شراء المرجع
+PO Reference and Goods Receipt Reference are required by the approval rule.,PO — بند واجهة
+Point of Sale,بند واجهة
+Point of Sale Invoices,بند واجهة
+Policy Controls,بند واجهة
+Policy Name,سياسة الاسم
+Policy Reference,مرجع الوثيقة
+Portfolio & asset registry,المحفظة وسجل الأصول
+POS,نقطة البيع
+POS Profile,نقطة البيع الملف الشخصي
+Posted,بند واجهة
+Posted Movements,بند واجهة
+Posting,ترحيل
+Posting Control,ترحيل التحكم
+Posting Date,ترحيل التاريخ
+Posting is blocked: fiscal period is frozen.,بند واجهة
+Posting Journal Entry,بند واجهة
+Posting Stock Entry,بند واجهة
+Posting Type,ترحيل النوع
+PPE,بند واجهة
+Prepayments,بند واجهة
+Primary current account was not resolved.,بند واجهة
+Primary License Type,أساسي ترخيص النوع
+Primary License Type and License Number are required when license tracking is used.,بند واجهة
+Primary Partner,بند واجهة
+Probability,بند واجهة
+Probability must be between 0 and 100.,يجب أن بند واجهة بند واجهة.
+Product Type,بند واجهة
+Production Readiness Console,بند واجهة
+Production Seed Log,بند واجهة
+Products and Services,بند واجهة
+Profile,الملف الشخصي
+Profile Name,الملف الشخصي الاسم
+Profit and Loss,الأرباح والخسائر
+Profit and Loss Statement,بند واجهة
+Project,بند واجهة
+Project Contract,بند واجهة
+Project Contract (Optional Ref.),بند واجهة
+Project EV,القيمة المكتسبة للمشروع
+Project Reference,بند واجهة
+Project Reference belongs to a different company.,بند واجهة
+Project Reference does not exist.,بند واجهة
+Project Task Reference,بند واجهة
+Project Task Reference belongs to a different company.,بند واجهة
+Project Task Reference does not exist.,بند واجهة
+Project Task Reference must belong to selected Project Reference.,يجب أن بند واجهة بند واجهة.
+Project Task Template,بند واجهة
+Project Template,بند واجهة
+Project Template belongs to a different company.,بند واجهة
+Project Template requires Customer for billable timesheet bridging.,يتطلب بند واجهة بند واجهة.
+Project Template requires Default Income Account for billable timesheet bridging.,يتطلب بند واجهة بند واجهة.
+Projects,بند واجهة
+Projects & Services,المشاريع والخدمات
+Projects PM,إدارة المشاريع
+Property,عقار
+Property Management,إدارة العقارات
+Property Sales Booking Register,سجل حجوزات البيع
+Property Sales Lead,عميل مبيعات عقارية
+"Property, plant and equipment",بند واجهة
+Proposal,مقترح
+Prospecting,بند واجهة
+Provisions,بند واجهة
 Purchase,شراء
-Purchase Approval Rule,شراء موافقة Rule
-Purchase Budget,شراء Budget
-Purchase Budget Line,شراء Budget Line
-Purchase Budget requires at least one line.,شراء Budget requires at least one line.
+Purchase Approval Rule,شراء موافقة قاعدة
+Purchase Budget,بند واجهة
+Purchase Budget Line,بند واجهة
+Purchase Budget requires at least one line.,يتطلب بند واجهة بند واجهة.
+Purchase Cost Analysis,شراء التكلفة التحليل
+Purchase Delivery Performance,بند واجهة
 Purchase Invoice,فاتورة شراء
-Purchase Invoice belongs to a different company.,شراء فاتورة belongs إلى a different شركة.
-Purchase Invoice has no items to distribute landed cost on.,شراء فاتورة has no items إلى distribute landed تكلفة on.
-Purchase Invoice Item,شراء فاتورة صنف
-Purchase Invoice reference requires Party Type Supplier.,شراء فاتورة reference requires Party نوع مورد.
-Purchase Invoice {0} not found.,شراء فاتورة {0} not found.
-Purchase Order,شراء Order
-Purchase Order company/supplier mismatch with invoice.,شراء Order شركة مورد mismatch with فاتورة.
-Purchase Order Item,شراء Order صنف
-Purchase Order requires at least one item.,شراء Order requires at least one صنف.
-Purchase Order submitted,شراء Order submitted
-Purchase Quotation,شراء Quotation
-Purchase Quotation Item,شراء Quotation صنف
-Purchase Quotation requires at least one item row.,شراء Quotation requires at least one صنف row.
-Purchase Receipt,شراء Receipt
-Purchase Receipt branch must match Purchase Order branch.,شراء Receipt فرع must match شراء Order فرع.
-Purchase Receipt Item,شراء Receipt صنف
-Purchase Receipt must match Purchase Order company and supplier.,شراء Receipt must match شراء Order شركة و مورد.
-Purchase Receipt requires at least one item.,شراء Receipt requires at least one صنف.
-Purchase Request,شراء طلب
-Purchase Request Item,شراء طلب صنف
-Purchase Request must be submitted.,شراء طلب must be submitted.
-Purchase Request must belong to the same company.,شراء طلب must belong إلى the same شركة.
-Purpose,Purpose
-Purpose / Notes,Purpose Notes
-Qty,Qty
-Qty Balance,Qty رصيد
-Quotation Date,Quotation تاريخ
-Quotations,Quotations
-Rate,معدل
-Rate %,معدل%
-Reason Name,Reason اسم
-Reason Name (Arabic),Reason اسم (Arabic)
-Reason Name is required.,Reason اسم is required.
-Receipts,Receipts
-Receipts from customers (Payment Entry),Receipts from customers (دفعة قيد)
-Receivables Aging,Receivables Aging
-Receivables and DSO,Receivables و DSO
-Received Qty,Received Qty
-Reconciliation,Reconciliation
-Reconciliation Date,Reconciliation تاريخ
-"Refer to Fixed Assets register, depreciation schedule, and NBV by category reports.","Refer إلى ثابتة أصول register, depreciation schedule, و NBV حسب فئة تقارير."
-Refer to Payables Aging report.,Refer إلى Payables Aging تقرير.
-Refer to Receivables Aging and Receivables and DSO reports.,Refer إلى Receivables Aging و Receivables و DSO تقارير.
-Refer to Sales Register and Revenue Analysis reports.,Refer إلى مبيعات Register و إيرادات Analysis تقارير.
+Purchase Invoice belongs to a different company.,بند واجهة
+Purchase Invoice has no items to distribute landed cost on.,بند واجهة
+Purchase Invoice Item,شراء فاتورة الصنف
+Purchase Invoice reference requires Party Type Supplier.,يتطلب شراء فاتورة مرجع بند واجهة.
+Purchase Invoice {0} not found.,بند واجهة
+Purchase Order,شراء أمر
+Purchase Order company/supplier mismatch with invoice.,بند واجهة
+Purchase Order Item,شراء أمر الصنف
+Purchase Order requires at least one item.,يتطلب شراء أمر بند واجهة.
+Purchase Order submitted,شراء أمر مُرسل
+Purchase Quotation,بند واجهة
+Purchase Quotation Comparison,بند واجهة
+Purchase Quotation Item,بند واجهة
+Purchase Quotation requires at least one item row.,يتطلب بند واجهة بند واجهة.
+Purchase Receipt,إيصال استلام المشتريات
+Purchase Receipt branch must match Purchase Order branch.,يجب أن شراء الإيصال الفرع مطابقة شراء أمر الفرع.
+Purchase Receipt Item,شراء الإيصال الصنف
+Purchase Receipt must match Purchase Order company and supplier.,يجب أن إيصال استلام المشتريات مطابقة شراء أمر الشركة و المورد.
+Purchase Receipt requires at least one item.,يتطلب إيصال استلام المشتريات بند واجهة.
+Purchase Register,سجل المشتريات
+Purchase Request,بند واجهة
+Purchase Request Item,بند واجهة
+Purchase Request must be submitted.,يجب أن بند واجهة be مُرسل.
+Purchase Request must belong to the same company.,يجب أن بند واجهة ينتمي إلى نفس الشركة.
+Purpose,بند واجهة
+Purpose / Notes,بند واجهة / ملاحظات
+QR Code,QR الرمز
+Qty,الكمية
+Qualified,بند واجهة
+Quality Check Required,بند واجهة
+Quarterly,ربع سنوي
+Quotation Date,بند واجهة
+Quotations,بند واجهة
+Rate,السعر
+Rate %,السعر %
+Raw Material,بند واجهة
+RE BOQ,جدول كميات التطوير
+RE Development,التطوير العقاري
+RE Handover Package,حزمة التسليم
+RE Marketing,التسويق العقاري
+RE Permit Milestone,معلم التصريح
+RE Project EV,القيمة المكتسبة للمشروع
+RE Subcontract Commitment,التزام مقاول باطن
+RE Unit Inventory,مخزون وحدات التطوير
+RE unit inventory (sales),مخزون وحدات البيع
+RE Unit Inventory Overview,نظرة عامة على مخزون الوحدات
+Real Estate,العقارات
+Reason Name,السبب الاسم
+Reason Name (Arabic),بند واجهة
+Reason Name is required.,السبب الاسم is مطلوب.
+Receipts,بند واجهة
+Receipts from customers (Payment Entry),Receipts from customers (سند قبض/صرف)
+Receivable,بند واجهة
+Receivables,بند واجهة
+Receivables Aging,بند واجهة
+Receivables and DSO,بند واجهة
+Received Qty,مستلم الكمية
+Reconciled,بند واجهة
+Reconciliation,بند واجهة
+Reconciliation Date,بند واجهة
+"Refer to Fixed Assets register, depreciation schedule, and NBV by category reports.",بند واجهة
+Refer to Payables Aging report.,بند واجهة
+Refer to Receivables Aging and Receivables and DSO reports.,بند واجهة
+Refer to Sales Register and Revenue Analysis reports.,بند واجهة
 Reference,المرجع
-Reference DocType,Reference Doc نوع
-Reference DocType must be Sales Invoice or Purchase Invoice.,Reference Doc نوع must be مبيعات فاتورة or شراء فاتورة.
-Reference Name,Reference اسم
-Reference Type,Reference نوع
-Referenced Goods Receipt must be submitted.,Referenced Goods Receipt must be submitted.
-Referenced invoice company mismatch.,Referenced فاتورة شركة mismatch.
-Referenced invoice does not exist.,Referenced فاتورة does not exist.
-Referenced Purchase Invoice must be submitted.,Referenced شراء فاتورة must be submitted.
-Referenced Purchase Invoice supplier does not match Party.,Referenced شراء فاتورة مورد does not match Party.
-Referenced Purchase Order must be submitted.,Referenced شراء Order must be submitted.
-Referenced Sales Invoice customer does not match Party.,Referenced مبيعات فاتورة عميل does not match Party.
-Referenced Sales Invoice must be submitted.,Referenced مبيعات فاتورة must be submitted.
-References,References
-Refresh Logs,Refresh Logs
-Regular: no ETA submission. Electronic Invoice: B2B ETA invoice. Electronic Receipt: POS-style ETA receipt.,Regular: no ETA submission. Electronic فاتورة: B2B ETA فاتورة. Electronic Receipt: POS - style ETA receipt.
-Remarks,Remarks
-Remittance,Remittance
-Remittance Bank Reference,Remittance بنك Reference
-Remittance Date,Remittance تاريخ
-Remittance Date cannot be after Posting Date.,Remittance تاريخ cannot be after Posting تاريخ.
-Remittance Date is required when remittance metadata is set.,Remittance تاريخ is required when remittance metadata is set.
-Remittance Metadata,Remittance Metadata
-Remittance Ref,Remittance Ref
-Remittance Reference,Remittance Reference
-Remittance Reference is required when remittance metadata is set.,Remittance Reference is required when remittance metadata is set.
-Replace existing lines,Replace existing lines
-Report {0} is not enabled for unified Excel export.,تقرير {0} is not enabled لـ unified Excel export.
-Reporting entity,Reporting entity
-Request Date,طلب تاريخ
-Requester,Requester
-Require Cost Center,Require تكلفة Center
-Require Group Reporting Tag for Intercompany,Require Group Reporting Tag لـ Intercompany
-Require Project,Require مشروع
-Require Reference,Require Reference
-Require Three-Way Match,Require Three - Way Match
-Required By,Required حسب
-Required Funding,Required Funding
-Required if Item is not set,Required if صنف is not set
-Requires Cost Center,Requires تكلفة Center
-Requires Dynamic Composition,Requires Dynamic Composition
-Requires Manager Approval,Requires مدير موافقة
-Requires Project,Requires مشروع
-Reset,Reset
-Reset blocked: GL Entries exist.,Reset blocked: GL Entries exist.
-Reset blocked: Journal Entries exist.,Reset blocked: يومية Entries exist.
-Reset COA,Reset COA
-Reset COA (Danger),Reset COA (Danger)
-Reset Transactions (Dry Run),Reset Transactions (Dry Run)
-Reset Transactions (Execute),Reset Transactions (Execute)
-Resolution,Resolution
-Resync COA Labels,Resync COA Labels
-Return,Return
-Return Against,المرتجع على
-Return Against is required for a credit note.,Return Against is required لـ a ائتمان note.
-Return Against is required for a debit note.,Return Against is required لـ a debit note.
-Return Against must be a submitted Purchase Invoice.,Return Against must be a submitted شراء فاتورة.
-Return Against must be a submitted Sales Invoice.,Return Against must be a submitted مبيعات فاتورة.
-Revenue,الإيرادات
-Revenue (base),إيرادات (base)
-Revenue (bucket),إيرادات (bucket)
-Revenue (P&L bucket),إيرادات (P & L bucket)
-Revenue Mask,إيرادات Mask
-Reverse charge,Reverse charge
-Reverse charge (B2B services / intra-EU etc.),Reverse charge (B2B خدمات intra - EU etc.)
-Right,Right
-Roles allowed to manually override account numbering (one role per line).,Roles allowed إلى manually override حساب numbering (one دور per line).
-Row {0}: Account belongs to a different company.,Row {0}: حساب belongs إلى a different شركة.
-Row {0}: Account {1} currency {2} mismatches company currency {3}.,Row {0}: حساب {1} currency {2} mismatches شركة currency {3}.
-Row {0}: Account {1} is frozen and cannot accept new postings.,Row {0}: حساب {1} is frozen و cannot accept جديد postings.
-Row {0}: account {1} must belong to company {2}.,Row {0}: حساب {1} must belong إلى شركة {2}.
-Row {0}: Budget amount cannot be negative.,Row {0}: Budget مبلغ cannot be negative.
-Row {0}: Budget lines may only reference Income or Expense accounts.,Row {0}: Budget lines may only reference دخل or مصروف حسابات.
-Row {0}: Cost Center belongs to a different company.,Row {0}: تكلفة Center belongs إلى a different شركة.
-Row {0}: Cost Center is required for account {1}.,Row {0}: تكلفة Center is required لـ حساب {1}.
-Row {0}: Cost Center must belong to the same company.,Row {0}: تكلفة Center must belong إلى the same شركة.
-Row {0}: Direct posting is not allowed for account {1}.,Row {0}: Direct posting is not allowed لـ حساب {1}.
-Row {0}: For Month must fall between Budget From Date and To Date.,Row {0}: لـ Month must fall between Budget From تاريخ و إلى تاريخ.
-Row {0}: GL Account company mismatch.,Row {0}: GL حساب شركة mismatch.
-Row {0}: GL Account must be a leaf account.,Row {0}: GL حساب must be a leaf حساب.
-Row {0}: GL Account must belong to the same company.,Row {0}: GL حساب must belong إلى the same شركة.
-Row {0}: Invalid GL Account.,Row {0}: Invalid GL حساب.
-Row {0}: Item belongs to a different company.,Row {0}: صنف belongs إلى a different شركة.
-Row {0}: Item cannot be purchased (Is Purchase Item is off).,Row {0}: صنف cannot be purchased (Is شراء صنف is off).
-Row {0}: Item cannot be sold (Is Sales Item is off).,Row {0}: صنف cannot be sold (Is مبيعات صنف is off).
-Row {0}: Item Code must match the selected Item.,Row {0}: صنف كود must match the selected صنف.
-Row {0}: Item is disabled.,Row {0}: صنف is disabled.
-Row {0}: Item is not a stock item.,Row {0}: صنف is not a stock صنف.
-Row {0}: Item is required.,Row {0}: صنف is required.
-Row {0}: missing inventory GL mapping for source warehouse/item.,Row {0}: missing inventory GL mapping لـ source warehouse صنف.
-Row {0}: missing inventory GL mapping for target warehouse/item.,Row {0}: missing inventory GL mapping لـ target warehouse صنف.
-Row {0}: missing stock adjustment GL mapping for receipt warehouse/company.,Row {0}: missing stock adjustment GL mapping لـ receipt warehouse شركة.
-Row {0}: Project is required for account {1}.,Row {0}: مشروع is required لـ حساب {1}.
-Row {0}: Qty must be greater than zero.,Row {0}: Qty must be greater than zero.
-Row {0}: Rate cannot be negative.,Row {0}: معدل cannot be negative.
-Row {0}: Receipt Qty cannot exceed Purchase Order Qty for item {1}.,Row {0}: Receipt Qty cannot exceed شراء Order Qty لـ صنف {1}.
-Row {0}: Set Item or Item Code.,Row {0}: Set صنف or صنف كود.
-Row {0}: Source and Target Warehouse are required for Material Transfer.,Row {0}: Source و Target Warehouse are required لـ Material Transfer.
-Row {0}: Source Warehouse is required for Material Issue.,Row {0}: Source Warehouse is required لـ Material Issue.
-Row {0}: Target Warehouse is required for Material Receipt.,Row {0}: Target Warehouse is required لـ Material Receipt.
-Row {0}: Tax Rule {1} is not valid on posting date.,Row {0}: Tax Rule {1} is not valid on posting تاريخ.
-Row {0}: Tax Rule {1} is not valid on transaction date.,Row {0}: Tax Rule {1} is not valid on معاملة تاريخ.
-Rule Name,Rule اسم
-Rule Name is required.,Rule اسم is required.
-Sales,المبيعات
-Sales chain,مبيعات chain
-Sales Invoice,فاتورة بيع
-Sales Invoice Item,مبيعات فاتورة صنف
-Sales Invoice reference requires Party Type Customer.,مبيعات فاتورة reference requires Party نوع عميل.
-Sales Invoice {0} not found.,مبيعات فاتورة {0} not found.
-Sales Order,مبيعات Order
-Sales Order customer/company must match this invoice.,مبيعات Order عميل شركة must match this فاتورة.
-Sales Order does not exist.,مبيعات Order does not exist.
-Sales Order is required.,مبيعات Order is required.
-Sales Order Item,مبيعات Order صنف
-Sales Order must be submitted.,مبيعات Order must be submitted.
-Sales Order must exist and be submitted.,مبيعات Order must exist و be submitted.
-Sales Order requires at least one item.,مبيعات Order requires at least one صنف.
-Sales Quotation,مبيعات Quotation
-Sales Quotation belongs to a different company.,مبيعات Quotation belongs إلى a different شركة.
-Sales Quotation customer/company must match this invoice.,مبيعات Quotation عميل شركة must match this فاتورة.
-Sales Quotation does not exist.,مبيعات Quotation does not exist.
-Sales Quotation Item,مبيعات Quotation صنف
-Sales Quotation must be submitted before Sales Order submit.,مبيعات Quotation must be submitted before مبيعات Order اعتماد.
-Sales Quotation must be submitted.,مبيعات Quotation must be submitted.
-Sales Quotation requires at least one item.,مبيعات Quotation requires at least one صنف.
-Same chart per company is not validated — rows are listed per company.,Same مخطط per شركة is not validated — rows are listed per شركة.
-Save,Save
-Scenario,Scenario
-Scheduled,Scheduled
-Secondary Partner,Secondary Partner
-Secondary Share,Secondary Share
-Section,Section
-Section / Line,Section Line
-See IFRS policy pack / company accounting policies for recognition and measurement.,See IFRS سياسة pack شركة محاسبة policies لـ recognition و measurement.
-Seed,Seed
-Seed COA Template,Seed COA Template
-Seed Demo Data,Seed Demo بيانات
-Seed from curated dataset,Seed from curated dataset
-Select a submitted Budget.,Select a submitted Budget.
-Serial No.,Serial No.
-Service Contract (Optional Ref.),خدمة عقد (Optional Ref.)
-Service Level,خدمة Level
-Set Company on the Item first.,Set شركة on the صنف first.
-Set Company on the Item to filter movements.,Set شركة on the صنف إلى filter movements.
-Set P&L Bucket only for Income or Expense accounts.,Set P & L Bucket only لـ دخل or مصروف حسابات.
-Set Shipment Carrier on invoice first.,Set Shipment Carrier on فاتورة first.
-Set Warehouse,تحديد المخزن
-Settlements / Payments,Settlements Payments
-Setup Required,إعداد Required
-Shipment,Shipment
-Shipment can only be linked to Sales or Purchase Invoice.,Shipment can only be linked إلى مبيعات or شراء فاتورة.
-Shipment Carrier,Shipment Carrier
-Shipment Carrier belongs to a different company.,Shipment Carrier belongs إلى a different شركة.
-Shipment Carrier does not exist.,Shipment Carrier does not exist.
-Shipment Carrier not found.,Shipment Carrier not found.
-Shipment Date,Shipment تاريخ
-Shipment not found.,Shipment not found.
-Shipment Reference,مرجع الشحنة
-Shipping Cost,تكلفة الشحن
-Show Balance,Show رصيد
-Significant accounting policies,Significant محاسبة policies
-Simplified cash activity from Payment Entry only — not a full Cash Flow Statement (operating/investing/financing).,Simplified نقدية نشاط from دفعة قيد only — not a full نقدية تدفق Statement (operating investing financing).
-Single company — consolidated elimination not required.,Single شركة — consolidated elimination not required.
-Source,Source
-Source Warehouse,Source Warehouse
-Spend (base),Spend (base)
-Stage,Stage
-Stage regression is not allowed for pipeline hygiene.,Stage regression is not allowed لـ pipeline hygiene.
-Start Date,بداية تاريخ
-Statement,Statement
-Statement Closing Balance,Statement Closing رصيد
-Statement Credits,Statement Credits
-Statement Date,Statement تاريخ
-Statement Debits,Statement Debits
-Statement Lines,Statement Lines
-Statement of Changes in Equity,Statement of Changes in Equity
-Statement Reference,Statement Reference
+Reference DocType,نوع المستند المرجعي
+Reference DocType must be Sales Invoice or Purchase Invoice.,يجب أن نوع المستند المرجعي بند واجهة.
+Reference Name,المرجع الاسم
+Reference Type,المرجع النوع
+Referenced Goods Receipt must be submitted.,يجب أن بند واجهة be مُرسل.
+Referenced invoice company mismatch.,بند واجهة
+Referenced invoice does not exist.,بند واجهة
+Referenced Purchase Invoice must be submitted.,يجب أن بند واجهة be مُرسل.
+Referenced Purchase Invoice supplier does not match Party.,بند واجهة
+Referenced Purchase Order must be submitted.,يجب أن بند واجهة be مُرسل.
+Referenced Sales Invoice customer does not match Party.,بند واجهة
+Referenced Sales Invoice must be submitted.,يجب أن بند واجهة be مُرسل.
+References,المراجع
+Referral,التحويل
+Reforecast,بند واجهة
+Refresh,تحديث
+Regular,بند واجهة
+Rejection Reason,سبب الرفض
+Reload,إعادة تحميل
+Remarks,ملاحظات
+Remittance,بند واجهة
+Remittance Bank Reference,بند واجهة
+Remittance Date,تاريخ التسوية
+Remittance Date cannot be after Posting Date.,بند واجهة
+Remittance Date is required when remittance metadata is set.,بند واجهة
+Remittance Metadata,بند واجهة
+Remittance Ref,بند واجهة
+Remittance Reference,بند واجهة
+Remittance Reference is required when remittance metadata is set.,بند واجهة
+Rent Aging,أعمار الإيجارات
+Rent billing register,سجل فوترة الإيجار
+Rent Billing Run,تشغيل فوترة الإيجار
+Rent Roll,سجل الإيجارات
+Rental Agent,بند واجهة
+Rental Contract,عقد إيجار
+Rental contract register,سجل عقود الإيجار
+Reorder Level,بند واجهة
+Report,تقرير
+Report {0} is not enabled for unified Excel export.,بند واجهة
+Reporting entity,بند واجهة
+Request Date,بند واجهة
+Requester,بند واجهة
+Require Cost Center,بند واجهة
+Require Group Reporting Tag for Intercompany,بند واجهة
+Require Project,بند واجهة
+Require Reference,بند واجهة
+Require Three-Way Match,بند واجهة
+Required Approval Level,بند واجهة
+Required Approver Role,بند واجهة
+Required By,مطلوب By
+Required Funding,بند واجهة
+Required if Item is not set,بند واجهة
+Requires Cost Center,بند واجهة
+Requires Dynamic Composition,بند واجهة
+Requires Manager Approval,بند واجهة
+Requires Project,بند واجهة
+Reservation register,سجل الحجوزات
+Reservations & unit holds,الحجوزات وحجز الوحدات
+Reset blocked: GL Entries exist.,GL — بند واجهة
+Reset blocked: Journal Entries exist.,بند واجهة
+Reset COA,بند واجهة
+Reset Transactions,بند واجهة
+Resigned,بند واجهة
+Resolution,بند واجهة
+Restaurant,المطاعم
+Resync COA Labels,بند واجهة
+Retained Earnings,بند واجهة
+Return,ارجع
+Return Against,بند واجهة
+Return Against is required for a credit note.,بند واجهة
+Return Against is required for a debit note.,بند واجهة
+Return Against must be a submitted Purchase Invoice.,يجب أن بند واجهة be a مُرسل شراء فاتورة.
+Return Against must be a submitted Sales Invoice.,يجب أن بند واجهة بند واجهة.
+"Return here for shortcuts, charts, and lists for **Accounting**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **المحاسبة**.
+"Return here for shortcuts, charts, and lists for **Audit & Compliance**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **التدقيق والامتثال**.
+"Return here for shortcuts, charts, and lists for **Core ERP**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **ERP الأساسي**.
+Returned,بند واجهة
+Revenue,الإيراد
+Revenue (base),بند واجهة
+Revenue (bucket),بند واجهة
+Revenue (P&L bucket),بند واجهة
+Revenue Analysis,الإيراد التحليل
+Revenue Mask,بند واجهة
+Reversal,بند واجهة
+Reverse charge,بند واجهة
+Reverse charge (B2B services / intra-EU etc.),بند واجهة / بند واجهة
+Reviewed,بند واجهة
+Right,بند واجهة
+ROU Assets,بند واجهة
+Row {0}: Account belongs to a different company.,بند واجهة
+Row {0}: Account {1} currency {2} mismatches company currency {3}.,بند واجهة
+Row {0}: Account {1} is frozen and cannot accept new postings.,بند واجهة
+Row {0}: account {1} must belong to company {2}.,يجب أن بند واجهة ينتمي إلى الشركة {2}.
+Row {0}: Budget amount cannot be negative.,بند واجهة
+Row {0}: Budget lines may only reference Income or Expense accounts.,بند واجهة
+Row {0}: Cost Center belongs to a different company.,بند واجهة
+Row {0}: Cost Center is required for account {1}.,بند واجهة
+Row {0}: Cost Center must belong to the same company.,يجب أن بند واجهة ينتمي إلى نفس الشركة.
+Row {0}: Direct posting is not allowed for account {1}.,بند واجهة
+Row {0}: For Month must fall between Budget From Date and To Date.,يجب أن بند واجهة بند واجهة.
+Row {0}: GL Account company mismatch.,GL — بند واجهة
+Row {0}: GL Account must be a leaf account.,يجب أن GL — بند واجهة بند واجهة.
+Row {0}: GL Account must belong to the same company.,يجب أن GL — بند واجهة ينتمي إلى نفس الشركة.
+Row {0}: Invalid GL Account.,GL — بند واجهة
+Row {0}: Item belongs to a different company.,الصف {0}: الصنف ينتمي لشركة أخرى.
+Row {0}: Item cannot be purchased (Is Purchase Item is off).,بند واجهة
+Row {0}: Item cannot be sold (Is Sales Item is off).,بند واجهة
+Row {0}: Item Code must match the selected Item.,يجب أن بند واجهة بند واجهة.
+Row {0}: Item is disabled.,بند واجهة
+Row {0}: Item is not a stock item.,بند واجهة
+Row {0}: Item is required.,بند واجهة
+Row {0}: missing inventory GL mapping for source warehouse/item.,GL — بند واجهة
+Row {0}: missing inventory GL mapping for target warehouse/item.,GL — بند واجهة
+Row {0}: missing stock adjustment GL mapping for receipt warehouse/company.,GL — بند واجهة
+Row {0}: Project is required for account {1}.,بند واجهة
+Row {0}: Qty must be greater than zero.,يجب أن بند واجهة بند واجهة.
+Row {0}: Rate cannot be negative.,بند واجهة
+Row {0}: Receipt Qty cannot exceed Purchase Order Qty for item {1}.,بند واجهة
+Row {0}: Set Item or Item Code.,بند واجهة
+Row {0}: Source and Target Warehouse are required for Material Transfer.,بند واجهة
+Row {0}: Source Warehouse is required for Material Issue.,بند واجهة
+Row {0}: Target Warehouse is required for Material Receipt.,بند واجهة
+Row {0}: Tax Rule {1} is not valid on posting date.,بند واجهة
+Row {0}: Tax Rule {1} is not valid on transaction date.,بند واجهة
+Rule Name,اسم القاعدة
+Rule Name is required.,قاعدة الاسم is مطلوب.
+Safety Stock,السلامة مخزون
+Salary Bank Account No.,بند واجهة
+Salary IBAN,IBAN — بند واجهة
+Sales,بند واجهة
+Sales Booking,حجز بيع
+Sales booking register,سجل حجوزات البيع
+Sales by Country,بند واجهة
+Sales by Customer,بند واجهة
+Sales by Item,بند واجهة
+Sales chain,بند واجهة
+Sales Commission Accrual,استحقاق عمولات المبيعات
+Sales Commission Schedule,جدول عمولات المبيعات
+Sales Invoice,فاتورة مبيعات
+Sales Invoice Item,بند واجهة
+Sales Invoice reference requires Party Type Customer.,يتطلب بند واجهة بند واجهة.
+Sales Invoice {0} not found.,بند واجهة
+Sales Lead,عميل محتمل
+Sales Order,بند واجهة
+Sales Order customer/company must match this invoice.,يجب أن بند واجهة مطابقة هذا فاتورة.
+Sales Order does not exist.,بند واجهة
+Sales Order is required.,بند واجهة
+Sales Order Item,بند واجهة
+Sales Order must be submitted.,يجب أن بند واجهة be مُرسل.
+Sales Order must exist and be submitted.,يجب أن بند واجهة بند واجهة.
+Sales Order requires at least one item.,يتطلب بند واجهة بند واجهة.
+Sales Performance,بند واجهة
+Sales Portal,بوابة المبيعات
+Sales Quotation,بند واجهة
+Sales Quotation belongs to a different company.,بند واجهة
+Sales Quotation customer/company must match this invoice.,يجب أن بند واجهة مطابقة هذا فاتورة.
+Sales Quotation does not exist.,بند واجهة
+Sales Quotation Item,بند واجهة
+Sales Quotation must be submitted before Sales Order submit.,يجب أن بند واجهة بند واجهة.
+Sales Quotation must be submitted.,يجب أن بند واجهة be مُرسل.
+Sales Quotation requires at least one item.,يتطلب بند واجهة بند واجهة.
+Sales Register,سجل المبيعات
+Sales Revenue,بند واجهة
+Same chart per company is not validated — rows are listed per company.,بند واجهة — بند واجهة
+Same Day,نفس يوم
+Save,حفظ
+Scenario,سيناريو
+Scheduled,مجدول
+Search or type a command,ابحث أو اكتب أمرًا
+Search or type a command ({0}),ابحث أو اكتب أمرًا ({0})
+Secondary Partner,بند واجهة
+Secondary Share,ثانوي مشاركة
+Section,بند واجهة
+Section / Line,بند واجهة / بند واجهة
+See IFRS policy pack / company accounting policies for recognition and measurement.,IFRS — بند واجهة / بند واجهة
+Seed Demo Data,بند واجهة
+Select a submitted Budget.,بند واجهة
+Sell,المبيعات
+Selling Expenses,بند واجهة
+Serial No.,بند واجهة
+Service,بند واجهة
+Service Contract (Optional Ref.),بند واجهة
+Service Level,بند واجهة
+Service Revenue,بند واجهة
+Services,الخدمات
+Set P&L Bucket only for Income or Expense accounts.,بند واجهة
+Set Shipment Carrier on invoice first.,بند واجهة
+Set Warehouse,بند واجهة
+Settings,الإعدادات
+Settlements / Payments,بند واجهة / بند واجهة
+Setup Required,الإعداد مطلوب
+Share Capital,بند واجهة
+Shipment,بند واجهة
+Shipment can only be linked to Sales or Purchase Invoice.,بند واجهة
+Shipment Carrier,بند واجهة
+Shipment Carrier belongs to a different company.,بند واجهة
+Shipment Carrier does not exist.,بند واجهة
+Shipment Carrier not found.,بند واجهة
+Shipment Date,بند واجهة
+Shipment not found.,بند واجهة
+Shipment Reference,بند واجهة
+Shipping Cost,بند واجهة
+Shortcut,اختصار
+Significant accounting policies,بند واجهة
+Simplified cash activity from Payment Entry only — not a full Cash Flow Statement (operating/investing/financing).,بند واجهة — بند واجهة
+Single company — consolidated elimination not required.,بند واجهة — بند واجهة
+SLA Due,SLA — بند واجهة
+SME Microfinance,التمويل متناهي الصغر
+SME Retail Finance,تمويل المنشآت والتجزئة
+SMS,رسالة نصية
+Social,اجتماعي
+Source,المصدر
+Source Warehouse,المصدر المستودع
+Spend (base),بند واجهة
+Stage,بند واجهة
+Stage regression is not allowed for pipeline hygiene.,بند واجهة
+Standard,بند واجهة
+standard,بند واجهة
+Start Date,تاريخ البدء
+Statement,بند واجهة
+Statement Closing Balance,بند واجهة
+Statement Controls,بند واجهة
+Statement Credits,بند واجهة
+Statement Date,بند واجهة
+Statement Debits,بند واجهة
+Statement Lines,بند واجهة
+Statement of Changes in Equity,بند واجهة
+Statement Reference,بند واجهة
 Status,الحالة
-Status cannot be Reconciled while difference amount is not zero.,حالة cannot be Reconciled while difference مبلغ is not zero.
-Stock Adjustment Reason,Stock Adjustment Reason
-Stock Entry,Stock قيد
-Stock Entry Item,Stock قيد صنف
-Stock Reconciliation,Stock Reconciliation
-Stock Reconciliation Item,Stock Reconciliation صنف
-Stock Transfer Request,Stock Transfer طلب
-Stock Transfer Request Item,Stock Transfer طلب صنف
-Stock UOM,Stock UOM
-Stock Valuation GL,Stock Valuation GL
-Stock Valuation GL cannot be set on group accounts.,Stock Valuation GL cannot be set on group حسابات.
-Stock Valuation GL must be an Asset account.,Stock Valuation GL must be an Asset حساب.
-Stock Value,Stock Value
-Sub Account Type,Sub حساب نوع
-Subcontract Work Order (Optional Ref.),Subcontract Work Order (Optional Ref.)
-Subject,Subject
-Submit requires role {0} based on purchase approval matrix.,اعتماد requires دور {0} based on شراء موافقة مصفوفة.
-Submitted Landed Cost Voucher already exists for this Purchase Invoice: {0},Submitted Landed تكلفة Voucher already exists لـ this شراء فاتورة: {0}
-Subsequent events,Subsequent events
+Status cannot be Reconciled while difference amount is not zero.,بند واجهة
+Stock,المخزون
+Stock Adjustment,مخزون تسوية
+Stock Adjustment GL Account,GL — بند واجهة
+Stock Adjustment Reason,مخزون تسوية السبب
+Stock Aging Report,تقرير بند واجهة
+Stock Balance,بند واجهة
+Stock Entry,بند واجهة
+Stock Entry Item,بند واجهة
+Stock Ledger,بند واجهة
+Stock Movement,بند واجهة
+Stock Qty,مخزون الكمية
+Stock Reconciliation,بند واجهة
+Stock Reconciliation Item,بند واجهة
+Stock Summary,ملخص مخزون
+Stock Transfer Request,بند واجهة
+Stock Transfer Request Item,بند واجهة
+Stock UOM,مخزون UOM
+Stock Valuation GL,GL — بند واجهة
+Stock Valuation GL cannot be set on group accounts.,GL — بند واجهة
+Stock Valuation GL must be an Asset account.,يجب أن GL — بند واجهة بند واجهة.
+Stock Value,بند واجهة
+Stock Voucher Register,سجل بند واجهة
+Stress,بند واجهة
+Student (طالب),طالب (طالب)
+Sub,بند واجهة
+Sub Account Type,بند واجهة
+Sub Assembly,بند واجهة
+Subcontract,مقاول باطن
+Subcontract Work Order (Optional Ref.),بند واجهة
+Subject,الموضوع
+Submit,إرسال
+Submit requires role {0} based on purchase approval matrix.,يتطلب إرسال بند واجهة.
+Submitted Landed Cost Voucher already exists for this Purchase Invoice: {0},بند واجهة
+Subsequent events,بند واجهة
+Success,نجاح
 Summary JSON,ملخص JSON
 Supplier,المورد
-Supplier belongs to a different company.,مورد belongs إلى a different شركة.
-Supplier Category,مورد فئة
-Supplier Code,مورد كود
-Supplier Code must be unique per company.,مورد كود must be unique per شركة.
-Supplier Contract,مورد عقد
-Supplier Contract Item,مورد عقد صنف
-Supplier Contract requires at least one item row.,مورد عقد requires at least one صنف row.
-Supplier Ledger,مورد دفتر أستاذ
-Supplier Name,مورد اسم
-Supplier Name must be unique per company.,مورد اسم must be unique per شركة.
-Supplier {0} does not exist.,مورد {0} does not exist.
-System Qty,النظام Qty
-Tag used for group and consolidation reporting packs.,Tag used لـ group و consolidation reporting packs.
-Target Warehouse,Target Warehouse
-Target Warehouse is required.,Target Warehouse is required.
-Task Templates,مهمة Templates
-Task Title,مهمة عنوان
-Tax,الضرائب
-Tax Amount,قيمة الضريبة
-Tax and Shipping,الضرائب والشحن
-Tax Breakdown,تفصيل الضرائب
-Tax Category,فئة الضريبة
-Tax category,Tax فئة
-Tax Category does not exist.,فئة الضريبة غير موجودة.
-Tax ID,Tax معرف
-Tax Rate (%),نسبة الضريبة (%)
-Tax Rate cannot be negative.,نسبة الضريبة لا يمكن أن تكون سالبة.
-Tax rule,Tax rule
-Tax Rule,Tax Rule
-Tax Rule date range overlaps with {0},Tax Rule تاريخ range overlaps with {0}
-Tax Total,إجمالي الضريبة
-Tax Type,Tax نوع
-Template and Company are required.,Template و شركة are required.
-Template is required,Template is required
-Template Name,Template اسم
-Template Name is required,Template اسم is required
-Terms,Terms
-This will delete transactions for selected scope. Continue?,This will حذف transactions لـ selected scope. Continue ?
-Three-Way Match,Three - Way Match
-Timesheet,Timesheet
-Timesheet Entry,Timesheet قيد
+Supplier belongs to a different company.,بند واجهة
+Supplier Category,المورد الفئة
+Supplier Code,المورد الرمز
+Supplier Code must be unique per company.,يجب أن المورد الرمز بند واجهة.
+Supplier Contract,بند واجهة
+Supplier Contract Item,بند واجهة
+Supplier Contract requires at least one item row.,يتطلب بند واجهة بند واجهة.
+Supplier Ledger,بند واجهة
+Supplier Name,المورد الاسم
+Supplier Name (Arabic),بند واجهة
+Supplier Name must be unique per company.,يجب أن المورد الاسم بند واجهة.
+Supplier Payment,المورد السداد
+Supplier {0} does not exist.,بند واجهة
+Supporting Attachment,مرفق داعم
+System Manager,مدير النظام
+System Qty,النظام الكمية
+Target Warehouse,بند واجهة
+Target Warehouse is required.,بند واجهة
+Task,مهمة
+Task List,قائمة المهام
+Task Templates,بند واجهة
+Task Title,مهمة العنوان
+Tax,بند واجهة
+Tax / Statutory,بند واجهة / بند واجهة
+Tax Amount,بند واجهة
+Tax and Shipping,بند واجهة
+Tax Breakdown,بند واجهة
+Tax Category,بند واجهة
+Tax category,بند واجهة
+Tax Category does not exist.,بند واجهة
+Tax Configuration Summary,ملخص بند واجهة
+Tax ID,ID — بند واجهة
+Tax Rate (%),بند واجهة
+Tax Rate cannot be negative.,بند واجهة
+Tax Rule,بند واجهة
+Tax rule,بند واجهة
+Tax Rule date range overlaps with {0},بند واجهة
+Tax Total,بند واجهة
+Tax Type,بند واجهة
+Taxes & Zakat,بند واجهة و بند واجهة
+Template and Company are required.,بند واجهة
+Template is required,قالب is مطلوب
+Template Name,اسم القالب
+Template Name is required,قالب الاسم is مطلوب
+Terms,بند واجهة
+This Month,هذا الشهر
+This Week,هذا الأسبوع
+Three-Way Match,بند واجهة
+Timesheet,بند واجهة
+Timesheet Entry,بند واجهة
+Timezone,المنطقة الزمنية
 Title,العنوان
 To,إلى
-To Currency,إلى Currency
-To Date,إلى تاريخ
-To Warehouse,إلى Warehouse
-Tolerance Days,Tolerance Days
-Top Accounts by Closing Balance,Top حسابات حسب Closing رصيد
-Total allocated amount cannot exceed Paid Amount.,إجمالي allocated مبلغ cannot exceed مدفوع مبلغ.
-Total Amount,إجمالي مبلغ
-Total Assets,إجمالي أصول
-Total Charges,إجمالي Charges
-Total Closing Equity,إجمالي Closing Equity
-Total Debit must equal Total Credit.,إجمالي Debit must equal إجمالي ائتمان.
-Total Equity,إجمالي Equity
-Total expense (all GL Expense),إجمالي مصروف (all GL مصروف)
-Total Expenses,إجمالي Expenses
-Total income (all GL Income),إجمالي دخل (all GL دخل)
-Total Items,عدد البنود
-Total Liabilities,إجمالي Liabilities
-Total Movements in Period,إجمالي Movements in Period
-Total Opening Equity,إجمالي Opening Equity
-Total Qty,إجمالي الكمية
-Totals,الإجماليات
-Tourism Booking (Optional Ref.),سياحة Booking (Optional Ref.)
-Track Batch / Serial,Track Batch Serial
-Tracking Number,Tracking رقم
-Tracking URL,Tracking URL
-Tracking URL Template,Tracking URL Template
-Trade payables,Trade payables
-Trade Payables bucket requires Liability account type.,Trade Payables bucket requires Liability حساب نوع.
-Trade receivables and credit risk,Trade receivables و ائتمان مخاطر
-Transfer,Transfer
-Transfer Request,Transfer طلب
-Transit Warehouse,Transit Warehouse
-Treatment,Treatment
-Tree Label,Tree Label
-Trial Balance,Trial رصيد
-Trial balance & primary statements,ميزان المراجعة والقوائم الأساسية
+To Currency,إلى العملة
+To Date,إلى التاريخ
+To Warehouse,إلى المستودع
+Today,اليوم
+ToDo,مهمة
+Top Accounts by Closing Balance,بند واجهة
+Total allocated amount cannot exceed Paid Amount.,بند واجهة
+Total Amount,المبلغ الإجمالي
+Total Assets,بند واجهة
+Total Charges,بند واجهة
+Total Closing Equity,بند واجهة
+Total Debit must equal Total Credit.,يجب أن بند واجهة بند واجهة.
+Total Equity,بند واجهة
+Total expense (all GL Expense),الإجمالي المصروف ( الكل GL المصروف )
+Total Expenses,بند واجهة
+Total income (all GL Income),GL — بند واجهة
+Total Items,بند واجهة
+Total Liabilities,بند واجهة
+Total Movements in Period,بند واجهة
+Total Opening Equity,بند واجهة
+Total Qty,الإجمالي الكمية
+Totals,بند واجهة
+Tourism,السياحة
+Tourism Booking (Optional Ref.),بند واجهة
+Track Batch / Serial,بند واجهة / بند واجهة
+Track Serial Numbers,بند واجهة
+Tracking Number,بند واجهة
+Tracking URL,URL — بند واجهة
+Tracking URL Template,URL — بند واجهة
+Trade Payables,بند واجهة
+Trade payables,بند واجهة
+Trade Payables bucket requires Liability account type.,يتطلب بند واجهة بند واجهة.
+Trade Receivables,بند واجهة
+Trade receivables and credit risk,بند واجهة
+Trading,التجارة
+Trading & Manufacturing,التجارة والتصنيع
+Traditional Product,بند واجهة
+Transfer,بند واجهة
+Transfer Request,بند واجهة
+Transit,بند واجهة
+Transit Warehouse,بند واجهة
+Treatment,علاج
+Tree Label,بند واجهة
+Trial Balance,ميزان المراجعة
+TRN / VAT Registration No.,بند واجهة / VAT — بند واجهة
 Type,النوع
-Type DELETE ALL to confirm full wipe.,نوع حذف ALL إلى confirm full wipe.
-Type RESET COA to confirm,نوع RESET COA إلى confirm
-Type RESET COA to confirm.,نوع RESET COA إلى confirm.
-Unbalanced,Unbalanced
-Unit cost (last PI rate),Unit تكلفة (last PI معدل)
-Unknown,Unknown
-Unknown company: {0},Unknown شركة: {0}
-Unnamed Account,Unnamed حساب
-Unsupported document kind: {0},Unsupported مستند kind: {0}
+Type DELETE ALL to confirm full wipe.,بند واجهة
+Type RESET COA to confirm.,بند واجهة
+Unbalanced,بند واجهة
+Unearned Revenue,بند واجهة
+Unit,وحدة
+Unit cost (last PI rate),بند واجهة
+Unit Inventory,مخزون الوحدات
+Unit inventory & sales readiness,مخزون الوحدات وجاهزية البيع
+Unit inventory overview,نظرة عامة على مخزون الوحدات
+Unit Reservation,حجز وحدة
+Unit Reservation Register,سجل حجز الوحدات
+Unknown,غير معروف
+Unknown company: {0},غير معروف الشركة : { 0 }
+Unmatched,بند واجهة
+Unnamed Account,بند واجهة
+Unsupported document kind: {0},بند واجهة
 UOM,UOM
-UOM Name,UOM اسم
-UOM Name must be unique.,UOM اسم must be unique.
-Update Stock,تحديث المخزون
-Update Tracking,تحديث Tracking
-Used by Cash Flow Statement (Structured): classify Journal Entry cash movements that hit Bank GL accounts. Payment Entry flows default to Operating.,Used حسب نقدية تدفق Statement (Structured): classify يومية قيد نقدية movements that hit بنك GL حسابات. دفعة قيد flows افتراضي إلى Operating.
-Used by Financial KPI Summary: Revenue vs COGS vs operating split. Empty defaults to Revenue (Income) or Operating Expense (Expense).,Used حسب مالي KPI ملخص: إيرادات vs COGS vs operating split. Empty defaults إلى إيرادات (دخل) or Operating مصروف (مصروف).
-Used if Item link is not set,Used if صنف link is not set
-User,المستخدم
-UTM Campaign,UTM Campaign
-UTM Content,UTM Content
-UTM Medium,UTM Medium
-UTM Source,UTM Source
-Valid from,Valid from
-Valid From,Valid From
-Valid From must be on or before Valid To.,Valid From must be on or before Valid إلى.
-Valid Till,Valid Till
-Valid Till cannot be before Quotation Date.,Valid Till cannot be before Quotation تاريخ.
-Valid To,Valid إلى
-Valid to,Valid إلى
-Valid To cannot be before Valid From.,Valid إلى cannot be before Valid From.
-Validation,التحقق
-Valuation uses latest submitted Purchase Invoice line rate for the item in this company — not a full cost-layer / GL stock valuation.,Valuation uses latest submitted شراء فاتورة line معدل لـ the صنف in this شركة — not a full تكلفة - layer GL stock valuation.
-Value,Value
-Value Balance,Value رصيد
-Variance,Variance
-Variance Qty,Variance Qty
-VAT Position,VAT Position
-VAT Side,VAT Side
-Version events,إصدار events
-View Posting Journal Entry,عرض قيد اليومية المحاسبي
-Voucher,Voucher
-Warehouse,Warehouse
-Warehouse belongs to a different company.,Warehouse belongs إلى a different شركة.
-Warehouse Code,Warehouse كود
-Warehouse Name,Warehouse اسم
-Warehouse Product Balances,Warehouse منتج Balances
-WC — {0},WC — {0}
-Weighted Amount,Weighted مبلغ
-Weighted avg days (open invoices),Weighted متوسط days (مفتوح invoices)
-Weighted days (posting → as of),Weighted days (posting → as of)
-When,When
-"When enabled, stock voucher lines should carry batch / serial identifiers (see Stock Entry, Receipt, Delivery).","When enabled, stock voucher lines should carry batch serial identifiers (see Stock قيد, Receipt, Delivery)."
-Wipe Company Data,Wipe شركة بيانات
-Work Order (Optional Ref.),Work Order (Optional Ref.)
-Workflow cannot move to Closed while bank difference is not zero.,سير العمل cannot move إلى مغلق while بنك difference is not zero.
-Workflow State,سير العمل State
-Working Capital,Working Capital
-Working Capital Bucket,Working Capital Bucket
-Year,Year
-Year End Date,Year نهاية تاريخ
-Year Start Date,Year بداية تاريخ
-Year start must be on or before year end.,Year بداية must be on or before year نهاية.
-Year Total,Year إجمالي
-Yes,Yes
-{0} bucket requires Asset account type.,{0} bucket requires Asset حساب نوع.
-{0} Debt,{0} Debt
-{0} Debt (year),{0} Debt (year)
-{0} must be unique. Existing record: {1},{0} must be unique. Existing سجل: {1}
-{0} must match format {1}{2} (example: {1}{3}).,{0} must match format {1} {2} (example: {1} {3}).
+UOM Name,UOM الاسم
+UOM Name must be unique.,يجب أن UOM الاسم بند واجهة.
+Update,تحديث
+Update Stock,تحديث مخزون
+Use {tracking_number} placeholder in URL,URL — بند واجهة
+Used by Cash Flow Statement (Structured): classify Journal Entry cash movements that hit Bank GL accounts. Payment Entry flows default to Operating.,GL — بند واجهة
+Used by Financial KPI Summary: Revenue vs COGS vs operating split. Empty defaults to Revenue (Income) or Operating Expense (Expense).,KPI — بند واجهة
+Used if Item link is not set,بند واجهة
+User,مستخدم
+User Activity Summary,ملخص مستخدم النشاط
+UTM Campaign,بند واجهة
+UTM Content,بند واجهة
+UTM Medium,بند واجهة
+UTM Source,بند واجهة
+Valid,صالح
+Valid From,صالح من
+Valid from,صالح من
+Valid From must be on or before Valid To.,يجب أن صالح من بند واجهة.
+Valid Till,بند واجهة
+Valid Till cannot be before Quotation Date.,بند واجهة
+Valid To,صالح حتى
+Valid to,صالح إلى
+Valid To cannot be before Valid From.,بند واجهة
+Validation,بند واجهة
+Valuation Method,بند واجهة
+Value,بند واجهة
+Value Date,بند واجهة
+Variance,بند واجهة
+Variance Qty,بند واجهة
+VAT,VAT
+VAT Position,VAT — بند واجهة
+VAT Registered,VAT مسجّل
+VAT Side,VAT — بند واجهة
+Vehicle Finance,تمويل المركبات
+Version events,بند واجهة
+Voucher,بند واجهة
+Warehouse,المستودع
+Warehouse belongs to a different company.,بند واجهة
+Warehouse Code,المستودع الرمز
+Warehouse Name,المستودع الاسم
+Warehouse Transfer Report,تقرير بند واجهة
+Warehouse Type,المستودع النوع
+Website,بند واجهة
+Weekly,أسبوعي
+Weighted Amount,بند واجهة
+Weighted Average,بند واجهة
+Weighted avg days (open invoices),بند واجهة
+Weighted days (posting → as of),بند واجهة
+WhatsApp,بند واجهة
+"When enabled, stock voucher lines should carry batch / serial identifiers (see Stock Entry, Receipt, Delivery).",بند واجهة / بند واجهة
+"When greater than zero, new purchase invoices default Due Date = Posting Date + this many days (overrides Net N in Payment Terms)",بند واجهة
+"When greater than zero, new sales invoices default Due Date = Posting Date + this many days (overrides Net N in Payment Terms)",بند واجهة
+Wipe Company Data,بند واجهة
+Wire,بند واجهة
+Won,بند واجهة
+Work Order (Optional Ref.),بند واجهة
+Workflow cannot move to Closed while bank difference is not zero.,بند واجهة
+Workflow Execution Summary,ملخص بند واجهة
+Workflow State,حالة سير العمل
+Working Capital,بند واجهة
+Working Capital Bucket,بند واجهة
+Workspace,مساحة العمل
+Workspaces,مساحات العمل
+Year,السنة
+Year End Date,السنة النهاية التاريخ
+Year Start Date,السنة بدء التاريخ
+Year start must be on or before year end.,يجب أن السنة بدء بند واجهة.
+Year Total,السنة الإجمالي
+Yes,نعم
+Yesterday,أمس
+You are ready to work in Core ERP.,أنت جاهز للعمل في ERP الأساسي.
+zero,بند واجهة
+{0} bucket requires Asset account type.,يتطلب بند واجهة بند واجهة.
+{0} Debt,بند واجهة
+{0} Debt (year),بند واجهة
+{0} must be unique. Existing record: {1},بند واجهة
+{0} must match format {1}{2} (example: {1}{3}).,يجب أن {0} بند واجهة.
 {0} Paid,{0} مدفوع
-{0} Share,{0} Share
-{0} Share After Debt,{0} Share After Debt
-{0} Share Before Debt,{0} Share Before Debt
-{0} share of cumulative losses.,{0} share of cumulative losses.
-{0} unpaid expense share across funded expenses.,{0} unpaid مصروف share across funded expenses.
-{0} unpaid ownership share of funding.,{0} unpaid ownership share of funding.
+{0} Share,{0} مشاركة
+{0} Share After Debt,بند واجهة
+{0} Share Before Debt,بند واجهة
+{0} share of cumulative losses.,بند واجهة
+{0} unpaid expense share across funded expenses.,بند واجهة
+{0} unpaid ownership share of funding.,بند واجهة
+✅ Handover,✅ التسليم
+🎯 CRM,🎯 إدارة العملاء
+🏗️ Projects,🏗️ المشاريع
+🏢 Organization,🏢 التنظيم والإعداد
+🏢 Organization & Setup,🏢 التنظيم والإعداد
+🏢 Portfolio,🏢 المحفظة العقارية
+👥 HR & Users,👥 الموارد البشرية والمستخدمون
+💰 Billing · Finance · ERP,💰 الفوترة · المالية · ERP
+💰 Commissions,💰 العمولات
+💰 Finance & ERP,💰 المالية · ERP
+💰 Owner & CAM,💰 المالك والمصاريف المشتركة
+📈 Reports,📈 التقارير
+📊 Analytics,📊 التحليلات
+📊 Dashboards,📊 لوحات المعلومات
+📊 Dashboards & Portals,📊 لوحات المعلومات والبوابات
+📊 Dashboards & portals,📊 لوحات المعلومات والبوابات
+📋 Commercial,📋 التجاري
+📋 Leasing,📋 التأجير
+📋 Operations,📋 العمليات
+📐 BOQ & inventory,📐 جدول الكميات والمخزون
+📦 Inventory & Supply,📦 المخزون والتوريد
+🔗 Integration,🔗 التكامل
+🚚 Field operations,🚚 العمليات الميدانية
+🛡️ Compliance,🛡️ الامتثال
