@@ -7,8 +7,28 @@ import frappe
 SUPPORTED_FRAPPE_MAJOR = 15
 
 
+def clear_orphan_module_defs():
+	"""Allow install-app when desk sync already created our Module Def rows.
+
+	Omnexa Core workspace/BPE hooks may insert ``Module Def`` / ``Omnexa Accounting``
+	before ``omnexa_accounting`` is installed. Frappe then fails with DuplicateEntryError
+	unless ``install-app --force`` or these orphans are removed first.
+	"""
+	if "omnexa_accounting" in (frappe.get_installed_apps() or []):
+		return
+	for module in frappe.get_module_list("omnexa_accounting"):
+		if not frappe.db.exists("Module Def", module):
+			continue
+		try:
+			frappe.delete_doc("Module Def", module, force=True, ignore_permissions=True)
+		except Exception:
+			frappe.db.sql("DELETE FROM `tabModule Def` WHERE name=%s", module)
+	frappe.db.commit()
+
+
 def enforce_supported_frappe_version():
 	"""Fail early when running on an unsupported Frappe major release."""
+	clear_orphan_module_defs()
 	version_text = (getattr(frappe, "__version__", "") or "").strip()
 	if not version_text:
 		return
