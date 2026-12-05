@@ -4,7 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import getdate
+from frappe.utils import getdate, now_datetime
 
 
 class FiscalYear(Document):
@@ -49,33 +49,52 @@ class FiscalYear(Document):
 				frappe.throw(_("Period start must be on or before end."), title=_("Period"))
 
 	def _validate_period_freeze_permissions(self):
-		"""Only finance-privileged users can freeze periods."""
+		"""Period-close controls + SoD: privileged freeze, dual-control reopen."""
 		current_user = frappe.session.user
 		if current_user in ("Administrator", "Guest"):
 			return
 
 		roles = set(frappe.get_roles(current_user))
-		if "System Manager" in roles or "Accounts Manager" in roles:
-			return
+		is_privileged = "System Manager" in roles or "Accounts Manager" in roles
 
-		previous_frozen_by_row = {}
+		previous = {}
 		if not self.is_new():
 			for row in frappe.get_all(
 				"Fiscal Year Period",
-				filters={"parent": self.name, "parenttype": "Fiscal Year"
-	},
-				fields=["name", "frozen"],
+				filters={"parent": self.name, "parenttype": "Fiscal Year"},
+				fields=["name", "frozen", "frozen_by"],
 			):
-				previous_frozen_by_row[row.name] = int(row.frozen or 0)
+				previous[row.name] = {"frozen": int(row.frozen or 0), "frozen_by": row.frozen_by}
 
 		for row in self.periods or []:
 			current_frozen = int(row.frozen or 0)
-			if not current_frozen:
-				continue
-			# New frozen period or toggled from unfrozen -> frozen requires privileged role.
-			previous_frozen = int(previous_frozen_by_row.get(row.name, 0))
-			if not previous_frozen:
-				frappe.throw(
-					_("Only Accounts Manager or System Manager can freeze fiscal periods."),
-					title=_("Permission"),
-				)
+			prev = previous.get(row.name, {"frozen": 0, "frozen_by": None})
+			previous_frozen = prev["frozen"]
+
+			if current_frozen and not previous_frozen:
+				# Freeze (period close)
+				if not is_privileged:
+					frappe.throw(
+						_("Only Accounts Manager or System Manager can freeze fiscal periods."),
+						title=_("Permission"),
+					)
+				row.frozen_by = current_user
+				row.frozen_on = now_datetime()
+
+			elif previous_frozen and not current_frozen:
+				# Reopen (period unfreeze) — dual control: freezer cannot reopen alone.
+				if not is_privileged:
+					frappe.throw(
+						_("Only Accounts Manager or System Manager can reopen fiscal periods."),
+						title=_("Permission"),
+					)
+				frozen_by = prev.get("frozen_by")
+				if frozen_by and frozen_by == current_user and "System Manager" not in roles:
+					frappe.throw(
+						_("SoD policy: the user who froze period {0} cannot reopen it; a second approver is required.").format(
+							row.period_name or row.name
+						),
+						title=_("Separation of Duties"),
+					)
+				row.frozen_by = None
+				row.frozen_on = None
