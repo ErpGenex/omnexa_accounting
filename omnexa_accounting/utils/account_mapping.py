@@ -4,7 +4,7 @@
 """T3.2 — Default Account Mapping resolution engine.
 
 Resolution chain (most specific wins):
-    Branch Activity → Branch → Company
+    Branch Activity → Project → Branch → Company
 
 Only ``status = Active`` profiles participate. ``inheritance_mode``:
   OVERRIDE      — this mapping wins for the scope
@@ -21,12 +21,13 @@ from __future__ import annotations
 import frappe
 from frappe.utils import getdate, nowdate
 
-_SCOPE_ORDER = ("Branch Activity", "Branch", "Company")
+_SCOPE_ORDER = ("Branch Activity", "Project", "Branch", "Company")
 _INHERIT_MODES = {"INHERIT", "NOT_APPLICABLE"}
 
 
 def _profile_rows(company: str, category: str, branch: str | None,
-				  activity: str | None, branch_activity: str | None) -> dict:
+				  activity: str | None, branch_activity: str | None,
+				  project: str | None = None) -> dict:
 	"""Fetch active profiles for the category, keyed by scope_type."""
 	out = {}
 	for row in frappe.get_all(
@@ -47,12 +48,15 @@ def _profile_rows(company: str, category: str, branch: str | None,
 
 
 def _scope_matches(row: dict, company: str, branch: str | None,
-				   activity: str | None, branch_activity: str | None) -> bool:
+				   activity: str | None, branch_activity: str | None,
+				   project: str | None = None) -> bool:
 	st = row["scope_type"]
 	if st == "Company":
 		return row["scope_link"] == company
 	if st == "Branch":
 		return bool(branch) and row["scope_link"] == branch
+	if st == "Project":
+		return bool(project) and row["scope_link"] == project
 	if st == "Branch Activity":
 		if branch_activity and row["scope_link"] == branch_activity:
 			return True
@@ -69,16 +73,17 @@ def _scope_matches(row: dict, company: str, branch: str | None,
 
 def resolve_gl_account(company: str, category: str, branch: str | None = None,
 					   activity: str | None = None,
-					   branch_activity: str | None = None) -> str | None:
+					   branch_activity: str | None = None,
+					   project: str | None = None) -> str | None:
 	"""Resolve the GL Account for a category at the most specific scope.
 
 	Returns the GL Account name, or None when unmapped/BLOCKed.
 	"""
 	if not company or not category:
 		return None
-	rows = _profile_rows(company, category, branch, activity, branch_activity)
+	rows = _profile_rows(company, category, branch, activity, branch_activity, project)
 	for scope_type in _SCOPE_ORDER:
-		candidates = [r for r in rows.get(scope_type, []) if _scope_matches(r, company, branch, activity, branch_activity)]
+		candidates = [r for r in rows.get(scope_type, []) if _scope_matches(r, company, branch, activity, branch_activity, project)]
 		if not candidates:
 			continue
 		# BLOCK wins over OVERRIDE within same scope
@@ -90,13 +95,14 @@ def resolve_gl_account(company: str, category: str, branch: str | None = None,
 
 
 def resolve_mapping_chain(company: str, category: str, branch: str | None = None,
-						  activity: str | None = None) -> list[dict]:
+						  activity: str | None = None,
+						  project: str | None = None) -> list[dict]:
 	"""Audit view: every scope level's resolution for a category."""
 	chain = []
-	rows = _profile_rows(company, category, branch, activity, None)
+	rows = _profile_rows(company, category, branch, activity, None, project)
 	for scope_type in _SCOPE_ORDER:
 		match = next((r for r in rows.get(scope_type, [])
-					  if _scope_matches(r, company, branch, activity, None)), None)
+					  if _scope_matches(r, company, branch, activity, None, project)), None)
 		chain.append({
 			"scope": scope_type,
 			"matched": bool(match),
@@ -111,7 +117,7 @@ def apply_template(template: str, scope_type: str, scope_link: str,
 				   company: str | None = None) -> dict:
 	"""Idempotently create mapping profiles from a template for one scope.
 
-	``scope_type``: Company | Branch | Branch Activity. ``company`` required to
+	``scope_type``: Company | Branch | Branch Activity | Project. ``company`` required to
 	resolve ``account_number`` lines against the right CoA.
 	"""
 	if not frappe.db.exists("Account Mapping Template", template):
@@ -142,7 +148,8 @@ def apply_template(template: str, scope_type: str, scope_link: str,
 			"title": f"{tpl.title} → {line.category}",
 			"scope_type": scope_type,
 			"scope_doctype": {"Company": "Company", "Branch": "Branch",
-							  "Branch Activity": "Branch Activity"}.get(scope_type),
+							  "Branch Activity": "Branch Activity",
+							  "Project": "Project"}.get(scope_type),
 			"scope_link": scope_link,
 			"category": line.category,
 			"gl_account": gl,
@@ -157,9 +164,9 @@ def apply_template(template: str, scope_type: str, scope_link: str,
 
 @frappe.whitelist()
 def preview_mapping(company: str, category: str, branch: str | None = None,
-					activity: str | None = None) -> dict:
+					activity: str | None = None, project: str | None = None) -> dict:
 	"""Manager preview: resolution chain for one category."""
 	return {
-		"resolved_gl_account": resolve_gl_account(company, category, branch, activity),
-		"chain": resolve_mapping_chain(company, category, branch, activity),
+		"resolved_gl_account": resolve_gl_account(company, category, branch, activity, project=project),
+		"chain": resolve_mapping_chain(company, category, branch, activity, project),
 	}

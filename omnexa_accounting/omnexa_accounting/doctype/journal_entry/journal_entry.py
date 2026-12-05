@@ -85,9 +85,9 @@ class JournalEntry(Document):
 						_("Row {0}: Cost Center {1} belongs to a different company.").format(row.idx, row.cost_center),
 						title=_("Company"),
 					)
-			if bool((row.party_type or "").strip()) != bool((row.party or "").strip()):
+			if (row.party or "").strip() and not (row.party_type or "").strip():
 				frappe.throw(
-					_("Row {0}: Party Type and Party must be set together.").format(row.idx),
+					_("Row {0}: Party Type is required when Party is set.").format(row.idx),
 					title=_("Validation"),
 				)
 			if int(acc.is_frozen or 0):

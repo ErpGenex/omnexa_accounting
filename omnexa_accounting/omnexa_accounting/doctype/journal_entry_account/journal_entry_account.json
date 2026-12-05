@@ -45,9 +45,10 @@
 		},
 		{
 			"fieldname": "project",
-			"fieldtype": "Data",
+			"fieldtype": "Link",
 			"label": "Project",
-			"description": "Text until unified Project entity lands (T2.5), then Link."
+			"description": "Canonical Project entity (omnexa_core).",
+			"options": "Project"
 		},
 		{
 			"fieldname": "activity",

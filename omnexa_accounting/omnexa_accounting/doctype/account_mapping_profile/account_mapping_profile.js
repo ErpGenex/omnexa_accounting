@@ -11,7 +11,8 @@ frappe.ui.form.on("Account Mapping Profile", {
 		const map = {
 			"Company": "Company",
 			"Branch": "Branch",
-			"Branch Activity": "Branch Activity"
+			"Branch Activity": "Branch Activity",
+			"Project": "Project"
 		};
 		frm.set_value("scope_doctype", map[frm.doc.scope_type] || "");
 		frm.set_value("scope_link", "");

@@ -10,6 +10,7 @@ SCOPE_DOCTYPE = {
 	"Company": "Company",
 	"Branch": "Branch",
 	"Branch Activity": "Branch Activity",
+	"Project": "Project",
 	}
 
 
@@ -29,9 +30,11 @@ class AccountMappingProfile(Document):
 		doctype = SCOPE_DOCTYPE.get(self.scope_type)
 		if doctype and self.scope_link and not frappe.db.exists(doctype, self.scope_link):
 			frappe.throw(_("Scope {0} does not exist.").format(self.scope_link), title=_("Validation"))
-		# branch/activity must resolve to a company for GL validation
-		if self.scope_type in ("Branch", "Branch Activity"):
-			company = frappe.db.get_value("Branch Activity" if self.scope_type=="Branch Activity" else "Branch", self.scope_link, "company")
+		# branch/activity/project must resolve to a company for GL validation
+		if self.scope_type in ("Branch", "Branch Activity", "Project"):
+			company = frappe.db.get_value(
+				{"Branch": "Branch", "Branch Activity": "Branch Activity", "Project": "Project"}[self.scope_type],
+				self.scope_link, "company")
 			if company and self.gl_account:
 				gl_company = frappe.db.get_value("GL Account", self.gl_account, "company")
 				if gl_company and gl_company != company:
