@@ -127,6 +127,180 @@ class FinancingAgreement(Document):
 		self.save(ignore_permissions=True)
 		return self.agreement_status
 
+	# ---- lifecycle / risk (T5.5) ----
+	def suspend(self, reason=None):
+		if self.agreement_status != "Active":
+			frappe.throw(_("Only Active agreements can be suspended."), title=_("Validation"))
+		self.agreement_status = "Suspended"
+		self.remarks = ((self.remarks or "") + f"\nSuspended {nowdate()}: {reason or ''}").strip()
+		self.save(ignore_permissions=True)
+		return self.agreement_status
+
+	def reactivate(self):
+		if self.agreement_status != "Suspended":
+			frappe.throw(_("Only Suspended agreements can be reactivated."), title=_("Validation"))
+		self.agreement_status = "Active"
+		self.save(ignore_permissions=True)
+		return self.agreement_status
+
+	def declare_default(self, reason=None):
+		"""Formal default — creates a Default risk event and locks the agreement."""
+		if self.agreement_status not in {"Active", "Suspended"}:
+			frappe.throw(_("Default can only be declared on Active/Suspended agreements."), title=_("Validation"))
+		self.agreement_status = "Defaulted"
+		self.remarks = ((self.remarks or "") + f"\nDefault declared {nowdate()}: {reason or ''}").strip()
+		self.save(ignore_permissions=True)
+		_create_risk_event(self, "Default", "Critical", reason or _("Agreement defaulted"))
+		return self.agreement_status
+
+	def terminate(self, reason=None):
+		"""Termination per contract terms — allowed from any non-terminal status."""
+		if self.agreement_status in {"Closed", "Terminated", "Defaulted"}:
+			frappe.throw(_("Agreement already {0}.").format(self.agreement_status), title=_("Validation"))
+		self.agreement_status = "Terminated"
+		self.remarks = ((self.remarks or "") + f"\nTerminated {nowdate()}: {reason or ''}").strip()
+		self.save(ignore_permissions=True)
+		_create_risk_event(self, "Cancellation", "High", reason or _("Agreement terminated"))
+		return self.agreement_status
+
+	def close(self):
+		"""Close only when fully settled (no outstanding principal, no pending disbursements)."""
+		if self.agreement_status in {"Closed", "Terminated"}:
+			frappe.throw(_("Agreement already {0}.").format(self.agreement_status), title=_("Validation"))
+		outstanding = flt(self.outstanding_principal)
+		pending = frappe.db.count(
+			"Financing Disbursement",
+			{"agreement": self.name, "status": ["in", ["Pending Approval", "Approved"]]},
+		)
+		if outstanding > 0.009 or pending:
+			frappe.throw(
+			_("Cannot close: outstanding principal {0}, pending disbursements {1}.").format(outstanding, pending),
+				title=_("Validation"),
+			)
+		self.agreement_status = "Closed"
+		self.save(ignore_permissions=True)
+		return self.agreement_status
+
+
+def _create_risk_event(agreement, event_type, severity, description):
+	"""Idempotent-ish: skip if an open event of same type already exists."""
+	dup = frappe.db.get_value(
+		"Financing Risk Event",
+		{"agreement": agreement.name, "event_type": event_type,
+		 "status": ["in", ["Open", "Under Review"]]},
+		"name",
+	)
+	if dup:
+		return dup
+	ev = frappe.new_doc("Financing Risk Event")
+	ev.update({
+		"agreement": agreement.name,
+		"event_type": event_type,
+		"severity": severity,
+		"status": "Open",
+		"event_date": nowdate(),
+		"amount_at_risk": flt(agreement.outstanding_principal),
+		"description": description,
+		"company": agreement.company,
+		"branch": agreement.branch,
+		"activity": agreement.activity,
+		"project": agreement.project,
+	})
+	ev.insert(ignore_permissions=True)
+	return ev.name
+
+
+def scan_overdue_agreements():
+	"""Daily scheduler: flag unpaid schedule lines past due as Overdue risk events."""
+	today = getdate(nowdate())
+	lines = frappe.get_all(
+		"Repayment Schedule Line",
+		filters={
+			"parenttype": "Financing Agreement",
+			"parentfield": "repayment_schedule",
+			"due_date": ["<", today],
+		},
+		fields=["name", "parent", "due_date", "principal_amount", "profit_amount", "paid_amount", "status"],
+	)
+	created = []
+	for ln in lines:
+		line_total = flt(ln.principal_amount) + flt(ln.profit_amount)
+		outstanding = line_total - flt(ln.paid_amount)
+		if outstanding <= 0.004:
+			continue
+		agr_status = frappe.db.get_value("Financing Agreement", ln.parent, "agreement_status")
+		if agr_status not in {"Approved", "Active"}:
+			continue
+		existing = frappe.db.get_value(
+			"Financing Risk Event",
+			{"agreement": ln.parent, "event_type": "Overdue",
+			 "status": ["in", ["Open", "Under Review"]]},
+			"name",
+		)
+		if existing:
+			continue
+		agr = frappe.db.get_value(
+			"Financing Agreement", ln.parent,
+			["company", "branch", "activity", "project"], as_dict=True,
+		)
+		ev = frappe.new_doc("Financing Risk Event")
+		ev.update({
+			"agreement": ln.parent,
+			"event_type": "Overdue",
+			"severity": "High" if outstanding > 0 else "Medium",
+			"status": "Open",
+			"event_date": nowdate(),
+			"amount_at_risk": outstanding,
+			"description": _("Schedule line {0} overdue since {1} — unpaid {2}").format(
+				ln.name, ln.due_date, frappe.format_value(outstanding, "Currency")
+			),
+			"company": agr.company, "branch": agr.branch,
+			"activity": agr.activity, "project": agr.project,
+		})
+		ev.insert(ignore_permissions=True)
+		created.append(ev.name)
+	return created
+
+
+@frappe.whitelist()
+def suspend_agreement(name: str, reason: str = None):
+	doc = frappe.get_doc("Financing Agreement", name)
+	doc.check_permission("write")
+	return doc.suspend(reason)
+
+
+@frappe.whitelist()
+def reactivate_agreement(name: str):
+	doc = frappe.get_doc("Financing Agreement", name)
+	doc.check_permission("write")
+	return doc.reactivate()
+
+
+@frappe.whitelist()
+def declare_default(name: str, reason: str = None):
+	doc = frappe.get_doc("Financing Agreement", name)
+	doc.check_permission("write")
+	return doc.declare_default(reason)
+
+
+@frappe.whitelist()
+def terminate_agreement(name: str, reason: str = None):
+	doc = frappe.get_doc("Financing Agreement", name)
+	doc.check_permission("write")
+	return doc.terminate(reason)
+
+
+@frappe.whitelist()
+def close_agreement(name: str):
+	doc = frappe.get_doc("Financing Agreement", name)
+	doc.check_permission("write")
+	return doc.close()
+
+
+@frappe.whitelist()
+def scan_overdue():
+	return scan_overdue_agreements()
+
 
 @frappe.whitelist()
 def approve_agreement(name: str):

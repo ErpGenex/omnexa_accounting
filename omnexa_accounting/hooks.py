@@ -277,23 +277,11 @@ doc_events = {
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"omnexa_accounting.tasks.all"
-# 	],
-# 	"daily": [
-# 		"omnexa_accounting.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"omnexa_accounting.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"omnexa_accounting.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"omnexa_accounting.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"daily": [
+		"omnexa_accounting.omnexa_accounting.doctype.financing_agreement.financing_agreement.scan_overdue_agreements",
+	],
+}
 
 # Testing
 # -------
