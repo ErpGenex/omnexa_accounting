@@ -1,0 +1,47 @@
+{
+	"actions": [],
+	"allow_rename": 1,
+	"creation": "2026-12-05 00:00:00.000000",
+	"doctype": "DocType",
+	"editable_grid": 1,
+	"engine": "InnoDB",
+	"field_order": [
+		"due_date",
+		"line_total",
+		"applied_amount",
+		"line_status_after"
+	],
+	"fields": [
+		{
+			"fieldname": "due_date",
+			"fieldtype": "Date",
+			"label": "Schedule Due Date"
+		},
+		{
+			"fieldname": "line_total",
+			"fieldtype": "Currency",
+			"label": "Schedule Line Total",
+			"default": "0"
+		},
+		{
+			"fieldname": "applied_amount",
+			"fieldtype": "Currency",
+			"label": "Applied Amount",
+			"default": "0"
+		},
+		{
+			"fieldname": "line_status_after",
+			"fieldtype": "Data",
+			"label": "Line Status After"
+		}
+	],
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Accounting",
+	"name": "Repayment Allocation",
+	"owner": "Administrator",
+	"states": [],
+	"track_changes": 0,
+	"istable": 1
+}

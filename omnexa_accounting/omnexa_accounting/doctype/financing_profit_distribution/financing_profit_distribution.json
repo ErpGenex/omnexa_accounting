@@ -1,0 +1,263 @@
+{
+	"actions": [],
+	"allow_rename": 1,
+	"creation": "2026-12-05 00:00:00.000000",
+	"doctype": "DocType",
+	"editable_grid": 0,
+	"engine": "InnoDB",
+	"field_order": [
+		"naming_series",
+		"distribution_number",
+		"agreement",
+		"status",
+		"period_section",
+		"period_from",
+		"period_to",
+		"net_profit",
+		"amounts_section",
+		"total_calculated",
+		"total_approved",
+		"total_paid",
+		"lines",
+		"posting_section",
+		"payment_reference",
+		"journal_entry",
+		"approval_section",
+		"requested_by",
+		"approved_by",
+		"approved_on",
+		"paid_on",
+		"rejection_reason",
+		"org_section",
+		"company",
+		"branch",
+		"column_break_org",
+		"activity",
+		"project",
+		"remarks"
+	],
+	"fields": [
+		{
+			"fieldname": "naming_series",
+			"fieldtype": "Select",
+			"options": "FIN-PROFIT-.YYYY.-",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "distribution_number",
+			"fieldtype": "Data",
+			"label": "Distribution Number",
+			"read_only": 1
+		},
+		{
+			"fieldname": "agreement",
+			"fieldtype": "Link",
+			"label": "Financing Agreement",
+			"options": "Financing Agreement",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "status",
+			"fieldtype": "Select",
+			"label": "Status",
+			"options": "Draft\nPending Approval\nApproved\nPaid\nRejected",
+			"default": "Draft",
+			"in_list_view": 1,
+			"read_only": 1
+		},
+		{
+			"fieldname": "period_section",
+			"fieldtype": "Section Break",
+			"label": "Period"
+		},
+		{
+			"fieldname": "period_from",
+			"fieldtype": "Date",
+			"label": "Period From"
+		},
+		{
+			"fieldname": "period_to",
+			"fieldtype": "Date",
+			"label": "Period To"
+		},
+		{
+			"fieldname": "net_profit",
+			"fieldtype": "Currency",
+			"label": "Net Profit",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "amounts_section",
+			"fieldtype": "Section Break",
+			"label": "Amounts"
+		},
+		{
+			"fieldname": "total_calculated",
+			"fieldtype": "Currency",
+			"label": "Total Calculated",
+			"default": "0",
+			"read_only": 1
+		},
+		{
+			"fieldname": "total_approved",
+			"fieldtype": "Currency",
+			"label": "Total Approved",
+			"default": "0",
+			"read_only": 1
+		},
+		{
+			"fieldname": "total_paid",
+			"fieldtype": "Currency",
+			"label": "Total Paid",
+			"default": "0",
+			"read_only": 1
+		},
+		{
+			"fieldname": "lines",
+			"fieldtype": "Table",
+			"label": "Distribution Lines",
+			"options": "Profit Distribution Payout Line"
+		},
+		{
+			"fieldname": "posting_section",
+			"fieldtype": "Section Break",
+			"label": "Posting"
+		},
+		{
+			"fieldname": "payment_reference",
+			"fieldtype": "Data",
+			"label": "Payment Reference"
+		},
+		{
+			"fieldname": "journal_entry",
+			"fieldtype": "Link",
+			"label": "Journal Entry",
+			"options": "Journal Entry",
+			"read_only": 1
+		},
+		{
+			"fieldname": "approval_section",
+			"fieldtype": "Section Break",
+			"label": "Approval"
+		},
+		{
+			"fieldname": "requested_by",
+			"fieldtype": "Link",
+			"label": "Requested By",
+			"options": "User",
+			"read_only": 1
+		},
+		{
+			"fieldname": "approved_by",
+			"fieldtype": "Link",
+			"label": "Approved By",
+			"options": "User",
+			"read_only": 1
+		},
+		{
+			"fieldname": "approved_on",
+			"fieldtype": "Date",
+			"label": "Approved On",
+			"read_only": 1
+		},
+		{
+			"fieldname": "paid_on",
+			"fieldtype": "Date",
+			"label": "Paid On",
+			"read_only": 1
+		},
+		{
+			"fieldname": "rejection_reason",
+			"fieldtype": "Small Text",
+			"label": "Rejection Reason"
+		},
+		{
+			"fieldname": "org_section",
+			"fieldtype": "Section Break",
+			"label": "Organization"
+		},
+		{
+			"fieldname": "company",
+			"fieldtype": "Link",
+			"label": "Company",
+			"options": "Company",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "branch",
+			"fieldtype": "Link",
+			"label": "Branch",
+			"options": "Branch",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "column_break_org",
+			"fieldtype": "Column Break"
+		},
+		{
+			"fieldname": "activity",
+			"fieldtype": "Link",
+			"label": "Activity",
+			"options": "Activity"
+		},
+		{
+			"fieldname": "project",
+			"fieldtype": "Link",
+			"label": "Project",
+			"options": "Project"
+		},
+		{
+			"fieldname": "remarks",
+			"fieldtype": "Small Text",
+			"label": "Remarks"
+		}
+	],
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Accounting",
+	"name": "Financing Profit Distribution",
+	"owner": "Administrator",
+	"states": [],
+	"track_changes": 1,
+	"autoname": "naming_series:",
+	"is_submittable": 0,
+	"grid_page_length": 50,
+	"index_web_pages_for_search": 1,
+	"naming_rule": "By \"Naming Series\" field",
+	"permissions": [
+		{
+			"role": "System Manager",
+			"read": 1,
+			"write": 1,
+			"create": 1,
+			"delete": 1,
+			"report": 1,
+			"export": 1,
+			"print": 1,
+			"email": 1,
+			"share": 1
+		},
+		{
+			"role": "Accounts Manager",
+			"read": 1,
+			"write": 1,
+			"create": 1,
+			"report": 1,
+			"export": 1,
+			"print": 1,
+			"submit": 1,
+			"cancel": 1
+		},
+		{
+			"role": "All",
+			"read": 1
+		}
+	],
+	"sort_field": "modified",
+	"sort_order": "DESC"
+}

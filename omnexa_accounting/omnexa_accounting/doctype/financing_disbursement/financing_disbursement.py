@@ -143,8 +143,9 @@ class FinancingDisbursement(Document):
 		if flt(agr.disbursed_amount) + flt(self.amount) > cap + 0.009:
 			frappe.throw(_("Disbursement would exceed the agreement limit."), title=_("Limit Exceeded"))
 		frappe.db.sql(
-			"UPDATE `tabFinancing Agreement` SET disbursed_amount = disbursed_amount + %s WHERE name = %s",
-			(flt(self.amount), self.agreement),
+			"UPDATE `tabFinancing Agreement` SET disbursed_amount = disbursed_amount + %s, "
+			"outstanding_principal = outstanding_principal + %s WHERE name = %s",
+			(flt(self.amount), flt(self.amount), self.agreement),
 		)
 		self.status = "Disbursed"
 		self.disbursed_on = nowdate()

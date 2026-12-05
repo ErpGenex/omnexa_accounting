@@ -1,0 +1,299 @@
+{
+	"actions": [],
+	"allow_rename": 1,
+	"creation": "2026-12-05 00:00:00.000000",
+	"doctype": "DocType",
+	"editable_grid": 0,
+	"engine": "InnoDB",
+	"field_order": [
+		"naming_series",
+		"repayment_number",
+		"agreement",
+		"settlement_type",
+		"status",
+		"amounts_section",
+		"currency",
+		"total_amount",
+		"principal_amount",
+		"profit_amount",
+		"posting_section",
+		"posting_date",
+		"value_date",
+		"payment_reference",
+		"idempotency_key",
+		"accounts_section",
+		"source_type",
+		"source_account",
+		"payee",
+		"journal_entry",
+		"allocations",
+		"approval_section",
+		"requested_by",
+		"approved_by",
+		"approved_on",
+		"settled_on",
+		"rejection_reason",
+		"org_section",
+		"company",
+		"branch",
+		"column_break_org",
+		"activity",
+		"project",
+		"remarks"
+	],
+	"fields": [
+		{
+			"fieldname": "naming_series",
+			"fieldtype": "Select",
+			"options": "FIN-REPAY-.YYYY.-",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "repayment_number",
+			"fieldtype": "Data",
+			"label": "Repayment Number",
+			"read_only": 1
+		},
+		{
+			"fieldname": "agreement",
+			"fieldtype": "Link",
+			"label": "Financing Agreement",
+			"options": "Financing Agreement",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "settlement_type",
+			"fieldtype": "Select",
+			"label": "Settlement Type",
+			"options": "Scheduled Installment\nPartial\nFull Settlement\nEarly Settlement\nRefinancing\nRecovery",
+			"default": "Scheduled Installment",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "status",
+			"fieldtype": "Select",
+			"label": "Status",
+			"options": "Draft\nPending Approval\nApproved\nSettled\nRejected\nCancelled",
+			"default": "Draft",
+			"in_list_view": 1,
+			"read_only": 1
+		},
+		{
+			"fieldname": "amounts_section",
+			"fieldtype": "Section Break",
+			"label": "Amounts"
+		},
+		{
+			"fieldname": "currency",
+			"fieldtype": "Link",
+			"label": "Currency",
+			"options": "Currency"
+		},
+		{
+			"fieldname": "total_amount",
+			"fieldtype": "Currency",
+			"label": "Total Amount",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "principal_amount",
+			"fieldtype": "Currency",
+			"label": "Principal",
+			"default": "0"
+		},
+		{
+			"fieldname": "profit_amount",
+			"fieldtype": "Currency",
+			"label": "Profit/Interest",
+			"default": "0"
+		},
+		{
+			"fieldname": "posting_section",
+			"fieldtype": "Section Break",
+			"label": "Posting"
+		},
+		{
+			"fieldname": "posting_date",
+			"fieldtype": "Date",
+			"label": "Posting Date",
+			"reqd": 1,
+			"default": "Today"
+		},
+		{
+			"fieldname": "value_date",
+			"fieldtype": "Date",
+			"label": "Value Date"
+		},
+		{
+			"fieldname": "payment_reference",
+			"fieldtype": "Data",
+			"label": "Payment Reference"
+		},
+		{
+			"fieldname": "idempotency_key",
+			"fieldtype": "Data",
+			"label": "Idempotency Key"
+		},
+		{
+			"fieldname": "accounts_section",
+			"fieldtype": "Section Break",
+			"label": "Accounts"
+		},
+		{
+			"fieldname": "source_type",
+			"fieldtype": "Select",
+			"label": "Source Type",
+			"options": "\nCompanyCashbox\nCompanyBank\nBranchTreasury\nProjectCollections\nOther"
+		},
+		{
+			"fieldname": "source_account",
+			"fieldtype": "Link",
+			"label": "Source GL Account",
+			"options": "GL Account"
+		},
+		{
+			"fieldname": "payee",
+			"fieldtype": "Link",
+			"label": "Payee",
+			"options": "Company"
+		},
+		{
+			"fieldname": "journal_entry",
+			"fieldtype": "Link",
+			"label": "Journal Entry",
+			"options": "Journal Entry",
+			"read_only": 1
+		},
+		{
+			"fieldname": "allocations",
+			"fieldtype": "Table",
+			"label": "Schedule Allocations",
+			"options": "Repayment Allocation"
+		},
+		{
+			"fieldname": "approval_section",
+			"fieldtype": "Section Break",
+			"label": "Approval"
+		},
+		{
+			"fieldname": "requested_by",
+			"fieldtype": "Link",
+			"label": "Requested By",
+			"options": "User",
+			"read_only": 1
+		},
+		{
+			"fieldname": "approved_by",
+			"fieldtype": "Link",
+			"label": "Approved By",
+			"options": "User",
+			"read_only": 1
+		},
+		{
+			"fieldname": "approved_on",
+			"fieldtype": "Date",
+			"label": "Approved On",
+			"read_only": 1
+		},
+		{
+			"fieldname": "settled_on",
+			"fieldtype": "Date",
+			"label": "Settled On",
+			"read_only": 1
+		},
+		{
+			"fieldname": "rejection_reason",
+			"fieldtype": "Small Text",
+			"label": "Rejection Reason"
+		},
+		{
+			"fieldname": "org_section",
+			"fieldtype": "Section Break",
+			"label": "Organization"
+		},
+		{
+			"fieldname": "company",
+			"fieldtype": "Link",
+			"label": "Company",
+			"options": "Company",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "branch",
+			"fieldtype": "Link",
+			"label": "Branch",
+			"options": "Branch",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "column_break_org",
+			"fieldtype": "Column Break"
+		},
+		{
+			"fieldname": "activity",
+			"fieldtype": "Link",
+			"label": "Activity",
+			"options": "Activity"
+		},
+		{
+			"fieldname": "project",
+			"fieldtype": "Link",
+			"label": "Project",
+			"options": "Project",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "remarks",
+			"fieldtype": "Small Text",
+			"label": "Remarks"
+		}
+	],
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Accounting",
+	"name": "Financing Repayment",
+	"owner": "Administrator",
+	"states": [],
+	"track_changes": 1,
+	"autoname": "naming_series:",
+	"is_submittable": 0,
+	"grid_page_length": 50,
+	"index_web_pages_for_search": 1,
+	"naming_rule": "By \"Naming Series\" field",
+	"permissions": [
+		{
+			"role": "System Manager",
+			"read": 1,
+			"write": 1,
+			"create": 1,
+			"delete": 1,
+			"report": 1,
+			"export": 1,
+			"print": 1,
+			"email": 1,
+			"share": 1
+		},
+		{
+			"role": "Accounts Manager",
+			"read": 1,
+			"write": 1,
+			"create": 1,
+			"report": 1,
+			"export": 1,
+			"print": 1,
+			"submit": 1,
+			"cancel": 1
+		},
+		{
+			"role": "All",
+			"read": 1
+		}
+	],
+	"sort_field": "modified",
+	"sort_order": "DESC"
+}
