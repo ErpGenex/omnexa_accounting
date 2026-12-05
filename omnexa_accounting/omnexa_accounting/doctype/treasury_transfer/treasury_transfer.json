@@ -19,6 +19,8 @@
 		"destination_treasury",
 		"amounts_section",
 		"amount",
+		"received_amount",
+		"is_partial_receipt",
 		"currency",
 		"accounting_section",
 		"journal_entry",
@@ -133,6 +135,19 @@
 			"label": "Amount",
 			"reqd": 1,
 			"in_list_view": 1
+		},
+		{
+			"fieldname": "received_amount",
+			"fieldtype": "Currency",
+			"label": "Received Amount",
+			"default": "0",
+			"description": "Defaults to Amount on full receipt; lower values mark a partial receipt (T4.4)."
+		},
+		{
+			"fieldname": "is_partial_receipt",
+			"fieldtype": "Check",
+			"label": "Partial Receipt",
+			"read_only": 1
 		},
 		{
 			"fieldname": "currency",

@@ -4,7 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt, now_datetime
+from frappe.utils import flt, now_datetime, nowdate
 
 STATUS_FLOW = [
 	"Draft", "Submitted", "Approval", "Source Disbursement", "In Transit",
@@ -40,6 +40,10 @@ class TreasuryTransfer(Document):
 	def _validate_amount(self):
 		if flt(self.amount) <= 0:
 			frappe.throw(_("Amount must be greater than zero."), title=_("Validation"))
+		ra = flt(self.received_amount or self.amount)
+		if flt(self.received_amount) and flt(self.received_amount) > flt(self.amount) + 0.009:
+			frappe.throw(_("Received amount cannot exceed transfer amount."), title=_("Validation"))
+		self.is_partial_receipt = 1 if flt(self.received_amount) and flt(self.received_amount) < flt(self.amount) - 0.009 else 0
 
 	def _guard_transition(self, target: str):
 		if self.status in REJECT_STATES or self.status == "Completed":
@@ -73,6 +77,10 @@ class TreasuryTransfer(Document):
 			"Accounting Posting": "accounting_posted",
 			"Completed": "completed",
 		}
+		if target == "Reconciliation":
+			today = nowdate()
+			for ta in (self.source_treasury, self.destination_treasury):
+				frappe.db.set_value("Treasury Account", ta, "last_reconciled_on", today)
 		if target == "Accounting Posting":
 			self.journal_entry = _post_transfer_journal(self)
 		key = stamp_map.get(target)
