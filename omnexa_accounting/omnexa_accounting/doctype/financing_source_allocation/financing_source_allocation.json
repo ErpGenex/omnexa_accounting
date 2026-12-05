@@ -1,0 +1,66 @@
+{
+	"actions": [],
+	"allow_rename": 1,
+	"creation": "2026-12-05 00:00:00.000000",
+	"doctype": "DocType",
+	"editable_grid": 1,
+	"engine": "InnoDB",
+	"istable": 1,
+	"field_order": [
+		"provider",
+		"source_type",
+		"share_percentage",
+		"priority",
+		"committed_amount",
+		"disbursed_amount"
+	],
+	"fields": [
+		{
+			"fieldname": "provider",
+			"fieldtype": "Link",
+			"label": "Provider",
+			"options": "Company"
+		},
+		{
+			"fieldname": "source_type",
+			"fieldtype": "Select",
+			"label": "Source Type",
+			"options": "CompanyCashbox\nCompanyBank\nBranchTreasury\nActivityTreasury\nProjectTreasury\nExternalInvestor\nPartner\nFinancialInstitution\nOther"
+		},
+		{
+			"fieldname": "share_percentage",
+			"fieldtype": "Percent",
+			"label": "Share %",
+			"default": "0"
+		},
+		{
+			"fieldname": "priority",
+			"fieldtype": "Int",
+			"label": "Priority",
+			"default": "0"
+		},
+		{
+			"fieldname": "committed_amount",
+			"fieldtype": "Currency",
+			"label": "Committed Amount",
+			"default": "0"
+		},
+		{
+			"fieldname": "disbursed_amount",
+			"fieldtype": "Currency",
+			"label": "Disbursed Amount",
+			"default": "0"
+		}
+	],
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Accounting",
+	"name": "Financing Source Allocation",
+	"owner": "Administrator",
+	"permissions": [],
+	"sort_field": "idx",
+	"sort_order": "ASC",
+	"states": [],
+	"track_changes": 0
+}

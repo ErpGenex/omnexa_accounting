@@ -1,0 +1,67 @@
+{
+	"actions": [],
+	"allow_rename": 1,
+	"creation": "2026-12-05 00:00:00.000000",
+	"doctype": "DocType",
+	"editable_grid": 1,
+	"engine": "InnoDB",
+	"istable": 1,
+	"field_order": [
+		"financier",
+		"share_percentage",
+		"calculated_amount",
+		"approved_amount",
+		"paid_amount",
+		"status"
+	],
+	"fields": [
+		{
+			"fieldname": "financier",
+			"fieldtype": "Link",
+			"label": "Financier",
+			"options": "Company"
+		},
+		{
+			"fieldname": "share_percentage",
+			"fieldtype": "Percent",
+			"label": "Share %",
+			"default": "0"
+		},
+		{
+			"fieldname": "calculated_amount",
+			"fieldtype": "Currency",
+			"label": "Calculated",
+			"default": "0"
+		},
+		{
+			"fieldname": "approved_amount",
+			"fieldtype": "Currency",
+			"label": "Approved",
+			"default": "0"
+		},
+		{
+			"fieldname": "paid_amount",
+			"fieldtype": "Currency",
+			"label": "Paid",
+			"default": "0"
+		},
+		{
+			"fieldname": "status",
+			"fieldtype": "Select",
+			"label": "Status",
+			"options": "Pending\nApproved\nPaid\nDisputed",
+			"default": "Pending"
+		}
+	],
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Accounting",
+	"name": "Profit Distribution Line",
+	"owner": "Administrator",
+	"permissions": [],
+	"sort_field": "idx",
+	"sort_order": "ASC",
+	"states": [],
+	"track_changes": 0
+}

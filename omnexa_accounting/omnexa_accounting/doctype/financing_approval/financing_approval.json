@@ -1,0 +1,58 @@
+{
+	"actions": [],
+	"allow_rename": 1,
+	"creation": "2026-12-05 00:00:00.000000",
+	"doctype": "DocType",
+	"editable_grid": 1,
+	"engine": "InnoDB",
+	"istable": 1,
+	"field_order": [
+		"approver",
+		"approval_level",
+		"decision",
+		"decision_date",
+		"remarks"
+	],
+	"fields": [
+		{
+			"fieldname": "approver",
+			"fieldtype": "Link",
+			"label": "Approver",
+			"options": "User"
+		},
+		{
+			"fieldname": "approval_level",
+			"fieldtype": "Select",
+			"label": "Level",
+			"options": "Requester\nManager\nFinance\nExecutive\nBoard"
+		},
+		{
+			"fieldname": "decision",
+			"fieldtype": "Select",
+			"label": "Decision",
+			"options": "Pending\nApproved\nRejected\nAbstain",
+			"default": "Pending"
+		},
+		{
+			"fieldname": "decision_date",
+			"fieldtype": "Datetime",
+			"label": "Decision Date"
+		},
+		{
+			"fieldname": "remarks",
+			"fieldtype": "Small Text",
+			"label": "Remarks"
+		}
+	],
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Accounting",
+	"name": "Financing Approval",
+	"owner": "Administrator",
+	"permissions": [],
+	"sort_field": "idx",
+	"sort_order": "ASC",
+	"states": [],
+	"track_changes": 0
+}

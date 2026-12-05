@@ -1,0 +1,63 @@
+{
+	"actions": [],
+	"allow_rename": 1,
+	"creation": "2026-12-05 00:00:00.000000",
+	"doctype": "DocType",
+	"editable_grid": 1,
+	"engine": "InnoDB",
+	"istable": 1,
+	"field_order": [
+		"milestone_name",
+		"target_date",
+		"disbursement_amount",
+		"achieved",
+		"achieved_date",
+		"evidence"
+	],
+	"fields": [
+		{
+			"fieldname": "milestone_name",
+			"fieldtype": "Data",
+			"label": "Milestone",
+			"reqd": 1
+		},
+		{
+			"fieldname": "target_date",
+			"fieldtype": "Date",
+			"label": "Target Date"
+		},
+		{
+			"fieldname": "disbursement_amount",
+			"fieldtype": "Currency",
+			"label": "Disbursement Amount",
+			"default": "0"
+		},
+		{
+			"fieldname": "achieved",
+			"fieldtype": "Check",
+			"label": "Achieved",
+			"default": "0"
+		},
+		{
+			"fieldname": "achieved_date",
+			"fieldtype": "Date",
+			"label": "Achieved Date"
+		},
+		{
+			"fieldname": "evidence",
+			"fieldtype": "Attach",
+			"label": "Evidence"
+		}
+	],
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Accounting",
+	"name": "Financing Milestone",
+	"owner": "Administrator",
+	"permissions": [],
+	"sort_field": "idx",
+	"sort_order": "ASC",
+	"states": [],
+	"track_changes": 0
+}

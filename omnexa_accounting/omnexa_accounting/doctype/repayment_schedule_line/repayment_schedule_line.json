@@ -1,0 +1,66 @@
+{
+	"actions": [],
+	"allow_rename": 1,
+	"creation": "2026-12-05 00:00:00.000000",
+	"doctype": "DocType",
+	"editable_grid": 1,
+	"engine": "InnoDB",
+	"istable": 1,
+	"field_order": [
+		"due_date",
+		"principal_amount",
+		"profit_amount",
+		"status",
+		"paid_date",
+		"paid_amount"
+	],
+	"fields": [
+		{
+			"fieldname": "due_date",
+			"fieldtype": "Date",
+			"label": "Due Date",
+			"reqd": 1
+		},
+		{
+			"fieldname": "principal_amount",
+			"fieldtype": "Currency",
+			"label": "Principal",
+			"default": "0"
+		},
+		{
+			"fieldname": "profit_amount",
+			"fieldtype": "Currency",
+			"label": "Profit/Interest",
+			"default": "0"
+		},
+		{
+			"fieldname": "status",
+			"fieldtype": "Select",
+			"label": "Status",
+			"options": "Pending\nPartially Paid\nPaid\nOverdue\nWaived",
+			"default": "Pending"
+		},
+		{
+			"fieldname": "paid_date",
+			"fieldtype": "Date",
+			"label": "Paid Date"
+		},
+		{
+			"fieldname": "paid_amount",
+			"fieldtype": "Currency",
+			"label": "Paid Amount",
+			"default": "0"
+		}
+	],
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Accounting",
+	"name": "Repayment Schedule Line",
+	"owner": "Administrator",
+	"permissions": [],
+	"sort_field": "idx",
+	"sort_order": "ASC",
+	"states": [],
+	"track_changes": 0
+}
