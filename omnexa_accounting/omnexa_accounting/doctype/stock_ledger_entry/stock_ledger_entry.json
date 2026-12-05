@@ -138,8 +138,9 @@
   },
   {
    "fieldname": "batch_no",
-   "fieldtype": "Data",
+   "fieldtype": "Link",
    "label": "Batch No",
+   "options": "Batch",
    "read_only": 1
   },
   {
@@ -206,7 +207,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-05 16:41:01.910178",
+ "modified": "2026-12-05 16:43:20.068644",
  "modified_by": "Administrator",
  "module": "Omnexa Accounting",
  "name": "Stock Ledger Entry",
