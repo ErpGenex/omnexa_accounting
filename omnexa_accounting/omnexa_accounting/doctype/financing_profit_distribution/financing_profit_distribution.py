@@ -98,6 +98,8 @@ class FinancingProfitDistribution(Document):
 		self.approved_by = frappe.session.user
 		self.approved_on = nowdate()
 		self.save(ignore_permissions=True)
+		from omnexa_accounting.utils import financing_accounting
+		financing_accounting.post_profit_accrual(self)
 
 	def mark_paid(self, payment_reference=None):
 		"""Record payment of approved amounts; syncs paid totals back to the
@@ -114,6 +116,8 @@ class FinancingProfitDistribution(Document):
 			self.payment_reference = payment_reference
 		self.save(ignore_permissions=True)
 		self._sync_agreement_lines()
+		from omnexa_accounting.utils import financing_accounting
+		financing_accounting.post_profit_settlement(self)
 
 	def _sync_agreement_lines(self):
 		"""Push paid amounts back onto the agreement's profit_distribution_schedule."""

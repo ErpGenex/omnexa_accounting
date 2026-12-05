@@ -16,7 +16,7 @@
 			"fieldname": "category",
 			"fieldtype": "Select",
 			"label": "Category",
-			"options": "\nCash\nBank\nAccounts Receivable\nAccounts Payable\nInventory\nStock In Hand\nSRBNB\nCost of Goods Sold\nSales Revenue\nService Revenue\nPurchase Expense\nOperating Expense\nPayroll\nTax Payable\nTax Receivable\nFixed Assets\nAccumulated Depreciation\nWork in Progress\nManufacturing Costs\nProject Costs\nProject Revenue\nRetention\nCustomer Advances\nSupplier Advances\nCustody\nClearing\nIntercompany Due To\nIntercompany Due From\nOther Income\nOther Expense",
+			"options": "\nCash\nBank\nAccounts Receivable\nAccounts Payable\nInventory\nStock In Hand\nSRBNB\nCost of Goods Sold\nSales Revenue\nService Revenue\nPurchase Expense\nOperating Expense\nPayroll\nTax Payable\nTax Receivable\nFixed Assets\nAccumulated Depreciation\nWork in Progress\nManufacturing Costs\nProject Costs\nProject Revenue\nRetention\nCustomer Advances\nSupplier Advances\nCustody\nClearing\nIntercompany Due To\nIntercompany Due From\nOther Income\nOther Expense\nFinancing Receivable\nFinancing Payable\nFinancing Clearing\nFinancing Disbursement\nAccrued Profit Distribution\nProfit Distribution Payable\nInvestment Balance\nProject Funding\nInterest Income",
 			"reqd": 1,
 			"in_list_view": 1
 		},

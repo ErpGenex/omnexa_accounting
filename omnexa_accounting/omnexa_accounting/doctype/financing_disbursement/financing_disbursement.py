@@ -152,6 +152,11 @@ class FinancingDisbursement(Document):
 		if payment_reference:
 			self.payment_reference = payment_reference
 		self.save(ignore_permissions=True)
+		self._post_journal()
+
+	def _post_journal(self):
+		from omnexa_accounting.utils import financing_accounting
+		financing_accounting.post_disbursement(self)
 
 	def reject(self, reason=None):
 		if self.status not in {"Pending Approval", "Approved"}:

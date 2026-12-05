@@ -124,6 +124,11 @@ class FinancingRepayment(Document):
 		if payment_reference:
 			self.payment_reference = payment_reference
 		self.save(ignore_permissions=True)
+		self._post_journal()
+
+	def _post_journal(self):
+		from omnexa_accounting.utils import financing_accounting
+		financing_accounting.post_repayment(self)
 
 	def _allocate_schedule(self, amount):
 		"""FIFO-allocate the settled amount across Repayment Schedule Lines."""
