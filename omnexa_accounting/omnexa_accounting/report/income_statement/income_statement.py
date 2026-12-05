@@ -116,6 +116,9 @@ def _rows_for_type(filters, account_type, section_label, consolidation_view=Fals
 		params.allowed_branches = tuple(allowed)
 		conditions.append("je.branch in %(allowed_branches)s")
 
+	if filters.get("activity"):
+		conditions.append("COALESCE(NULLIF(jea.activity, ''), ga.activity) = %(activity)s")
+
 	rows = frappe.db.sql(
 		f"""
 		SELECT

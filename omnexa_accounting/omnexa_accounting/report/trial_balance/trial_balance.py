@@ -59,6 +59,9 @@ def _build_rows(filters):
 		filters.allowed_branches = tuple(allowed)
 		conditions.append("je.branch in %(allowed_branches)s")
 
+	if filters.get("activity"):
+		conditions.append("COALESCE(NULLIF(jea.activity, ''), ga.activity) = %(activity)s")
+
 	period_condition = "1=1"
 	opening_condition = "1=0"
 	if filters.get("from_date") and filters.get("to_date"):
