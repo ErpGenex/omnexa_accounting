@@ -28,6 +28,8 @@ class StockEntry(Document):
 
 		validate_branch_company(self)
 		self._validate_warehouses_company()
+		self._validate_project_activity()
+		self._validate_custodian()
 		self._validate_rows()
 		self._set_totals()
 
@@ -51,6 +53,39 @@ class StockEntry(Document):
 			wh_company = frappe.db.get_value("Warehouse", wh, "company")
 			if wh_company and wh_company != self.company:
 				frappe.throw(_("Warehouse belongs to a different company."), title=_("Company"))
+
+	def _validate_project_activity(self):
+		"""T6.3 — org dimensions: project/activity must belong to this company."""
+		if getattr(self, "project", None):
+			proj_company = frappe.db.get_value("Project", self.project, "company")
+			if proj_company and proj_company != self.company:
+				frappe.throw(_("Project belongs to a different company."), title=_("Project"))
+			proj_activity = frappe.db.get_value("Project", self.project, "activity")
+			if proj_activity and getattr(self, "activity", None) and self.activity != proj_activity:
+				frappe.msgprint(
+					_("Activity {0} differs from Project activity {1}.").format(self.activity, proj_activity),
+					indicator="orange",
+					title=_("Activity"),
+				)
+		if getattr(self, "activity", None):
+			act_status = frappe.db.get_value("Activity", self.activity, "status")
+			if act_status == "Inactive":
+				frappe.throw(_("Activity is inactive."), title=_("Activity"))
+
+	def _validate_custodian(self):
+		"""T6.3 — responsibility tracking: custodian pair integrity + issue warning."""
+		ctype = getattr(self, "custodian_type", None)
+		cust = getattr(self, "custodian", None)
+		if bool(ctype) != bool(cust):
+			frappe.throw(_("Custodian Type and Custodian must be set together."), title=_("Custodian"))
+		if ctype and cust and not frappe.db.exists(ctype, cust):
+			frappe.throw(_("Custodian {0} not found in {1}.").format(cust, ctype), title=_("Custodian"))
+		if self.purpose == "Material Issue" and not cust:
+			frappe.msgprint(
+				_("Material Issue without a custodian — responsibility for issued stock is untracked."),
+				indicator="orange",
+				title=_("Custodian"),
+			)
 
 	def _validate_rows(self):
 		if not self.items:

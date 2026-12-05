@@ -29,6 +29,9 @@
   "column_break_org",
   "activity",
   "project",
+  "custodian_section",
+  "custodian_type",
+  "custodian",
   "flags_section",
   "is_cancelled",
   "remarks"
@@ -186,6 +189,25 @@
    "options": "Project"
   },
   {
+   "fieldname": "custodian_section",
+   "fieldtype": "Section Break",
+   "label": "Custodian / Responsibility"
+  },
+  {
+   "fieldname": "custodian_type",
+   "fieldtype": "Select",
+   "label": "Custodian Type",
+   "options": "\nEmployee\nWarehouse\nProject",
+   "read_only": 1
+  },
+  {
+   "fieldname": "custodian",
+   "fieldtype": "Dynamic Link",
+   "label": "Custodian",
+   "options": "custodian_type",
+   "read_only": 1
+  },
+  {
    "fieldname": "flags_section",
    "fieldtype": "Section Break",
    "label": "Flags"
@@ -267,5 +289,6 @@
  "rows_threshold_for_grid_search": 20,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "is_virtual": 0
 }

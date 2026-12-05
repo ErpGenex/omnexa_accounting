@@ -8,6 +8,7 @@
   "item",
   "item_code",
   "s_warehouse",
+  "project",
   "column_break_omnexa_1",
   "t_warehouse",
   "qty",
@@ -38,6 +39,13 @@
    "fieldtype": "Link",
    "label": "Source Warehouse",
    "options": "Warehouse"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "description": "Line-level project override — falls back to Stock Entry header project."
   },
   {
    "fieldname": "t_warehouse",
@@ -107,5 +115,6 @@
  "row_format": "Dynamic",
  "sort_field": "idx",
  "sort_order": "ASC",
- "states": []
+ "states": [],
+ "is_virtual": 0
 }

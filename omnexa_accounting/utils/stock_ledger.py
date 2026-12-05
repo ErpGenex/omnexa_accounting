@@ -42,7 +42,9 @@ def post_stock_entry_ledger(doc) -> int:
 			"company": doc.company,
 			"branch": doc.branch,
 			"activity": getattr(doc, "activity", None),
-			"project": getattr(doc, "project", None),
+			"project": getattr(row, "project", None) or getattr(doc, "project", None),
+			"custodian_type": getattr(doc, "custodian_type", None),
+			"custodian": getattr(doc, "custodian", None),
 		}
 		if doc.purpose == "Material Receipt" and target:
 			rows.append({**base, "warehouse": target, "qty_in": qty, "qty_out": 0,
@@ -94,6 +96,22 @@ def get_stock_balance(item: str, warehouse: str, company: str | None = None) -> 
 		params,
 	)[0][0]
 	return flt(row)
+
+
+def get_project_stock(project: str, company: str | None = None) -> list:
+	"""Per-item/warehouse net qty allocated to a project (T6.3)."""
+	conditions = ["project = %s", "is_cancelled = 0"]
+	params = [project]
+	if company:
+		conditions.append("company = %s")
+		params.append(company)
+	return frappe.db.sql(
+		"SELECT item, item_code, warehouse, SUM(qty_in - qty_out) AS qty "
+		f"FROM `tabStock Ledger Entry` WHERE {' AND '.join(conditions)} "
+		"GROUP BY item, item_code, warehouse HAVING qty <> 0 ORDER BY item, warehouse",
+		params,
+		as_dict=True,
+	)
 
 
 def get_stock_value(item: str, warehouse: str, company: str | None = None) -> float:
