@@ -9,6 +9,10 @@ from omnexa_accounting.utils.inventory_accounting import (
 	post_stock_entry_gl,
 	validate_stock_entry_accounting_ready,
 )
+from omnexa_accounting.utils.stock_ledger import (
+	cancel_stock_entry_ledger,
+	post_stock_entry_ledger,
+)
 from omnexa_accounting.utils.warehouse_stock_metrics import recompute_warehouse_snapshot_for_stock_entry
 
 
@@ -30,11 +34,13 @@ class StockEntry(Document):
 	def on_submit(self):
 		validate_stock_entry_accounting_ready(self)
 		self._apply_qty_effect(multiplier=1)
+		post_stock_entry_ledger(self)
 		post_stock_entry_gl(self)
 		recompute_warehouse_snapshot_for_stock_entry(self)
 
 	def on_cancel(self):
 		cancel_stock_entry_posting(self)
+		cancel_stock_entry_ledger(self)
 		self._apply_qty_effect(multiplier=-1)
 		recompute_warehouse_snapshot_for_stock_entry(self)
 
