@@ -15,6 +15,8 @@
 		"entry_type",
 		"tab_break_details",
 		"column_break_1",
+		"activity",
+		"required_activity",
 		"min_amount",
 		"max_amount",
 		"required_cost_center",
@@ -65,7 +67,7 @@
 			"fieldname": "doctype_name",
 			"fieldtype": "Select",
 			"label": "DocType",
-			"options": "Journal Entry\nPayment Entry",
+			"options": "Journal Entry\nPayment Entry\nSales Invoice\nPurchase Invoice\nDelivery Note\nPurchase Receipt\nStock Entry",
 			"reqd": 1,
 			"in_list_view": 1
 		},
@@ -78,6 +80,19 @@
 		{
 			"fieldname": "column_break_1",
 			"fieldtype": "Column Break"
+		},
+		{
+			"fieldname": "activity",
+			"fieldtype": "Link",
+			"label": "Activity",
+			"options": "Activity",
+			"description": "If set, the rule only applies to documents related to this activity."
+		},
+		{
+			"fieldname": "required_activity",
+			"fieldtype": "Check",
+			"label": "Require Activity",
+			"default": "0"
 		},
 		{
 			"fieldname": "min_amount",
