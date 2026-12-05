@@ -75,6 +75,7 @@ class GLAccount(NestedSet):
 		self._validate_working_capital_bucket()
 		self._validate_stock_valuation_flag()
 		self._validate_frozen_guardrails()
+		self._validate_account_type_links()
 		filters = {"company": self.company, "account_number": self.account_number
 	}
 		if self.name:
@@ -280,6 +281,21 @@ class GLAccount(NestedSet):
 			frappe.throw(_("Stock Valuation GL cannot be set on group accounts."), title=_("GL Account"))
 		if (self.account_type or "").strip() != "Asset":
 			frappe.throw(_("Stock Valuation GL must be an Asset account."), title=_("GL Account"))
+
+	def _validate_account_type_links(self):
+		"""main_account_type must point to a main-level Account Type; sub type must exist (Link enforces)."""
+		if self.main_account_type:
+			row = frappe.db.get_value(
+				"Account Type", self.main_account_type, ["is_main", "is_active"], as_dict=True
+			)
+			if row and not cint(row.is_main):
+				frappe.throw(
+					_("Main Account Type must be a main-level Account Type."),
+					title=_("Account Type"),
+				)
+		if self.sub_account_type and not self.main_account_type:
+			# Sub type implies a classification — allowed, but nudge consistency.
+			pass
 
 	def _validate_frozen_guardrails(self):
 		if self.is_new():

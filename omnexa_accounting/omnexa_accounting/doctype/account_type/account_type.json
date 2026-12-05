@@ -1,0 +1,163 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:type_name",
+ "creation": "2026-12-05 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_overview",
+  "type_name",
+  "label_ar",
+  "account_class",
+  "parent_type",
+  "is_main",
+  "is_active",
+  "level",
+  "seq",
+  "tab_break_defaults",
+  "default_pl_bucket",
+  "default_cash_flow_section",
+  "default_working_capital_bucket",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_overview",
+   "fieldtype": "Tab Break",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "tab_break_defaults",
+   "fieldtype": "Tab Break",
+   "label": "Defaults"
+  },
+  {
+   "fieldname": "type_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Type Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "label_ar",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Arabic Label"
+  },
+  {
+   "fieldname": "account_class",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Account Class",
+   "options": "\nAsset\nLiability\nEquity\nRevenue\nExpense"
+  },
+  {
+   "description": "Empty = main account type. Set = sub type under the chosen main type.",
+   "fieldname": "parent_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Parent Type",
+   "options": "Account Type"
+  },
+  {
+   "default": "0",
+   "description": "Main types are selectable in GL Account.main_account_type; sub types in sub_account_type.",
+   "fieldname": "is_main",
+   "fieldtype": "Check",
+   "label": "Is Main Type"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active"
+  },
+  {
+   "default": "0",
+   "fieldname": "level",
+   "fieldtype": "Int",
+   "label": "Level",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "seq",
+   "fieldtype": "Int",
+   "label": "Sort Order"
+  },
+  {
+   "fieldname": "default_pl_bucket",
+   "fieldtype": "Select",
+   "label": "Default P&L Bucket",
+   "options": "\nRevenue\nOther Income\nCOGS\nOperating Expense\nOther Expense"
+  },
+  {
+   "fieldname": "default_cash_flow_section",
+   "fieldtype": "Select",
+   "label": "Default Cash Flow Section",
+   "options": "\nExclude\nOperating Activities\nInvesting Activities\nFinancing Activities"
+  },
+  {
+   "fieldname": "default_working_capital_bucket",
+   "fieldtype": "Select",
+   "label": "Default Working Capital Bucket",
+   "options": "\nExclude\nReceivable\nPayable\nInventory\nOther\nTrade Receivables\nTrade Payables\nOther Working Capital"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-05 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Accounting",
+ "name": "Account Type",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 0,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "seq",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

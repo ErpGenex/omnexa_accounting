@@ -36,9 +36,11 @@ WORKSPACE_SECTIONS: list[tuple[str, list[WorkspaceLink]]] = [
 		],
 	),
 	(
-		"📒 GL & Masters",
+		"📒 دليل الحسابات",
 		[
-			("DocType", "GL Account", "GL Account"),
+			("Page", "chart-of-accounts", "دليل حسابات"),
+			("DocType", "Account Type", "أنواع الحسابات"),
+			("DocType", "CoA Settings", "إعدادات الترقيم"),
 			("DocType", "Cost Center", "Cost Center"),
 			("DocType", "Journal Entry", "Journal Entry"),
 			("DocType", "Payment Entry", "Payment Entry"),

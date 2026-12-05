@@ -1,0 +1,23 @@
+{
+ "doctype": "Page",
+ "module": "Omnexa Accounting",
+ "name": "chart-of-accounts",
+ "page_name": "chart-of-accounts",
+ "standard": "Yes",
+ "title": "دليل حسابات",
+ "icon": "es-line-chart",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Company Admin"
+  }
+ ]
+}
