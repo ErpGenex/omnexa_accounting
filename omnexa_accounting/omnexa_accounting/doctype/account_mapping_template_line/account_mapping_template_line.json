@@ -1,0 +1,56 @@
+{
+	"actions": [],
+	"allow_rename": 0,
+	"istable": 1,
+	"creation": "2026-12-05 00:00:00",
+	"doctype": "DocType",
+	"engine": "InnoDB",
+	"field_order": [
+		"category",
+		"account_number",
+		"gl_account",
+		"inheritance_mode"
+	],
+	"fields": [
+		{
+			"fieldname": "category",
+			"fieldtype": "Select",
+			"label": "Category",
+			"options": "\nCash\nBank\nAccounts Receivable\nAccounts Payable\nInventory\nStock In Hand\nSRBNB\nCost of Goods Sold\nSales Revenue\nService Revenue\nPurchase Expense\nOperating Expense\nPayroll\nTax Payable\nTax Receivable\nFixed Assets\nAccumulated Depreciation\nWork in Progress\nManufacturing Costs\nProject Costs\nProject Revenue\nRetention\nCustomer Advances\nSupplier Advances\nCustody\nClearing\nIntercompany Due To\nIntercompany Due From\nOther Income\nOther Expense",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "account_number",
+			"fieldtype": "Data",
+			"label": "Account Number",
+			"description": "Resolved against the target company's CoA at apply time (preferred over GL Account)."
+		},
+		{
+			"fieldname": "gl_account",
+			"fieldtype": "Link",
+			"label": "GL Account",
+			"options": "GL Account",
+			"description": "Direct account link — use when the template targets one company only."
+		},
+		{
+			"fieldname": "inheritance_mode",
+			"fieldtype": "Select",
+			"label": "Inheritance Mode",
+			"options": "\nOVERRIDE\nINHERIT\nBLOCK\nNOT_APPLICABLE",
+			"default": "OVERRIDE"
+		}
+	],
+	"grid_page_length": 50,
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Accounting",
+	"name": "Account Mapping Template Line",
+	"owner": "Administrator",
+	"permissions": [],
+	"sort_field": "modified",
+	"sort_order": "DESC",
+	"states": [],
+	"track_changes": 0
+}
