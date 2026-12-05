@@ -27,23 +27,27 @@
 		},
 		{
 			"fieldname": "party_type",
-			"fieldtype": "Data",
-			"label": "Party Type"
+			"fieldtype": "Select",
+			"label": "Party Type",
+			"options": "Customer\nSupplier\nEmployee"
 		},
 		{
 			"fieldname": "party",
-			"fieldtype": "Data",
-			"label": "Party"
+			"fieldtype": "Dynamic Link",
+			"label": "Party",
+			"options": "party_type"
 		},
 		{
 			"fieldname": "cost_center",
-			"fieldtype": "Data",
-			"label": "Cost Center"
+			"fieldtype": "Link",
+			"label": "Cost Center",
+			"options": "Cost Center"
 		},
 		{
 			"fieldname": "project",
 			"fieldtype": "Data",
-			"label": "Project"
+			"label": "Project",
+			"description": "Text until unified Project entity lands (T2.5), then Link."
 		},
 		{
 			"fieldname": "activity",

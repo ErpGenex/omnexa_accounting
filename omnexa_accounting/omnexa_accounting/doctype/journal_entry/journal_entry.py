@@ -78,6 +78,18 @@ class JournalEntry(Document):
 					_("Row {0}: Project is required for account {1}.").format(row.idx, row.account),
 					title=_("Posting Control"),
 				)
+			if row.cost_center:
+				cc_company = frappe.db.get_value("Cost Center", row.cost_center, "company")
+				if cc_company and cc_company != self.company:
+					frappe.throw(
+						_("Row {0}: Cost Center {1} belongs to a different company.").format(row.idx, row.cost_center),
+						title=_("Company"),
+					)
+			if bool((row.party_type or "").strip()) != bool((row.party or "").strip()):
+				frappe.throw(
+					_("Row {0}: Party Type and Party must be set together.").format(row.idx),
+					title=_("Validation"),
+				)
 			if int(acc.is_frozen or 0):
 				frappe.throw(
 					_("Row {0}: Account {1} is frozen and cannot accept new postings.").format(row.idx, row.account),
