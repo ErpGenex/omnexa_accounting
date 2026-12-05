@@ -1,0 +1,366 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-12-05 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "transaction_number",
+  "transaction_type",
+  "direction",
+  "status",
+  "company",
+  "counterparty_company",
+  "posting_date",
+  "currency",
+  "exchange_rate",
+  "amount",
+  "tax_amount",
+  "total_amount",
+  "description",
+  "primary_account",
+  "counterparty_account",
+  "due_from_account",
+  "due_to_account",
+  "fx_gain_account",
+  "fx_loss_account",
+  "settlement_account_primary",
+  "settlement_account_counterparty",
+  "journal_entry_primary",
+  "journal_entry_counterparty",
+  "settled_amount",
+  "fx_difference",
+  "last_settlement_date",
+  "idempotency_key",
+  "branch",
+  "activity",
+  "project",
+  "requested_by",
+  "approved_by",
+  "approved_on",
+  "posted_on",
+  "section_break_settlements",
+  "settlements",
+  "column_break_settlement",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "ICT-.YYYY.-",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "transaction_number",
+   "fieldtype": "Data",
+   "label": "Transaction Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "transaction_type",
+   "fieldtype": "Select",
+   "label": "Transaction Type",
+   "options": "Expense Recharge\nRevenue Recharge\nLoan\nService Charge\nManagement Fee\nOther",
+   "default": "Expense Recharge",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "label": "Direction",
+   "options": "Receivable\nPayable",
+   "default": "Receivable",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Receivable: this company is owed (Due From asset). Payable: this company owes (Due To liability)."
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPending Approval\nPosted\nPartially Settled\nSettled\nRejected\nCancelled",
+   "default": "Draft",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "counterparty_company",
+   "fieldtype": "Link",
+   "label": "Counterparty Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "exchange_rate",
+   "fieldtype": "Float",
+   "label": "Exchange Rate",
+   "default": "1"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "label": "Tax Amount",
+   "default": "0"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Total Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "primary_account",
+   "fieldtype": "Link",
+   "label": "Primary Account (this company)",
+   "options": "GL Account",
+   "description": "P&L / expense / revenue account in this company's books."
+  },
+  {
+   "fieldname": "counterparty_account",
+   "fieldtype": "Link",
+   "label": "Counterparty Account",
+   "options": "GL Account",
+   "description": "P&L / expense / revenue account in the counterparty company's books."
+  },
+  {
+   "fieldname": "due_from_account",
+   "fieldtype": "Link",
+   "label": "Due From Account (override)",
+   "options": "GL Account",
+   "description": "Intercompany receivable account in this company. Auto-resolved via account mapping if empty."
+  },
+  {
+   "fieldname": "due_to_account",
+   "fieldtype": "Link",
+   "label": "Due To Account (override)",
+   "options": "GL Account",
+   "description": "Intercompany payable account in this company. Auto-resolved via account mapping if empty."
+  },
+  {
+   "fieldname": "fx_gain_account",
+   "fieldtype": "Link",
+   "label": "FX Gain Account (override)",
+   "options": "GL Account"
+  },
+  {
+   "fieldname": "fx_loss_account",
+   "fieldtype": "Link",
+   "label": "FX Loss Account (override)",
+   "options": "GL Account"
+  },
+  {
+   "fieldname": "settlement_account_primary",
+   "fieldtype": "Link",
+   "label": "Settlement Account (this company)",
+   "options": "GL Account",
+   "description": "Cash/Bank account receiving or paying settlement in this company."
+  },
+  {
+   "fieldname": "settlement_account_counterparty",
+   "fieldtype": "Link",
+   "label": "Settlement Account (counterparty)",
+   "options": "GL Account"
+  },
+  {
+   "fieldname": "journal_entry_primary",
+   "fieldtype": "Link",
+   "label": "Journal Entry (this company)",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "journal_entry_counterparty",
+   "fieldtype": "Link",
+   "label": "Journal Entry (counterparty)",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "settled_amount",
+   "fieldtype": "Currency",
+   "label": "Settled Amount",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fx_difference",
+   "fieldtype": "Currency",
+   "label": "Cumulative FX Difference",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_settlement_date",
+   "fieldtype": "Date",
+   "label": "Last Settlement Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "idempotency_key",
+   "fieldtype": "Data",
+   "label": "Idempotency Key",
+   "unique": 1
+  },
+  {
+   "fieldname": "section_break_org",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "section_break_audit",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "label": "Requested By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Date",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "posted_on",
+   "fieldtype": "Datetime",
+   "label": "Posted On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_settlements",
+   "fieldtype": "Section Break",
+   "label": "Settlements"
+  },
+  {
+   "fieldname": "settlements",
+   "fieldtype": "Table",
+   "label": "Settlement History",
+   "options": "Intercompany Settlement Line"
+  },
+  {
+   "fieldname": "column_break_settlement",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-05 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Omnexa Accounting",
+ "name": "Intercompany Transaction",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
