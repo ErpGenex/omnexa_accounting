@@ -16,6 +16,7 @@
 		"tree_label",
 		"company",
 		"branch",
+		"activity",
 		"company_code",
 		"branch_code",
 		"display_code",
@@ -115,6 +116,13 @@
 			"fieldtype": "Link",
 			"label": "Branch",
 			"options": "Branch"
+		},
+		{
+			"fieldname": "activity",
+			"fieldtype": "Link",
+			"label": "Activity",
+			"options": "Activity",
+			"description": "Optional activity dimension for segment reporting (T1.5)."
 		},
 		{
 			"fieldname": "company_code",
@@ -327,7 +335,7 @@
 	"grid_page_length": 50,
 	"index_web_pages_for_search": 1,
 	"links": [],
-	"modified": "2026-05-07 12:00:00",
+	"modified": "2026-12-05 00:00:00",
 	"modified_by": "Administrator",
 	"module": "omnexa_accounting",
 	"custom": 0,

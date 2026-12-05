@@ -101,6 +101,13 @@ class GLAccount(NestedSet):
 	def _apply_auto_numbering(self):
 		if self.account_number:
 			return
+		if self.company:
+			from omnexa_accounting.utils.coa_numbering import build_segmented_account_number
+
+			segmented = build_segmented_account_number(self, self.company)
+			if segmented:
+				self.account_number = segmented
+				return
 		if self.company and self.account_class:
 			mask = get_company_masks(self.company).get(self.account_class)
 			if mask:

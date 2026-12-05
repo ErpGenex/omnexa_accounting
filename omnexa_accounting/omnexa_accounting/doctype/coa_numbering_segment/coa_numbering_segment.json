@@ -1,0 +1,73 @@
+{
+	"actions": [],
+	"allow_rename": 0,
+	"creation": "2026-12-05 00:00:00",
+	"doctype": "DocType",
+	"editable_grid": 1,
+	"engine": "InnoDB",
+	"field_order": [
+		"seq",
+		"segment_type",
+		"value",
+		"length",
+		"pad_char",
+		"separator"
+	],
+	"fields": [
+		{
+			"fieldname": "seq",
+			"fieldtype": "Int",
+			"label": "Seq",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "segment_type",
+			"fieldtype": "Select",
+			"label": "Segment Type",
+			"options": "\nFixed\nAccount Class\nCompany\nBranch\nActivity\nYear\nSerial",
+			"reqd": 1,
+			"in_list_view": 1,
+			"description": "Fixed=literal value · Account Class=mask prefix (or Value override) · Company=Company.abbr · Branch=Branch.branch_code · Activity=Activity.activity_code · Year=current year · Serial=auto-increment"
+		},
+		{
+			"fieldname": "value",
+			"fieldtype": "Data",
+			"label": "Value",
+			"description": "Literal for Fixed; override code for Account Class. Leave empty to auto-resolve."
+		},
+		{
+			"fieldname": "length",
+			"fieldtype": "Int",
+			"label": "Length",
+			"default": "0",
+			"description": "Pad coded values to this width (Serial: number of digits). 0 = no padding."
+		},
+		{
+			"fieldname": "pad_char",
+			"fieldtype": "Data",
+			"label": "Pad Char",
+			"default": "0",
+			"description": "Character used for left-padding (e.g. 0 or space)."
+		},
+		{
+			"fieldname": "separator",
+			"fieldtype": "Data",
+			"label": "Separator",
+			"description": "Inserted before this segment's value (e.g. '-' or '.')."
+		}
+	],
+	"grid_page_length": 50,
+	"istable": 1,
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Accounting",
+	"name": "CoA Numbering Segment",
+	"owner": "Administrator",
+	"permissions": [],
+	"sort_field": "modified",
+	"sort_order": "DESC",
+	"states": [],
+	"track_changes": 0
+}

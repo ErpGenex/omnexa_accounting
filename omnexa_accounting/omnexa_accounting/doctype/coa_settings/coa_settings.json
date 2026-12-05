@@ -18,6 +18,8 @@
 		"equity_mask",
 		"revenue_mask",
 		"expense_mask",
+		"section_break_numbering",
+		"numbering_segments",
 		"tab_break_2",
 		"section_break_controls",
 		"require_group_reporting_tag_for_intercompany",
@@ -109,6 +111,18 @@
 			"reqd": 1
 		},
 		{
+			"fieldname": "section_break_numbering",
+			"fieldtype": "Section Break",
+			"label": "Segment Numbering (Professional)"
+		},
+		{
+			"fieldname": "numbering_segments",
+			"fieldtype": "Table",
+			"label": "Numbering Segments",
+			"options": "CoA Numbering Segment",
+			"description": "Ordered segments build the full account_number. When rows exist they take precedence over the masks above."
+		},
+		{
 			"fieldname": "section_break_controls",
 			"fieldtype": "Section Break",
 			"label": "Policy Controls"
@@ -135,7 +149,7 @@
 	"grid_page_length": 50,
 	"index_web_pages_for_search": 1,
 	"links": [],
-	"modified": "2026-05-07 12:00:00",
+	"modified": "2026-12-05 00:00:00",
 	"modified_by": "Administrator",
 	"module": "Omnexa Accounting",
 	"name": "CoA Settings",
