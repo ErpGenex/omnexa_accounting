@@ -33,8 +33,9 @@ class FinancingProfitDistribution(Document):
 				_("Agreement is '{0}' — profit distribution requires Approved or Active status.").format(agr.agreement_status),
 				title=_("Validation"),
 			)
+		# org dims are agreement-scoped — agreement value wins over session defaults
 		for f in ("company", "branch", "activity", "project"):
-			if not self.get(f) and agr.get(f):
+			if agr.get(f):
 				self.set(f, agr.get(f))
 
 	def _validate_amount(self):

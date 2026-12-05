@@ -40,14 +40,11 @@ class FinancingDisbursement(Document):
 				_("Agreement is '{0}' — disbursements require Approved or Active status.").format(agr.agreement_status),
 				title=_("Validation"),
 			)
-		if not self.company:
-			self.company = agr.company
-		if not self.branch:
-			self.branch = agr.branch
-		if not self.activity:
-			self.activity = agr.activity
-		if not self.project:
-			self.project = agr.project
+		# org dims are agreement-scoped — always inherit (session default company
+		# must not override the agreement's company/branch/activity/project)
+		for f in ("company", "branch", "activity", "project"):
+			if agr.get(f):
+				self.set(f, agr.get(f))
 
 	def _validate_amount(self):
 		if flt(self.amount) <= 0:

@@ -35,15 +35,19 @@ class FinancingRepayment(Document):
 				_("Agreement is '{0}' — repayments require Approved or Active status.").format(agr.agreement_status),
 				title=_("Validation"),
 			)
+		# org dims are agreement-scoped — agreement value wins over session defaults
 		for f in ("company", "branch", "activity", "project"):
-			if not self.get(f) and agr.get(f):
+			if agr.get(f):
 				self.set(f, agr.get(f))
 
 	def _validate_amounts(self):
 		if flt(self.total_amount) <= 0:
 			frappe.throw(_("Repayment amount must be greater than zero."), title=_("Validation"))
 		outstanding = flt(frappe.db.get_value("Financing Agreement", self.agreement, "outstanding_principal"))
-		if flt(self.principal_amount) > outstanding + 0.009:
+		# settle() decrements outstanding atomically before save — skip the
+		# pre-save re-check there (the FOR UPDATE guard above is authoritative)
+		settling = getattr(self.flags, "settlement_in_progress", False)
+		if not settling and flt(self.principal_amount) > outstanding + 0.009:
 			frappe.throw(
 				_("Principal {0} exceeds outstanding principal {1}.").format(
 					frappe.format_value(flt(self.principal_amount), "Currency"),
@@ -123,6 +127,7 @@ class FinancingRepayment(Document):
 		self.settled_on = nowdate()
 		if payment_reference:
 			self.payment_reference = payment_reference
+		self.flags.settlement_in_progress = True
 		self.save(ignore_permissions=True)
 		self._post_journal()
 
