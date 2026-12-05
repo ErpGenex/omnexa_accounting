@@ -1,0 +1,2520 @@
+{
+ "charts": [
+  {
+   "chart_name": "Accounting \u00b7 Journal Entry Trend",
+   "label": "Accounting \u00b7 Journal Entry Trend"
+  },
+  {
+   "chart_name": "Accounting \u00b7 Payment Entry Trend",
+   "label": "Accounting \u00b7 Payment Entry Trend"
+  },
+  {
+   "chart_name": "Accounting \u00b7 Bank Reconciliation Trend",
+   "label": "Accounting \u00b7 Bank Reconciliation Trend"
+  },
+  {
+   "chart_name": "Accounting \u00b7 Journal Entry Vol",
+   "label": "Accounting \u00b7 Journal Entry Vol"
+  }
+ ],
+ "content": "[{\"id\":\"erpgenex-onboarding\",\"type\":\"onboarding\",\"data\":{\"onboarding_name\":\"ERPGENEX \\u2014 Accounting\",\"col\":12}},{\"id\":\"acct-title\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Accounting</b></span>\",\"col\":12}},{\"id\":\"acct-sec-0\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcca Dashboards</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Executive Dashboard\",\"col\":4}},{\"id\":\"acct-lnk-1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Close Dashboard\",\"col\":4}},{\"id\":\"acct-sp-1\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\u2696\\ufe0f Partner Legal</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0625\\u0639\\u062f\\u0627\\u062f \\u0627\\u0644\\u0634\\u0631\\u0643\\u0627\\u0621 \\u0627\\u0644\\u0642\\u0627\\u0646\\u0648\\u0646\\u064a\",\"col\":4}},{\"id\":\"acct-lnk-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0637\\u0628\\u0627\\u0639\\u0629 \\u0627\\u0644\\u0645\\u0633\\u062a\\u0646\\u062f\\u0627\\u062a \\u0627\\u0644\\u0642\\u0627\\u0646\\u0648\\u0646\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-sp-2\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-2\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcd2 GL & Masters</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"GL Account\",\"col\":4}},{\"id\":\"acct-lnk-5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cost Center\",\"col\":4}},{\"id\":\"acct-lnk-6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Journal Entry\",\"col\":4}},{\"id\":\"acct-lnk-7\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payment Entry\",\"col\":4}},{\"id\":\"acct-sp-3\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-3\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Reports</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"General Ledger\",\"col\":4}},{\"id\":\"acct-lnk-9\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Trial Balance\",\"col\":4}},{\"id\":\"acct-lnk-10\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Adjusted TB\",\"col\":4}},{\"id\":\"acct-lnk-11\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"P&L\",\"col\":4}},{\"id\":\"acct-lnk-12\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Balance Sheet\",\"col\":4}},{\"id\":\"acct-lnk-13\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Changes in Equity\",\"col\":4}},{\"id\":\"acct-lnk-14\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"VAT Position\",\"col\":4}},{\"id\":\"acct-lnk-15\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"General Journal\",\"col\":4}},{\"id\":\"acct-lnk-16\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Income Statement\",\"col\":4}},{\"id\":\"acct-lnk-17\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Receivables Aging\",\"col\":4}},{\"id\":\"acct-lnk-18\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payables Aging\",\"col\":4}},{\"id\":\"acct-lnk-19\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Consolidated Trial Balance\",\"col\":4}},{\"id\":\"acct-sp-4\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-4\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\u2696\\ufe0f Partner Legal Reports</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-20\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Partner Debt Statement\",\"col\":4}},{\"id\":\"acct-lnk-21\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Partner Contribution\",\"col\":4}},{\"id\":\"acct-lnk-22\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Partner Loss Allocation\",\"col\":4}},{\"id\":\"acct-lnk-23\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Partner Recovery\",\"col\":4}},{\"id\":\"acct-lnk-24\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Legal Claim Statement\",\"col\":4}},{\"id\":\"acct-lnk-25\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Liquidation Historical\",\"col\":4}},{\"id\":\"acct-sp-5\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-5\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcbc AR/AP</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-26\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":4}},{\"id\":\"acct-lnk-27\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Invoice\",\"col\":4}},{\"id\":\"acct-lnk-28\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Customer\",\"col\":4}},{\"id\":\"acct-lnk-29\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Supplier\",\"col\":4}},{\"id\":\"acct-sp-6\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-6\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udccb Operations</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-30\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Item (stock\\u2194GL)\",\"col\":4}},{\"id\":\"acct-lnk-31\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Budget\",\"col\":4}},{\"id\":\"acct-lnk-32\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Reconciliation\",\"col\":4}},{\"id\":\"acct-sp-7\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-7\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udccb Module operations \\u00b7 1</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-33\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Account\",\"col\":4}},{\"id\":\"acct-lnk-34\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Statement Import\",\"col\":4}},{\"id\":\"acct-lnk-35\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"COA Reset Audit Log\",\"col\":4}},{\"id\":\"acct-lnk-36\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"CoA Settings\",\"col\":4}},{\"id\":\"acct-lnk-37\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"COA Template\",\"col\":4}},{\"id\":\"acct-lnk-38\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"CRM Activity\",\"col\":4}},{\"id\":\"acct-lnk-39\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Currency Exchange Rate\",\"col\":4}},{\"id\":\"acct-lnk-40\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Delivery Note\",\"col\":4}},{\"id\":\"acct-sp-8\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-8\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udccb Module operations \\u00b7 2</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-41\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Delivery Terms\",\"col\":4}},{\"id\":\"acct-lnk-42\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee\",\"col\":4}},{\"id\":\"acct-lnk-43\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Finance Posting Rule\",\"col\":4}},{\"id\":\"acct-lnk-44\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Fiscal Year\",\"col\":4}},{\"id\":\"acct-lnk-45\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Landed Cost Voucher\",\"col\":4}},{\"id\":\"acct-lnk-46\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leave Policy\",\"col\":4}},{\"id\":\"acct-lnk-47\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Mode of Payment\",\"col\":4}},{\"id\":\"acct-lnk-48\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Pipeline Lead\",\"col\":4}},{\"id\":\"acct-sp-9\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-9\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udccb Module operations \\u00b7 3</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-49\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Pipeline Opportunity\",\"col\":4}},{\"id\":\"acct-lnk-50\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"POS Profile\",\"col\":4}},{\"id\":\"acct-lnk-51\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Production Seed Log\",\"col\":4}},{\"id\":\"acct-lnk-52\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Project Template\",\"col\":4}},{\"id\":\"acct-lnk-53\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Approval Rule\",\"col\":4}},{\"id\":\"acct-lnk-54\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Budget\",\"col\":4}},{\"id\":\"acct-lnk-55\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Order\",\"col\":4}},{\"id\":\"acct-lnk-56\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Quotation\",\"col\":4}},{\"id\":\"acct-sp-10\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-10\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udccb Module operations \\u00b7 4</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-57\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Receipt\",\"col\":4}},{\"id\":\"acct-lnk-58\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Request\",\"col\":4}},{\"id\":\"acct-lnk-59\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Order\",\"col\":4}},{\"id\":\"acct-lnk-60\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Quotation\",\"col\":4}},{\"id\":\"acct-lnk-61\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Shipment\",\"col\":4}},{\"id\":\"acct-lnk-62\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Shipment Carrier\",\"col\":4}},{\"id\":\"acct-lnk-63\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Stock Adjustment Reason\",\"col\":4}},{\"id\":\"acct-lnk-64\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Stock Entry\",\"col\":4}},{\"id\":\"acct-sp-11\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-11\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udccb Module operations \\u00b7 5</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-65\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Stock Reconciliation\",\"col\":4}},{\"id\":\"acct-lnk-66\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Stock Transfer Request\",\"col\":4}},{\"id\":\"acct-lnk-67\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Supplier Category\",\"col\":4}},{\"id\":\"acct-lnk-68\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Supplier Contract\",\"col\":4}},{\"id\":\"acct-lnk-69\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tax Category\",\"col\":4}},{\"id\":\"acct-lnk-70\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tax Rule\",\"col\":4}},{\"id\":\"acct-lnk-71\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Timesheet Entry\",\"col\":4}},{\"id\":\"acct-lnk-72\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"UOM\",\"col\":4}},{\"id\":\"acct-sp-12\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-12\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udccb Module operations \\u00b7 6</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-73\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Warehouse\",\"col\":4}},{\"id\":\"acct-sp-13\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-13\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Module reports \\u00b7 1</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-74\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"ABC Analysis Report\",\"col\":4}},{\"id\":\"acct-lnk-75\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Access Control Summary\",\"col\":4}},{\"id\":\"acct-lnk-76\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Audit Trail Summary\",\"col\":4}},{\"id\":\"acct-lnk-77\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Balance Summary\",\"col\":4}},{\"id\":\"acct-lnk-78\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Reconciliation Suggestions\",\"col\":4}},{\"id\":\"acct-lnk-79\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Budget vs Actual\",\"col\":4}},{\"id\":\"acct-sp-14\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-14\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Module reports \\u00b7 2</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-80\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cash Activity Summary\",\"col\":4}},{\"id\":\"acct-lnk-81\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cash Flow (Simplified)\",\"col\":4}},{\"id\":\"acct-lnk-82\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cash Flow Statement (Indirect)\",\"col\":4}},{\"id\":\"acct-lnk-83\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cash Flow Statement Structured\",\"col\":4}},{\"id\":\"acct-lnk-84\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Configuration Change Summary\",\"col\":4}},{\"id\":\"acct-lnk-85\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Consolidated Financial Statements\",\"col\":4}},{\"id\":\"acct-sp-15\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-15\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Module reports \\u00b7 3</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-86\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Customer Ledger\",\"col\":4}},{\"id\":\"acct-lnk-87\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Dead Stock Report\",\"col\":4}},{\"id\":\"acct-lnk-88\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee Ledger\",\"col\":4}},{\"id\":\"acct-lnk-89\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Expiry Report\",\"col\":4}},{\"id\":\"acct-lnk-90\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Financial KPI Summary\",\"col\":4}},{\"id\":\"acct-lnk-91\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Governance Audit Trail\",\"col\":4}},{\"id\":\"acct-sp-16\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-16\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Module reports \\u00b7 4</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-92\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Inventory KPI Dashboard\",\"col\":4}},{\"id\":\"acct-lnk-93\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Inventory Valuation (GL)\",\"col\":4}},{\"id\":\"acct-lnk-94\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Inventory Valuation Summary\",\"col\":4}},{\"id\":\"acct-lnk-95\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Item Stock Balance\",\"col\":4}},{\"id\":\"acct-lnk-96\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Low Stock\",\"col\":4}},{\"id\":\"acct-lnk-97\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Notes to Financial Statements\",\"col\":4}},{\"id\":\"acct-sp-17\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-17\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Module reports \\u00b7 5</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-98\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Open Purchase Order Lines\",\"col\":4}},{\"id\":\"acct-lnk-99\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Pipeline Funnel\",\"col\":4}},{\"id\":\"acct-lnk-100\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Point of Sale Invoices\",\"col\":4}},{\"id\":\"acct-lnk-101\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Cost Analysis\",\"col\":4}},{\"id\":\"acct-lnk-102\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Delivery Performance\",\"col\":4}},{\"id\":\"acct-lnk-103\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Quotation Comparison\",\"col\":4}},{\"id\":\"acct-sp-18\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-18\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Module reports \\u00b7 6</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-104\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Register\",\"col\":4}},{\"id\":\"acct-lnk-105\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Receivables and DSO\",\"col\":4}},{\"id\":\"acct-lnk-106\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Revenue Analysis\",\"col\":4}},{\"id\":\"acct-lnk-107\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales by Country\",\"col\":4}},{\"id\":\"acct-lnk-108\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales by Customer\",\"col\":4}},{\"id\":\"acct-lnk-109\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales by Item\",\"col\":4}},{\"id\":\"acct-sp-19\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-19\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Module reports \\u00b7 7</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-110\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Performance\",\"col\":4}},{\"id\":\"acct-lnk-111\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Register\",\"col\":4}},{\"id\":\"acct-lnk-112\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Stock Aging Report\",\"col\":4}},{\"id\":\"acct-lnk-113\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Stock Balance\",\"col\":4}},{\"id\":\"acct-lnk-114\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Stock Ledger\",\"col\":4}},{\"id\":\"acct-lnk-115\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Stock Movement\",\"col\":4}},{\"id\":\"acct-sp-20\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-20\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Module reports \\u00b7 8</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-116\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Stock Summary\",\"col\":4}},{\"id\":\"acct-lnk-117\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Stock Voucher Register\",\"col\":4}},{\"id\":\"acct-lnk-118\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Supplier Ledger\",\"col\":4}},{\"id\":\"acct-lnk-119\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tax Configuration Summary\",\"col\":4}},{\"id\":\"acct-lnk-120\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"User Activity Summary\",\"col\":4}},{\"id\":\"acct-lnk-121\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Warehouse Transfer Report\",\"col\":4}},{\"id\":\"acct-sp-21\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-21\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Module reports \\u00b7 9</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-122\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Workflow Execution Summary\",\"col\":4}},{\"id\":\"acct-kpi-sp\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-kpi-h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcca KPIs</b></span>\",\"col\":12}},{\"id\":\"acct-nc-0\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"GL Accounts\",\"col\":4}},{\"id\":\"acct-nc-1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Journal Entries\",\"col\":4}},{\"id\":\"acct-nc-2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Payment Entries\",\"col\":4}},{\"id\":\"acct-nc-3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Bank Reconciliations\",\"col\":4}},{\"id\":\"acct-nc-4\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Fiscal Years\",\"col\":4}},{\"id\":\"acct-nc-5\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Tax Rules\",\"col\":4}},{\"id\":\"acct-nc-6\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Budgets\",\"col\":4}},{\"id\":\"acct-nc-7\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Bank Account\",\"col\":4}},{\"id\":\"acct-nc-8\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Bank Statement Import\",\"col\":4}},{\"id\":\"acct-nc-9\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"COA Reset Audit Log\",\"col\":4}},{\"id\":\"acct-nc-10\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"CoA Settings\",\"col\":4}},{\"id\":\"acct-nc-11\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"COA Template\",\"col\":4}},{\"id\":\"acct-ch-sp\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-ch-h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Charts</b></span>\",\"col\":12}},{\"id\":\"acct-ch-0\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Accounting \\u00b7 Journal Entry Trend\",\"col\":4}},{\"id\":\"acct-ch-1\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Accounting \\u00b7 Payment Entry Trend\",\"col\":4}},{\"id\":\"acct-ch-2\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Accounting \\u00b7 Bank Reconciliation Trend\",\"col\":4}},{\"id\":\"acct-ch-3\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Accounting \\u00b7 Journal Entry Vol\",\"col\":4}}]",
+ "creation": "2026-07-20 03:58:21.186451",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "accounting",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Accounting",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcca Dashboards",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Executive Dashboard",
+   "link_count": 0,
+   "link_to": "acct-executive-dashboard",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Close Dashboard",
+   "link_count": 0,
+   "link_to": "accounting-close-dashboard",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\u2696\ufe0f Partner Legal",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\u0625\u0639\u062f\u0627\u062f \u0627\u0644\u0634\u0631\u0643\u0627\u0621 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a",
+   "link_count": 0,
+   "link_to": "Company Partner Legal Setup",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\u0637\u0628\u0627\u0639\u0629 \u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a\u0629",
+   "link_count": 0,
+   "link_to": "partner-legal-print-center",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcd2 GL & Masters",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "GL Account",
+   "link_count": 0,
+   "link_to": "GL Account",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cost Center",
+   "link_count": 0,
+   "link_to": "Cost Center",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Journal Entry",
+   "link_count": 0,
+   "link_to": "Journal Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Payment Entry",
+   "link_count": 0,
+   "link_to": "Payment Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Reports",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "General Ledger",
+   "link_count": 0,
+   "link_to": "General Ledger",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Trial Balance",
+   "link_count": 0,
+   "link_to": "Trial Balance",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Adjusted TB",
+   "link_count": 0,
+   "link_to": "Adjusted Trial Balance",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "P&L",
+   "link_count": 0,
+   "link_to": "Profit and Loss Statement",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Balance Sheet",
+   "link_count": 0,
+   "link_to": "Balance Sheet",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Changes in Equity",
+   "link_count": 0,
+   "link_to": "Statement of Changes in Equity",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "VAT Position",
+   "link_count": 0,
+   "link_to": "VAT Position",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "General Journal",
+   "link_count": 0,
+   "link_to": "General Journal",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Income Statement",
+   "link_count": 0,
+   "link_to": "Income Statement",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Receivables Aging",
+   "link_count": 0,
+   "link_to": "Receivables Aging",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Payables Aging",
+   "link_count": 0,
+   "link_to": "Payables Aging",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Purchase Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Consolidated Trial Balance",
+   "link_count": 0,
+   "link_to": "Consolidated Trial Balance",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "GL Account",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\u2696\ufe0f Partner Legal Reports",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Partner Debt Statement",
+   "link_count": 0,
+   "link_to": "Partner Debt Statement",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Partner Contribution",
+   "link_count": 0,
+   "link_to": "Partner Contribution Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Partner Loss Allocation",
+   "link_count": 0,
+   "link_to": "Partner Loss Allocation Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Partner Recovery",
+   "link_count": 0,
+   "link_to": "Partner Recovery Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Legal Claim Statement",
+   "link_count": 0,
+   "link_to": "Legal Claim Statement",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Liquidation Historical",
+   "link_count": 0,
+   "link_to": "Liquidation Historical Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcbc AR/AP",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Invoice",
+   "link_count": 0,
+   "link_to": "Sales Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Purchase Invoice",
+   "link_count": 0,
+   "link_to": "Purchase Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customer",
+   "link_count": 0,
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Supplier",
+   "link_count": 0,
+   "link_to": "Supplier",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udccb Operations",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Item (stock\u2194GL)",
+   "link_count": 0,
+   "link_to": "Item",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Budget",
+   "link_count": 0,
+   "link_to": "Budget",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bank Reconciliation",
+   "link_count": 0,
+   "link_to": "Bank Reconciliation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udccb Module operations \u00b7 1",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bank Account",
+   "link_count": 0,
+   "link_to": "Bank Account",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bank Statement Import",
+   "link_count": 0,
+   "link_to": "Bank Statement Import",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "COA Reset Audit Log",
+   "link_count": 0,
+   "link_to": "COA Reset Audit Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CoA Settings",
+   "link_count": 0,
+   "link_to": "CoA Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "COA Template",
+   "link_count": 0,
+   "link_to": "COA Template",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CRM Activity",
+   "link_count": 0,
+   "link_to": "CRM Activity",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Currency Exchange Rate",
+   "link_count": 0,
+   "link_to": "Currency Exchange Rate",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Delivery Note",
+   "link_count": 0,
+   "link_to": "Delivery Note",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udccb Module operations \u00b7 2",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Delivery Terms",
+   "link_count": 0,
+   "link_to": "Delivery Terms",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Employee",
+   "link_count": 0,
+   "link_to": "Employee",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Finance Posting Rule",
+   "link_count": 0,
+   "link_to": "Finance Posting Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fiscal Year",
+   "link_count": 0,
+   "link_to": "Fiscal Year",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Landed Cost Voucher",
+   "link_count": 0,
+   "link_to": "Landed Cost Voucher",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leave Policy",
+   "link_count": 0,
+   "link_to": "Leave Policy",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mode of Payment",
+   "link_count": 0,
+   "link_to": "Mode of Payment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pipeline Lead",
+   "link_count": 0,
+   "link_to": "Pipeline Lead",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udccb Module operations \u00b7 3",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pipeline Opportunity",
+   "link_count": 0,
+   "link_to": "Pipeline Opportunity",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "POS Profile",
+   "link_count": 0,
+   "link_to": "POS Profile",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Production Seed Log",
+   "link_count": 0,
+   "link_to": "Production Seed Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Project Template",
+   "link_count": 0,
+   "link_to": "Project Template",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Purchase Approval Rule",
+   "link_count": 0,
+   "link_to": "Purchase Approval Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Purchase Budget",
+   "link_count": 0,
+   "link_to": "Purchase Budget",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Purchase Order",
+   "link_count": 0,
+   "link_to": "Purchase Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Purchase Quotation",
+   "link_count": 0,
+   "link_to": "Purchase Quotation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udccb Module operations \u00b7 4",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Purchase Receipt",
+   "link_count": 0,
+   "link_to": "Purchase Receipt",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Purchase Request",
+   "link_count": 0,
+   "link_to": "Purchase Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Order",
+   "link_count": 0,
+   "link_to": "Sales Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Quotation",
+   "link_count": 0,
+   "link_to": "Sales Quotation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Shipment",
+   "link_count": 0,
+   "link_to": "Shipment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Shipment Carrier",
+   "link_count": 0,
+   "link_to": "Shipment Carrier",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Stock Adjustment Reason",
+   "link_count": 0,
+   "link_to": "Stock Adjustment Reason",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Stock Entry",
+   "link_count": 0,
+   "link_to": "Stock Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udccb Module operations \u00b7 5",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Stock Reconciliation",
+   "link_count": 0,
+   "link_to": "Stock Reconciliation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Stock Transfer Request",
+   "link_count": 0,
+   "link_to": "Stock Transfer Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Supplier Category",
+   "link_count": 0,
+   "link_to": "Supplier Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Supplier Contract",
+   "link_count": 0,
+   "link_to": "Supplier Contract",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Tax Category",
+   "link_count": 0,
+   "link_to": "Tax Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Tax Rule",
+   "link_count": 0,
+   "link_to": "Tax Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Timesheet Entry",
+   "link_count": 0,
+   "link_to": "Timesheet Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "UOM",
+   "link_count": 0,
+   "link_to": "UOM",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udccb Module operations \u00b7 6",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Warehouse",
+   "link_count": 0,
+   "link_to": "Warehouse",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Module reports \u00b7 1",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "ABC Analysis Report",
+   "link_count": 0,
+   "link_to": "ABC Analysis Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Item",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Access Control Summary",
+   "link_count": 0,
+   "link_to": "Access Control Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "User Permission",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Audit Trail Summary",
+   "link_count": 0,
+   "link_to": "Audit Trail Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Version",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Bank Balance Summary",
+   "link_count": 0,
+   "link_to": "Bank Balance Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Bank Account",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Bank Reconciliation Suggestions",
+   "link_count": 0,
+   "link_to": "Bank Reconciliation Suggestions",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Payment Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Budget vs Actual",
+   "link_count": 0,
+   "link_to": "Budget vs Actual",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Budget",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Module reports \u00b7 2",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Cash Activity Summary",
+   "link_count": 0,
+   "link_to": "Cash Activity Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Payment Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Cash Flow (Simplified)",
+   "link_count": 0,
+   "link_to": "Cash Flow (Simplified)",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Payment Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Cash Flow Statement (Indirect)",
+   "link_count": 0,
+   "link_to": "Cash Flow Statement (Indirect)",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Cash Flow Statement Structured",
+   "link_count": 0,
+   "link_to": "Cash Flow Statement Structured",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Configuration Change Summary",
+   "link_count": 0,
+   "link_to": "Configuration Change Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Version",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Consolidated Financial Statements",
+   "link_count": 0,
+   "link_to": "Consolidated Financial Statements",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Module reports \u00b7 3",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Customer Ledger",
+   "link_count": 0,
+   "link_to": "Customer Ledger",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Dead Stock Report",
+   "link_count": 0,
+   "link_to": "Dead Stock Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Item",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Employee Ledger",
+   "link_count": 0,
+   "link_to": "Employee Ledger",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Expiry Report",
+   "link_count": 0,
+   "link_to": "Expiry Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Item",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Financial KPI Summary",
+   "link_count": 0,
+   "link_to": "Financial KPI Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Governance Audit Trail",
+   "link_count": 0,
+   "link_to": "Governance Audit Trail",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Event Audit Log",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Module reports \u00b7 4",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Inventory KPI Dashboard",
+   "link_count": 0,
+   "link_to": "Inventory KPI Dashboard",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Item",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Inventory Valuation (GL)",
+   "link_count": 0,
+   "link_to": "Inventory Valuation (GL)",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Item",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Inventory Valuation Summary",
+   "link_count": 0,
+   "link_to": "Inventory Valuation Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Item",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Item Stock Balance",
+   "link_count": 0,
+   "link_to": "Item Stock Balance",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Item",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Low Stock",
+   "link_count": 0,
+   "link_to": "Low Stock",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Item",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Notes to Financial Statements",
+   "link_count": 0,
+   "link_to": "Notes to Financial Statements",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Module reports \u00b7 5",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Open Purchase Order Lines",
+   "link_count": 0,
+   "link_to": "Open Purchase Order Lines",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Purchase Order",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Pipeline Funnel",
+   "link_count": 0,
+   "link_to": "Pipeline Funnel",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Pipeline Opportunity",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Point of Sale Invoices",
+   "link_count": 0,
+   "link_to": "Point of Sale Invoices",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Purchase Cost Analysis",
+   "link_count": 0,
+   "link_to": "Purchase Cost Analysis",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Purchase Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Purchase Delivery Performance",
+   "link_count": 0,
+   "link_to": "Purchase Delivery Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Purchase Order",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Purchase Quotation Comparison",
+   "link_count": 0,
+   "link_to": "Purchase Quotation Comparison",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Purchase Quotation",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Module reports \u00b7 6",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Purchase Register",
+   "link_count": 0,
+   "link_to": "Purchase Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Purchase Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Receivables and DSO",
+   "link_count": 0,
+   "link_to": "Receivables and DSO",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Revenue Analysis",
+   "link_count": 0,
+   "link_to": "Revenue Analysis",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sales by Country",
+   "link_count": 0,
+   "link_to": "Sales by Country",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sales by Customer",
+   "link_count": 0,
+   "link_to": "Sales by Customer",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sales by Item",
+   "link_count": 0,
+   "link_to": "Sales by Item",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Module reports \u00b7 7",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sales Performance",
+   "link_count": 0,
+   "link_to": "Sales Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sales Register",
+   "link_count": 0,
+   "link_to": "Sales Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Stock Aging Report",
+   "link_count": 0,
+   "link_to": "Stock Aging Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Item",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Stock Balance",
+   "link_count": 0,
+   "link_to": "Stock Balance",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Item",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Stock Ledger",
+   "link_count": 0,
+   "link_to": "Stock Ledger",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Stock Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Stock Movement",
+   "link_count": 0,
+   "link_to": "Stock Movement",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Stock Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Module reports \u00b7 8",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Stock Summary",
+   "link_count": 0,
+   "link_to": "Stock Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Item",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Stock Voucher Register",
+   "link_count": 0,
+   "link_to": "Stock Voucher Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Stock Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Supplier Ledger",
+   "link_count": 0,
+   "link_to": "Supplier Ledger",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Journal Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Tax Configuration Summary",
+   "link_count": 0,
+   "link_to": "Tax Configuration Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Tax Rule",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "User Activity Summary",
+   "link_count": 0,
+   "link_to": "User Activity Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Activity Log",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Warehouse Transfer Report",
+   "link_count": 0,
+   "link_to": "Warehouse Transfer Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Stock Entry",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc8 Module reports \u00b7 9",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Workflow Execution Summary",
+   "link_count": 0,
+   "link_to": "Workflow Execution Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Workflow Action",
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-04 23:21:19.289908",
+ "modified_by": "Administrator",
+ "module": "Omnexa Accounting",
+ "name": "Accounting",
+ "number_cards": [
+  {
+   "label": "GL accounts",
+   "number_card_name": "GL Accounts"
+  },
+  {
+   "label": "Journal entries",
+   "number_card_name": "Journal Entries"
+  },
+  {
+   "label": "Payment entries",
+   "number_card_name": "Payment Entries"
+  },
+  {
+   "label": "Bank reconciliations",
+   "number_card_name": "Bank Reconciliations"
+  },
+  {
+   "label": "Fiscal years",
+   "number_card_name": "Fiscal Years"
+  },
+  {
+   "label": "Tax rules",
+   "number_card_name": "Tax Rules"
+  },
+  {
+   "label": "Budgets",
+   "number_card_name": "Budgets"
+  },
+  {
+   "label": "Bank Account",
+   "number_card_name": "Bank Account"
+  },
+  {
+   "label": "Bank Statement Import",
+   "number_card_name": "Bank Statement Import"
+  },
+  {
+   "label": "COA Reset Audit Log",
+   "number_card_name": "COA Reset Audit Log"
+  },
+  {
+   "label": "CoA Settings",
+   "number_card_name": "CoA Settings"
+  },
+  {
+   "label": "COA Template",
+   "number_card_name": "COA Template"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "Core & Infrastructure",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 2.01,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Executive Dashboard",
+   "link_to": "acct-executive-dashboard",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Close Dashboard",
+   "link_to": "accounting-close-dashboard",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "\u0637\u0628\u0627\u0639\u0629 \u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a\u0629",
+   "link_to": "partner-legal-print-center",
+   "type": "Page"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "\u0625\u0639\u062f\u0627\u062f \u0627\u0644\u0634\u0631\u0643\u0627\u0621 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a",
+   "link_to": "Company Partner Legal Setup",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "GL Account",
+   "link_to": "GL Account",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Cost Center",
+   "link_to": "Cost Center",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "label": "Journal Entry",
+   "link_to": "Journal Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "label": "Payment Entry",
+   "link_to": "Payment Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Sales Invoice",
+   "link_to": "Sales Invoice",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Purchase Invoice",
+   "link_to": "Purchase Invoice",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Customer",
+   "link_to": "Customer",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Supplier",
+   "link_to": "Supplier",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Item (stock\u2194GL)",
+   "link_to": "Item",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Budget",
+   "link_to": "Budget",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Bank Reconciliation",
+   "link_to": "Bank Reconciliation",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "label": "Bank Account",
+   "link_to": "Bank Account",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "label": "Bank Statement Import",
+   "link_to": "Bank Statement Import",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "COA Reset Audit Log",
+   "link_to": "COA Reset Audit Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "CoA Settings",
+   "link_to": "CoA Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "COA Template",
+   "link_to": "COA Template",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "CRM Activity",
+   "link_to": "CRM Activity",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Currency Exchange Rate",
+   "link_to": "Currency Exchange Rate",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Delivery Note",
+   "link_to": "Delivery Note",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Delivery Terms",
+   "link_to": "Delivery Terms",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "label": "Employee",
+   "link_to": "Employee",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "label": "Finance Posting Rule",
+   "link_to": "Finance Posting Rule",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Fiscal Year",
+   "link_to": "Fiscal Year",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Landed Cost Voucher",
+   "link_to": "Landed Cost Voucher",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Leave Policy",
+   "link_to": "Leave Policy",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Mode of Payment",
+   "link_to": "Mode of Payment",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Pipeline Lead",
+   "link_to": "Pipeline Lead",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Pipeline Opportunity",
+   "link_to": "Pipeline Opportunity",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "POS Profile",
+   "link_to": "POS Profile",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "label": "Production Seed Log",
+   "link_to": "Production Seed Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "label": "Project Template",
+   "link_to": "Project Template",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Purchase Approval Rule",
+   "link_to": "Purchase Approval Rule",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Purchase Budget",
+   "link_to": "Purchase Budget",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Purchase Order",
+   "link_to": "Purchase Order",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Purchase Quotation",
+   "link_to": "Purchase Quotation",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Purchase Receipt",
+   "link_to": "Purchase Receipt",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Purchase Request",
+   "link_to": "Purchase Request",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Sales Order",
+   "link_to": "Sales Order",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "label": "Sales Quotation",
+   "link_to": "Sales Quotation",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "label": "Shipment",
+   "link_to": "Shipment",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Shipment Carrier",
+   "link_to": "Shipment Carrier",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Stock Adjustment Reason",
+   "link_to": "Stock Adjustment Reason",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Stock Entry",
+   "link_to": "Stock Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Stock Reconciliation",
+   "link_to": "Stock Reconciliation",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Stock Transfer Request",
+   "link_to": "Stock Transfer Request",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Supplier Category",
+   "link_to": "Supplier Category",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Supplier Contract",
+   "link_to": "Supplier Contract",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "label": "Tax Category",
+   "link_to": "Tax Category",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "label": "Tax Rule",
+   "link_to": "Tax Rule",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Timesheet Entry",
+   "link_to": "Timesheet Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "UOM",
+   "link_to": "UOM",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Warehouse",
+   "link_to": "Warehouse",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "General Ledger",
+   "link_to": "General Ledger",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Trial Balance",
+   "link_to": "Trial Balance",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Adjusted TB",
+   "link_to": "Adjusted Trial Balance",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "P&L",
+   "link_to": "Profit and Loss Statement",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "label": "Balance Sheet",
+   "link_to": "Balance Sheet",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "Changes in Equity",
+   "link_to": "Statement of Changes in Equity",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "",
+   "label": "VAT Position",
+   "link_to": "VAT Position",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "General Journal",
+   "link_to": "General Journal",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Income Statement",
+   "link_to": "Income Statement",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Receivables Aging",
+   "link_to": "Receivables Aging",
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Payables Aging",
+   "link_to": "Payables Aging",
+   "report_ref_doctype": "Purchase Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Consolidated Trial Balance",
+   "link_to": "Consolidated Trial Balance",
+   "report_ref_doctype": "GL Account",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Partner Debt Statement",
+   "link_to": "Partner Debt Statement",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "label": "Partner Contribution",
+   "link_to": "Partner Contribution Report",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "Partner Loss Allocation",
+   "link_to": "Partner Loss Allocation Report",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "",
+   "label": "Partner Recovery",
+   "link_to": "Partner Recovery Report",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Legal Claim Statement",
+   "link_to": "Legal Claim Statement",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Liquidation Historical",
+   "link_to": "Liquidation Historical Report",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "ABC Analysis Report",
+   "link_to": "ABC Analysis Report",
+   "report_ref_doctype": "Item",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Access Control Summary",
+   "link_to": "Access Control Summary",
+   "report_ref_doctype": "User Permission",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Audit Trail Summary",
+   "link_to": "Audit Trail Summary",
+   "report_ref_doctype": "Version",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Bank Balance Summary",
+   "link_to": "Bank Balance Summary",
+   "report_ref_doctype": "Bank Account",
+   "type": "Report"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "label": "Bank Reconciliation Suggestions",
+   "link_to": "Bank Reconciliation Suggestions",
+   "report_ref_doctype": "Payment Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "Budget vs Actual",
+   "link_to": "Budget vs Actual",
+   "report_ref_doctype": "Budget",
+   "type": "Report"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "",
+   "label": "Cash Activity Summary",
+   "link_to": "Cash Activity Summary",
+   "report_ref_doctype": "Payment Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Cash Flow (Simplified)",
+   "link_to": "Cash Flow (Simplified)",
+   "report_ref_doctype": "Payment Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Cash Flow Statement (Indirect)",
+   "link_to": "Cash Flow Statement (Indirect)",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Cash Flow Statement Structured",
+   "link_to": "Cash Flow Statement Structured",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Configuration Change Summary",
+   "link_to": "Configuration Change Summary",
+   "report_ref_doctype": "Version",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Consolidated Financial Statements",
+   "link_to": "Consolidated Financial Statements",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Customer Ledger",
+   "link_to": "Customer Ledger",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "label": "Dead Stock Report",
+   "link_to": "Dead Stock Report",
+   "report_ref_doctype": "Item",
+   "type": "Report"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "Employee Ledger",
+   "link_to": "Employee Ledger",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "",
+   "label": "Expiry Report",
+   "link_to": "Expiry Report",
+   "report_ref_doctype": "Item",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Financial KPI Summary",
+   "link_to": "Financial KPI Summary",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Governance Audit Trail",
+   "link_to": "Governance Audit Trail",
+   "report_ref_doctype": "Event Audit Log",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Inventory KPI Dashboard",
+   "link_to": "Inventory KPI Dashboard",
+   "report_ref_doctype": "Item",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Inventory Valuation (GL)",
+   "link_to": "Inventory Valuation (GL)",
+   "report_ref_doctype": "Item",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Inventory Valuation Summary",
+   "link_to": "Inventory Valuation Summary",
+   "report_ref_doctype": "Item",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Item Stock Balance",
+   "link_to": "Item Stock Balance",
+   "report_ref_doctype": "Item",
+   "type": "Report"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "label": "Low Stock",
+   "link_to": "Low Stock",
+   "report_ref_doctype": "Item",
+   "type": "Report"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "Notes to Financial Statements",
+   "link_to": "Notes to Financial Statements",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "",
+   "label": "Open Purchase Order Lines",
+   "link_to": "Open Purchase Order Lines",
+   "report_ref_doctype": "Purchase Order",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Pipeline Funnel",
+   "link_to": "Pipeline Funnel",
+   "report_ref_doctype": "Pipeline Opportunity",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Point of Sale Invoices",
+   "link_to": "Point of Sale Invoices",
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Purchase Cost Analysis",
+   "link_to": "Purchase Cost Analysis",
+   "report_ref_doctype": "Purchase Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Purchase Delivery Performance",
+   "link_to": "Purchase Delivery Performance",
+   "report_ref_doctype": "Purchase Order",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Purchase Quotation Comparison",
+   "link_to": "Purchase Quotation Comparison",
+   "report_ref_doctype": "Purchase Quotation",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Purchase Register",
+   "link_to": "Purchase Register",
+   "report_ref_doctype": "Purchase Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "label": "Receivables and DSO",
+   "link_to": "Receivables and DSO",
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "Revenue Analysis",
+   "link_to": "Revenue Analysis",
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "",
+   "label": "Sales by Country",
+   "link_to": "Sales by Country",
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Sales by Customer",
+   "link_to": "Sales by Customer",
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Sales by Item",
+   "link_to": "Sales by Item",
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Sales Performance",
+   "link_to": "Sales Performance",
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Sales Register",
+   "link_to": "Sales Register",
+   "report_ref_doctype": "Sales Invoice",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Stock Aging Report",
+   "link_to": "Stock Aging Report",
+   "report_ref_doctype": "Item",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Stock Balance",
+   "link_to": "Stock Balance",
+   "report_ref_doctype": "Item",
+   "type": "Report"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "",
+   "label": "Stock Ledger",
+   "link_to": "Stock Ledger",
+   "report_ref_doctype": "Stock Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "Stock Movement",
+   "link_to": "Stock Movement",
+   "report_ref_doctype": "Stock Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "",
+   "label": "Stock Summary",
+   "link_to": "Stock Summary",
+   "report_ref_doctype": "Item",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Stock Voucher Register",
+   "link_to": "Stock Voucher Register",
+   "report_ref_doctype": "Stock Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Supplier Ledger",
+   "link_to": "Supplier Ledger",
+   "report_ref_doctype": "Journal Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Tax Configuration Summary",
+   "link_to": "Tax Configuration Summary",
+   "report_ref_doctype": "Tax Rule",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "User Activity Summary",
+   "link_to": "User Activity Summary",
+   "report_ref_doctype": "Activity Log",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Warehouse Transfer Report",
+   "link_to": "Warehouse Transfer Report",
+   "report_ref_doctype": "Stock Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Workflow Execution Summary",
+   "link_to": "Workflow Execution Summary",
+   "report_ref_doctype": "Workflow Action",
+   "type": "Report"
+  }
+ ],
+ "title": "Accounting"
+}
