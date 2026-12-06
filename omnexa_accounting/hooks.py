@@ -187,17 +187,31 @@ override_doctype_class = {
 # }
 doc_events = {
 	"Company": {
-		"validate": "omnexa_accounting.utils.company_financial_defaults.run_company_financial_validations",
+		"validate": [
+			"omnexa_accounting.utils.company_financial_defaults.run_company_financial_validations",
+			"omnexa_accounting.utils.segment_codes.ensure_segment_code",
+		],
 		"on_update": "omnexa_accounting.utils.company_financial_defaults.on_company_update_sync_globals"
 	},
 	"Branch": {
-		"validate": "omnexa_accounting.utils.company_financial_defaults.run_branch_financial_validations"
+		"validate": [
+			"omnexa_accounting.utils.company_financial_defaults.run_branch_financial_validations",
+			"omnexa_accounting.utils.segment_codes.ensure_segment_code",
+		]
 	},
 	"Activity": {
+		"validate": "omnexa_accounting.utils.segment_codes.ensure_segment_code",
 		"on_update": "omnexa_accounting.utils.default_account_provisioning.provision_activity_accounts"
 	},
 	"Project": {
+		"validate": "omnexa_accounting.utils.segment_codes.ensure_segment_code",
 		"on_update": "omnexa_accounting.utils.default_account_provisioning.resolve_project_default_accounts"
+	},
+	"Cost Center": {
+		"validate": "omnexa_accounting.utils.segment_codes.ensure_segment_code"
+	},
+	"Account Type": {
+		"validate": "omnexa_accounting.utils.segment_codes.ensure_account_type_code"
 	},
 	"Sales Order": {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context",

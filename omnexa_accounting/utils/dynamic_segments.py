@@ -212,8 +212,18 @@ def _resolve_link_source(seg_type: str, doc, company: str, seg: dict) -> str | N
 	linked = getattr(doc, link_field, None) if link_field else None
 	if not linked:
 		return _general_or_none(seg)
-	code = frappe.db.get_value(doctype, linked, code_field)
-	return _general_or_none(seg) if not code else str(code)
+	# ``value`` may point at an alternate code field (e.g. ``segment_code``);
+	# fall back to the doctype's default code field when it is empty.
+	fields = [code_field]
+	if code_field != default_code_field:
+		fields.append(default_code_field)
+	vals = frappe.db.get_value(doctype, linked, fields, as_dict=True) or {}
+	code = ""
+	for f in fields:
+		code = str(vals.get(f) or "").strip()
+		if code:
+			break
+	return _general_or_none(seg) if not code else code
 
 
 def _resolve_segment(seg: dict, doc, company: str) -> str | None:
