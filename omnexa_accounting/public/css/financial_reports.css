@@ -7,14 +7,14 @@
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	background: linear-gradient(135deg, #0f3d75 0%, #1a5a9e 100%);
-	color: #fff;
+	background: linear-gradient(135deg, #eaf3ff 0%, #f5f8fc 100%);
+	color: #24364b;
 	padding: 14px 18px;
 	border-radius: 8px;
 	margin-bottom: 14px;
 }
 .erpg-inv-print__banner {
-	background: linear-gradient(135deg, #0d4d3f 0%, #1a7a62 100%);
+	background: linear-gradient(135deg, #e8f6ef 0%, #f8fafd 100%);
 }
 .erpg-fin-print__banner-title, .erpg-inv-print__banner-title {
 	font-size: 1.15rem;
@@ -44,19 +44,19 @@
 .erpg-fin-print__meta-value {
 	font-size: 0.85rem;
 	font-weight: 600;
-	color: #0f3d75;
+	color: #2878d0;
 }
 .erpg-fin-print__table thead th, .erpg-inv-print__table thead th {
-	background: #0f3d75 !important;
-	color: #fff !important;
+	background: #eaf3ff !important;
+	color: #24364b !important;
 }
 .erpg-inv-print__table thead th {
-	background: #0d4d3f !important;
+	background: #e8f6ef !important;
 }
 .erpg-fin-print__row-year td {
 	background: #dbeafe !important;
 	font-weight: 700;
-	color: #0f3d75;
+	color: #2878d0;
 }
 .erpg-fin-print__row-total td {
 	font-weight: 700;
@@ -84,14 +84,14 @@
 	border-radius: 10px;
 	background: linear-gradient(135deg, #f4f8ff 0%, #eef6f0 55%, #fff8ee 100%);
 	border: 1px solid var(--border-color, #d1d8dd);
-	border-inline-start: 4px solid #0f3d75;
+	border-inline-start: 4px solid #2878d0;
 }
 .omn-fin-report-hero__title {
 	font-size: 1.15rem;
 	font-weight: 700;
 }
 .omn-fin-report-table thead th {
-	background: #0f3d75;
+	background: #2878d0;
 	color: #fff;
 	font-weight: 600;
 }
