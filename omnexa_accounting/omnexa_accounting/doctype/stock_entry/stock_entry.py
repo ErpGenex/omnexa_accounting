@@ -63,6 +63,16 @@ class StockEntry(Document):
 					_("Warehouse {0} belongs to activity {1}, not {2}.").format(wh, wh_activity, self.activity),
 					title=_("Activity"),
 				)
+			wh_project = frappe.db.get_value("Warehouse", wh, "project")
+			if (
+				wh_project
+				and getattr(self, "project", None)
+				and wh_project != self.project
+			):
+				frappe.throw(
+					_("Warehouse {0} belongs to project {1}, not {2}.").format(wh, wh_project, self.project),
+					title=_("Project"),
+				)
 
 	def _validate_project_activity(self):
 		"""T6.3 — org dimensions: project/activity must belong to this company."""
