@@ -157,8 +157,8 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 
 		rp_tb: { title: "ميزان المراجعة", kind: "report", report: "Trial Balance" },
 		rp_gl: { title: "دفتر الأستاذ العام", kind: "report", report: "General Ledger" },
-		rp_ar: { title: "أعمار ذمم العملاء", kind: "report", report: "Accounts Receivable" },
-		rp_ap: { title: "أعمار ذمم الموردين", kind: "report", report: "Accounts Payable" },
+		rp_ar: { title: "أعمار ذمم العملاء", kind: "report", report: "Receivables Aging" },
+		rp_ap: { title: "أعمار ذمم الموردين", kind: "report", report: "Payables Aging" },
 
 		setup: { title: "إعداد النشاط", kind: "setup" },
 	};
@@ -250,7 +250,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 
 	function canCreate(doctype) {
 		try {
-			return frappe.perm.has_perm(doctype, "create", null);
+			return !!frappe.perm.has_perm(doctype, 0, "create");
 		} catch (e) {
 			return true;
 		}
