@@ -123,7 +123,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			${kpiCard(k.branches ?? "—", T("فروع", "Branches"))}
 			${kpiCard(q.draft ?? "—", T("قيود مسودة", "Draft JEs"))}
 			${kpiCard(q.submitted ?? "—", T("قيود مرحّلة", "Submitted JEs"))}
-			${kpiCard(dq.accounts_missing_class ?? "—", T("حسابات بلا تصنيف", "Accounts w/o class"))}
+			${kpiCard(dq.accounts_missing_class ?? "—", T("حسابات ترحيل بلا تصنيف", "Posting accounts w/o class"))}
 		</div>
 		<div class="ws-two">
 			<div class="ws-card">
@@ -146,7 +146,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 				<div class="ws-card">
 					<div class="ws-title">${T("جودة البيانات", "Data quality")}</div>
 					<table class="ws-table"><tbody>
-						<tr><td>${T("حسابات بدون account_class", "Accounts missing class")}</td><td><b>${dq.accounts_missing_class ?? "—"}</b></td></tr>
+						<tr><td>${T("حسابات ترحيل بدون account_class", "Posting accounts missing class")}</td><td><b>${dq.accounts_missing_class ?? "—"}</b></td></tr>
 						<tr><td>${T("حسابات بدون segment_values", "Accounts missing segment values")}</td><td><b>${dq.accounts_missing_segment_values ?? "—"}</b></td></tr>
 						<tr><td>${T("أنشطة نشطة بدون مركز تكلفة", "Active activities w/o cost center")}</td><td><b>${dq.activities_without_cost_center ?? "—"}</b></td></tr>
 					</tbody></table>

@@ -92,7 +92,8 @@ def get_workspace_context(company: str | None = None) -> dict:
 
 	# --- data-quality queue (accountant) ---
 	ctx["data_quality"] = {
-		"accounts_missing_class": _counts("GL Account", {"company": company, "account_class": ["in", ["", None]]}),
+		"accounts_missing_class": _counts("GL Account",
+			{"company": company, "is_group": 0, "account_class": ["in", ["", None]]}),
 		"accounts_missing_segment_values": frappe.db.sql(
 			"""SELECT COUNT(*) FROM `tabGL Account`
 			   WHERE company=%s AND (segment_values IS NULL OR segment_values='')""",
