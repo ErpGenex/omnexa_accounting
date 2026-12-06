@@ -20,6 +20,14 @@ def _sle_exists(voucher_type: str, voucher_no: str) -> bool:
 	)
 
 
+def _warehouse_activity_map(doc, warehouses) -> dict:
+	"""Warehouse -> activity for transfer legs (inter-activity moves)."""
+	result = {}
+	for wh in {w for w in warehouses if w}:
+		result[wh] = frappe.db.get_value("Warehouse", wh, "activity")
+	return result
+
+
 def post_stock_entry_ledger(doc) -> int:
 	"""Write SLE rows for a submitted Stock Entry. Idempotent per voucher."""
 	if _sle_exists("Stock Entry", doc.name):
@@ -53,10 +61,15 @@ def post_stock_entry_ledger(doc) -> int:
 			rows.append({**base, "warehouse": source, "qty_in": 0, "qty_out": qty,
 						 "valuation_rate": rate, "stock_value": -qty * rate})
 		elif doc.purpose == "Material Transfer" and source and target:
-			rows.append({**base, "warehouse": source, "qty_in": 0, "qty_out": qty,
+			wh_activity = _warehouse_activity_map(doc, (source, target))
+			out_activity = wh_activity.get(source) or getattr(doc, "activity", None)
+			in_activity = wh_activity.get(target) or getattr(doc, "activity", None)
+			rows.append({**base, "activity": out_activity, "warehouse": source,
+						 "qty_in": 0, "qty_out": qty,
 						 "valuation_rate": rate, "stock_value": -qty * rate,
 						 "voucher_detail_no": f"{row.name}:out"})
-			rows.append({**base, "warehouse": target, "qty_in": qty, "qty_out": 0,
+			rows.append({**base, "activity": in_activity, "warehouse": target,
+						 "qty_in": qty, "qty_out": 0,
 						 "valuation_rate": rate, "stock_value": qty * rate,
 						 "voucher_detail_no": f"{row.name}:in"})
 	count = 0

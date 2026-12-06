@@ -29,8 +29,81 @@ class StockTransferRequest(Document):
 				row.uom = frappe.db.get_value("Item", row.item, "stock_uom")
 
 	def on_submit(self):
+		self._post_stock_transfer()
 		self.db_set("status", "Approved", update_modified=False)
 
 	def on_cancel(self):
+		if self.executed_stock_entry:
+			se = frappe.get_doc("Stock Entry", self.executed_stock_entry)
+			if se.docstatus == 1:
+				se.cancel()
+		self.db_set("executed_stock_entry", None, update_modified=False)
 		self.db_set("status", "Cancelled", update_modified=False)
+
+	def _post_stock_transfer(self):
+		"""Execute the transfer as a Material Transfer Stock Entry.
+
+		Activity is stamped on the SE header only when it is consistent with
+		the tagged warehouse activities; otherwise legs inherit each
+		warehouse's activity in the stock ledger (inter-activity moves).
+		"""
+		if self.executed_stock_entry:
+			return
+		se = frappe.new_doc("Stock Entry")
+		se.company = self.company
+		se.branch = self.branch
+		se.posting_date = self.request_date or frappe.utils.today()
+		se.purpose = "Material Transfer"
+		se.from_warehouse = self.from_warehouse
+		se.to_warehouse = self.to_warehouse
+		se.reference = self.name
+		se.remarks = _("Stock Transfer Request {0}").format(self.name)
+		wh_acts = {
+			wh: frappe.db.get_value("Warehouse", wh, "activity")
+			for wh in (self.from_warehouse, self.to_warehouse)
+		}
+		tagged = {a for a in wh_acts.values() if a}
+		if self.activity and (not tagged or tagged == {self.activity}):
+			se.activity = self.activity
+		if self.project:
+			se.project = self.project
+		for row in self.items or []:
+			rate = _transfer_valuation_rate(row.item, self.from_warehouse, self.company)
+			se.append(
+				"items",
+				{
+					"item": row.item,
+					"qty": flt(row.qty),
+					"rate": rate,
+					"uom": row.uom,
+					"batch_no": row.batch_no,
+					"serial_no": row.serial_no,
+				},
+			)
+		se.insert(ignore_permissions=True)
+		se.submit()
+		self.db_set("executed_stock_entry", se.name, update_modified=False)
+
+
+def _transfer_valuation_rate(item: str, warehouse: str, company: str | None) -> float:
+	"""Average valuation rate for item+warehouse from active SLE rows."""
+	conditions = [
+		"item = %s",
+		"warehouse = %s",
+		"is_cancelled = 0",
+		"(qty_in - qty_out) <> 0",
+	]
+	params = [item, warehouse]
+	if company:
+		conditions.append("company = %s")
+		params.append(company)
+	row = frappe.db.sql(
+		"SELECT COALESCE(SUM(stock_value),0), COALESCE(SUM(qty_in - qty_out),0) "
+		f"FROM `tabStock Ledger Entry` WHERE {' AND '.join(conditions)}",
+		params,
+	)
+	value, qty = flt(row[0][0]), flt(row[0][1])
+	if qty:
+		return flt(value / qty, 6)
+	return flt(frappe.db.get_value("Item", item, "valuation_rate") or 0)
 
