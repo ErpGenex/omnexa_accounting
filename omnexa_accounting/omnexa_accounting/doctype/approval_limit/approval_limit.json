@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-06 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "document_type",
+  "min_amount",
+  "required_role",
+  "company",
+  "is_active",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Limit Name (اسم الحد)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "وصف مختصر لهذا الحد، مثال: اعتمادات-manager على مبالغ فواتير المبيعات"
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "label": "Document Type (نوع المستند)",
+   "options": "DocType",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "min_amount",
+   "fieldtype": "Currency",
+   "label": "Minimum Amount (الحد الأدنى للمبلغ)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "المستندات التي يبلغ مبلغها هذا الحد أو أكثر تتطلب الدور المحدد للترحيل"
+  },
+  {
+   "fieldname": "required_role",
+   "fieldtype": "Link",
+   "label": "Required Role (الدور المطلوب للاعتماد)",
+   "options": "Role",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "يجب أن يمتلك المستخدم هذا الدور ليُرحّل المستندات التي تبلغ الحد"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company (الشركة — اختياري)",
+   "options": "Company",
+   "description": "اتركه فارغاً لتطبيق الحد على كل الشركات"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active (نشط)",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks (ملاحظات)"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-06 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Omnexa Accounting",
+ "name": "Approval Limit",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Finance Group Executive",
+   "read": 1
+  },
+  {
+   "role": "Finance Accounting Controller",
+   "read": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

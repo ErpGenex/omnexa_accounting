@@ -43,9 +43,9 @@ frappe.pages["project-dashboard"].on_page_load = function (wrapper) {
 	}
 
 	var RELATED = [
-		{ key: "sinv", label: "فواتير المبيعات", doctype: "Sales Invoice", field: "project_reference", fields: ["customer", "posting_date", "grand_total", "status"] },
-		{ key: "pinv", label: "فواتير المشتريات", doctype: "Purchase Invoice", field: "project_reference", fields: ["supplier", "posting_date", "grand_total", "status"] },
-		{ key: "pe", label: "سندات الدفع/التحصيل", doctype: "Payment Entry", field: "project", fields: ["payment_type", "party", "posting_date", "paid_amount"] },
+		{ key: "sinv", label: "فواتير المبيعات", doctype: "Sales Invoice", field: "project", fields: ["customer", "posting_date", "grand_total", "status"] },
+		{ key: "pinv", label: "فواتير المشتريات", doctype: "Purchase Invoice", field: "project", fields: ["supplier", "posting_date", "grand_total", "status"] },
+		{ key: "pe", label: "سندات الدفع/التحصيل", doctype: "Payment Entry", field: "project", fields: ["payment_purpose", "party", "posting_date", "paid_amount"] },
 		{ key: "stock", label: "حركات المخزون", doctype: "Stock Entry", field: "project", fields: ["stock_entry_type", "posting_date", "purpose"] },
 	];
 
