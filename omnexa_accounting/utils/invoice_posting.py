@@ -29,9 +29,9 @@ def _activity_default(company: str, activity: str | None, fieldname: str) -> str
 	if not company or not activity:
 		return None
 	account = frappe.db.get_value("Activity", activity, fieldname)
-	if not account or not frappe.db.exists("Account", account):
+	if not account or not frappe.db.exists("GL Account", account):
 		return None
-	if frappe.db.get_value("Account", account, "company") != company:
+	if frappe.db.get_value("GL Account", account, "company") != company:
 		return None
 	return account
 
