@@ -208,9 +208,17 @@ def validate_setup(payload: dict) -> tuple[dict, list[str], list[str]]:
 			errors.append(_("Activity code is required."))
 		if not act["activity_name_en"]:
 			errors.append(_("Activity name (EN) is required."))
-		if act["activity_code"] and frappe.db.exists(
-				"Activity", {"activity_code": act["activity_code"]}):
-			errors.append(_("Activity code '{0}' already exists.").format(act["activity_code"]))
+		existing = frappe.db.get_value(
+			"Activity", {"activity_code": act["activity_code"]}, "name") \
+			if act["activity_code"] else None
+		if existing:
+			# Idempotent retry: a "new" activity whose code already exists is
+			# treated as an update of that record instead of hard-failing.
+			warnings.append(_("Activity code '{0}' already exists — will update '{1}'.").format(
+				act["activity_code"], existing))
+			act["mode"] = "existing"
+			act["name"] = existing
+			activity_name = existing
 
 	# --- Assignments ---
 	branches_of_company = set()
