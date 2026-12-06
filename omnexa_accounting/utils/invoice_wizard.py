@@ -176,7 +176,6 @@ def three_way_match(purchase_invoice: str) -> dict:
 			po_qty[r.item_code or r.name] = flt(r.qty)
 	pr_qty = {}
 	if pr_name and frappe.db.exists("Purchase Receipt", pr_name):
-		child = frappe.db.get_value("Purchase Receipt", pr_name, "doctype")
 		for r in frappe.get_all("Purchase Receipt Item", filters={"parent": pr_name}, fields=["item_code", "qty"]):
 			pr_qty[r.item_code or r.name] = flt(r.qty)
 	pinv_qty = {}
