@@ -7,11 +7,15 @@ from frappe.model.document import Document
 from frappe.utils import getdate
 
 from omnexa_accounting.utils.branch import validate_branch_company
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 from omnexa_accounting.utils.sales_line_items import validate_sales_line_items
 from omnexa_accounting.utils.sales_totals import apply_line_item_amounts_and_totals
 
 
 class SalesOrder(Document):
+	def autoname(self):
+		ensure_invoice_name(self, prefix="SO-", date_field="posting_date", digits=5)
+
 	def validate(self):
 		if not self.items:
 			frappe.throw(_("Sales Order requires at least one item."), title=_("Items"))

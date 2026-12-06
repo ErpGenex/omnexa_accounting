@@ -7,10 +7,14 @@ from frappe.model.document import Document
 from frappe.utils import flt, getdate
 
 from omnexa_accounting.utils.branch import validate_branch_company
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 from omnexa_accounting.utils.posting import assert_posting_date_open
 
 
 class PaymentEntry(Document):
+	def autoname(self):
+		ensure_invoice_name(self, prefix="PE-", date_field="posting_date", digits=5)
+
 	def validate(self):
 		if self.is_new() and self.amended_from and self.meta.has_field("workflow_state"):
 			self.workflow_state = None

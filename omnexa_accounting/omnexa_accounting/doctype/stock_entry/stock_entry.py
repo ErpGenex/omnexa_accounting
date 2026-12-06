@@ -4,6 +4,7 @@ from frappe.model.document import Document
 from frappe.utils import flt
 
 from omnexa_accounting.utils.branch import validate_branch_company
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 from omnexa_accounting.utils.inventory_accounting import (
 	cancel_stock_entry_posting,
 	post_stock_entry_gl,
@@ -17,6 +18,9 @@ from omnexa_accounting.utils.warehouse_stock_metrics import recompute_warehouse_
 
 
 class StockEntry(Document):
+	def autoname(self):
+		ensure_invoice_name(self, prefix="STE-", date_field="posting_date", digits=5)
+
 	def validate(self):
 		if getattr(self, "cost_center", None):
 			cc_company = frappe.db.get_value("Cost Center", self.cost_center, "company")

@@ -10,6 +10,7 @@ from frappe.model.document import Document
 from frappe.utils import flt
 
 from omnexa_accounting.utils.branch import validate_branch_company
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 def _sales_chain_line_key(item: Optional[str], item_code: Optional[str]) -> str:
@@ -19,6 +20,9 @@ def _sales_chain_line_key(item: Optional[str], item_code: Optional[str]) -> str:
 
 
 class DeliveryNote(Document):
+	def autoname(self):
+		ensure_invoice_name(self, prefix="DN-", date_field="posting_date", digits=5)
+
 	def validate(self):
 		if not self.items:
 			frappe.throw(_("Delivery Note requires at least one item."), title=_("Items"))

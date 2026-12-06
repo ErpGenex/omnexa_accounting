@@ -7,9 +7,13 @@ from frappe.model.document import Document
 from frappe.utils import flt
 
 from omnexa_accounting.utils.branch import validate_branch_company
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class PurchaseOrder(Document):
+	def autoname(self):
+		ensure_invoice_name(self, prefix="PO-", date_field="posting_date", digits=5)
+
 	def _sync_and_validate_line_items(self):
 		"""Align with Purchase Invoice Item: Item link + Item Code column; sync code from Item when set."""
 		for row in self.items or []:

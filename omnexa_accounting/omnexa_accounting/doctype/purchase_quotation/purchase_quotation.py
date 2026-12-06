@@ -9,9 +9,13 @@ from frappe.model.document import Document
 from frappe.utils import flt, getdate
 
 from omnexa_accounting.utils.branch import validate_branch_company
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class PurchaseQuotation(Document):
+	def autoname(self):
+		ensure_invoice_name(self, prefix="PQ-", date_field="posting_date", digits=5)
+
 	def validate(self):
 		validate_branch_company(self)
 		if self.valid_till and self.quotation_date and getdate(self.valid_till) < getdate(self.quotation_date):
