@@ -81,33 +81,71 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 	function kpiCard(v, l) {
 		return `<div class="ws-kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`;
 	}
-	function qaRoutes(canSetup) {
-		const items = [
-			["New Journal Entry", "قيد يومية جديد", "new", "Journal Entry"],
-			["New GL Account", "حساب جديد", "new", "GL Account"],
-			["Chart of Accounts", "دليل الحسابات", "page", "chart-of-accounts"],
-			["Activity Accounts", "حسابات الأنشطة", "page", "activity-accounts"],
+	function actionGroups(canSetup) {
+		const groups = [
+			[T("العمليات اليومية", "Daily operations"), [
+				["فاتورة مبيعات", "New Sales Invoice", "new", "Sales Invoice", 1],
+				["فاتورة مشتريات", "New Purchase Invoice", "new", "Purchase Invoice"],
+				["قيد يومية", "New Journal Entry", "new", "Journal Entry"],
+				["سند دفع/قبض", "New Payment Entry", "new", "Payment Entry"],
+				["إذن تسليم", "New Delivery Note", "new", "Delivery Note"],
+			]],
+			[T("المخزون والأجور", "Inventory & payroll"), [
+				["صنف", "New Item", "new", "Item"],
+				["مستودع", "New Warehouse", "new", "Warehouse"],
+				["حركة مخزون", "New Stock Entry", "new", "Stock Entry"],
+				["مسير رواتب", "New Payroll Entry", "new", "HR Payroll Entry"],
+				["قسيمة راتب", "New Salary Slip", "new", "HR Salary Slip"],
+			]],
+			[T("العملاء والموردون والموظفون", "Parties & employees"), [
+				["عميل", "New Customer", "new", "Customer"],
+				["مورد", "New Supplier", "new", "Supplier"],
+				["موظف", "New Employee", "new", "Employee"],
+			]],
+			[T("الأبعاد والحسابات", "Dimensions & accounts"), [
+				["نشاط", "New Activity", "new", "Activity"],
+				["مشروع", "New Project", "new", "Project"],
+				["مركز تكلفة", "New Cost Center", "new", "Cost Center"],
+				["ميزانية", "New Budget", "new", "Budget"],
+				["دليل الحسابات", "Chart of Accounts", "page", "chart-of-accounts"],
+				["حسابات الأنشطة", "Activity Accounts", "page", "activity-accounts"],
+			]],
+			[T("التقارير", "Reports"), [
+				["ميزان المراجعة", "Trial Balance", "report", "Trial Balance"],
+				["دفتر الأستاذ", "General Ledger", "report", "General Ledger"],
+				["أستاذ العملاء", "Customer Ledger", "report", "Customer Ledger"],
+				["أستاذ الموردين", "Supplier Ledger", "report", "Supplier Ledger"],
+			]],
 		];
-		if (canSetup) items.push(["Setup Wizard", "معالج إعداد النشاط", "page", "activity-setup-wizard"]);
-		items.push(["Trial Balance", "ميزان المراجعة", "report", "Trial Balance"]);
-		items.push(["General Ledger", "دفتر الأستاذ", "report", "General Ledger"]);
-		return items;
+		if (canSetup) {
+			groups.push([T("الإعداد", "Setup"), [
+				["معالج إعداد النشاط", "Activity Setup Wizard", "page", "activity-setup-wizard"],
+			]]);
+		}
+		return groups;
+	}
+	function actionsHTML(canSetup) {
+		return actionGroups(canSetup).map(([title, items]) => `
+			<div class="ws-card">
+				<div class="ws-title">${title}</div>
+				<div class="ws-actions">${items.map(([ar, en, kind, target, primary]) =>
+					`<a class="ws-btn ${primary ? "ws-btn-primary" : ""}" href="#"
+						data-act="${kind}" data-target="${esc(target)}">${T(ar, en)}</a>`).join("")}
+				</div>
+			</div>`).join("");
 	}
 	function quickActions(canSetup) {
-		return `<div class="ws-card"><div class="ws-title">${T("إجراءات سريعة", "Quick actions")}</div>
-			<div class="ws-actions">${qaRoutes(canSetup).map(([en, ar, kind, target], i) =>
-				`<a class="ws-btn ${i === 0 ? "ws-btn-primary" : ""}" href="#" data-qa="${i}">${T(ar, en)}</a>`).join("")}</div></div>`;
+		return actionsHTML(canSetup);
 	}
 	function bindQuick($card) {
-		const items = qaRoutes(!!state.ctx?.can_setup);
-		$card.find(".ws-btn[data-qa]").each(function () {
-			const [, , kind, target] = items[parseInt($(this).data("qa"), 10)] || [];
-			$(this).on("click", (e) => {
-				e.preventDefault();
-				if (kind === "page") frappe.set_route("Page", target);
-				else if (kind === "report") frappe.set_route("query-report", target, { company: state.ctx?.company });
-				else frappe.new_doc(target);
-			});
+		$card.find("[data-act]").on("click", function (e) {
+			e.preventDefault();
+			const kind = $(this).data("act");
+			const target = $(this).data("target");
+			if (kind === "page") frappe.set_route(target);
+			else if (kind === "report") frappe.set_route("query-report", target);
+			else if (kind === "list") frappe.set_route("List", target);
+			else frappe.new_doc(target);
 		});
 	}
 
