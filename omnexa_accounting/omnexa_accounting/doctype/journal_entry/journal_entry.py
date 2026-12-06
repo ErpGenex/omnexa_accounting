@@ -48,7 +48,7 @@ class JournalEntry(Document):
 			acc = frappe.db.get_value(
 				"GL Account",
 				row.account,
-				["is_group", "company", "allow_direct_posting", "requires_cost_center", "requires_project", "is_frozen"],
+				["is_group", "company", "branch", "activity", "allow_direct_posting", "requires_cost_center", "requires_project", "is_frozen"],
 				as_dict=True,
 			)
 			if not acc:
@@ -62,6 +62,24 @@ class JournalEntry(Document):
 				frappe.throw(
 					_("Row {0}: Account belongs to a different company.").format(row.idx),
 					title=_("Company"),
+				)
+			acc_branch = (acc.branch or "").strip()
+			je_branch = (self.branch or "").strip()
+			if acc_branch and je_branch and acc_branch != je_branch:
+				frappe.throw(
+					_("Row {0}: Account {1} belongs to branch {2}, not {3}.").format(
+						row.idx, row.account, acc_branch, je_branch
+					),
+					title=_("Branch"),
+				)
+			acc_activity = (acc.activity or "").strip()
+			row_activity = (row.activity or "").strip()
+			if acc_activity and row_activity and acc_activity != row_activity:
+				frappe.throw(
+					_("Row {0}: Account {1} belongs to activity {2}, not {3}.").format(
+						row.idx, row.account, acc_activity, row_activity
+					),
+					title=_("Activity"),
 				)
 			if not int(acc.allow_direct_posting or 0):
 				frappe.throw(

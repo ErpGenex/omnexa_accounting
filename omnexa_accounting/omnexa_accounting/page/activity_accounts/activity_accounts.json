@@ -1,0 +1,23 @@
+{
+ "doctype": "Page",
+ "module": "Omnexa Accounting",
+ "name": "activity-accounts",
+ "page_name": "activity-accounts",
+ "standard": "Yes",
+ "title": "حسابات الأنشطة",
+ "icon": "es-line-activity",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Company Admin"
+  }
+ ]
+}

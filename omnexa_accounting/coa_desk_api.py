@@ -76,17 +76,22 @@ def get_activities(company: str | None = None) -> list[dict]:
 	return frappe.get_all(
 		"Activity",
 		filters={"status": "Active"},
-		fields=["name", "activity_code", "app_slug"],
+		fields=["name", "activity_code", "activity_name_en", "activity_name_ar", "app_slug"],
 		order_by="name",
 	)
 
 
 @frappe.whitelist()
-def get_coa_stats(company: str) -> dict:
+def get_coa_stats(company: str, branch: str | None = None, activity: str | None = None) -> dict:
 	_check_read()
+	filters = {"company": company}
+	if branch:
+		filters["branch"] = branch
+	if activity:
+		filters["activity"] = activity
 	rows = frappe.get_all(
 		"GL Account",
-		filters={"company": company},
+		filters=filters,
 		fields=["account_class", "is_group", "posting_type", "is_frozen"],
 	)
 	stats = {"total": len(rows), "groups": 0, "posting": 0, "frozen": 0, "by_class": {}}
@@ -103,12 +108,14 @@ def get_coa_stats(company: str) -> dict:
 
 
 @frappe.whitelist()
-def get_coa_tree(company: str, branch: str | None = None, query: str | None = None) -> list[dict]:
+def get_coa_tree(company: str, branch: str | None = None, activity: str | None = None, query: str | None = None) -> list[dict]:
 	"""Flat account rows for client-side tree building (lft/rgt order)."""
 	_check_read()
 	filters = {"company": company}
 	if branch:
 		filters["branch"] = branch
+	if activity:
+		filters["activity"] = activity
 	fields = _GL_FIELDS + ["lft", "rgt"]
 	rows = frappe.get_all(
 		"GL Account",
@@ -264,3 +271,122 @@ def cint0(v) -> int:
 		return int(flt(v))
 	except Exception:
 		return 0
+
+
+# ---------- Activity accounts management ----------
+
+_ACTIVITY_FIELDS = [
+	"name", "activity_code", "activity_name_en", "activity_name_ar", "status",
+	"default_income_account", "default_expense_account", "default_cogs_account",
+]
+
+
+@frappe.whitelist()
+def get_activity_overview(company: str) -> dict:
+	"""Per-activity CoA overview for a company: root node, account counts,
+	default accounts and posted journal-line counts."""
+	_check_read()
+	activities = frappe.get_all(
+		"Activity",
+		filters={"status": "Active"},
+		fields=_ACTIVITY_FIELDS,
+		order_by="activity_name_en asc",
+	)
+	# GL Account counts per activity (NULL/empty -> general bucket)
+	gl_counts = dict(
+		frappe.db.sql(
+			"""SELECT COALESCE(NULLIF(activity,''),'') k, COUNT(*) c
+			   FROM `tabGL Account` WHERE company=%s GROUP BY k""",
+			(company,),
+		)
+	)
+	# Journal Entry lines per activity (submitted docs only)
+	je_counts = dict(
+		frappe.db.sql(
+			"""SELECT COALESCE(NULLIF(jea.activity,''),'') k, COUNT(*) c
+			   FROM `tabJournal Entry Account` jea
+			   JOIN `tabJournal Entry` je ON je.name = jea.parent
+			   WHERE je.company=%s AND je.docstatus=1 GROUP BY k""",
+			(company,),
+		)
+	)
+	# Existing activity roots: account_name = ACT-{code}
+	roots = dict(
+		frappe.db.sql(
+			"""SELECT account_name, name FROM `tabGL Account`
+			   WHERE company=%s AND is_group=1 AND account_name LIKE 'ACT-%%'""",
+			(company,),
+		)
+	)
+	out = []
+	for a in activities:
+		code = a.activity_code or a.name
+		root_name = f"ACT-{code}"
+		a["gl_accounts"] = cint0(gl_counts.get(a.name, 0))
+		a["journal_lines"] = cint0(je_counts.get(a.name, 0))
+		a["root_account"] = roots.get(root_name)
+		out.append(a)
+	general = {
+		"gl_accounts": cint0(gl_counts.get("", 0)),
+		"journal_lines": cint0(je_counts.get("", 0)),
+	}
+	return {"activities": out, "general": general}
+
+
+@frappe.whitelist()
+def get_posting_accounts(company: str) -> list[dict]:
+	"""Leaf posting accounts of a company for default-account pickers."""
+	_check_read()
+	rows = frappe.get_all(
+		"GL Account",
+		filters={"company": company, "is_group": 0},
+		fields=["name", "account_number", "account_name", "account_name_ar", "account_label", "activity"],
+		order_by="account_number asc",
+		limit_page_length=0,
+	)
+	for r in rows:
+		for k, v in list(r.items()):
+			if hasattr(v, "isoformat"):
+				r[k] = str(v)
+	return rows
+
+
+@frappe.whitelist()
+def save_activity_defaults(activity: str, default_income_account: str | None = None,
+						   default_expense_account: str | None = None,
+						   default_cogs_account: str | None = None) -> dict:
+	"""Update an Activity's default GL accounts (leaf posting accounts only)."""
+	if not frappe.has_permission("Activity", "write"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	if not frappe.db.exists("Activity", activity):
+		frappe.throw(_("Unknown Activity: {0}").format(activity), frappe.DoesNotExistError)
+	updates = {
+		"default_income_account": default_income_account,
+		"default_expense_account": default_expense_account,
+		"default_cogs_account": default_cogs_account,
+	}
+	for field, acc in updates.items():
+		if acc:
+			ok = frappe.db.get_value(
+				"GL Account", acc, ["is_group", "allow_direct_posting"], as_dict=True
+			)
+			if not ok:
+				frappe.throw(_("Invalid account for {0}: {1}").format(field, acc))
+			if cint0(ok.is_group):
+				frappe.throw(_("Account {0} is a group account").format(acc))
+	doc = frappe.get_doc("Activity", activity)
+	for k, v in updates.items():
+		doc.set(k, v or None)
+	doc.save()
+	frappe.db.commit()
+	return {"ok": True, "activity": activity}
+
+
+@frappe.whitelist()
+def ensure_activity_root(activity: str, company: str) -> dict:
+	"""Idempotently create the ACT-{code} group root for an activity."""
+	_check_write()
+	from omnexa_accounting.utils.activity_coa import get_or_create_activity_root
+
+	name = get_or_create_activity_root(company, activity)
+	return {"ok": True, "root_account": name}

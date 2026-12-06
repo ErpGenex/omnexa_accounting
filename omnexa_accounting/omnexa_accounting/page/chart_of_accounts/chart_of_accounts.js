@@ -18,6 +18,8 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		companies: [],
 		company: null,
 		branch: null,
+		activity: null,
+		activities: [],
 		rows: [],
 		types: { main: [], subs: [], all: [] },
 		tab: "chart",
@@ -88,6 +90,7 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 			<div style="margin-inline-start:auto" class="coa-filters">
 				<select data-f="company"><option value="">${T("— الشركة —", "— Company —")}</option></select>
 				<select data-f="branch"><option value="">${T("كل الفروع", "All branches")}</option></select>
+				<select data-f="activity"><option value="">${T("كل الأنشطة", "All activities")}</option></select>
 				<button class="coa-btn coa-btn-primary" data-act="new-account">${T("+ حساب جديد", "+ New Account")}</button>
 			</div>
 		</div>
@@ -131,6 +134,7 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		state.company = state.companies.some((c) => c.name === def) ? def : (state.companies[0] || {}).name;
 		if (state.company) $sel.val(state.company);
 		await loadBranches();
+		await loadActivities();
 		await loadTypes();
 		switchTab(state.tab);
 	}
@@ -142,6 +146,17 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		const rows = await call("get_branches", { company: state.company });
 		rows.forEach((r) => $b.append(`<option value="${esc(r.name)}">${esc(r.name)}</option>`));
 		state.branch = null;
+	}
+
+	async function loadActivities() {
+		const $a = $root.find('[data-f="activity"]');
+		$a.empty().append(`<option value="">${T("كل الأنشطة", "All activities")}</option>`);
+		state.activities = await call("get_activities");
+		state.activities.forEach((r) => {
+			const label = r.activity_name_ar || r.name;
+			$a.append(`<option value="${esc(r.name)}">${esc(label)}</option>`);
+		});
+		state.activity = null;
 	}
 
 	async function loadTypes() {
@@ -172,6 +187,10 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		state.branch = $(this).val() || null;
 		if (state.tab === "chart") renderChart();
 	});
+	$root.on("change", '[data-f="activity"]', function () {
+		state.activity = $(this).val() || null;
+		if (state.tab === "chart") renderChart();
+	});
 	$root.on("click", '[data-act="new-account"]', function () {
 		state.editing = null;
 		$root.find('[data-view="chart"],[data-view="types"],[data-view="numbering"]').hide();
@@ -186,8 +205,8 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 	async function renderChart() {
 		const $v = $root.find('[data-view="chart"]').empty().show();
 		if (!state.company) { $v.html(`<div class="coa-empty">${T("اختر شركة", "Select a company")}</div>`); return; }
-		const statsP = call("get_coa_stats", { company: state.company });
-		const rowsP = call("get_coa_tree", { company: state.company, branch: state.branch || "" });
+		const statsP = call("get_coa_stats", { company: state.company, branch: state.branch || "", activity: state.activity || "" });
+		const rowsP = call("get_coa_tree", { company: state.company, branch: state.branch || "", activity: state.activity || "" });
 		const [stats, rows] = await Promise.all([statsP, rowsP]);
 		state.rows = rows;
 
