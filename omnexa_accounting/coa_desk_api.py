@@ -53,7 +53,7 @@ def get_companies() -> list[dict]:
 	_check_read()
 	return frappe.get_all(
 		"Company",
-		filters={"disabled": 0},
+		filters={"status": "Active"},
 		fields=["name", "abbr", "default_currency"],
 		order_by="name",
 	)
@@ -64,7 +64,7 @@ def get_branches(company: str) -> list[dict]:
 	_check_read()
 	return frappe.get_all(
 		"Branch",
-		filters={"company": company},
+		filters={"company": company, "status": "Active"},
 		fields=["name", "branch_code"],
 		order_by="name",
 	)
@@ -75,7 +75,7 @@ def get_activities(company: str | None = None) -> list[dict]:
 	_check_read()
 	return frappe.get_all(
 		"Activity",
-		filters={"disabled": 0},
+		filters={"status": "Active"},
 		fields=["name", "activity_code", "app_slug"],
 		order_by="name",
 	)
