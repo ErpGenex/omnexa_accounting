@@ -1,0 +1,20 @@
+{
+ "doctype": "Page",
+ "module": "Omnexa Accounting",
+ "name": "activity-setup-wizard",
+ "page_name": "activity-setup-wizard",
+ "standard": "Yes",
+ "title": "معالج إعداد النشاط",
+ "icon": "es-line-rocket",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Company Admin"
+  }
+ ]
+}

@@ -22,6 +22,15 @@ _SHORTCUT_COLORS = ("Blue", "Green", "Orange", "Red", "Cyan", "Purple", "Teal", 
 
 WORKSPACE_SECTIONS: list[tuple[str, list[WorkspaceLink]]] = [
 	(
+		"🧭 المساحات التشغيلية",
+		[
+			("Page", "accounting-workspace", "مساحة العمل المحاسبية"),
+			("Page", "activity-accounts", "حسابات الأنشطة"),
+			("Page", "activity-setup-wizard", "معالج إعداد النشاط"),
+			("Page", "finance-control-center", "مركز الرقابة المالية"),
+		],
+	),
+	(
 		"📊 Dashboards",
 		[
 			("Page", "acct-executive-dashboard", "Executive Dashboard"),

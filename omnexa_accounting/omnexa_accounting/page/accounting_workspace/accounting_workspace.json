@@ -1,0 +1,26 @@
+{
+ "doctype": "Page",
+ "module": "Omnexa Accounting",
+ "name": "accounting-workspace",
+ "page_name": "accounting-workspace",
+ "standard": "Yes",
+ "title": "مساحة العمل المحاسبية",
+ "icon": "es-line-calculator",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Auditor"
+  },
+  {
+   "role": "Company Admin"
+  }
+ ]
+}
