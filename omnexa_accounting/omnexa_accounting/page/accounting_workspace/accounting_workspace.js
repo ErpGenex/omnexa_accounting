@@ -172,6 +172,10 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		rp_gl: { title: "دفتر الأستاذ العام", kind: "report", report: "General Ledger" },
 		rp_ar: { title: "أعمار ذمم العملاء", kind: "report", report: "Receivables Aging" },
 		rp_ap: { title: "أعمار ذمم الموردين", kind: "report", report: "Payables Aging" },
+		rp_overdue: { title: "ذمم متأخرة التحصيل", kind: "report", report: "Overdue Receivables" },
+		rp_unbilled_so: { title: "أوامر بيع غير مفوترة", kind: "report", report: "Unbilled Sales Orders" },
+		rp_unbilled_po: { title: "أوامر شراء غير مفوترة", kind: "report", report: "Unbilled Purchase Orders" },
+		rp_uninvoiced_pr: { title: "استلامات غير مفوترة", kind: "report", report: "Uninvoiced Goods Receipts" },
 
 		projwizard: { title: "معالج مشروع", kind: "page", route: "project-wizard" },
 		projdash: { title: "لوحة المشروع", kind: "page", route: "project-dashboard" },
@@ -223,6 +227,10 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		{ label: "دفتر الأستاذ العام", key: "rp_gl" },
 		{ label: "ذمم العملاء", key: "rp_ar" },
 		{ label: "ذمم الموردين", key: "rp_ap" },
+		{ label: "ذمم متأخرة التحصيل", key: "rp_overdue" },
+		{ label: "أوامر بيع غير مفوترة", key: "rp_unbilled_so" },
+		{ label: "أوامر شراء غير مفوترة", key: "rp_unbilled_po" },
+		{ label: "استلامات غير مفوترة", key: "rp_uninvoiced_pr" },
 		{ header: "الإعداد" },
 		{ label: "معالج إعداد النشاط", key: "setup" },
 	];
