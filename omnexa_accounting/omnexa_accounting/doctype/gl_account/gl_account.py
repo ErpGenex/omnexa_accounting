@@ -60,6 +60,21 @@ def _next_number_from_mask(mask: str, company: str) -> str:
 
 
 class GLAccount(NestedSet):
+	def autoname(self):
+		"""Name new accounts after their generated account number so the
+		internal hash never becomes the visible identifier. Falls back to the
+		default hash naming when no number can be resolved or the number is
+		already taken as a document name (e.g. cross-company collision)."""
+		candidate = (self.account_number or "").strip()
+		if not candidate and self.company:
+			from omnexa_accounting.utils.coa_numbering import build_segmented_account_number
+
+			candidate = (build_segmented_account_number(self, self.company) or "").strip()
+			if candidate:
+				self.account_number = candidate
+		if candidate and not frappe.db.exists("GL Account", candidate):
+			self.name = candidate
+
 	def validate(self):
 		self._normalize_class_fields()
 		self._apply_auto_numbering()

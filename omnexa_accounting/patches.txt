@@ -22,3 +22,4 @@ omnexa_accounting.patches.v1_0.backfill_gl_account_class
 omnexa_accounting.patches.v1_0.add_gl_account_company_number_unique
 omnexa_accounting.patches.v1_0.seed_segment_codes
 omnexa_accounting.patches.v1_0.configure_segmented_numbering
+omnexa_accounting.patches.v1_0.rename_cost_centers_readable
