@@ -228,14 +228,14 @@
    "label": "Tourism Booking (Optional Ref.)"
   },
   {
-   "depends_on": "eval:doc.party_activity == 'Healthcare' && frappe.db.exists('DocType', 'Healthcare Patient')",
+   "depends_on": "eval:doc.party_activity == 'Healthcare'",
    "fieldname": "healthcare_patient",
    "fieldtype": "Link",
    "label": "Patient (مريض)",
    "options": "Healthcare Patient"
   },
   {
-   "depends_on": "eval:doc.party_activity == 'Education' && frappe.db.exists('DocType', 'Education Student')",
+   "depends_on": "eval:doc.party_activity == 'Education'",
    "fieldname": "education_student",
    "fieldtype": "Link",
    "label": "Student (طالب)",

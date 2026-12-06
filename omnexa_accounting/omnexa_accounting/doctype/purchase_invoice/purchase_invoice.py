@@ -25,6 +25,10 @@ class PurchaseInvoice(Document):
 	def validate(self):
 		from omnexa_core.omnexa_core.party_scope import activity_for_context
 		self.party_activity = activity_for_context(self)
+		if self.party_activity != "Healthcare":
+			self.healthcare_patient = None
+		if self.party_activity != "Education":
+			self.education_student = None
 		# Amend copies may carry cancelled workflow state; reset so Frappe workflow can start from draft.
 		if self.is_new() and self.amended_from and self.meta.has_field("workflow_state"):
 			self.workflow_state = None

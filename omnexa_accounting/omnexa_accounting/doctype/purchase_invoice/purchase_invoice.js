@@ -1,5 +1,5 @@
 frappe.ui.form.on("Purchase Invoice", {
-	company(frm) {
+	refresh(frm) {
 		if (!frm.doc.company) return;
 		frappe.call({
 			method: "omnexa_core.omnexa_core.party_scope.resolve_party_doctype",
@@ -11,5 +11,8 @@ frappe.ui.form.on("Purchase Invoice", {
 				}
 			},
 		});
+	},
+	company(frm) {
+		frm.trigger("refresh");
 	},
 });

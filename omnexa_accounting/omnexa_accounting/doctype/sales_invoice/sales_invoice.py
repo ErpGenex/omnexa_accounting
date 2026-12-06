@@ -34,6 +34,7 @@ class SalesInvoice(Document):
 	def validate(self):
 		from omnexa_core.omnexa_core.party_scope import activity_for_context
 		self.party_activity = activity_for_context(self)
+		self._apply_activity_party()
 		# Amend copies may carry cancelled workflow state; reset so Frappe workflow can start from draft.
 		if self.is_new() and self.amended_from and self.meta.has_field("workflow_state"):
 			self.workflow_state = None
@@ -53,6 +54,27 @@ class SalesInvoice(Document):
 		self._validate_project_links()
 		self._validate_item_cost_centers()
 		self._set_outstanding_amount()
+
+	def _apply_activity_party(self):
+		"""Party master follows company activity: Patient / Student / Customer."""
+		act = self.party_activity
+		if act == "Healthcare":
+			if not self.get("healthcare_patient"):
+				frappe.throw(_("Patient is required for the Healthcare activity."), title=_("Party"))
+			if not self.customer:
+				self.customer = frappe.db.get_value(
+					"Healthcare Patient", self.healthcare_patient, "billing_customer"
+				)
+		elif act == "Education":
+			if not self.get("education_student"):
+				frappe.throw(_("Student is required for the Education activity."), title=_("Party"))
+			if not self.customer:
+				self.customer = frappe.db.get_value(
+					"Education Student", self.education_student, "customer"
+				)
+		else:
+			self.healthcare_patient = None
+			self.education_student = None
 
 	def _validate_sales_chain_refs(self):
 		"""Optional links to quotation / order / delivery must match party and company."""
