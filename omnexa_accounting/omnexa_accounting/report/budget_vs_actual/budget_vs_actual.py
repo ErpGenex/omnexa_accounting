@@ -27,6 +27,13 @@ def execute(filters=None):
 	if not bdoc.budget_lines:
 		return _cols(), [], _("No lines on this budget."), None, None, False
 
+	activity_filter = (filters.get("activity") or "").strip() or None
+	activity_cost_centers = set()
+	if activity_filter:
+		activity_cost_centers = set(
+			frappe.get_all("Cost Center", filters={"activity": activity_filter}, pluck="name")
+		)
+
 	types = {}
 	names = {}
 	for row in bdoc.budget_lines:
@@ -39,6 +46,10 @@ def execute(filters=None):
 	for row in bdoc.budget_lines:
 		if not row.gl_account:
 			continue
+		if activity_filter and row.cost_center:
+			cc_activity = frappe.db.get_value("Cost Center", row.cost_center, "activity")
+			if cc_activity and cc_activity != activity_filter:
+				continue
 		actual = _line_actual(
 			company=company,
 			from_date=from_date,
@@ -48,6 +59,8 @@ def execute(filters=None):
 			period_month=row.period_month,
 			report_branch=filters.get("branch"),
 			report_cost_center_filter=(filters.get("cost_center") or "").strip() or None,
+			report_activity=activity_filter,
+			activity_cost_centers=activity_cost_centers or None,
 		)
 		at = types.get(row.gl_account) or ""
 		budget_amt = flt(row.budget_amount)
@@ -84,6 +97,8 @@ def _line_actual(
 	period_month,
 	report_branch,
 	report_cost_center_filter: str | None,
+	report_activity: str | None = None,
+	activity_cost_centers=None,
 ) -> float:
 	params = {
 		"company": company,
@@ -121,6 +136,17 @@ def _line_actual(
 	if report_branch:
 		params["branch"] = report_branch
 		conditions.append("je.branch = %(branch)s")
+
+	if report_activity:
+		params["ract"] = report_activity
+		if activity_cost_centers:
+			params["act_ccs"] = tuple(activity_cost_centers)
+			conditions.append(
+				"(COALESCE(NULLIF(jea.activity, ''), '') = %(ract)s "
+				"OR IFNULL(jea.cost_center, '') IN %(act_ccs)s)"
+			)
+		else:
+			conditions.append("COALESCE(NULLIF(jea.activity, ''), '') = %(ract)s")
 
 	where_sql = " AND ".join(conditions)
 	row = frappe.db.sql(

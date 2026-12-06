@@ -27,6 +27,13 @@
    "label": "Cost Center",
    "options": "Cost Center",
    "width": "180px"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity",
+   "width": "160px"
   }
  ],
  "is_standard": "Yes",
