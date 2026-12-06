@@ -191,7 +191,10 @@ doc_events = {
 			"omnexa_accounting.utils.company_financial_defaults.run_company_financial_validations",
 			"omnexa_accounting.utils.segment_codes.ensure_segment_code",
 		],
-		"on_update": "omnexa_accounting.utils.company_financial_defaults.on_company_update_sync_globals"
+		"on_update": [
+			"omnexa_accounting.utils.company_financial_defaults.on_company_update_sync_globals",
+			"omnexa_accounting.utils.default_numbering_layout.on_company_update",
+		]
 	},
 	"Branch": {
 		"validate": [
