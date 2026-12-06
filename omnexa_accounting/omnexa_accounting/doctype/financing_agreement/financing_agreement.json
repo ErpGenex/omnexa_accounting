@@ -1,403 +1,451 @@
 {
-	"actions": [],
-	"allow_rename": 1,
-	"autoname": "naming_series:",
-	"creation": "2026-12-05 00:00:00.000000",
-	"doctype": "DocType",
-	"engine": "InnoDB",
-	"is_submittable": 0,
-	"field_order": [
-		"naming_series",
-		"agreement_number",
-		"financing_type",
-		"agreement_status",
-		"approval_status",
-		"version",
-		"company",
-		"branch",
-		"column_break_org",
-		"activity",
-		"project",
-		"legal_borrower_or_investee",
-		"provider_section",
-		"source_type",
-		"provider",
-		"related_contract",
-		"amounts_section",
-		"currency",
-		"approved_financing_limit",
-		"committed_amount",
-		"disbursed_amount",
-		"outstanding_principal",
-		"max_funding_amount",
-		"terms_section",
-		"effective_date",
-		"maturity_date",
-		"repayment_start_date",
-		"grace_period_days",
-		"profit_sharing_percentage",
-		"profit_calculation_basis",
-		"source_allocations",
-		"repayment_schedule",
-		"profit_distribution_schedule",
-		"milestones",
-		"approvals",
-		"risk_section",
-		"risk_classification",
-		"collateral_guarantees",
-		"default_conditions",
-		"early_settlement_conditions",
-		"termination_conditions",
-		"loss_allocation_rules",
-		"treatment_section",
-		"tax_treatment",
-		"accounting_treatment",
-		"permitted_expenses",
-		"supporting_documents",
-		"requested_by",
-		"remarks",
-		"amended_from"
-	],
-	"fields": [
-		{
-			"fieldname": "naming_series",
-			"fieldtype": "Select",
-			"options": "FIN-AGR-.YYYY.-",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "agreement_number",
-			"fieldtype": "Data",
-			"label": "Agreement Number",
-			"read_only": 1
-		},
-		{
-			"fieldname": "financing_type",
-			"fieldtype": "Select",
-			"label": "Financing Structure",
-			"options": "Repayable Loan\nLoan + Contractual Profit\nProfit-Sharing Investment\nP&L Sharing\nExternal Investor\nPartner\nInternal Company\nBranch\nActivity\nProject-to-Project\nMultiple Sources\nMilestone-Based\nRevolving Facility\nBridge\nConfigurable",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "agreement_status",
-			"fieldtype": "Select",
-			"label": "Agreement Status",
-			"options": "Draft\nUnder Review\nApproved\nActive\nSuspended\nClosed\nDefaulted\nTerminated",
-			"default": "Draft",
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "approval_status",
-			"fieldtype": "Select",
-			"label": "Approval Status",
-			"options": "\nPending\nApproved\nRejected",
-			"default": "Pending",
-			"read_only": 1
-		},
-		{
-			"fieldname": "version",
-			"fieldtype": "Int",
-			"label": "Version",
-			"default": "1",
-			"read_only": 1
-		},
-		{
-			"fieldname": "company",
-			"fieldtype": "Link",
-			"label": "Company",
-			"options": "Company",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "branch",
-			"fieldtype": "Link",
-			"label": "Branch",
-			"options": "Branch",
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "column_break_org",
-			"fieldtype": "Column Break"
-		},
-		{
-			"fieldname": "activity",
-			"fieldtype": "Link",
-			"label": "Activity",
-			"options": "Activity"
-		},
-		{
-			"fieldname": "project",
-			"fieldtype": "Link",
-			"label": "Project",
-			"options": "Project",
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "legal_borrower_or_investee",
-			"fieldtype": "Link",
-			"label": "Legal Borrower/Investee",
-			"options": "Company"
-		},
-		{
-			"fieldname": "provider_section",
-			"fieldtype": "Section Break",
-			"label": "Provider"
-		},
-		{
-			"fieldname": "source_type",
-			"fieldtype": "Select",
-			"label": "Source Type",
-			"options": "CompanyCashbox\nCompanyBank\nBranchTreasury\nActivityTreasury\nProjectTreasury\nExternalInvestor\nPartner\nFinancialInstitution\nOther"
-		},
-		{
-			"fieldname": "provider",
-			"fieldtype": "Dynamic Link",
-			"label": "Provider",
-			"options": "source_type"
-		},
-		{
-			"fieldname": "related_contract",
-			"fieldtype": "Link",
-			"label": "Related Contract",
-			"options": "Project Contract"
-		},
-		{
-			"fieldname": "amounts_section",
-			"fieldtype": "Section Break",
-			"label": "Amounts"
-		},
-		{
-			"fieldname": "currency",
-			"fieldtype": "Link",
-			"label": "Currency",
-			"options": "Currency"
-		},
-		{
-			"fieldname": "approved_financing_limit",
-			"fieldtype": "Currency",
-			"label": "Approved Limit",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "committed_amount",
-			"fieldtype": "Currency",
-			"label": "Committed",
-			"default": "0"
-		},
-		{
-			"fieldname": "disbursed_amount",
-			"fieldtype": "Currency",
-			"label": "Disbursed",
-			"default": "0",
-			"read_only": 1
-		},
-		{
-			"fieldname": "outstanding_principal",
-			"fieldtype": "Currency",
-			"label": "Outstanding Principal",
-			"default": "0",
-			"read_only": 1
-		},
-		{
-			"fieldname": "max_funding_amount",
-			"fieldtype": "Currency",
-			"label": "Max Funding Amount"
-		},
-		{
-			"fieldname": "terms_section",
-			"fieldtype": "Section Break",
-			"label": "Terms"
-		},
-		{
-			"fieldname": "effective_date",
-			"fieldtype": "Date",
-			"label": "Effective Date",
-			"reqd": 1
-		},
-		{
-			"fieldname": "maturity_date",
-			"fieldtype": "Date",
-			"label": "Maturity Date"
-		},
-		{
-			"fieldname": "repayment_start_date",
-			"fieldtype": "Date",
-			"label": "Repayment Start"
-		},
-		{
-			"fieldname": "grace_period_days",
-			"fieldtype": "Int",
-			"label": "Grace Period (days)",
-			"default": "0"
-		},
-		{
-			"fieldname": "profit_sharing_percentage",
-			"fieldtype": "Percent",
-			"label": "Profit Share %",
-			"default": "0"
-		},
-		{
-			"fieldname": "profit_calculation_basis",
-			"fieldtype": "Select",
-			"label": "Profit Basis",
-			"options": "\nNetProfit\nOperatingProfit\nGrossProfit\nDistributableProfit\nMilestoneProfit\nCustomFormula",
-			"default": "NetProfit"
-		},
-		{
-			"fieldname": "source_allocations",
-			"fieldtype": "Table",
-			"label": "Source Allocations",
-			"options": "Financing Source Allocation"
-		},
-		{
-			"fieldname": "repayment_schedule",
-			"fieldtype": "Table",
-			"label": "Repayment Schedule",
-			"options": "Repayment Schedule Line"
-		},
-		{
-			"fieldname": "profit_distribution_schedule",
-			"fieldtype": "Table",
-			"label": "Profit Distribution",
-			"options": "Profit Distribution Line"
-		},
-		{
-			"fieldname": "milestones",
-			"fieldtype": "Table",
-			"label": "Milestones",
-			"options": "Financing Milestone"
-		},
-		{
-			"fieldname": "approvals",
-			"fieldtype": "Table",
-			"label": "Approvals",
-			"options": "Financing Approval"
-		},
-		{
-			"fieldname": "risk_section",
-			"fieldtype": "Section Break",
-			"label": "Risk & Terms"
-		},
-		{
-			"fieldname": "risk_classification",
-			"fieldtype": "Select",
-			"label": "Risk Classification",
-			"options": "\nLow\nMedium\nHigh\nCritical"
-		},
-		{
-			"fieldname": "collateral_guarantees",
-			"fieldtype": "Small Text",
-			"label": "Collateral & Guarantees"
-		},
-		{
-			"fieldname": "default_conditions",
-			"fieldtype": "Small Text",
-			"label": "Default Conditions"
-		},
-		{
-			"fieldname": "early_settlement_conditions",
-			"fieldtype": "Small Text",
-			"label": "Early Settlement Conditions"
-		},
-		{
-			"fieldname": "termination_conditions",
-			"fieldtype": "Small Text",
-			"label": "Termination Conditions"
-		},
-		{
-			"fieldname": "loss_allocation_rules",
-			"fieldtype": "Small Text",
-			"label": "Loss Allocation Rules"
-		},
-		{
-			"fieldname": "treatment_section",
-			"fieldtype": "Section Break",
-			"label": "Accounting & Tax"
-		},
-		{
-			"fieldname": "tax_treatment",
-			"fieldtype": "Data",
-			"label": "Tax Treatment"
-		},
-		{
-			"fieldname": "accounting_treatment",
-			"fieldtype": "Select",
-			"label": "Accounting Treatment",
-			"options": "\nIFRS9_Liability\nIFRS9_Asset\nEquity\nInternalClearing\nIntercompany\nRequiresAssessment"
-		},
-		{
-			"fieldname": "permitted_expenses",
-			"fieldtype": "Small Text",
-			"label": "Permitted Expenses"
-		},
-		{
-			"fieldname": "supporting_documents",
-			"fieldtype": "Attach",
-			"label": "Supporting Documents"
-		},
-		{
-			"fieldname": "requested_by",
-			"fieldtype": "Link",
-			"label": "Requested By",
-			"options": "User",
-			"read_only": 1
-		},
-		{
-			"fieldname": "remarks",
-			"fieldtype": "Small Text",
-			"label": "Remarks"
-		},
-		{
-			"fieldname": "amended_from",
-			"fieldtype": "Link",
-			"label": "Amended From",
-			"options": "Financing Agreement",
-			"read_only": 1,
-			"no_copy": 1
-		}
-	],
-	"grid_page_length": 50,
-	"index_web_pages_for_search": 1,
-	"links": [],
-	"modified": "2026-12-05 00:00:00",
-	"modified_by": "Administrator",
-	"module": "Omnexa Accounting",
-	"name": "Financing Agreement",
-	"owner": "Administrator",
-	"naming_rule": "By \"Naming Series\" field",
-	"permissions": [
-		{
-			"role": "System Manager",
-			"read": 1,
-			"write": 1,
-			"create": 1,
-			"delete": 1,
-			"report": 1,
-			"export": 1,
-			"print": 1,
-			"email": 1,
-			"share": 1
-		},
-		{
-			"role": "Accounts Manager",
-			"read": 1,
-			"write": 1,
-			"create": 1,
-			"report": 1,
-			"export": 1,
-			"print": 1
-		},
-		{
-			"role": "All",
-			"read": 1
-		}
-	],
-	"sort_field": "modified",
-	"sort_order": "DESC",
-	"states": [],
-	"track_changes": 1
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-12-05 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "is_submittable": 0,
+ "field_order": [
+  "naming_series",
+  "agreement_number",
+  "financing_type",
+  "agreement_status",
+  "approval_status",
+  "version",
+  "company",
+  "branch",
+  "column_break_org",
+  "activity",
+  "project",
+  "legal_borrower_or_investee",
+  "provider_section",
+  "source_type",
+  "provider",
+  "related_contract",
+  "amounts_section",
+  "currency",
+  "approved_financing_limit",
+  "committed_amount",
+  "disbursed_amount",
+  "outstanding_principal",
+  "max_funding_amount",
+  "terms_section",
+  "effective_date",
+  "maturity_date",
+  "repayment_start_date",
+  "grace_period_days",
+  "profit_sharing_percentage",
+  "profit_calculation_basis",
+  "source_allocations",
+  "repayment_schedule",
+  "profit_distribution_schedule",
+  "milestones",
+  "approvals",
+  "risk_section",
+  "risk_classification",
+  "collateral_guarantees",
+  "default_conditions",
+  "early_settlement_conditions",
+  "termination_conditions",
+  "loss_allocation_rules",
+  "treatment_section",
+  "tax_treatment",
+  "accounting_treatment",
+  "permitted_expenses",
+  "supporting_documents",
+  "requested_by",
+  "remarks",
+  "amended_from",
+  "attachments_section",
+  "supporting_attachment"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "options": "FIN-AGR-.YYYY.-",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "agreement_number",
+   "fieldtype": "Data",
+   "label": "Agreement Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "financing_type",
+   "fieldtype": "Select",
+   "label": "Financing Structure",
+   "options": "Repayable Loan\nLoan + Contractual Profit\nProfit-Sharing Investment\nP&L Sharing\nExternal Investor\nPartner\nInternal Company\nBranch\nActivity\nProject-to-Project\nMultiple Sources\nMilestone-Based\nRevolving Facility\nBridge\nConfigurable",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "agreement_status",
+   "fieldtype": "Select",
+   "label": "Agreement Status",
+   "options": "Draft\nUnder Review\nApproved\nActive\nSuspended\nClosed\nDefaulted\nTerminated",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "label": "Approval Status",
+   "options": "\nPending\nApproved\nRejected",
+   "default": "Pending",
+   "read_only": 1
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_org",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "legal_borrower_or_investee",
+   "fieldtype": "Link",
+   "label": "Legal Borrower/Investee",
+   "options": "Company"
+  },
+  {
+   "fieldname": "provider_section",
+   "fieldtype": "Section Break",
+   "label": "Provider"
+  },
+  {
+   "fieldname": "source_type",
+   "fieldtype": "Select",
+   "label": "Source Type",
+   "options": "CompanyCashbox\nCompanyBank\nBranchTreasury\nActivityTreasury\nProjectTreasury\nExternalInvestor\nPartner\nFinancialInstitution\nOther"
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Dynamic Link",
+   "label": "Provider",
+   "options": "source_type"
+  },
+  {
+   "fieldname": "related_contract",
+   "fieldtype": "Link",
+   "label": "Related Contract",
+   "options": "Project Contract"
+  },
+  {
+   "fieldname": "amounts_section",
+   "fieldtype": "Section Break",
+   "label": "Amounts"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "approved_financing_limit",
+   "fieldtype": "Currency",
+   "label": "Approved Limit",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "committed_amount",
+   "fieldtype": "Currency",
+   "label": "Committed",
+   "default": "0"
+  },
+  {
+   "fieldname": "disbursed_amount",
+   "fieldtype": "Currency",
+   "label": "Disbursed",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "outstanding_principal",
+   "fieldtype": "Currency",
+   "label": "Outstanding Principal",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "max_funding_amount",
+   "fieldtype": "Currency",
+   "label": "Max Funding Amount"
+  },
+  {
+   "fieldname": "terms_section",
+   "fieldtype": "Section Break",
+   "label": "Terms"
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "Effective Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "maturity_date",
+   "fieldtype": "Date",
+   "label": "Maturity Date"
+  },
+  {
+   "fieldname": "repayment_start_date",
+   "fieldtype": "Date",
+   "label": "Repayment Start"
+  },
+  {
+   "fieldname": "grace_period_days",
+   "fieldtype": "Int",
+   "label": "Grace Period (days)",
+   "default": "0"
+  },
+  {
+   "fieldname": "profit_sharing_percentage",
+   "fieldtype": "Percent",
+   "label": "Profit Share %",
+   "default": "0"
+  },
+  {
+   "fieldname": "profit_calculation_basis",
+   "fieldtype": "Select",
+   "label": "Profit Basis",
+   "options": "\nNetProfit\nOperatingProfit\nGrossProfit\nDistributableProfit\nMilestoneProfit\nCustomFormula",
+   "default": "NetProfit"
+  },
+  {
+   "fieldname": "source_allocations",
+   "fieldtype": "Table",
+   "label": "Source Allocations",
+   "options": "Financing Source Allocation"
+  },
+  {
+   "fieldname": "repayment_schedule",
+   "fieldtype": "Table",
+   "label": "Repayment Schedule",
+   "options": "Repayment Schedule Line"
+  },
+  {
+   "fieldname": "profit_distribution_schedule",
+   "fieldtype": "Table",
+   "label": "Profit Distribution",
+   "options": "Profit Distribution Line"
+  },
+  {
+   "fieldname": "milestones",
+   "fieldtype": "Table",
+   "label": "Milestones",
+   "options": "Financing Milestone"
+  },
+  {
+   "fieldname": "approvals",
+   "fieldtype": "Table",
+   "label": "Approvals",
+   "options": "Financing Approval"
+  },
+  {
+   "fieldname": "risk_section",
+   "fieldtype": "Section Break",
+   "label": "Risk & Terms"
+  },
+  {
+   "fieldname": "risk_classification",
+   "fieldtype": "Select",
+   "label": "Risk Classification",
+   "options": "\nLow\nMedium\nHigh\nCritical"
+  },
+  {
+   "fieldname": "collateral_guarantees",
+   "fieldtype": "Small Text",
+   "label": "Collateral & Guarantees"
+  },
+  {
+   "fieldname": "default_conditions",
+   "fieldtype": "Small Text",
+   "label": "Default Conditions"
+  },
+  {
+   "fieldname": "early_settlement_conditions",
+   "fieldtype": "Small Text",
+   "label": "Early Settlement Conditions"
+  },
+  {
+   "fieldname": "termination_conditions",
+   "fieldtype": "Small Text",
+   "label": "Termination Conditions"
+  },
+  {
+   "fieldname": "loss_allocation_rules",
+   "fieldtype": "Small Text",
+   "label": "Loss Allocation Rules"
+  },
+  {
+   "fieldname": "treatment_section",
+   "fieldtype": "Section Break",
+   "label": "Accounting & Tax"
+  },
+  {
+   "fieldname": "tax_treatment",
+   "fieldtype": "Data",
+   "label": "Tax Treatment"
+  },
+  {
+   "fieldname": "accounting_treatment",
+   "fieldtype": "Select",
+   "label": "Accounting Treatment",
+   "options": "\nIFRS9_Liability\nIFRS9_Asset\nEquity\nInternalClearing\nIntercompany\nRequiresAssessment"
+  },
+  {
+   "fieldname": "permitted_expenses",
+   "fieldtype": "Small Text",
+   "label": "Permitted Expenses"
+  },
+  {
+   "fieldname": "supporting_documents",
+   "fieldtype": "Attach",
+   "label": "Supporting Documents"
+  },
+  {
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "label": "Requested By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Financing Agreement",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "columns": 0,
+   "in_list_view": 0,
+   "in_standard_filter": 0,
+   "in_preview": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "length": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0,
+   "collapsible": 0,
+   "permlevel": 0
+  },
+  {
+   "fieldname": "supporting_attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting Attachment",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "columns": 0,
+   "in_list_view": 0,
+   "in_standard_filter": 0,
+   "in_preview": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "length": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0,
+   "collapsible": 0,
+   "permlevel": 0
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-05 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Accounting",
+ "name": "Financing Agreement",
+ "owner": "Administrator",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "All",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
 }

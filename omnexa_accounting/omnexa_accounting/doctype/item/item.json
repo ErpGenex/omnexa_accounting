@@ -16,6 +16,19 @@
   "stock_uom",
   "classification_code",
   "disabled",
+  "item_image",
+  "description",
+  "brand",
+  "model",
+  "barcode",
+  "tab_customs",
+  "hs_code",
+  "country_of_origin",
+  "weight_kg",
+  "length_cm",
+  "width_cm",
+  "height_cm",
+  "package_type",
   "tab_break_sales",
   "is_sales_item",
   "tab_break_purchase",
@@ -31,7 +44,23 @@
   "manufacturing_role",
   "can_be_manufactured",
   "requires_dynamic_composition",
-  "has_serial_no"
+  "has_serial_no",
+  "tab_pricing",
+  "standard_selling_rate",
+  "standard_buying_rate",
+  "preferred_supplier",
+  "min_order_qty",
+  "reorder_level",
+  "abc_classification",
+  "default_sales_account",
+  "default_purchase_account",
+  "valuation_method",
+  "safety_stock",
+  "qr_code",
+  "item_name_ar",
+  "inventory_enterprise_section",
+  "attachments_section",
+  "supporting_attachment"
  ],
  "fields": [
   {
@@ -183,6 +212,268 @@
    "fieldname": "requires_dynamic_composition",
    "fieldtype": "Check",
    "label": "Requires Dynamic Composition"
+  },
+  {
+   "fieldname": "item_image",
+   "fieldtype": "Attach Image",
+   "label": "Item Image"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "label": "Brand"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model"
+  },
+  {
+   "fieldname": "barcode",
+   "fieldtype": "Data",
+   "label": "Barcode"
+  },
+  {
+   "fieldname": "tab_customs",
+   "fieldtype": "Tab Break",
+   "label": "Customs & Logistics"
+  },
+  {
+   "fieldname": "hs_code",
+   "fieldtype": "Data",
+   "label": "HS / Customs Code"
+  },
+  {
+   "fieldname": "country_of_origin",
+   "fieldtype": "Link",
+   "label": "Country of Origin",
+   "options": "Country"
+  },
+  {
+   "fieldname": "weight_kg",
+   "fieldtype": "Float",
+   "label": "Weight (kg)"
+  },
+  {
+   "fieldname": "length_cm",
+   "fieldtype": "Float",
+   "label": "Length (cm)"
+  },
+  {
+   "fieldname": "width_cm",
+   "fieldtype": "Float",
+   "label": "Width (cm)"
+  },
+  {
+   "fieldname": "height_cm",
+   "fieldtype": "Float",
+   "label": "Height (cm)"
+  },
+  {
+   "fieldname": "package_type",
+   "fieldtype": "Select",
+   "label": "Package Type",
+   "options": "Unit\nBox\nPallet\nContainer\nOther"
+  },
+  {
+   "fieldname": "tab_pricing",
+   "fieldtype": "Tab Break",
+   "label": "Pricing & Suppliers"
+  },
+  {
+   "fieldname": "standard_selling_rate",
+   "fieldtype": "Currency",
+   "label": "Standard Selling Rate"
+  },
+  {
+   "fieldname": "standard_buying_rate",
+   "fieldtype": "Currency",
+   "label": "Standard Buying Rate"
+  },
+  {
+   "fieldname": "preferred_supplier",
+   "fieldtype": "Link",
+   "label": "Preferred Supplier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "min_order_qty",
+   "fieldtype": "Float",
+   "label": "Minimum Order Qty"
+  },
+  {
+   "fieldname": "reorder_level",
+   "fieldtype": "Float",
+   "label": "Reorder Level"
+  },
+  {
+   "fieldname": "abc_classification",
+   "fieldtype": "Select",
+   "label": "ABC Classification",
+   "options": "\nA\nB\nC"
+  },
+  {
+   "fieldname": "default_sales_account",
+   "fieldtype": "Link",
+   "label": "Default Sales Account",
+   "options": "GL Account",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "default_purchase_account",
+   "fieldtype": "Link",
+   "label": "Default Purchase Account",
+   "options": "GL Account",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "valuation_method",
+   "fieldtype": "Select",
+   "label": "Valuation Method",
+   "options": "FIFO\nWeighted Average",
+   "reqd": 0,
+   "default": "FIFO",
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "safety_stock",
+   "fieldtype": "Float",
+   "label": "Safety Stock",
+   "reqd": 0,
+   "default": "0",
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "qr_code",
+   "fieldtype": "Data",
+   "label": "QR Code",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "item_name_ar",
+   "fieldtype": "Data",
+   "label": "Item Name (Arabic)",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "inventory_enterprise_section",
+   "fieldtype": "Section Break",
+   "label": "Enterprise Inventory",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "supporting_attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting Attachment",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
   }
  ],
  "grid_page_length": 50,

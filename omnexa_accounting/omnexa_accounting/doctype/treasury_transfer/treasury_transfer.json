@@ -1,327 +1,375 @@
 {
-	"actions": [],
-	"autoname": "naming_series:",
-	"creation": "2026-12-05 00:00:00.000000",
-	"doctype": "DocType",
-	"engine": "InnoDB",
-	"is_submittable": 0,
-	"field_order": [
-		"naming_series",
-		"transfer_date",
-		"transfer_type",
-		"status",
-		"company",
-		"branch",
-		"column_break_org",
-		"activity",
-		"project",
-		"source_treasury",
-		"destination_treasury",
-		"amounts_section",
-		"amount",
-		"received_amount",
-		"is_partial_receipt",
-		"currency",
-		"accounting_section",
-		"journal_entry",
-		"stage_section",
-		"submitted_at",
-		"submitted_by",
-		"disbursed_at",
-		"disbursed_by",
-		"in_transit_at",
-		"received_at",
-		"received_by",
-		"reconciled_at",
-		"reconciled_by",
-		"accounting_posted_at",
-		"accounting_posted_by",
-		"completed_at",
-		"rejection_section",
-		"rejection_reason",
-		"rejected_at",
-		"rejected_by",
-		"remarks_section",
-		"remarks"
-	],
-	"fields": [
-		{
-			"fieldname": "naming_series",
-			"fieldtype": "Select",
-			"label": "Series",
-			"options": "TRE-TRANSFER-.YYYY.-",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "transfer_date",
-			"fieldtype": "Date",
-			"label": "Transfer Date",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "transfer_type",
-			"fieldtype": "Select",
-			"label": "Transfer Type",
-			"options": "Physical Cash\nBank Transfer\nDeposit\nWithdrawal\nPetty Cash Funding\nCustody Issue\nCustody Settlement\nCustody Return\nAdmin Reallocation\nProject Funding\nProject Return\nInter-Branch\nInter-Activity\nInter-Project\nEmergency",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "status",
-			"fieldtype": "Select",
-			"label": "Status",
-			"options": "Draft\nSubmitted\nApproval\nSource Disbursement\nIn Transit\nDestination Receipt\nReconciliation\nAccounting Posting\nCompleted\nRejected\nCancelled\nReversed",
-			"default": "Draft",
-			"read_only": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "company",
-			"fieldtype": "Link",
-			"label": "Company",
-			"options": "Company",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "branch",
-			"fieldtype": "Link",
-			"label": "Branch",
-			"options": "Branch",
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "column_break_org",
-			"fieldtype": "Column Break"
-		},
-		{
-			"fieldname": "activity",
-			"fieldtype": "Link",
-			"label": "Activity",
-			"options": "Activity"
-		},
-		{
-			"fieldname": "project",
-			"fieldtype": "Link",
-			"label": "Project",
-			"options": "Project"
-		},
-		{
-			"fieldname": "source_treasury",
-			"fieldtype": "Link",
-			"label": "Source Treasury",
-			"options": "Treasury Account",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "destination_treasury",
-			"fieldtype": "Link",
-			"label": "Destination Treasury",
-			"options": "Treasury Account",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "amounts_section",
-			"fieldtype": "Section Break",
-			"label": "Amounts"
-		},
-		{
-			"fieldname": "amount",
-			"fieldtype": "Currency",
-			"label": "Amount",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "received_amount",
-			"fieldtype": "Currency",
-			"label": "Received Amount",
-			"default": "0",
-			"description": "Defaults to Amount on full receipt; lower values mark a partial receipt (T4.4)."
-		},
-		{
-			"fieldname": "is_partial_receipt",
-			"fieldtype": "Check",
-			"label": "Partial Receipt",
-			"read_only": 1
-		},
-		{
-			"fieldname": "currency",
-			"fieldtype": "Link",
-			"label": "Currency",
-			"options": "Currency"
-		},
-		{
-			"fieldname": "accounting_section",
-			"fieldtype": "Section Break",
-			"label": "Accounting"
-		},
-		{
-			"fieldname": "journal_entry",
-			"fieldtype": "Link",
-			"label": "Journal Entry",
-			"options": "Journal Entry",
-			"read_only": 1
-		},
-		{
-			"fieldname": "stage_section",
-			"fieldtype": "Section Break",
-			"label": "Stage Timestamps"
-		},
-		{
-			"fieldname": "submitted_at",
-			"fieldtype": "Datetime",
-			"label": "Submitted At",
-			"read_only": 1
-		},
-		{
-			"fieldname": "submitted_by",
-			"fieldtype": "Link",
-			"label": "Submitted By",
-			"options": "User",
-			"read_only": 1
-		},
-		{
-			"fieldname": "disbursed_at",
-			"fieldtype": "Datetime",
-			"label": "Disbursed At",
-			"read_only": 1
-		},
-		{
-			"fieldname": "disbursed_by",
-			"fieldtype": "Link",
-			"label": "Disbursed By",
-			"options": "User",
-			"read_only": 1
-		},
-		{
-			"fieldname": "in_transit_at",
-			"fieldtype": "Datetime",
-			"label": "In Transit At",
-			"read_only": 1
-		},
-		{
-			"fieldname": "received_at",
-			"fieldtype": "Datetime",
-			"label": "Received At",
-			"read_only": 1
-		},
-		{
-			"fieldname": "received_by",
-			"fieldtype": "Link",
-			"label": "Received By",
-			"options": "User",
-			"read_only": 1
-		},
-		{
-			"fieldname": "reconciled_at",
-			"fieldtype": "Datetime",
-			"label": "Reconciled At",
-			"read_only": 1
-		},
-		{
-			"fieldname": "reconciled_by",
-			"fieldtype": "Link",
-			"label": "Reconciled By",
-			"options": "User",
-			"read_only": 1
-		},
-		{
-			"fieldname": "accounting_posted_at",
-			"fieldtype": "Datetime",
-			"label": "Accounting Posted At",
-			"read_only": 1
-		},
-		{
-			"fieldname": "accounting_posted_by",
-			"fieldtype": "Link",
-			"label": "Accounting Posted By",
-			"options": "User",
-			"read_only": 1
-		},
-		{
-			"fieldname": "completed_at",
-			"fieldtype": "Datetime",
-			"label": "Completed At",
-			"read_only": 1
-		},
-		{
-			"fieldname": "rejection_section",
-			"fieldtype": "Section Break",
-			"label": "Rejection"
-		},
-		{
-			"fieldname": "rejection_reason",
-			"fieldtype": "Small Text",
-			"label": "Rejection Reason",
-			"read_only": 1
-		},
-		{
-			"fieldname": "rejected_at",
-			"fieldtype": "Datetime",
-			"label": "Rejected At",
-			"read_only": 1
-		},
-		{
-			"fieldname": "rejected_by",
-			"fieldtype": "Link",
-			"label": "Rejected By",
-			"options": "User",
-			"read_only": 1
-		},
-		{
-			"fieldname": "remarks_section",
-			"fieldtype": "Section Break",
-			"label": "Remarks"
-		},
-		{
-			"fieldname": "remarks",
-			"fieldtype": "Small Text",
-			"label": "Remarks"
-		}
-	],
-	"grid_page_length": 50,
-	"index_web_pages_for_search": 1,
-	"links": [],
-	"modified": "2026-12-05 00:00:00",
-	"modified_by": "Administrator",
-	"module": "Omnexa Accounting",
-	"name": "Treasury Transfer",
-	"owner": "Administrator",
-	"naming_rule": "By \"Naming Series\" field",
-	"permissions": [
-		{
-			"role": "System Manager",
-			"read": 1,
-			"write": 1,
-			"create": 1,
-			"delete": 1,
-			"report": 1,
-			"export": 1,
-			"print": 1,
-			"email": 1,
-			"share": 1
-		},
-		{
-			"role": "Accounts Manager",
-			"read": 1,
-			"write": 1,
-			"create": 1,
-			"report": 1,
-			"export": 1,
-			"print": 1
-		},
-		{
-			"role": "All",
-			"read": 1
-		}
-	],
-	"sort_field": "modified",
-	"sort_order": "DESC",
-	"states": [],
-	"track_changes": 1
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-05 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "is_submittable": 0,
+ "field_order": [
+  "naming_series",
+  "transfer_date",
+  "transfer_type",
+  "status",
+  "company",
+  "branch",
+  "column_break_org",
+  "activity",
+  "project",
+  "source_treasury",
+  "destination_treasury",
+  "amounts_section",
+  "amount",
+  "received_amount",
+  "is_partial_receipt",
+  "currency",
+  "accounting_section",
+  "journal_entry",
+  "stage_section",
+  "submitted_at",
+  "submitted_by",
+  "disbursed_at",
+  "disbursed_by",
+  "in_transit_at",
+  "received_at",
+  "received_by",
+  "reconciled_at",
+  "reconciled_by",
+  "accounting_posted_at",
+  "accounting_posted_by",
+  "completed_at",
+  "rejection_section",
+  "rejection_reason",
+  "rejected_at",
+  "rejected_by",
+  "remarks_section",
+  "remarks",
+  "attachments_section",
+  "supporting_attachment"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "TRE-TRANSFER-.YYYY.-",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "transfer_date",
+   "fieldtype": "Date",
+   "label": "Transfer Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "transfer_type",
+   "fieldtype": "Select",
+   "label": "Transfer Type",
+   "options": "Physical Cash\nBank Transfer\nDeposit\nWithdrawal\nPetty Cash Funding\nCustody Issue\nCustody Settlement\nCustody Return\nAdmin Reallocation\nProject Funding\nProject Return\nInter-Branch\nInter-Activity\nInter-Project\nEmergency",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSubmitted\nApproval\nSource Disbursement\nIn Transit\nDestination Receipt\nReconciliation\nAccounting Posting\nCompleted\nRejected\nCancelled\nReversed",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_org",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "source_treasury",
+   "fieldtype": "Link",
+   "label": "Source Treasury",
+   "options": "Treasury Account",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "destination_treasury",
+   "fieldtype": "Link",
+   "label": "Destination Treasury",
+   "options": "Treasury Account",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amounts_section",
+   "fieldtype": "Section Break",
+   "label": "Amounts"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "received_amount",
+   "fieldtype": "Currency",
+   "label": "Received Amount",
+   "default": "0",
+   "description": "Defaults to Amount on full receipt; lower values mark a partial receipt (T4.4)."
+  },
+  {
+   "fieldname": "is_partial_receipt",
+   "fieldtype": "Check",
+   "label": "Partial Receipt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "accounting_section",
+   "fieldtype": "Section Break",
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stage_section",
+   "fieldtype": "Section Break",
+   "label": "Stage Timestamps"
+  },
+  {
+   "fieldname": "submitted_at",
+   "fieldtype": "Datetime",
+   "label": "Submitted At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "submitted_by",
+   "fieldtype": "Link",
+   "label": "Submitted By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "disbursed_at",
+   "fieldtype": "Datetime",
+   "label": "Disbursed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "disbursed_by",
+   "fieldtype": "Link",
+   "label": "Disbursed By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "in_transit_at",
+   "fieldtype": "Datetime",
+   "label": "In Transit At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "received_at",
+   "fieldtype": "Datetime",
+   "label": "Received At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "received_by",
+   "fieldtype": "Link",
+   "label": "Received By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reconciled_at",
+   "fieldtype": "Datetime",
+   "label": "Reconciled At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reconciled_by",
+   "fieldtype": "Link",
+   "label": "Reconciled By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "accounting_posted_at",
+   "fieldtype": "Datetime",
+   "label": "Accounting Posted At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "accounting_posted_by",
+   "fieldtype": "Link",
+   "label": "Accounting Posted By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "completed_at",
+   "fieldtype": "Datetime",
+   "label": "Completed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rejection_section",
+   "fieldtype": "Section Break",
+   "label": "Rejection"
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection Reason",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rejected_at",
+   "fieldtype": "Datetime",
+   "label": "Rejected At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rejected_by",
+   "fieldtype": "Link",
+   "label": "Rejected By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks_section",
+   "fieldtype": "Section Break",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "columns": 0,
+   "in_list_view": 0,
+   "in_standard_filter": 0,
+   "in_preview": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "length": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0,
+   "collapsible": 0,
+   "permlevel": 0
+  },
+  {
+   "fieldname": "supporting_attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting Attachment",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "columns": 0,
+   "in_list_view": 0,
+   "in_standard_filter": 0,
+   "in_preview": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "length": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0,
+   "collapsible": 0,
+   "permlevel": 0
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-05 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Accounting",
+ "name": "Treasury Transfer",
+ "owner": "Administrator",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "All",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
 }

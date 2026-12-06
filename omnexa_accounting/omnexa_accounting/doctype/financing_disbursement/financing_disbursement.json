@@ -1,271 +1,319 @@
 {
-	"actions": [],
-	"allow_rename": 1,
-	"autoname": "naming_series:",
-	"creation": "2026-12-05 00:00:00.000000",
-	"doctype": "DocType",
-	"engine": "InnoDB",
-	"is_submittable": 0,
-	"field_order": [
-		"naming_series",
-		"disbursement_number",
-		"agreement",
-		"disbursement_type",
-		"status",
-		"milestone_name",
-		"amounts_section",
-		"currency",
-		"amount",
-		"posting_date",
-		"payment_reference",
-		"idempotency_key",
-		"accounts_section",
-		"source_account",
-		"payee",
-		"beneficiary_company",
-		"journal_entry",
-		"approval_section",
-		"requested_by",
-		"approved_by",
-		"approved_on",
-		"disbursed_on",
-		"rejection_reason",
-		"org_section",
-		"company",
-		"branch",
-		"column_break_org",
-		"activity",
-		"project",
-		"remarks"
-	],
-	"fields": [
-		{
-			"fieldname": "naming_series",
-			"fieldtype": "Select",
-			"options": "FIN-DISB-.YYYY.-",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "disbursement_number",
-			"fieldtype": "Data",
-			"label": "Disbursement Number",
-			"read_only": 1
-		},
-		{
-			"fieldname": "agreement",
-			"fieldtype": "Link",
-			"label": "Financing Agreement",
-			"options": "Financing Agreement",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "disbursement_type",
-			"fieldtype": "Select",
-			"label": "Type",
-			"options": "Full\nPartial\nInstallment\nMilestone\nEmergency\nTo Project Treasury\nDirect To Supplier",
-			"default": "Partial",
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "status",
-			"fieldtype": "Select",
-			"label": "Status",
-			"options": "Draft\nPending Approval\nApproved\nDisbursed\nRejected\nCancelled",
-			"default": "Draft",
-			"in_list_view": 1,
-			"read_only": 1
-		},
-		{
-			"fieldname": "milestone_name",
-			"fieldtype": "Data",
-			"label": "Milestone"
-		},
-		{
-			"fieldname": "amounts_section",
-			"fieldtype": "Section Break",
-			"label": "Amounts"
-		},
-		{
-			"fieldname": "currency",
-			"fieldtype": "Link",
-			"label": "Currency",
-			"options": "Currency"
-		},
-		{
-			"fieldname": "amount",
-			"fieldtype": "Currency",
-			"label": "Amount",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "posting_date",
-			"fieldtype": "Date",
-			"label": "Posting Date",
-			"reqd": 1,
-			"default": "Today"
-		},
-		{
-			"fieldname": "payment_reference",
-			"fieldtype": "Data",
-			"label": "Payment Reference"
-		},
-		{
-			"fieldname": "idempotency_key",
-			"fieldtype": "Data",
-			"label": "Idempotency Key"
-		},
-		{
-			"fieldname": "accounts_section",
-			"fieldtype": "Section Break",
-			"label": "Accounts"
-		},
-		{
-			"fieldname": "source_account",
-			"fieldtype": "Link",
-			"label": "Source GL Account",
-			"options": "GL Account"
-		},
-		{
-			"fieldname": "payee",
-			"fieldtype": "Link",
-			"label": "Payee",
-			"options": "Company"
-		},
-		{
-			"fieldname": "beneficiary_company",
-			"fieldtype": "Link",
-			"label": "Beneficiary",
-			"options": "Company"
-		},
-		{
-			"fieldname": "journal_entry",
-			"fieldtype": "Link",
-			"label": "Journal Entry",
-			"options": "Journal Entry",
-			"read_only": 1
-		},
-		{
-			"fieldname": "approval_section",
-			"fieldtype": "Section Break",
-			"label": "Approval"
-		},
-		{
-			"fieldname": "requested_by",
-			"fieldtype": "Link",
-			"label": "Requested By",
-			"options": "User",
-			"read_only": 1
-		},
-		{
-			"fieldname": "approved_by",
-			"fieldtype": "Link",
-			"label": "Approved By",
-			"options": "User",
-			"read_only": 1
-		},
-		{
-			"fieldname": "approved_on",
-			"fieldtype": "Date",
-			"label": "Approved On",
-			"read_only": 1
-		},
-		{
-			"fieldname": "disbursed_on",
-			"fieldtype": "Date",
-			"label": "Disbursed On",
-			"read_only": 1
-		},
-		{
-			"fieldname": "rejection_reason",
-			"fieldtype": "Small Text",
-			"label": "Rejection Reason"
-		},
-		{
-			"fieldname": "org_section",
-			"fieldtype": "Section Break",
-			"label": "Organization"
-		},
-		{
-			"fieldname": "company",
-			"fieldtype": "Link",
-			"label": "Company",
-			"options": "Company",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "branch",
-			"fieldtype": "Link",
-			"label": "Branch",
-			"options": "Branch",
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "column_break_org",
-			"fieldtype": "Column Break"
-		},
-		{
-			"fieldname": "activity",
-			"fieldtype": "Link",
-			"label": "Activity",
-			"options": "Activity"
-		},
-		{
-			"fieldname": "project",
-			"fieldtype": "Link",
-			"label": "Project",
-			"options": "Project",
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "remarks",
-			"fieldtype": "Small Text",
-			"label": "Remarks"
-		}
-	],
-	"grid_page_length": 50,
-	"index_web_pages_for_search": 1,
-	"links": [],
-	"modified": "2026-12-05 00:00:00",
-	"modified_by": "Administrator",
-	"module": "Omnexa Accounting",
-	"name": "Financing Disbursement",
-	"owner": "Administrator",
-	"naming_rule": "By \"Naming Series\" field",
-	"permissions": [
-		{
-			"role": "System Manager",
-			"read": 1,
-			"write": 1,
-			"create": 1,
-			"delete": 1,
-			"report": 1,
-			"export": 1,
-			"print": 1,
-			"email": 1,
-			"share": 1
-		},
-		{
-			"role": "Accounts Manager",
-			"read": 1,
-			"write": 1,
-			"create": 1,
-			"report": 1,
-			"export": 1,
-			"print": 1,
-			"submit": 1,
-			"cancel": 1
-		},
-		{
-			"role": "All",
-			"read": 1
-		}
-	],
-	"sort_field": "modified",
-	"sort_order": "DESC",
-	"states": [],
-	"track_changes": 1
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-12-05 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "is_submittable": 0,
+ "field_order": [
+  "naming_series",
+  "disbursement_number",
+  "agreement",
+  "disbursement_type",
+  "status",
+  "milestone_name",
+  "amounts_section",
+  "currency",
+  "amount",
+  "posting_date",
+  "payment_reference",
+  "idempotency_key",
+  "accounts_section",
+  "source_account",
+  "payee",
+  "beneficiary_company",
+  "journal_entry",
+  "approval_section",
+  "requested_by",
+  "approved_by",
+  "approved_on",
+  "disbursed_on",
+  "rejection_reason",
+  "org_section",
+  "company",
+  "branch",
+  "column_break_org",
+  "activity",
+  "project",
+  "remarks",
+  "attachments_section",
+  "supporting_attachment"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "options": "FIN-DISB-.YYYY.-",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "disbursement_number",
+   "fieldtype": "Data",
+   "label": "Disbursement Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "agreement",
+   "fieldtype": "Link",
+   "label": "Financing Agreement",
+   "options": "Financing Agreement",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "disbursement_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Full\nPartial\nInstallment\nMilestone\nEmergency\nTo Project Treasury\nDirect To Supplier",
+   "default": "Partial",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPending Approval\nApproved\nDisbursed\nRejected\nCancelled",
+   "default": "Draft",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "milestone_name",
+   "fieldtype": "Data",
+   "label": "Milestone"
+  },
+  {
+   "fieldname": "amounts_section",
+   "fieldtype": "Section Break",
+   "label": "Amounts"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "payment_reference",
+   "fieldtype": "Data",
+   "label": "Payment Reference"
+  },
+  {
+   "fieldname": "idempotency_key",
+   "fieldtype": "Data",
+   "label": "Idempotency Key"
+  },
+  {
+   "fieldname": "accounts_section",
+   "fieldtype": "Section Break",
+   "label": "Accounts"
+  },
+  {
+   "fieldname": "source_account",
+   "fieldtype": "Link",
+   "label": "Source GL Account",
+   "options": "GL Account"
+  },
+  {
+   "fieldname": "payee",
+   "fieldtype": "Link",
+   "label": "Payee",
+   "options": "Company"
+  },
+  {
+   "fieldname": "beneficiary_company",
+   "fieldtype": "Link",
+   "label": "Beneficiary",
+   "options": "Company"
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approval_section",
+   "fieldtype": "Section Break",
+   "label": "Approval"
+  },
+  {
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "label": "Requested By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Date",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "disbursed_on",
+   "fieldtype": "Date",
+   "label": "Disbursed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection Reason"
+  },
+  {
+   "fieldname": "org_section",
+   "fieldtype": "Section Break",
+   "label": "Organization"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_org",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "columns": 0,
+   "in_list_view": 0,
+   "in_standard_filter": 0,
+   "in_preview": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "length": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0,
+   "collapsible": 0,
+   "permlevel": 0
+  },
+  {
+   "fieldname": "supporting_attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting Attachment",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "columns": 0,
+   "in_list_view": 0,
+   "in_standard_filter": 0,
+   "in_preview": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "length": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0,
+   "collapsible": 0,
+   "permlevel": 0
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-05 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Accounting",
+ "name": "Financing Disbursement",
+ "owner": "Administrator",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "All",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
 }

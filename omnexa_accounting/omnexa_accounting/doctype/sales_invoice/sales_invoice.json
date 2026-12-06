@@ -1,520 +1,966 @@
 {
-	"actions": [],
-	"autoname": "hash",
-	"creation": "2026-04-12 23:00:00",
-	"doctype": "DocType",
-	"engine": "InnoDB",
-	"field_order": [
-		"tab_break_overview",
-		"company",
-		"branch",
-		"eta_section",
-		"eta_billing_type",
-		"posting_date",
-		"due_date",
-		"column_break_header_1",
-		"customer",
-		"activity",
-		"project",
-		"reference",
-		"external_reference",
-		"column_break_header_2",
-		"sales_quotation",
-		"sales_order",
-		"delivery_note",
-		"tab_break_1",
-		"business_context_section",
-		"service_contract",
-		"project_contract",
-		"pm_wbs_task",
-		"column_break_context_1",
-		"healthcare_patient",
-		"education_student",
-		"tourism_booking",
-		"column_break_context_2",
-		"work_order",
-		"subcontract_work_order",
-		"audit_engagement",
-		"is_return",
-		"return_against",
-		"currency",
-		"conversion_rate",
-		"default_tax_rule",
-		"tab_break_2",
-		"payment_section",
-		"payment_schedule",
-		"tab_break_3",
-		"items_section",
-		"items",
-		"tab_break_4",
-		"totals_section",
-		"net_total",
-		"tax_total",
-		"grand_total",
-		"credit_limit_override_approved",
-		"credit_limit_override_reason",
-		"outstanding_amount",
-		"tab_break_5",
-		"base_totals_section",
-		"base_net_total",
-		"base_tax_total",
-		"column_break_omnexa_1",
-		"base_grand_total",
-		"amended_from",
-		"workflow_state"
-	],
-	"fields": [
-		{
-			"fieldname": "tab_break_overview",
-			"fieldtype": "Tab Break",
-			"label": "Overview"
-		},
-		{
-			"fieldname": "tab_break_1",
-			"fieldtype": "Tab Break",
-			"label": "Details"
-		},
-		{
-			"fieldname": "tab_break_2",
-			"fieldtype": "Tab Break",
-			"label": "Further"
-		},
-		{
-			"fieldname": "tab_break_3",
-			"fieldtype": "Tab Break",
-			"label": "Posting"
-		},
-		{
-			"fieldname": "tab_break_4",
-			"fieldtype": "Tab Break",
-			"label": "More"
-		},
-		{
-			"fieldname": "tab_break_5",
-			"fieldtype": "Tab Break",
-			"label": "References"
-		},
-		{
-			"fieldname": "company",
-			"fieldtype": "Link",
-			"in_list_view": 1,
-			"label": "Company",
-			"options": "Company",
-			"reqd": 1
-		},
-		{
-			"fieldname": "branch",
-			"fieldtype": "Link",
-			"label": "Branch",
-			"options": "Branch",
-			"reqd": 1
-		},
-		{
-			"fieldname": "eta_section",
-			"fieldtype": "Section Break",
-			"label": "Egypt ETA"
-		},
-		{
-			"default": "Regular",
-			"description": "Regular: no ETA submission. Electronic Invoice: B2B ETA invoice. Electronic Receipt: POS-style ETA receipt.",
-			"fieldname": "eta_billing_type",
-			"fieldtype": "Select",
-			"in_standard_filter": 1,
-			"label": "Billing Type",
-			"options": "Regular\nE-Invoice\nE-Receipt"
-		},
-		{
-			"fieldname": "column_break_header_1",
-			"fieldtype": "Column Break"
-		},
-		{
-			"fieldname": "column_break_header_2",
-			"fieldtype": "Column Break"
-		},
-		{
-			"fieldname": "sales_quotation",
-			"fieldtype": "Link",
-			"label": "Sales Quotation",
-			"options": "Sales Quotation"
-		},
-		{
-			"fieldname": "sales_order",
-			"fieldtype": "Link",
-			"label": "Sales Order",
-			"options": "Sales Order"
-		},
-		{
-			"fieldname": "delivery_note",
-			"fieldtype": "Link",
-			"label": "Delivery Note",
-			"options": "Delivery Note"
-		},
-		{
-			"collapsible": 1,
-			"fieldname": "business_context_section",
-			"fieldtype": "Section Break",
-			"label": "Business Context Links"
-		},
-		{
-			"fieldname": "service_contract",
-			"fieldtype": "Data",
-			"label": "Service Contract (Optional Ref.)"
-		},
-		{
-			"fieldname": "project_contract",
-			"fieldtype": "Data",
-			"label": "Project Contract (Optional Ref.)"
-		},
-		{
-			"fieldname": "pm_wbs_task",
-			"fieldtype": "Data",
-			"label": "PM WBS Task (Optional Ref.)"
-		},
-		{
-			"fieldname": "column_break_context_1",
-			"fieldtype": "Column Break"
-		},
-		{
-			"fieldname": "tourism_booking",
-			"fieldtype": "Data",
-			"label": "Tourism Booking (Optional Ref.)"
-		},
-		{
-			"depends_on": "eval:frappe.db.exists('DocType', 'Healthcare Patient')",
-			"fieldname": "healthcare_patient",
-			"fieldtype": "Link",
-			"label": "Patient (مريض)",
-			"options": "Healthcare Patient"
-		},
-		{
-			"depends_on": "eval:frappe.db.exists('DocType', 'Education Student')",
-			"fieldname": "education_student",
-			"fieldtype": "Link",
-			"label": "Student (طالب)",
-			"options": "Education Student"
-		},
-		{
-			"fieldname": "column_break_context_2",
-			"fieldtype": "Column Break"
-		},
-		{
-			"fieldname": "work_order",
-			"fieldtype": "Data",
-			"label": "Work Order (Optional Ref.)"
-		},
-		{
-			"fieldname": "subcontract_work_order",
-			"fieldtype": "Data",
-			"label": "Subcontract Work Order (Optional Ref.)"
-		},
-		{
-			"fieldname": "audit_engagement",
-			"fieldtype": "Data",
-			"label": "Audit Engagement (Optional Ref.)"
-		},
-		{
-			"fieldname": "customer",
-			"fieldtype": "Link",
-			"in_list_view": 1,
-			"label": "Customer",
-			"options": "Customer",
-			"reqd": 1
-		},
-		{
-			"fieldname": "activity",
-			"fieldtype": "Link",
-			"label": "Activity",
-			"options": "Activity",
-			"description": "Activity dimension — propagates to Journal Entry lines."
-		},
-		{
-			"fieldname": "project",
-			"fieldtype": "Link",
-			"label": "Project",
-			"options": "Project",
-			"description": "Project allocation — propagates to Journal Entry lines."
-		},
-		{
-			"fieldname": "reference",
-			"fieldtype": "Data",
-			"label": "Reference"
-		},
-		{
-			"fieldname": "external_reference",
-			"fieldtype": "Data",
-			"label": "External Reference"
-		},
-		{
-			"default": "Today",
-			"fieldname": "posting_date",
-			"fieldtype": "Date",
-			"in_list_view": 1,
-			"label": "Posting Date",
-			"reqd": 1
-		},
-		{
-			"fieldname": "due_date",
-			"fieldtype": "Date",
-			"label": "Due Date"
-		},
-		{
-			"default": "0",
-			"fieldname": "is_return",
-			"fieldtype": "Check",
-			"label": "Is Return (Credit Note)"
-		},
-		{
-			"depends_on": "eval:doc.is_return",
-			"fieldname": "return_against",
-			"fieldtype": "Link",
-			"label": "Return Against",
-			"options": "Sales Invoice"
-		},
-		{
-			"fieldname": "currency",
-			"fieldtype": "Link",
-			"label": "Currency",
-			"options": "Currency",
-			"reqd": 1
-		},
-		{
-			"default": "1",
-			"fieldname": "conversion_rate",
-			"fieldtype": "Float",
-			"label": "Conversion Rate",
-			"precision": "9"
-		},
-		{
-			"fieldname": "default_tax_rule",
-			"fieldtype": "Link",
-			"label": "Default Tax Rule",
-			"options": "Tax Rule"
-		},
-		{
-			"collapsible": 1,
-			"fieldname": "payment_section",
-			"fieldtype": "Section Break",
-			"label": "Payment"
-		},
-		{
-			"fieldname": "payment_schedule",
-			"fieldtype": "Table",
-			"label": "Payment Schedule",
-			"options": "Payment Schedule Line"
-		},
-		{
-			"collapsible": 1,
-			"fieldname": "items_section",
-			"fieldtype": "Section Break",
-			"label": "Products and Services"
-		},
-		{
-			"fieldname": "items",
-			"fieldtype": "Table",
-			"label": "Items",
-			"options": "Sales Invoice Item",
-			"reqd": 1
-		},
-		{
-			"collapsible": 1,
-			"fieldname": "totals_section",
-			"fieldtype": "Section Break",
-			"label": "Totals"
-		},
-		{
-			"fieldname": "net_total",
-			"fieldtype": "Currency",
-			"label": "Net Total",
-			"read_only": 1
-		},
-		{
-			"fieldname": "tax_total",
-			"fieldtype": "Currency",
-			"label": "Tax Total",
-			"read_only": 1
-		},
-		{
-			"fieldname": "grand_total",
-			"fieldtype": "Currency",
-			"in_list_view": 1,
-			"label": "Grand Total",
-			"read_only": 1
-		},
-		{
-			"default": "0",
-			"fieldname": "credit_limit_override_approved",
-			"fieldtype": "Check",
-			"label": "Credit Limit Override Approved"
-		},
-		{
-			"depends_on": "eval:doc.credit_limit_override_approved",
-			"fieldname": "credit_limit_override_reason",
-			"fieldtype": "Small Text",
-			"label": "Credit Limit Override Reason"
-		},
-		{
-			"fieldname": "outstanding_amount",
-			"fieldtype": "Currency",
-			"in_list_view": 1,
-			"label": "Outstanding Amount",
-			"read_only": 1
-		},
-		{
-			"collapsible": 1,
-			"fieldname": "base_totals_section",
-			"fieldtype": "Section Break",
-			"label": "In company currency"
-		},
-		{
-			"fieldname": "base_net_total",
-			"fieldtype": "Currency",
-			"label": "Base Net Total",
-			"read_only": 1
-		},
-		{
-			"fieldname": "base_tax_total",
-			"fieldtype": "Currency",
-			"label": "Base Tax Total",
-			"read_only": 1
-		},
-		{
-			"fieldname": "base_grand_total",
-			"fieldtype": "Currency",
-			"in_list_view": 1,
-			"label": "Base Grand Total",
-			"read_only": 1
-		},
-		{
-			"fieldname": "amended_from",
-			"fieldtype": "Link",
-			"label": "Amended From",
-			"no_copy": 1,
-			"options": "Sales Invoice",
-			"print_hide": 1,
-			"read_only": 1,
-			"search_index": 1
-		},
-		{
-			"allow_on_submit": 1,
-			"fieldname": "workflow_state",
-			"fieldtype": "Link",
-			"hidden": 1,
-			"label": "Workflow State",
-			"no_copy": 1,
-			"options": "Workflow State",
-			"print_hide": 1,
-			"read_only": 1
-		},
-		{
-			"fieldname": "column_break_omnexa_1",
-			"fieldtype": "Column Break"
-		}
-	],
-	"grid_page_length": 50,
-	"index_web_pages_for_search": 1,
-	"is_submittable": 1,
-	"links": [],
-	"modified": "2026-05-07 12:00:00",
-	"modified_by": "Administrator",
-	"module": "Omnexa Accounting",
-	"name": "Sales Invoice",
-	"naming_rule": "Random",
-	"owner": "Administrator",
-	"permissions": [
-		{
-			"amend": 1,
-			"cancel": 1,
-			"create": 1,
-			"delete": 1,
-			"email": 1,
-			"export": 1,
-			"print": 1,
-			"read": 1,
-			"report": 1,
-			"role": "System Manager",
-			"share": 1,
-			"submit": 1,
-			"write": 1
-		},
-		{
-			"amend": 1,
-			"cancel": 1,
-			"create": 1,
-			"delete": 0,
-			"email": 1,
-			"export": 1,
-			"print": 1,
-			"read": 1,
-			"report": 1,
-			"role": "Accounts Manager",
-			"share": 0,
-			"submit": 1,
-			"write": 1
-		},
-		{
-			"amend": 0,
-			"cancel": 0,
-			"create": 1,
-			"delete": 0,
-			"email": 0,
-			"export": 0,
-			"print": 1,
-			"read": 1,
-			"report": 1,
-			"role": "Accounts User",
-			"share": 0,
-			"submit": 1,
-			"write": 1
-		},
-		{
-			"amend": 0,
-			"cancel": 0,
-			"create": 0,
-			"delete": 0,
-			"email": 0,
-			"export": 0,
-			"print": 0,
-			"read": 1,
-			"report": 1,
-			"role": "Desk User",
-			"share": 0,
-			"submit": 0,
-			"write": 0
-		},
-		{
-			"amend": 0,
-			"cancel": 0,
-			"create": 0,
-			"delete": 0,
-			"email": 0,
-			"export": 0,
-			"print": 1,
-			"read": 1,
-			"report": 1,
-			"role": "Fleet Manager",
-			"share": 0,
-			"submit": 0,
-			"write": 0
-		},
-		{
-			"amend": 0,
-			"cancel": 0,
-			"create": 0,
-			"delete": 0,
-			"email": 0,
-			"export": 0,
-			"print": 1,
-			"read": 1,
-			"report": 1,
-			"role": "Rental Agent",
-			"share": 0,
-			"submit": 0,
-			"write": 0
-		}
-	],
-	"row_format": "Dynamic",
-	"sort_field": "modified",
-	"sort_order": "DESC",
-	"states": [],
-	"track_changes": 1
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-04-12 23:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_overview",
+  "company",
+  "branch",
+  "eta_section",
+  "eta_billing_type",
+  "posting_date",
+  "due_date",
+  "column_break_header_1",
+  "customer",
+  "activity",
+  "project",
+  "reference",
+  "external_reference",
+  "column_break_header_2",
+  "sales_quotation",
+  "sales_order",
+  "delivery_note",
+  "tab_break_1",
+  "business_context_section",
+  "service_contract",
+  "project_contract",
+  "pm_wbs_task",
+  "column_break_context_1",
+  "healthcare_patient",
+  "education_student",
+  "tourism_booking",
+  "column_break_context_2",
+  "work_order",
+  "subcontract_work_order",
+  "audit_engagement",
+  "is_return",
+  "return_against",
+  "currency",
+  "conversion_rate",
+  "default_tax_rule",
+  "tab_break_2",
+  "payment_section",
+  "payment_schedule",
+  "tab_break_3",
+  "items_section",
+  "items",
+  "tab_break_4",
+  "totals_section",
+  "net_total",
+  "tax_total",
+  "grand_total",
+  "credit_limit_override_approved",
+  "credit_limit_override_reason",
+  "outstanding_amount",
+  "tab_break_5",
+  "base_totals_section",
+  "base_net_total",
+  "base_tax_total",
+  "column_break_omnexa_1",
+  "base_grand_total",
+  "amended_from",
+  "workflow_state",
+  "pos_profile",
+  "is_pos",
+  "pos_section",
+  "shipment_record",
+  "shipment_carrier",
+  "posting_stock_entry",
+  "set_warehouse",
+  "update_stock",
+  "total_qty",
+  "total_items",
+  "items_subtotal",
+  "payment_mode",
+  "tax_breakdown_summary",
+  "shipping_cost",
+  "project_task_reference",
+  "project_reference",
+  "shipment_reference",
+  "tax_amount_manual",
+  "tax_rate",
+  "tax_category",
+  "tax_shipping_section",
+  "posting_journal_entry",
+  "attachments_section",
+  "supporting_attachment"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_overview",
+   "fieldtype": "Tab Break",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "tab_break_2",
+   "fieldtype": "Tab Break",
+   "label": "Further"
+  },
+  {
+   "fieldname": "tab_break_3",
+   "fieldtype": "Tab Break",
+   "label": "Posting"
+  },
+  {
+   "fieldname": "tab_break_4",
+   "fieldtype": "Tab Break",
+   "label": "More"
+  },
+  {
+   "fieldname": "tab_break_5",
+   "fieldtype": "Tab Break",
+   "label": "References"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "reqd": 1
+  },
+  {
+   "fieldname": "eta_section",
+   "fieldtype": "Section Break",
+   "label": "Egypt ETA"
+  },
+  {
+   "default": "Regular",
+   "description": "Regular: no ETA submission. Electronic Invoice: B2B ETA invoice. Electronic Receipt: POS-style ETA receipt.",
+   "fieldname": "eta_billing_type",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Billing Type",
+   "options": "Regular\nE-Invoice\nE-Receipt"
+  },
+  {
+   "fieldname": "column_break_header_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_header_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sales_quotation",
+   "fieldtype": "Link",
+   "label": "Sales Quotation",
+   "options": "Sales Quotation"
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order"
+  },
+  {
+   "fieldname": "delivery_note",
+   "fieldtype": "Link",
+   "label": "Delivery Note",
+   "options": "Delivery Note"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "business_context_section",
+   "fieldtype": "Section Break",
+   "label": "Business Context Links"
+  },
+  {
+   "fieldname": "service_contract",
+   "fieldtype": "Data",
+   "label": "Service Contract (Optional Ref.)"
+  },
+  {
+   "fieldname": "project_contract",
+   "fieldtype": "Data",
+   "label": "Project Contract (Optional Ref.)"
+  },
+  {
+   "fieldname": "pm_wbs_task",
+   "fieldtype": "Data",
+   "label": "PM WBS Task (Optional Ref.)"
+  },
+  {
+   "fieldname": "column_break_context_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tourism_booking",
+   "fieldtype": "Data",
+   "label": "Tourism Booking (Optional Ref.)"
+  },
+  {
+   "depends_on": "eval:frappe.db.exists('DocType', 'Healthcare Patient')",
+   "fieldname": "healthcare_patient",
+   "fieldtype": "Link",
+   "label": "Patient (مريض)",
+   "options": "Healthcare Patient"
+  },
+  {
+   "depends_on": "eval:frappe.db.exists('DocType', 'Education Student')",
+   "fieldname": "education_student",
+   "fieldtype": "Link",
+   "label": "Student (طالب)",
+   "options": "Education Student"
+  },
+  {
+   "fieldname": "column_break_context_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Data",
+   "label": "Work Order (Optional Ref.)"
+  },
+  {
+   "fieldname": "subcontract_work_order",
+   "fieldtype": "Data",
+   "label": "Subcontract Work Order (Optional Ref.)"
+  },
+  {
+   "fieldname": "audit_engagement",
+   "fieldtype": "Data",
+   "label": "Audit Engagement (Optional Ref.)"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity",
+   "description": "Activity dimension — propagates to Journal Entry lines."
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "description": "Project allocation — propagates to Journal Entry lines."
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Reference"
+  },
+  {
+   "fieldname": "external_reference",
+   "fieldtype": "Data",
+   "label": "External Reference"
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due Date"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_return",
+   "fieldtype": "Check",
+   "label": "Is Return (Credit Note)"
+  },
+  {
+   "depends_on": "eval:doc.is_return",
+   "fieldname": "return_against",
+   "fieldtype": "Link",
+   "label": "Return Against",
+   "options": "Sales Invoice"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "conversion_rate",
+   "fieldtype": "Float",
+   "label": "Conversion Rate",
+   "precision": "9"
+  },
+  {
+   "fieldname": "default_tax_rule",
+   "fieldtype": "Link",
+   "label": "Default Tax Rule",
+   "options": "Tax Rule"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "payment_section",
+   "fieldtype": "Section Break",
+   "label": "Payment"
+  },
+  {
+   "fieldname": "payment_schedule",
+   "fieldtype": "Table",
+   "label": "Payment Schedule",
+   "options": "Payment Schedule Line"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "items_section",
+   "fieldtype": "Section Break",
+   "label": "Products and Services"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Sales Invoice Item",
+   "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "totals_section",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "net_total",
+   "fieldtype": "Currency",
+   "label": "Net Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_total",
+   "fieldtype": "Currency",
+   "label": "Tax Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Grand Total",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "credit_limit_override_approved",
+   "fieldtype": "Check",
+   "label": "Credit Limit Override Approved"
+  },
+  {
+   "depends_on": "eval:doc.credit_limit_override_approved",
+   "fieldname": "credit_limit_override_reason",
+   "fieldtype": "Small Text",
+   "label": "Credit Limit Override Reason"
+  },
+  {
+   "fieldname": "outstanding_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Outstanding Amount",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "base_totals_section",
+   "fieldtype": "Section Break",
+   "label": "In company currency"
+  },
+  {
+   "fieldname": "base_net_total",
+   "fieldtype": "Currency",
+   "label": "Base Net Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "base_tax_total",
+   "fieldtype": "Currency",
+   "label": "Base Tax Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "base_grand_total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Base Grand Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Sales Invoice",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Workflow State",
+   "no_copy": 1,
+   "options": "Workflow State",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_omnexa_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pos_profile",
+   "fieldtype": "Link",
+   "label": "POS Profile",
+   "options": "POS Profile",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "depends_on": "eval:doc.is_pos==1",
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "is_pos",
+   "fieldtype": "Check",
+   "label": "Is POS",
+   "reqd": 0,
+   "default": "0",
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "pos_section",
+   "fieldtype": "Section Break",
+   "label": "Point of Sale",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "shipment_record",
+   "fieldtype": "Link",
+   "label": "Shipment",
+   "options": "Shipment",
+   "reqd": 0,
+   "read_only": 1,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "shipment_carrier",
+   "fieldtype": "Link",
+   "label": "Shipment Carrier",
+   "options": "Shipment Carrier",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "posting_stock_entry",
+   "fieldtype": "Link",
+   "label": "Posting Stock Entry",
+   "options": "Stock Entry",
+   "reqd": 0,
+   "read_only": 1,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "set_warehouse",
+   "fieldtype": "Link",
+   "label": "Set Warehouse",
+   "options": "Warehouse",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "update_stock",
+   "fieldtype": "Check",
+   "label": "Update Stock",
+   "reqd": 0,
+   "default": "0",
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "total_qty",
+   "fieldtype": "Float",
+   "label": "Total Qty",
+   "reqd": 0,
+   "read_only": 1,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "total_items",
+   "fieldtype": "Int",
+   "label": "Total Items",
+   "reqd": 0,
+   "read_only": 1,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "items_subtotal",
+   "fieldtype": "Currency",
+   "label": "Items Subtotal",
+   "reqd": 0,
+   "read_only": 1,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "payment_mode",
+   "fieldtype": "Select",
+   "label": "Payment Mode",
+   "options": "\nCash\nCredit\nInstallment",
+   "reqd": 0,
+   "default": "Credit",
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "tax_breakdown_summary",
+   "fieldtype": "Small Text",
+   "label": "Tax Breakdown",
+   "reqd": 0,
+   "read_only": 1,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "shipping_cost",
+   "fieldtype": "Currency",
+   "label": "Shipping Cost",
+   "reqd": 0,
+   "default": "0",
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "project_task_reference",
+   "fieldtype": "Data",
+   "label": "Project Task Reference",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "project_reference",
+   "fieldtype": "Data",
+   "label": "Project Reference",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "shipment_reference",
+   "fieldtype": "Data",
+   "label": "Shipment Reference",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "tax_amount_manual",
+   "fieldtype": "Currency",
+   "label": "Tax Amount",
+   "reqd": 0,
+   "read_only": 1,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "tax_rate",
+   "fieldtype": "Percent",
+   "label": "Tax Rate (%)",
+   "reqd": 0,
+   "default": "0",
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "tax_category",
+   "fieldtype": "Link",
+   "label": "Tax Category",
+   "options": "Tax Category",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "tax_shipping_section",
+   "fieldtype": "Section Break",
+   "label": "Tax and Shipping",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "posting_journal_entry",
+   "fieldtype": "Link",
+   "label": "Posting Journal Entry",
+   "options": "Journal Entry",
+   "reqd": 0,
+   "read_only": 1,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "supporting_attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting Attachment",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-05-07 12:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Accounting",
+ "name": "Sales Invoice",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 0,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Desk User",
+   "share": 0,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Manager",
+   "share": 0,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Rental Agent",
+   "share": 0,
+   "submit": 0,
+   "write": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
 }

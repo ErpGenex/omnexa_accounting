@@ -1,218 +1,266 @@
 {
-	"actions": [],
-	"allow_rename": 1,
-	"autoname": "field:treasury_id",
-	"creation": "2026-12-05 00:00:00.000000",
-	"doctype": "DocType",
-	"engine": "InnoDB",
-	"field_order": [
-		"treasury_id",
-		"treasury_name",
-		"type",
-		"status",
-		"company",
-		"branch",
-		"column_break_org",
-		"activity",
-		"project",
-		"currency",
-		"linked_gl_account",
-		"custodian",
-		"amounts_section",
-		"opening_balance",
-		"max_balance",
-		"txn_types_section",
-		"allowed_txn_types",
-		"approval_policy",
-		"recon_section",
-		"reconciliation_frequency",
-		"last_reconciled_on",
-		"notes_section",
-		"notes"
-	],
-	"fields": [
-		{
-			"fieldname": "treasury_id",
-			"fieldtype": "Data",
-			"label": "Treasury ID",
-			"reqd": 1,
-			"unique": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "treasury_name",
-			"fieldtype": "Data",
-			"label": "Treasury Name",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "type",
-			"fieldtype": "Select",
-			"label": "Type",
-			"options": "Cashbox\nBank\nPettyCash\nCustody\nProjectCash\nActivityCash",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "status",
-			"fieldtype": "Select",
-			"label": "Status",
-			"options": "Active\nFrozen\nClosed",
-			"default": "Active",
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "company",
-			"fieldtype": "Link",
-			"label": "Company",
-			"options": "Company",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "branch",
-			"fieldtype": "Link",
-			"label": "Branch",
-			"options": "Branch",
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "column_break_org",
-			"fieldtype": "Column Break"
-		},
-		{
-			"fieldname": "activity",
-			"fieldtype": "Link",
-			"label": "Activity",
-			"options": "Activity"
-		},
-		{
-			"fieldname": "project",
-			"fieldtype": "Link",
-			"label": "Project",
-			"options": "Project"
-		},
-		{
-			"fieldname": "currency",
-			"fieldtype": "Link",
-			"label": "Currency",
-			"options": "Currency"
-		},
-		{
-			"fieldname": "linked_gl_account",
-			"fieldtype": "Link",
-			"label": "Linked GL Account",
-			"options": "GL Account",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "custodian",
-			"fieldtype": "Link",
-			"label": "Custodian",
-			"options": "Employee"
-		},
-		{
-			"fieldname": "amounts_section",
-			"fieldtype": "Section Break",
-			"label": "Amounts"
-		},
-		{
-			"fieldname": "opening_balance",
-			"fieldtype": "Currency",
-			"label": "Opening Balance",
-			"default": "0"
-		},
-		{
-			"fieldname": "max_balance",
-			"fieldtype": "Currency",
-			"label": "Max Balance"
-		},
-		{
-			"fieldname": "txn_types_section",
-			"fieldtype": "Section Break",
-			"label": "Transaction Controls"
-		},
-		{
-			"fieldname": "allowed_txn_types",
-			"fieldtype": "Small Text",
-			"label": "Allowed Transaction Types",
-			"description": "One per line, e.g. Transfer, Custody Issue, Reconciliation."
-		},
-		{
-			"fieldname": "approval_policy",
-			"fieldtype": "Select",
-			"label": "Approval Policy",
-			"options": "\nStandard\nDual Approval\nManager Only",
-			"default": "Standard"
-		},
-		{
-			"fieldname": "recon_section",
-			"fieldtype": "Section Break",
-			"label": "Reconciliation"
-		},
-		{
-			"fieldname": "reconciliation_frequency",
-			"fieldtype": "Select",
-			"label": "Reconciliation Frequency",
-			"options": "\nDaily\nWeekly\nMonthly\nQuarterly"
-		},
-		{
-			"fieldname": "last_reconciled_on",
-			"fieldtype": "Date",
-			"label": "Last Reconciled On",
-			"read_only": 1
-		},
-		{
-			"fieldname": "notes_section",
-			"fieldtype": "Section Break",
-			"label": "Notes"
-		},
-		{
-			"fieldname": "notes",
-			"fieldtype": "Small Text",
-			"label": "Notes"
-		}
-	],
-	"grid_page_length": 50,
-	"index_web_pages_for_search": 1,
-	"links": [],
-	"modified": "2026-12-05 00:00:00",
-	"modified_by": "Administrator",
-	"module": "Omnexa Accounting",
-	"name": "Treasury Account",
-	"naming_rule": "By fieldname",
-	"owner": "Administrator",
-	"permissions": [
-		{
-			"role": "System Manager",
-			"read": 1,
-			"write": 1,
-			"create": 1,
-			"delete": 1,
-			"report": 1,
-			"export": 1,
-			"print": 1,
-			"email": 1,
-			"share": 1
-		},
-		{
-			"role": "Accounts Manager",
-			"read": 1,
-			"write": 1,
-			"create": 1,
-			"report": 1,
-			"export": 1,
-			"print": 1
-		},
-		{
-			"role": "All",
-			"read": 1
-		}
-	],
-	"sort_field": "modified",
-	"sort_order": "DESC",
-	"states": [],
-	"track_changes": 1
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:treasury_id",
+ "creation": "2026-12-05 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "treasury_id",
+  "treasury_name",
+  "type",
+  "status",
+  "company",
+  "branch",
+  "column_break_org",
+  "activity",
+  "project",
+  "currency",
+  "linked_gl_account",
+  "custodian",
+  "amounts_section",
+  "opening_balance",
+  "max_balance",
+  "txn_types_section",
+  "allowed_txn_types",
+  "approval_policy",
+  "recon_section",
+  "reconciliation_frequency",
+  "last_reconciled_on",
+  "notes_section",
+  "notes",
+  "attachments_section",
+  "supporting_attachment"
+ ],
+ "fields": [
+  {
+   "fieldname": "treasury_id",
+   "fieldtype": "Data",
+   "label": "Treasury ID",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "treasury_name",
+   "fieldtype": "Data",
+   "label": "Treasury Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Cashbox\nBank\nPettyCash\nCustody\nProjectCash\nActivityCash",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nFrozen\nClosed",
+   "default": "Active",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_org",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "linked_gl_account",
+   "fieldtype": "Link",
+   "label": "Linked GL Account",
+   "options": "GL Account",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "custodian",
+   "fieldtype": "Link",
+   "label": "Custodian",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "amounts_section",
+   "fieldtype": "Section Break",
+   "label": "Amounts"
+  },
+  {
+   "fieldname": "opening_balance",
+   "fieldtype": "Currency",
+   "label": "Opening Balance",
+   "default": "0"
+  },
+  {
+   "fieldname": "max_balance",
+   "fieldtype": "Currency",
+   "label": "Max Balance"
+  },
+  {
+   "fieldname": "txn_types_section",
+   "fieldtype": "Section Break",
+   "label": "Transaction Controls"
+  },
+  {
+   "fieldname": "allowed_txn_types",
+   "fieldtype": "Small Text",
+   "label": "Allowed Transaction Types",
+   "description": "One per line, e.g. Transfer, Custody Issue, Reconciliation."
+  },
+  {
+   "fieldname": "approval_policy",
+   "fieldtype": "Select",
+   "label": "Approval Policy",
+   "options": "\nStandard\nDual Approval\nManager Only",
+   "default": "Standard"
+  },
+  {
+   "fieldname": "recon_section",
+   "fieldtype": "Section Break",
+   "label": "Reconciliation"
+  },
+  {
+   "fieldname": "reconciliation_frequency",
+   "fieldtype": "Select",
+   "label": "Reconciliation Frequency",
+   "options": "\nDaily\nWeekly\nMonthly\nQuarterly"
+  },
+  {
+   "fieldname": "last_reconciled_on",
+   "fieldtype": "Date",
+   "label": "Last Reconciled On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "columns": 0,
+   "in_list_view": 0,
+   "in_standard_filter": 0,
+   "in_preview": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "length": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0,
+   "collapsible": 0,
+   "permlevel": 0
+  },
+  {
+   "fieldname": "supporting_attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting Attachment",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "columns": 0,
+   "in_list_view": 0,
+   "in_standard_filter": 0,
+   "in_preview": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "length": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0,
+   "collapsible": 0,
+   "permlevel": 0
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-05 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Accounting",
+ "name": "Treasury Account",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "All",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
 }

@@ -1,166 +1,214 @@
 {
-	"actions": [],
-	"allow_rename": 1,
-	"autoname": "field:profile_code",
-	"creation": "2026-12-05 00:00:00",
-	"doctype": "DocType",
-	"engine": "InnoDB",
-	"field_order": [
-		"profile_code",
-		"title",
-		"scope_section",
-		"scope_type",
-		"scope_doctype",
-		"scope_link",
-		"mapping_section",
-		"category",
-		"gl_account",
-		"inheritance_section",
-		"inheritance_mode",
-		"effective_from",
-		"status",
-		"notes"
-	],
-	"fields": [
-		{
-			"fieldname": "profile_code",
-			"fieldtype": "Data",
-			"label": "Profile Code",
-			"reqd": 1,
-			"unique": 1,
-			"description": "e.g. BR-AB-CON-HO-AR or ACT-education-COGS"
-		},
-		{
-			"fieldname": "title",
-			"fieldtype": "Data",
-			"label": "Title",
-			"reqd": 1
-		},
-		{
-			"fieldname": "scope_section",
-			"fieldtype": "Section Break",
-			"label": "Scope"
-		},
-		{
-			"fieldname": "scope_type",
-			"fieldtype": "Select",
-			"label": "Scope Type",
-			"options": "\nCompany\nBranch\nBranch Activity\nProject",
-			"reqd": 1,
-			"in_list_view": 1,
-			"description": "Branch Activity = activity scoped to a company+branch (per-company activity mapping). Project scope activates with T2.5."
-		},
-		{
-			"fieldname": "scope_doctype",
-			"fieldtype": "Link",
-			"label": "Scope DocType",
-			"options": "DocType",
-			"hidden": 1,
-			"read_only": 1
-		},
-		{
-			"fieldname": "scope_link",
-			"fieldtype": "Dynamic Link",
-			"label": "Scope",
-			"options": "scope_doctype",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "mapping_section",
-			"fieldtype": "Section Break",
-			"label": "Mapping"
-		},
-		{
-			"fieldname": "category",
-			"fieldtype": "Select",
-			"label": "Category",
-			"options": "\nCash\nBank\nAccounts Receivable\nAccounts Payable\nInventory\nStock In Hand\nSRBNB\nCost of Goods Sold\nSales Revenue\nService Revenue\nPurchase Expense\nOperating Expense\nPayroll\nTax Payable\nTax Receivable\nFixed Assets\nAccumulated Depreciation\nWork in Progress\nManufacturing Costs\nProject Costs\nProject Revenue\nRetention\nCustomer Advances\nSupplier Advances\nCustody\nClearing\nIntercompany Due To\nIntercompany Due From\nOther Income\nOther Expense\nFinancing Receivable\nFinancing Payable\nFinancing Clearing\nFinancing Disbursement\nAccrued Profit Distribution\nProfit Distribution Payable\nInvestment Balance\nProject Funding\nInterest Income",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "gl_account",
-			"fieldtype": "Link",
-			"label": "GL Account",
-			"options": "GL Account",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "inheritance_section",
-			"fieldtype": "Section Break",
-			"label": "Inheritance & Status"
-		},
-		{
-			"fieldname": "inheritance_mode",
-			"fieldtype": "Select",
-			"label": "Inheritance Mode",
-			"options": "\nOVERRIDE\nINHERIT\nBLOCK\nNOT_APPLICABLE",
-			"default": "OVERRIDE",
-			"description": "OVERRIDE=this mapping wins for the scope · INHERIT=defer to parent · BLOCK=explicitly unmapped"
-		},
-		{
-			"fieldname": "effective_from",
-			"fieldtype": "Date",
-			"label": "Effective From"
-		},
-		{
-			"fieldname": "status",
-			"fieldtype": "Select",
-			"label": "Status",
-			"options": "\nActive\nInactive",
-			"default": "Active",
-			"reqd": 1,
-			"in_list_view": 1
-		},
-		{
-			"fieldname": "notes",
-			"fieldtype": "Small Text",
-			"label": "Notes"
-		}
-	],
-	"grid_page_length": 50,
-	"index_web_pages_for_search": 1,
-	"links": [],
-	"modified": "2026-12-05 00:00:00",
-	"modified_by": "Administrator",
-	"module": "Omnexa Accounting",
-	"name": "Account Mapping Profile",
-	"owner": "Administrator",
-	"permissions": [
-		{
-			"create": 1,
-			"delete": 1,
-			"email": 1,
-			"export": 1,
-			"print": 1,
-			"read": 1,
-			"report": 1,
-			"role": "System Manager",
-			"share": 1,
-			"write": 1
-		},
-		{
-			"create": 1,
-			"delete": 1,
-			"email": 1,
-			"export": 1,
-			"print": 1,
-			"read": 1,
-			"report": 1,
-			"role": "Accounts Manager",
-			"share": 1,
-			"write": 1
-		},
-		{
-			"read": 1,
-			"report": 1,
-			"role": "Accounts User"
-		}
-	],
-	"sort_field": "modified",
-	"sort_order": "DESC",
-	"states": [],
-	"track_changes": 1
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:profile_code",
+ "creation": "2026-12-05 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "profile_code",
+  "title",
+  "scope_section",
+  "scope_type",
+  "scope_doctype",
+  "scope_link",
+  "mapping_section",
+  "category",
+  "gl_account",
+  "inheritance_section",
+  "inheritance_mode",
+  "effective_from",
+  "status",
+  "notes",
+  "attachments_section",
+  "supporting_attachment"
+ ],
+ "fields": [
+  {
+   "fieldname": "profile_code",
+   "fieldtype": "Data",
+   "label": "Profile Code",
+   "reqd": 1,
+   "unique": 1,
+   "description": "e.g. BR-AB-CON-HO-AR or ACT-education-COGS"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "scope_section",
+   "fieldtype": "Section Break",
+   "label": "Scope"
+  },
+  {
+   "fieldname": "scope_type",
+   "fieldtype": "Select",
+   "label": "Scope Type",
+   "options": "\nCompany\nBranch\nBranch Activity\nProject",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Branch Activity = activity scoped to a company+branch (per-company activity mapping). Project scope activates with T2.5."
+  },
+  {
+   "fieldname": "scope_doctype",
+   "fieldtype": "Link",
+   "label": "Scope DocType",
+   "options": "DocType",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "scope_link",
+   "fieldtype": "Dynamic Link",
+   "label": "Scope",
+   "options": "scope_doctype",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "mapping_section",
+   "fieldtype": "Section Break",
+   "label": "Mapping"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Category",
+   "options": "\nCash\nBank\nAccounts Receivable\nAccounts Payable\nInventory\nStock In Hand\nSRBNB\nCost of Goods Sold\nSales Revenue\nService Revenue\nPurchase Expense\nOperating Expense\nPayroll\nTax Payable\nTax Receivable\nFixed Assets\nAccumulated Depreciation\nWork in Progress\nManufacturing Costs\nProject Costs\nProject Revenue\nRetention\nCustomer Advances\nSupplier Advances\nCustody\nClearing\nIntercompany Due To\nIntercompany Due From\nOther Income\nOther Expense\nFinancing Receivable\nFinancing Payable\nFinancing Clearing\nFinancing Disbursement\nAccrued Profit Distribution\nProfit Distribution Payable\nInvestment Balance\nProject Funding\nInterest Income",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gl_account",
+   "fieldtype": "Link",
+   "label": "GL Account",
+   "options": "GL Account",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "inheritance_section",
+   "fieldtype": "Section Break",
+   "label": "Inheritance & Status"
+  },
+  {
+   "fieldname": "inheritance_mode",
+   "fieldtype": "Select",
+   "label": "Inheritance Mode",
+   "options": "\nOVERRIDE\nINHERIT\nBLOCK\nNOT_APPLICABLE",
+   "default": "OVERRIDE",
+   "description": "OVERRIDE=this mapping wins for the scope · INHERIT=defer to parent · BLOCK=explicitly unmapped"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nActive\nInactive",
+   "default": "Active",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "columns": 0,
+   "in_list_view": 0,
+   "in_standard_filter": 0,
+   "in_preview": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "length": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0,
+   "collapsible": 0,
+   "permlevel": 0
+  },
+  {
+   "fieldname": "supporting_attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting Attachment",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "columns": 0,
+   "in_list_view": 0,
+   "in_standard_filter": 0,
+   "in_preview": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "length": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0,
+   "collapsible": 0,
+   "permlevel": 0
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-05 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Accounting",
+ "name": "Account Mapping Profile",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
 }
