@@ -91,11 +91,12 @@ def ensure_invoice_name(
 	Set invoice/journal document name like SINV-YYYY-00001.
 
 	Safety rules (no-break):
-	- Does nothing unless feature flag is enabled.
+	- Enabled by default for ``enterprise_document_numbering`` (app-level
+	  behaviour, portable across sites); site_config can still disable it.
 	- Only sets name when inserting (name empty).
 	- Resets yearly by baking year into series key.
 	"""
-	if not is_feature_enabled(flag_name, default=False):
+	if not is_feature_enabled(flag_name, default=True):
 		return
 	if getattr(doc, "name", None):
 		return
@@ -114,7 +115,8 @@ def ensure_simple_doc_name(
 	flag_name: str = "enterprise_auto_coding",
 ) -> None:
 	"""Set document name like AST-00001 (no year segment)."""
-	if not is_feature_enabled(flag_name, default=False):
+	default = flag_name == "enterprise_document_numbering"
+	if not is_feature_enabled(flag_name, default=default):
 		return
 	if getattr(doc, "name", None):
 		return
