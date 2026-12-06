@@ -156,8 +156,22 @@ def _create_invoice(flow_key: str, source_name: str, posting_date: str | None = 
 	if flow["source"] != flow["target"] and not getattr(dst, "reference", None):
 		if dst.meta.has_field("reference"):
 			dst.reference = f"{flow['source']}:{src.name}"
+	_resolve_project_from_contract(src, dst)
 	dst.insert()
 	return {"doctype": flow["target"], "name": dst.name, "items": count, "is_return": bool(flow.get("is_return"))}
+
+
+def _resolve_project_from_contract(src, dst) -> None:
+	"""PO carries project_contract (Link) but not project — resolve the core
+	Project via the contract so PINV gets the GL project dimension."""
+	if getattr(dst, "project", None):
+		return
+	contract = getattr(src, "project_contract", None)
+	if not contract or not frappe.db.exists("Project Contract", contract):
+		return
+	project = frappe.db.get_value("Project Contract", contract, "project")
+	if project and dst.meta.has_field("project"):
+		dst.project = project
 
 
 # ---------------------------------------------------------------- three-way match
