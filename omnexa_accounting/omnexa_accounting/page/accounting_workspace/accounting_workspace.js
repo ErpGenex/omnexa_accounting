@@ -208,19 +208,26 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 
 	// ---------------- render ----------------
 	function render() {
-		const ctx = state.ctx || {};
-		const tabs = [
-			["accountant", T("المحاسب", "Accountant"), ctx.is_accountant],
-			["manager", T("المدير", "Manager"), ctx.is_manager],
-		].filter(t => t[2]);
-		if (!tabs.length) tabs.push(["accountant", T("المحاسب", "Accountant"), true]);
-		if (!tabs.find(t => t[0] === state.tab)) state.tab = tabs[0][0];
+		try {
+			const ctx = state.ctx || {};
+			const tabs = [
+				["accountant", T("المحاسب", "Accountant"), ctx.is_accountant],
+				["manager", T("المدير", "Manager"), ctx.is_manager],
+			].filter(t => t[2]);
+			if (!tabs.length) tabs.push(["accountant", T("المحاسب", "Accountant"), true]);
+			if (!tabs.find(t => t[0] === state.tab)) state.tab = tabs[0][0];
 
-		$root.find('[data-v="tabs"]').html(tabs.map(([k, l]) =>
-			`<div class="ws-tab ${k === state.tab ? "active" : ""}" data-tab="${k}">${l}</div>`).join(""));
+			$root.find('[data-v="tabs"]').html(tabs.map(([k, l]) =>
+				`<div class="ws-tab ${k === state.tab ? "active" : ""}" data-tab="${k}">${l}</div>`).join(""));
 
-		const $body = $root.find('[data-v="body"]').empty();
-		$body.html(state.tab === "manager" ? renderManager(ctx) : renderAccountant(ctx));
+			const $body = $root.find('[data-v="body"]').empty();
+			$body.html(state.tab === "manager" ? renderManager(ctx) : renderAccountant(ctx));
+		} catch (e) {
+			$root.find('[data-v="body"]').html(
+				`<div class="ws-err">${esc("render: " + (e.message || e))}</div>`);
+			return;
+		}
+		const $body = $root.find('[data-v="body"]');
 
 		// bindings
 		$body.find('[data-go="list-je"]').on("click", (e) => { e.preventDefault(); frappe.set_route("List", "Journal Entry"); });
