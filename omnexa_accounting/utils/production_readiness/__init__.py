@@ -3,12 +3,11 @@
 
 """Production readiness submodules."""
 
-from .production_readiness import (
-    seed_activity_demo_data,
-    enqueue_integrated_demo_simulation,
-    generate_professional_chart_of_accounts,
-    resync_chart_of_accounts_labels,
-    reset_transactions,
-    enqueue_reset_transactions,
-    purge_company_for_deletion,
-)
+from . import production_readiness as _impl
+from .production_readiness import *  # noqa: F401,F403
+
+# Re-export every public and private helper so legacy
+# ``from omnexa_accounting.utils.production_readiness import X`` keeps working.
+for _name, _val in vars(_impl).items():
+	if not _name.startswith("__"):
+		globals()[_name] = _val

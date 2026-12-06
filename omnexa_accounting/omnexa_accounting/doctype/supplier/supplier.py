@@ -39,3 +39,10 @@ class Supplier(Document):
 					_("Supplier Code must be unique per company."),
 					title=_("Duplicate"),
 				)
+		for table_field in ("addresses", "contacts", "bank_accounts", "tax_registrations"):
+			rows = self.get(table_field) or []
+			if sum(1 for r in rows if r.get("is_primary")) > 1:
+				frappe.throw(
+					_("Only one primary row is allowed in {0}.").format(table_field.replace("_", " ").title()),
+					title=_("Validation"),
+				)

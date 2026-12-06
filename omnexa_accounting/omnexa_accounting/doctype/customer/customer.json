@@ -11,18 +11,53 @@
 		"customer_name",
 		"company",
 		"status",
-		"credit_limit",
-		"column_break_omnexa_1",
-		"payment_terms",
-		"tab_break_details",
-		"credit_days",
+		"col_overview_1",
+		"customer_type",
+		"trade_name",
+		"default_currency",
+		"tab_break_identity",
+		"sec_identity",
+		"id_type",
+		"id_number",
+		"nationality",
 		"tax_id",
-		"email",
-		"column_break_omnexa_2",
-		"phone",
+		"col_tax_1",
 		"country",
+		"external_reference",
+		"sec_tax_reg",
+		"tax_registrations",
+		"sec_docs",
+		"documents",
+		"tab_break_contact",
+		"sec_addresses",
+		"addresses",
+		"sec_contacts",
+		"contacts",
+		"sec_legacy_contact",
+		"email",
+		"phone",
 		"address_line",
-		"external_reference"
+		"tab_break_financial",
+		"sec_credit",
+		"credit_limit",
+		"payment_terms",
+		"credit_days",
+		"col_credit_1",
+		"credit_rating",
+		"credit_hold",
+		"last_credit_review",
+		"onboarding_date",
+		"sec_risk",
+		"risk_notes",
+		"sec_bank",
+		"bank_accounts",
+		"sec_attachment",
+		"supporting_attachment",
+		"tab_break_dimensions",
+		"sec_dims",
+		"branch",
+		"activity",
+		"cost_center"
 	],
 	"fields": [
 		{
@@ -31,62 +66,155 @@
 			"label": "Overview"
 		},
 		{
-			"fieldname": "tab_break_details",
-			"fieldtype": "Tab Break",
-			"label": "Details"
-		},
-		{
 			"fieldname": "customer_code",
 			"fieldtype": "Data",
-			"in_list_view": 1,
-			"label": "Customer Code"
+			"label": "Customer Code",
+			"in_list_view": 1
 		},
 		{
 			"fieldname": "customer_name",
 			"fieldtype": "Data",
-			"in_list_view": 1,
 			"label": "Customer Name",
-			"reqd": 1
+			"reqd": 1,
+			"in_list_view": 1
 		},
 		{
 			"fieldname": "company",
 			"fieldtype": "Link",
-			"in_list_view": 1,
 			"label": "Company",
-			"options": "Company"
+			"options": "Company",
+			"in_list_view": 1
 		},
 		{
-			"default": "Active",
 			"fieldname": "status",
 			"fieldtype": "Select",
-			"in_list_view": 1,
 			"label": "Status",
-			"options": "Active\nInactive"
+			"options": "Active\nInactive\nOn Hold\nBlacklisted",
+			"default": "Active",
+			"in_list_view": 1
 		},
 		{
-			"default": "0",
-			"fieldname": "credit_limit",
-			"fieldtype": "Currency",
-			"label": "Credit Limit",
-			"description": "If set (>0), a single submitted invoice cannot exceed this amount (MVP check)"
+			"fieldname": "col_overview_1",
+			"fieldtype": "Column Break"
 		},
 		{
-			"fieldname": "payment_terms",
+			"fieldname": "customer_type",
+			"fieldtype": "Select",
+			"label": "Customer Type",
+			"options": "Company\nIndividual\nGovernment\nNon-Profit\nOther",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "trade_name",
 			"fieldtype": "Data",
-			"label": "Payment Terms",
-			"description": "e.g. Net 30 — if Credit Days is 0, \"Net N\" here sets default invoice due date"
+			"label": "Trade Name"
 		},
 		{
-			"default": "0",
-			"fieldname": "credit_days",
-			"fieldtype": "Int",
-			"label": "Credit Days",
-			"description": "When greater than zero, new sales invoices default Due Date = Posting Date + this many days (overrides Net N in Payment Terms)"
+			"fieldname": "default_currency",
+			"fieldtype": "Link",
+			"label": "Default Currency",
+			"options": "Currency"
+		},
+		{
+			"fieldname": "tab_break_identity",
+			"fieldtype": "Tab Break",
+			"label": "Identity & Tax"
+		},
+		{
+			"fieldname": "sec_identity",
+			"fieldtype": "Section Break",
+			"label": "Legal Identity"
+		},
+		{
+			"fieldname": "id_type",
+			"fieldtype": "Select",
+			"label": "ID Type",
+			"options": "National ID\nIqama\nPassport\nCommercial Registration\nGCC ID\nOther"
+		},
+		{
+			"fieldname": "id_number",
+			"fieldtype": "Data",
+			"label": "ID Number"
+		},
+		{
+			"fieldname": "nationality",
+			"fieldtype": "Link",
+			"label": "Nationality",
+			"options": "Country"
 		},
 		{
 			"fieldname": "tax_id",
 			"fieldtype": "Data",
 			"label": "Tax ID"
+		},
+		{
+			"fieldname": "col_tax_1",
+			"fieldtype": "Column Break"
+		},
+		{
+			"fieldname": "country",
+			"fieldtype": "Link",
+			"label": "Country",
+			"options": "Country"
+		},
+		{
+			"fieldname": "external_reference",
+			"fieldtype": "Data",
+			"label": "External Reference"
+		},
+		{
+			"fieldname": "sec_tax_reg",
+			"fieldtype": "Section Break",
+			"label": "Tax Registrations"
+		},
+		{
+			"fieldname": "tax_registrations",
+			"fieldtype": "Table",
+			"label": "Tax Registrations",
+			"options": "Party Tax Registration"
+		},
+		{
+			"fieldname": "sec_docs",
+			"fieldtype": "Section Break",
+			"label": "Compliance Documents"
+		},
+		{
+			"fieldname": "documents",
+			"fieldtype": "Table",
+			"label": "Documents",
+			"options": "Party Document"
+		},
+		{
+			"fieldname": "tab_break_contact",
+			"fieldtype": "Tab Break",
+			"label": "Contact & Address"
+		},
+		{
+			"fieldname": "sec_addresses",
+			"fieldtype": "Section Break",
+			"label": "Addresses"
+		},
+		{
+			"fieldname": "addresses",
+			"fieldtype": "Table",
+			"label": "Addresses",
+			"options": "Party Address"
+		},
+		{
+			"fieldname": "sec_contacts",
+			"fieldtype": "Section Break",
+			"label": "Contacts"
+		},
+		{
+			"fieldname": "contacts",
+			"fieldtype": "Table",
+			"label": "Contacts",
+			"options": "Party Contact"
+		},
+		{
+			"fieldname": "sec_legacy_contact",
+			"fieldtype": "Section Break",
+			"label": "Primary Contact (legacy fields)"
 		},
 		{
 			"fieldname": "email",
@@ -100,28 +228,123 @@
 			"label": "Phone"
 		},
 		{
-			"fieldname": "country",
-			"fieldtype": "Link",
-			"label": "Country",
-			"options": "Country"
-		},
-		{
 			"fieldname": "address_line",
 			"fieldtype": "Small Text",
 			"label": "Address"
 		},
 		{
-			"fieldname": "external_reference",
+			"fieldname": "tab_break_financial",
+			"fieldtype": "Tab Break",
+			"label": "Financial & Risk"
+		},
+		{
+			"fieldname": "sec_credit",
+			"fieldtype": "Section Break",
+			"label": "Credit Profile"
+		},
+		{
+			"fieldname": "credit_limit",
+			"fieldtype": "Currency",
+			"label": "Credit Limit",
+			"default": "0",
+			"description": "If set (>0), a single submitted invoice cannot exceed this amount (MVP check)"
+		},
+		{
+			"fieldname": "payment_terms",
 			"fieldtype": "Data",
-			"label": "External Reference"
+			"label": "Payment Terms",
+			"description": "e.g. Net 30 — if Credit Days is 0, \"Net N\" here sets default invoice due date"
 		},
 		{
-			"fieldname": "column_break_omnexa_1",
+			"fieldname": "credit_days",
+			"fieldtype": "Int",
+			"label": "Credit Days",
+			"default": "0",
+			"description": "When greater than zero, new sales invoices default Due Date = Posting Date + this many days"
+		},
+		{
+			"fieldname": "col_credit_1",
 			"fieldtype": "Column Break"
 		},
 		{
-			"fieldname": "column_break_omnexa_2",
-			"fieldtype": "Column Break"
+			"fieldname": "credit_rating",
+			"fieldtype": "Select",
+			"label": "Credit Rating",
+			"options": "AAA\nAA\nA\nBBB\nBB\nB\nCCC\nD"
+		},
+		{
+			"fieldname": "credit_hold",
+			"fieldtype": "Check",
+			"label": "Credit Hold"
+		},
+		{
+			"fieldname": "last_credit_review",
+			"fieldtype": "Date",
+			"label": "Last Credit Review"
+		},
+		{
+			"fieldname": "onboarding_date",
+			"fieldtype": "Date",
+			"label": "Onboarding Date"
+		},
+		{
+			"fieldname": "sec_risk",
+			"fieldtype": "Section Break",
+			"label": "Risk & AML"
+		},
+		{
+			"fieldname": "risk_notes",
+			"fieldtype": "Small Text",
+			"label": "Risk / AML Notes"
+		},
+		{
+			"fieldname": "sec_bank",
+			"fieldtype": "Section Break",
+			"label": "Bank Accounts"
+		},
+		{
+			"fieldname": "bank_accounts",
+			"fieldtype": "Table",
+			"label": "Bank Accounts",
+			"options": "Party Bank Account"
+		},
+		{
+			"fieldname": "sec_attachment",
+			"fieldtype": "Section Break",
+			"label": "Documents"
+		},
+		{
+			"fieldname": "supporting_attachment",
+			"fieldtype": "Attach",
+			"label": "Supporting Attachment"
+		},
+		{
+			"fieldname": "tab_break_dimensions",
+			"fieldtype": "Tab Break",
+			"label": "Dimensions"
+		},
+		{
+			"fieldname": "sec_dims",
+			"fieldtype": "Section Break",
+			"label": "Organizational Dimensions"
+		},
+		{
+			"fieldname": "branch",
+			"fieldtype": "Link",
+			"label": "Branch",
+			"options": "Branch"
+		},
+		{
+			"fieldname": "activity",
+			"fieldtype": "Link",
+			"label": "Activity",
+			"options": "Activity"
+		},
+		{
+			"fieldname": "cost_center",
+			"fieldtype": "Link",
+			"label": "Cost Center",
+			"options": "Cost Center"
 		}
 	],
 	"grid_page_length": 50,

@@ -13,7 +13,7 @@
  "documentation_url": "https://frappe.io/framework",
  "idx": 0,
  "is_complete": 0,
- "modified": "2026-12-05 15:15:25.111534",
+ "modified": "2026-12-06 15:30:09.000401",
  "modified_by": "Administrator",
  "module": "Omnexa Accounting",
  "name": "ERPGENEX \u2014 Accounting",
@@ -29,7 +29,7 @@
    "step": "ERPGENEX-WS-accounting-03-page-partner_legal_print_center"
   },
   {
-   "step": "ERPGENEX-WS-accounting-04-company_partner_legal_setup"
+   "step": "ERPGENEX-WS-accounting-04-page-chart_of_accounts"
   },
   {
    "step": "ERPGENEX-WS-accounting-home"

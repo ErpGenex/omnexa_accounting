@@ -9,19 +9,61 @@
 		"tab_break_overview",
 		"supplier_code",
 		"supplier_name",
+		"supplier_name_ar",
 		"company",
 		"status",
-		"column_break_omnexa_1",
+		"col_overview_1",
+		"supplier_type",
+		"supplier_category",
+		"default_currency",
+		"tab_break_identity",
+		"sec_identity",
+		"id_type",
+		"id_number",
+		"nationality",
+		"tax_id",
+		"col_tax_1",
+		"trn",
+		"is_vat_registered",
+		"country",
+		"external_reference",
+		"sec_tax_reg",
+		"tax_registrations",
+		"sec_docs",
+		"documents",
+		"tab_break_contact",
+		"sec_addresses",
+		"addresses",
+		"sec_contacts",
+		"contacts",
+		"sec_legacy_contact",
+		"email",
+		"phone",
+		"address_line",
+		"tab_break_financial",
+		"sec_terms",
 		"payment_terms",
 		"credit_days",
-		"tab_break_details",
-		"tax_id",
-		"email",
-		"column_break_omnexa_2",
-		"phone",
-		"country",
-		"address_line",
-		"external_reference"
+		"payment_currency",
+		"col_credit_1",
+		"credit_limit",
+		"lead_time_days",
+		"on_time_delivery",
+		"quality_rating",
+		"sec_perf",
+		"performance_rating",
+		"last_performance_review",
+		"sec_risk",
+		"risk_notes",
+		"sec_bank",
+		"bank_accounts",
+		"sec_attachment",
+		"supporting_attachment",
+		"tab_break_dimensions",
+		"sec_dims",
+		"branch",
+		"activity",
+		"cost_center"
 	],
 	"fields": [
 		{
@@ -30,55 +72,173 @@
 			"label": "Overview"
 		},
 		{
-			"fieldname": "tab_break_details",
-			"fieldtype": "Tab Break",
-			"label": "Details"
-		},
-		{
 			"fieldname": "supplier_code",
 			"fieldtype": "Data",
-			"in_list_view": 1,
-			"label": "Supplier Code"
+			"label": "Supplier Code",
+			"in_list_view": 1
 		},
 		{
 			"fieldname": "supplier_name",
 			"fieldtype": "Data",
-			"in_list_view": 1,
 			"label": "Supplier Name",
-			"reqd": 1
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "supplier_name_ar",
+			"fieldtype": "Data",
+			"label": "Supplier Name (Arabic)"
 		},
 		{
 			"fieldname": "company",
 			"fieldtype": "Link",
-			"in_list_view": 1,
 			"label": "Company",
-			"options": "Company"
+			"options": "Company",
+			"in_list_view": 1
 		},
 		{
-			"default": "Active",
 			"fieldname": "status",
 			"fieldtype": "Select",
-			"in_list_view": 1,
 			"label": "Status",
-			"options": "Active\nInactive"
+			"options": "Active\nInactive\nOn Hold\nSuspended",
+			"default": "Active",
+			"in_list_view": 1
 		},
 		{
-			"fieldname": "payment_terms",
+			"fieldname": "col_overview_1",
+			"fieldtype": "Column Break"
+		},
+		{
+			"fieldname": "supplier_type",
+			"fieldtype": "Select",
+			"label": "Supplier Type",
+			"options": "Company\nIndividual\nGovernment\nNon-Profit\nOther",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "supplier_category",
+			"fieldtype": "Link",
+			"label": "Supplier Category",
+			"options": "Supplier Category",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "default_currency",
+			"fieldtype": "Link",
+			"label": "Default Currency",
+			"options": "Currency"
+		},
+		{
+			"fieldname": "tab_break_identity",
+			"fieldtype": "Tab Break",
+			"label": "Identity & Tax"
+		},
+		{
+			"fieldname": "sec_identity",
+			"fieldtype": "Section Break",
+			"label": "Legal Identity"
+		},
+		{
+			"fieldname": "id_type",
+			"fieldtype": "Select",
+			"label": "ID Type",
+			"options": "National ID\nIqama\nPassport\nCommercial Registration\nGCC ID\nOther"
+		},
+		{
+			"fieldname": "id_number",
 			"fieldtype": "Data",
-			"label": "Payment Terms",
-			"description": "e.g. Net 45 — if Credit Days is 0, \"Net N\" here sets default bill due date"
+			"label": "ID Number"
 		},
 		{
-			"default": "0",
-			"fieldname": "credit_days",
-			"fieldtype": "Int",
-			"label": "Credit Days",
-			"description": "When greater than zero, new purchase invoices default Due Date = Posting Date + this many days (overrides Net N in Payment Terms)"
+			"fieldname": "nationality",
+			"fieldtype": "Link",
+			"label": "Nationality",
+			"options": "Country"
 		},
 		{
 			"fieldname": "tax_id",
 			"fieldtype": "Data",
 			"label": "Tax ID"
+		},
+		{
+			"fieldname": "col_tax_1",
+			"fieldtype": "Column Break"
+		},
+		{
+			"fieldname": "trn",
+			"fieldtype": "Data",
+			"label": "TRN / VAT Registration No."
+		},
+		{
+			"fieldname": "is_vat_registered",
+			"fieldtype": "Check",
+			"label": "VAT Registered",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "country",
+			"fieldtype": "Link",
+			"label": "Country",
+			"options": "Country"
+		},
+		{
+			"fieldname": "external_reference",
+			"fieldtype": "Data",
+			"label": "External Reference"
+		},
+		{
+			"fieldname": "sec_tax_reg",
+			"fieldtype": "Section Break",
+			"label": "Tax Registrations"
+		},
+		{
+			"fieldname": "tax_registrations",
+			"fieldtype": "Table",
+			"label": "Tax Registrations",
+			"options": "Party Tax Registration"
+		},
+		{
+			"fieldname": "sec_docs",
+			"fieldtype": "Section Break",
+			"label": "Compliance Documents"
+		},
+		{
+			"fieldname": "documents",
+			"fieldtype": "Table",
+			"label": "Documents",
+			"options": "Party Document"
+		},
+		{
+			"fieldname": "tab_break_contact",
+			"fieldtype": "Tab Break",
+			"label": "Contact & Address"
+		},
+		{
+			"fieldname": "sec_addresses",
+			"fieldtype": "Section Break",
+			"label": "Addresses"
+		},
+		{
+			"fieldname": "addresses",
+			"fieldtype": "Table",
+			"label": "Addresses",
+			"options": "Party Address"
+		},
+		{
+			"fieldname": "sec_contacts",
+			"fieldtype": "Section Break",
+			"label": "Contacts"
+		},
+		{
+			"fieldname": "contacts",
+			"fieldtype": "Table",
+			"label": "Contacts",
+			"options": "Party Contact"
+		},
+		{
+			"fieldname": "sec_legacy_contact",
+			"fieldtype": "Section Break",
+			"label": "Primary Contact (legacy fields)"
 		},
 		{
 			"fieldname": "email",
@@ -92,28 +252,136 @@
 			"label": "Phone"
 		},
 		{
-			"fieldname": "country",
-			"fieldtype": "Link",
-			"label": "Country",
-			"options": "Country"
-		},
-		{
 			"fieldname": "address_line",
 			"fieldtype": "Small Text",
 			"label": "Address"
 		},
 		{
-			"fieldname": "external_reference",
+			"fieldname": "tab_break_financial",
+			"fieldtype": "Tab Break",
+			"label": "Financial & Risk"
+		},
+		{
+			"fieldname": "sec_terms",
+			"fieldtype": "Section Break",
+			"label": "Payment Terms"
+		},
+		{
+			"fieldname": "payment_terms",
 			"fieldtype": "Data",
-			"label": "External Reference"
+			"label": "Payment Terms"
 		},
 		{
-			"fieldname": "column_break_omnexa_1",
+			"fieldname": "credit_days",
+			"fieldtype": "Int",
+			"label": "Credit Days",
+			"default": "0"
+		},
+		{
+			"fieldname": "payment_currency",
+			"fieldtype": "Link",
+			"label": "Payment Currency",
+			"options": "Currency"
+		},
+		{
+			"fieldname": "col_credit_1",
 			"fieldtype": "Column Break"
 		},
 		{
-			"fieldname": "column_break_omnexa_2",
-			"fieldtype": "Column Break"
+			"fieldname": "credit_limit",
+			"fieldtype": "Currency",
+			"label": "Credit Limit",
+			"default": "0"
+		},
+		{
+			"fieldname": "lead_time_days",
+			"fieldtype": "Int",
+			"label": "Lead Time (Days)"
+		},
+		{
+			"fieldname": "on_time_delivery",
+			"fieldtype": "Percent",
+			"label": "On-Time Delivery %"
+		},
+		{
+			"fieldname": "quality_rating",
+			"fieldtype": "Float",
+			"label": "Quality Rating (0-5)"
+		},
+		{
+			"fieldname": "sec_perf",
+			"fieldtype": "Section Break",
+			"label": "Performance"
+		},
+		{
+			"fieldname": "performance_rating",
+			"fieldtype": "Float",
+			"label": "Performance Rating (0-5)",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "last_performance_review",
+			"fieldtype": "Date",
+			"label": "Last Performance Review"
+		},
+		{
+			"fieldname": "sec_risk",
+			"fieldtype": "Section Break",
+			"label": "Risk & AML"
+		},
+		{
+			"fieldname": "risk_notes",
+			"fieldtype": "Small Text",
+			"label": "Risk / AML Notes"
+		},
+		{
+			"fieldname": "sec_bank",
+			"fieldtype": "Section Break",
+			"label": "Bank Accounts"
+		},
+		{
+			"fieldname": "bank_accounts",
+			"fieldtype": "Table",
+			"label": "Bank Accounts",
+			"options": "Party Bank Account"
+		},
+		{
+			"fieldname": "sec_attachment",
+			"fieldtype": "Section Break",
+			"label": "Documents"
+		},
+		{
+			"fieldname": "supporting_attachment",
+			"fieldtype": "Attach",
+			"label": "Supporting Attachment"
+		},
+		{
+			"fieldname": "tab_break_dimensions",
+			"fieldtype": "Tab Break",
+			"label": "Dimensions"
+		},
+		{
+			"fieldname": "sec_dims",
+			"fieldtype": "Section Break",
+			"label": "Organizational Dimensions"
+		},
+		{
+			"fieldname": "branch",
+			"fieldtype": "Link",
+			"label": "Branch",
+			"options": "Branch"
+		},
+		{
+			"fieldname": "activity",
+			"fieldtype": "Link",
+			"label": "Activity",
+			"options": "Activity"
+		},
+		{
+			"fieldname": "cost_center",
+			"fieldtype": "Link",
+			"label": "Cost Center",
+			"options": "Cost Center"
 		}
 	],
 	"grid_page_length": 50,
