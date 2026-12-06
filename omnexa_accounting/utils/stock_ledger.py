@@ -114,6 +114,22 @@ def get_project_stock(project: str, company: str | None = None) -> list:
 	)
 
 
+def get_activity_stock(activity: str, company: str | None = None) -> list:
+	"""Per-item/warehouse net qty allocated to an activity (T6.3)."""
+	conditions = ["activity = %s", "is_cancelled = 0"]
+	params = [activity]
+	if company:
+		conditions.append("company = %s")
+		params.append(company)
+	return frappe.db.sql(
+		"SELECT item, item_code, warehouse, SUM(qty_in - qty_out) AS qty "
+		f"FROM `tabStock Ledger Entry` WHERE {' AND '.join(conditions)} "
+		"GROUP BY item, item_code, warehouse HAVING qty <> 0 ORDER BY item, warehouse",
+		params,
+		as_dict=True,
+	)
+
+
 def get_stock_value(item: str, warehouse: str, company: str | None = None) -> float:
 	"""Net stock value for item+warehouse from active ledger rows."""
 	conditions = ["item = %s", "warehouse = %s", "is_cancelled = 0"]
