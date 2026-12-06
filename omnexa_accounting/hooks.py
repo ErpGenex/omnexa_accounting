@@ -217,6 +217,7 @@ doc_events = {
 		"validate": [
 			"omnexa_accounting.permissions.enforce_branch_access_for_doc",
 			"omnexa_accounting.utils.global_erp_strict_validations.validate_sales_invoice",
+			"omnexa_accounting.utils.org_dimensions.validate_org_dimensions",
 		],
 		"on_submit": "omnexa_accounting.utils.customer_balances.on_sales_invoice_submit",
 		"on_cancel": "omnexa_accounting.utils.customer_balances.on_sales_invoice_cancel"
@@ -226,6 +227,7 @@ doc_events = {
 		"validate": [
 			"omnexa_accounting.permissions.enforce_branch_access_for_doc",
 			"omnexa_accounting.utils.global_erp_strict_validations.validate_purchase_invoice",
+			"omnexa_accounting.utils.org_dimensions.validate_org_dimensions",
 		]},
 	"Item": {
 		"before_validate": "omnexa_accounting.utils.enterprise_hooks.ensure_item_code"
@@ -251,7 +253,10 @@ doc_events = {
 	},
 	"Payment Entry": {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context",
-		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc",
+		"validate": [
+			"omnexa_accounting.permissions.enforce_branch_access_for_doc",
+			"omnexa_accounting.utils.org_dimensions.validate_org_dimensions",
+		],
 		"on_submit": "omnexa_accounting.utils.customer_balances.on_payment_entry_submit",
 		"on_cancel": "omnexa_accounting.utils.customer_balances.on_payment_entry_cancel"
 	},
@@ -264,6 +269,9 @@ doc_events = {
 	"Bank Reconciliation": {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context",
 		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc"
+	},
+	"Stock Entry": {
+		"validate": "omnexa_accounting.utils.org_dimensions.validate_org_dimensions"
 	},
 	"Pipeline Lead": {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context"

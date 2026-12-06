@@ -10,6 +10,7 @@
 		"warehouse_code",
 		"company",
 		"is_group",
+		"activity",
 		"parent_warehouse",
 		"disabled",
 		"external_reference"
@@ -41,6 +42,13 @@
 			"fieldtype": "Check",
 			"label": "Is Group",
 			"default": "0"
+		},
+		{
+			"fieldname": "activity",
+			"fieldtype": "Link",
+			"label": "Activity",
+			"options": "Activity",
+			"description": "Activity dimension — used for activity-scoped stock isolation."
 		},
 		{
 			"fieldname": "parent_warehouse",

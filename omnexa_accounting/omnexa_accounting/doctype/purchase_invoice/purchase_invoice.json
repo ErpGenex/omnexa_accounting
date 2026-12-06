@@ -12,6 +12,8 @@
 		"due_date",
 		"column_break_header_1",
 		"supplier",
+		"activity",
+		"project",
 		"reference",
 		"external_reference",
 		"column_break_header_2",
@@ -115,6 +117,20 @@
 			"label": "Supplier",
 			"options": "Supplier",
 			"reqd": 1
+		},
+		{
+			"fieldname": "activity",
+			"fieldtype": "Link",
+			"label": "Activity",
+			"options": "Activity",
+			"description": "Activity dimension — propagates to Journal Entry lines."
+		},
+		{
+			"fieldname": "project",
+			"fieldtype": "Link",
+			"label": "Project",
+			"options": "Project",
+			"description": "Project allocation — propagates to Journal Entry lines."
 		},
 		{
 			"fieldname": "reference",

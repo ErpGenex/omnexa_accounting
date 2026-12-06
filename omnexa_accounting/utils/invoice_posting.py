@@ -24,6 +24,28 @@ def _get_purchase_expense_account(company: str) -> str | None:
 	return _company_default(company, "default_cogs_gl") or _company_default(company, "default_opex_gl")
 
 
+def _activity_default(company: str, activity: str | None, fieldname: str) -> str | None:
+	"""Return an Activity-level default GL, only if it exists and belongs to the company."""
+	if not company or not activity:
+		return None
+	account = frappe.db.get_value("Activity", activity, fieldname)
+	if not account or not frappe.db.exists("Account", account):
+		return None
+	if frappe.db.get_value("Account", account, "company") != company:
+		return None
+	return account
+
+
+def _dimensions(doc) -> dict:
+	"""Dimension keys to stamp on every Journal Entry Account row."""
+	dims: dict = {}
+	for field in ("activity", "project", "cost_center"):
+		value = getattr(doc, field, None)
+		if value:
+			dims[field] = value
+	return dims
+
+
 def _reference_for_invoice(doctype: str, name: str) -> str:
 	return f"{doctype}:{name}"
 
@@ -65,7 +87,11 @@ def post_sales_invoice_gl(sales_invoice) -> str | None:
 		return existing
 
 	ar = _company_default(company, "default_receivable_gl")
-	income = _get_sales_income_account(company)
+	activity = getattr(sales_invoice, "activity", None)
+	income = (
+		_activity_default(company, activity, "default_income_account")
+		or _get_sales_income_account(company)
+	)
 	vat = _company_default(company, "default_output_vat_gl")
 	if not (ar and income):
 		frappe.log_error(
@@ -78,14 +104,15 @@ def post_sales_invoice_gl(sales_invoice) -> str | None:
 	tax = flt(getattr(sales_invoice, "tax_total", 0))
 	grand = flt(getattr(sales_invoice, "grand_total", 0)) or flt(net + tax)
 
+	dims = _dimensions(sales_invoice)
 	lines: list[dict] = [
-		{"account": ar, "debit": grand, "credit": 0
+		{"account": ar, "debit": grand, "credit": 0, **dims
 	},
-		{"account": income, "debit": 0, "credit": net
+		{"account": income, "debit": 0, "credit": net, **dims
 	},
 	]
 	if tax and vat:
-		lines.append({"account": vat, "debit": 0, "credit": tax
+		lines.append({"account": vat, "debit": 0, "credit": tax, **dims
 	})
 
 	je_name = _make_je(
@@ -113,7 +140,11 @@ def post_purchase_invoice_gl(purchase_invoice) -> str | None:
 		return existing
 
 	ap = _company_default(company, "default_trade_payable_gl")
-	expense = _get_purchase_expense_account(company)
+	activity = getattr(purchase_invoice, "activity", None)
+	expense = (
+		_activity_default(company, activity, "default_expense_account")
+		or _get_purchase_expense_account(company)
+	)
 	vat = _company_default(company, "default_input_vat_gl")
 	if not (ap and expense):
 		frappe.log_error(
@@ -126,14 +157,15 @@ def post_purchase_invoice_gl(purchase_invoice) -> str | None:
 	tax = flt(getattr(purchase_invoice, "tax_total", 0))
 	grand = flt(getattr(purchase_invoice, "grand_total", 0)) or flt(net + tax)
 
+	dims = _dimensions(purchase_invoice)
 	lines: list[dict] = [
-		{"account": expense, "debit": net, "credit": 0
+		{"account": expense, "debit": net, "credit": 0, **dims
 	},
 	]
 	if tax and vat:
-		lines.append({"account": vat, "debit": tax, "credit": 0
+		lines.append({"account": vat, "debit": tax, "credit": 0, **dims
 	})
-	lines.append({"account": ap, "debit": 0, "credit": grand
+	lines.append({"account": ap, "debit": 0, "credit": grand, **dims
 	})
 
 	je_name = _make_je(

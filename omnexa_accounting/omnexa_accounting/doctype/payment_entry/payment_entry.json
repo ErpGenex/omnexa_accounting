@@ -12,6 +12,8 @@
 		"column_break_header_1",
 		"party_type",
 		"party",
+		"activity",
+		"project",
 		"reference",
 		"external_reference",
 		"payment_purpose",
@@ -91,6 +93,20 @@
 			"label": "Party",
 			"options": "party_type",
 			"reqd": 1
+		},
+		{
+			"fieldname": "activity",
+			"fieldtype": "Link",
+			"label": "Activity",
+			"options": "Activity",
+			"description": "Activity dimension."
+		},
+		{
+			"fieldname": "project",
+			"fieldtype": "Link",
+			"label": "Project",
+			"options": "Project",
+			"description": "Project allocation."
 		},
 		{
 			"fieldname": "reference",
