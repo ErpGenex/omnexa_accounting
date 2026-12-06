@@ -85,8 +85,14 @@ frappe.pages["activity-setup-wizard"].on_page_load = function (wrapper) {
 
 	function call(method, args) {
 		return new Promise((resolve, reject) => {
+			const timer = setTimeout(() => reject(new Error(
+				`${method}: request timed out`)), 20000);
 			frappe.call({ method: `${API}.${method}`, args: args || {}, callback: (r) => {
+				clearTimeout(timer);
 				if (r.exc) reject(r.exc); else resolve(r.message);
+			}, error: () => {
+				clearTimeout(timer);
+				reject(new Error(`${method}: request failed`));
 			}});
 		});
 	}
@@ -506,19 +512,19 @@ frappe.pages["activity-setup-wizard"].on_page_load = function (wrapper) {
 
 	// ---------------- boot ----------------
 	async function boot() {
-		const defCompany = frappe.defaults.get_default("company");
-		state.payload.company = defCompany || null;
 		try {
+			const defCompany = frappe.defaults.get_default("company");
+			state.payload.company = defCompany || null;
 			state.ctx = await call("get_setup_context", { company: state.payload.company });
+			if (!state.payload.company && state.ctx.companies?.length) {
+				state.payload.company = state.ctx.companies[0];
+			}
+			render();
 		} catch (e) {
 			$root.find('[data-view="body"]').html(
-				`<div class="wiz-card"><div class="wiz-err">${esc(e.message || e)}</div></div>`);
-			return;
+				`<div class="wiz-card"><div class="wiz-err">${esc((e && (e.message || e)) || e)}</div></div>`);
+			if (window.console) console.error("activity-setup-wizard boot failed:", e);
 		}
-		if (!state.payload.company && state.ctx.companies?.length) {
-			state.payload.company = state.ctx.companies[0];
-		}
-		render();
 	}
 	$root.on("click", '[data-view="steps"] .wiz-step-chip', function () {
 		if (state.result) return;

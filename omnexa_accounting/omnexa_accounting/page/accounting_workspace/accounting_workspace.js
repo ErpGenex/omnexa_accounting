@@ -55,8 +55,14 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 
 	function call(args) {
 		return new Promise((resolve, reject) => {
+			const timer = setTimeout(() => reject(new Error(
+				"get_workspace_context: request timed out")), 20000);
 			frappe.call({ method: `${API}.get_workspace_context`, args: args || {}, callback: (r) => {
+				clearTimeout(timer);
 				if (r.exc) reject(r.exc); else resolve(r.message);
+			}, error: () => {
+				clearTimeout(timer);
+				reject(new Error("get_workspace_context: request failed"));
 			}});
 		});
 	}
