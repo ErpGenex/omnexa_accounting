@@ -193,6 +193,12 @@ doc_events = {
 	"Branch": {
 		"validate": "omnexa_accounting.utils.company_financial_defaults.run_branch_financial_validations"
 	},
+	"Activity": {
+		"on_update": "omnexa_accounting.utils.default_account_provisioning.provision_activity_accounts"
+	},
+	"Project": {
+		"on_update": "omnexa_accounting.utils.default_account_provisioning.resolve_project_default_accounts"
+	},
 	"Sales Order": {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context",
 		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc"
