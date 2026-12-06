@@ -97,6 +97,8 @@ def _append_line(
 	debit: float = 0,
 	credit: float = 0,
 	cost_center: str | None = None,
+	activity: str | None = None,
+	project: str | None = None,
 ):
 	if not account:
 		return
@@ -108,6 +110,10 @@ def _append_line(
 	}
 	if cost_center:
 		row["cost_center"] = cost_center
+	if activity:
+		row["activity"] = activity
+	if project:
+		row["project"] = project
 	lines.append(row)
 
 
@@ -122,6 +128,8 @@ def post_stock_entry_gl(doc) -> str | None:
 		return existing
 
 	header_cc = doc.cost_center if doc.meta.has_field("cost_center") else None
+	header_activity = getattr(doc, "activity", None)
+	header_project = getattr(doc, "project", None)
 
 	lines: list[dict] = []
 	cogs = _resolve_cogs_account(doc.company)
@@ -135,12 +143,16 @@ def post_stock_entry_gl(doc) -> str | None:
 		if doc.purpose == "Material Receipt":
 			inv = _resolve_inventory_account(doc.company, target_wh, row.item)
 			adj = _resolve_adjustment_account(doc.company, target_wh)
-			_append_line(lines, inv, debit=amount, credit=0, cost_center=header_cc)
-			_append_line(lines, adj, debit=0, credit=amount, cost_center=header_cc)
+			_append_line(lines, inv, debit=amount, credit=0, cost_center=header_cc,
+						 activity=header_activity, project=header_project)
+			_append_line(lines, adj, debit=0, credit=amount, cost_center=header_cc,
+						 activity=header_activity, project=header_project)
 		elif doc.purpose == "Material Issue":
 			inv = _resolve_inventory_account(doc.company, source_wh, row.item)
-			_append_line(lines, cogs, debit=amount, credit=0, cost_center=header_cc)
-			_append_line(lines, inv, debit=0, credit=amount, cost_center=header_cc)
+			_append_line(lines, cogs, debit=amount, credit=0, cost_center=header_cc,
+						 activity=header_activity, project=header_project)
+			_append_line(lines, inv, debit=0, credit=amount, cost_center=header_cc,
+						 activity=header_activity, project=header_project)
 
 	if not lines:
 		return None
