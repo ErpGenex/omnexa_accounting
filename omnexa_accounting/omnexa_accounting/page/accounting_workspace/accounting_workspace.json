@@ -1,11 +1,16 @@
 {
+ "content": null,
+ "creation": "2026-12-06 18:12:53.358541",
+ "docstatus": 0,
  "doctype": "Page",
+ "icon": "es-line-calculator",
+ "idx": 0,
+ "modified": "2026-12-06 18:37:50.065446",
+ "modified_by": "Administrator",
  "module": "Omnexa Accounting",
  "name": "accounting-workspace",
+ "owner": "Administrator",
  "page_name": "accounting-workspace",
- "standard": "Yes",
- "title": "مساحة العمل المحاسبية",
- "icon": "es-line-calculator",
  "roles": [
   {
    "role": "System Manager"
@@ -21,6 +26,20 @@
   },
   {
    "role": "Company Admin"
+  },
+  {
+   "role": "Finance Accounting Controller"
+  },
+  {
+   "role": "Finance Group Executive"
+  },
+  {
+   "role": "Finance Auto Officer"
   }
- ]
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644 \u0627\u0644\u0645\u062d\u0627\u0633\u0628\u064a\u0629"
 }

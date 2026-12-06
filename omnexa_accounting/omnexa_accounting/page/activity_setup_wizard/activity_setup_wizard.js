@@ -508,7 +508,13 @@ frappe.pages["activity-setup-wizard"].on_page_load = function (wrapper) {
 	async function boot() {
 		const defCompany = frappe.defaults.get_default("company");
 		state.payload.company = defCompany || null;
-		state.ctx = await call("get_setup_context", { company: state.payload.company });
+		try {
+			state.ctx = await call("get_setup_context", { company: state.payload.company });
+		} catch (e) {
+			$root.find('[data-view="body"]').html(
+				`<div class="wiz-card"><div class="wiz-err">${esc(e.message || e)}</div></div>`);
+			return;
+		}
 		if (!state.payload.company && state.ctx.companies?.length) {
 			state.payload.company = state.ctx.companies[0];
 		}
