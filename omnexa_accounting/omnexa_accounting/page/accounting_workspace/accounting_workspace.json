@@ -5,7 +5,7 @@
  "doctype": "Page",
  "icon": "es-line-calculator",
  "idx": 0,
- "modified": "2026-12-06 18:37:50.065446",
+ "modified": "2026-12-06 18:44:58.953945",
  "modified_by": "Administrator",
  "module": "Omnexa Accounting",
  "name": "accounting-workspace",
@@ -35,6 +35,21 @@
   },
   {
    "role": "Finance Auto Officer"
+  },
+  {
+   "role": "Accountant"
+  },
+  {
+   "role": "Cost Accountant"
+  },
+  {
+   "role": "Finance Manager"
+  },
+  {
+   "role": "Finance"
+  },
+  {
+   "role": "Desk User"
   }
  ],
  "script": null,
