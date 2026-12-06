@@ -1,0 +1,64 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-07 00:00:00.000000",
+ "doctype": "DocType",
+ "document_type": "Setup",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "skill_name",
+  "skill_category",
+  "proficiency_level",
+  "years_of_experience",
+  "is_certified"
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-07 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Omnexa Accounting",
+ "name": "Employee Skill",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "fields": [
+  {
+   "fieldname": "skill_name",
+   "fieldtype": "Data",
+   "label": "Skill Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "skill_category",
+   "fieldtype": "Select",
+   "label": "Category",
+   "options": "Technical\nLanguage\nSoft Skill\nCertifications\nOther",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "proficiency_level",
+   "fieldtype": "Select",
+   "label": "Proficiency Level",
+   "options": "Beginner\nIntermediate\nAdvanced\nExpert",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "years_of_experience",
+   "fieldtype": "Float",
+   "label": "Years of Experience",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_certified",
+   "fieldtype": "Check",
+   "label": "Certified",
+   "in_list_view": 1
+  }
+ ]
+}

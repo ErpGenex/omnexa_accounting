@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-07 00:00:00.000000",
+ "doctype": "DocType",
+ "document_type": "Setup",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "qualification_type",
+  "qualification_name",
+  "institution",
+  "field_of_study",
+  "country",
+  "start_year",
+  "end_year",
+  "grade",
+  "is_highest"
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-07 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Omnexa Accounting",
+ "name": "Employee Qualification",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "fields": [
+  {
+   "fieldname": "qualification_type",
+   "fieldtype": "Select",
+   "label": "Qualification Type",
+   "options": "Degree\nDiploma\nCertificate\nTraining\nLicense",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "qualification_name",
+   "fieldtype": "Data",
+   "label": "Qualification Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "institution",
+   "fieldtype": "Data",
+   "label": "Institution / University",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "field_of_study",
+   "fieldtype": "Data",
+   "label": "Field of Study",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "start_year",
+   "fieldtype": "Int",
+   "label": "Start Year",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "end_year",
+   "fieldtype": "Int",
+   "label": "End Year",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "grade",
+   "fieldtype": "Data",
+   "label": "Grade / GPA",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "is_highest",
+   "fieldtype": "Check",
+   "label": "Highest Qualification",
+   "in_list_view": 1
+  }
+ ]
+}

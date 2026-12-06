@@ -33,6 +33,22 @@ class Employee(Document):
 			if policy_company != self.company:
 				frappe.throw(_("Leave Policy belongs to a different company."), title=_("Employee"))
 		self._validate_license_tracking()
+		self._validate_single_primary_rows()
+
+	def _validate_single_primary_rows(self):
+		for table_field, flag in (
+			("addresses", "is_primary"),
+			("contacts", "is_primary"),
+			("bank_accounts", "is_primary"),
+			("languages", "is_primary"),
+			("qualifications", "is_highest"),
+		):
+			rows = self.get(table_field) or []
+			if sum(1 for r in rows if r.get(flag)) > 1:
+				frappe.throw(
+					_("Only one primary row is allowed in {0}.").format(table_field.replace("_", " ").title()),
+					title=_("Validation"),
+				)
 
 	def _validate_license_tracking(self):
 		if self.license_issue_date and self.license_expiry_date:

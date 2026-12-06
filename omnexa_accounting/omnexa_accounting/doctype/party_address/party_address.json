@@ -38,7 +38,7 @@
    "fieldname": "address_type",
    "fieldtype": "Select",
    "label": "Address Type",
-   "options": "Billing\nShipping\nOffice\nRegistered\nWarehouse\nOther",
+   "options": "Billing\nShipping\nOffice\nRegistered\nWarehouse\nHome\nCurrent\nOther",
    "reqd": 0,
    "in_list_view": 1
   },
