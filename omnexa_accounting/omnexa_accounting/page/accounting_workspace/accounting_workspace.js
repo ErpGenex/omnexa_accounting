@@ -274,8 +274,9 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 	page.main.css({ display: "flex", height: "calc(100vh - 90px)", overflow: "hidden" });
 
 	var sidebar = $('<div class="aws-sidebar"></div>').css({
-		width: "260px", "min-width": "260px", "background-color": "#1e293b",
-		color: "#cbd5e1", "overflow-y": "auto", "padding": "12px 0",
+		width: "260px", "min-width": "260px", "background-color": "#ffffff",
+		color: "#334155", "overflow-y": "auto", "padding": "12px 0",
+		"border-right": "1px solid #e2e8f0",
 	});
 	var content = $('<div class="aws-content"></div>').css({
 		flex: 1, "overflow-y": "auto", "padding": "20px", "background-color": "#f8fafc",
@@ -287,7 +288,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			sidebar.append(
 				$('<div></div>').text(item.header).css({
 					padding: "14px 20px 4px", "font-size": "11px", "font-weight": 700,
-					color: "#64748b", "letter-spacing": "0.05em",
+					color: "#94a3b8", "letter-spacing": "0.05em",
 				})
 			);
 			return;
@@ -298,7 +299,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		});
 		el.attr("data-key", item.key);
 		el.on("click", function () { showSection(item.key); });
-		el.on("mouseenter", function () { if (state.section !== item.key) el.css("background-color", "#334155"); });
+		el.on("mouseenter", function () { if (state.section !== item.key) el.css("background-color", "#f1f5f9"); });
 		el.on("mouseleave", function () { if (state.section !== item.key) el.css("background-color", "transparent"); });
 		sidebar.append(el);
 	});
@@ -307,9 +308,9 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		sidebar.find(".aws-nav-item").each(function () {
 			var k = $(this).attr("data-key");
 			if (k === key) {
-				$(this).css({ "background-color": "#0f172a", color: "#fff", "border-right-color": "#3b82f6" });
+				$(this).css({ "background-color": "#eff6ff", color: "#1d4ed8", "border-right-color": "#3b82f6", "font-weight": 600 });
 			} else {
-				$(this).css({ "background-color": "transparent", color: "#cbd5e1", "border-right-color": "transparent" });
+				$(this).css({ "background-color": "transparent", color: "#334155", "border-right-color": "transparent", "font-weight": 400 });
 			}
 		});
 	}
@@ -390,11 +391,11 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		content.find(".aws-all").on("click", function () { listAll(cfg.doctype); });
 
 		frappe.model.with_doctype(cfg.doctype).then(function () {
-			var meta = frappe.get_meta(cfg.doctype);
-			var fields = ["name", "modified"].concat(
-				cfg.fields.filter(function (f) { return meta.fields_map[f]; })
-			);
-			var cols = fields.slice(2);
+			var meta = frappe.get_meta(cfg.doctype) || {};
+			var fmap = {};
+			(meta.fields || []).forEach(function (d) { fmap[d.fieldname] = d; });
+			var cols = cfg.fields.filter(function (f) { return fmap[f]; });
+			var fields = ["name", "modified"].concat(cols);
 
 			callAPI("frappe.client.get_list", {
 				doctype: cfg.doctype,
@@ -410,7 +411,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 				var html = '<table class="table table-bordered table-hover" style="background:#fff">';
 				html += "<thead><tr><th>الاسم</th>";
 				cols.forEach(function (f) {
-					var label = meta.fields_map[f] ? meta.fields_map[f].label : f;
+					var label = fmap[f] && fmap[f].label ? fmap[f].label : f;
 					html += "<th>" + esc(label) + "</th>";
 				});
 				html += "<th>آخر تعديل</th></tr></thead><tbody>";
