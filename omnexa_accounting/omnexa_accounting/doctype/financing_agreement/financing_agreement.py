@@ -61,6 +61,17 @@ class FinancingAgreement(Document):
 		total_committed = sum(flt(r.committed_amount) for r in self.source_allocations)
 		if total_committed > flt(self.approved_financing_limit) + 0.009:
 			frappe.throw(_("Source allocations exceed the approved limit."), title=_("Validation"))
+		for r in self.source_allocations:
+			if getattr(r, "activity", None) and self.activity and r.activity != self.activity:
+				frappe.throw(
+					_("Row {0}: allocation activity must match the agreement activity.").format(r.idx),
+					title=_("Validation"),
+				)
+			if getattr(r, "project", None) and self.project and r.project != self.project:
+				frappe.throw(
+					_("Row {0}: allocation project must match the agreement project.").format(r.idx),
+					title=_("Validation"),
+				)
 
 	def _lock_approved_version(self):
 		"""Approved/Active agreements are version-locked: financial terms immutable."""
