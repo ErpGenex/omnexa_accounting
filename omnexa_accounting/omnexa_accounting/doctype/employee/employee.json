@@ -100,7 +100,10 @@
    "fieldtype": "Link",
    "label": "Company",
    "options": "Company",
-   "in_list_view": 1
+   "in_list_view": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "in_standard_filter": 0
   },
   {
    "fieldname": "branch",
@@ -138,7 +141,8 @@
    "fieldtype": "Select",
    "label": "Status",
    "options": "Active\nOn Leave\nResigned",
-   "default": "Active"
+   "default": "Active",
+   "in_list_view": 1
   },
   {
    "fieldname": "competency_level",

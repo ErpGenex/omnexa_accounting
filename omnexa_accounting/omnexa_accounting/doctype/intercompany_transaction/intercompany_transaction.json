@@ -99,7 +99,10 @@
    "label": "Company",
    "options": "Company",
    "reqd": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "in_standard_filter": 0
   },
   {
    "fieldname": "counterparty_company",
@@ -114,7 +117,8 @@
    "fieldtype": "Date",
    "label": "Posting Date",
    "reqd": 1,
-   "default": "Today"
+   "default": "Today",
+   "in_list_view": 1
   },
   {
    "fieldname": "currency",
@@ -254,7 +258,11 @@
    "fieldname": "branch",
    "fieldtype": "Link",
    "label": "Branch",
-   "options": "Branch"
+   "options": "Branch",
+   "in_list_view": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "in_standard_filter": 0
   },
   {
    "fieldname": "activity",
