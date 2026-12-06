@@ -114,6 +114,8 @@ def post_sales_invoice_gl(sales_invoice) -> str | None:
 	if tax and vat:
 		lines.append({"account": vat, "debit": 0, "credit": tax, **dims
 	})
+	if getattr(sales_invoice, "is_return", 0):
+		lines = [{"account": ln["account"], "debit": ln["credit"], "credit": ln["debit"], **dims} for ln in lines]
 
 	je_name = _make_je(
 		company=company,
@@ -167,6 +169,8 @@ def post_purchase_invoice_gl(purchase_invoice) -> str | None:
 	})
 	lines.append({"account": ap, "debit": 0, "credit": grand, **dims
 	})
+	if getattr(purchase_invoice, "is_return", 0):
+		lines = [{"account": ln["account"], "debit": ln["credit"], "credit": ln["debit"], **dims} for ln in lines]
 
 	je_name = _make_je(
 		company=company,
