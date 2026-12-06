@@ -340,10 +340,10 @@ class GLAccount(NestedSet):
 
 @frappe.whitelist()
 def create_gl_account(payload: dict):
-	"""API endpoint for controlled GL account creation."""
+	"""API endpoint for controlled GL account creation (permission-checked)."""
 	if not isinstance(payload, dict):
 		frappe.throw(_("payload must be a JSON object"))
 	doc = frappe.get_doc({"doctype": "GL Account", **payload})
-	doc.insert(ignore_permissions=True)
+	doc.insert()
 	return {"ok": True, "name": doc.name, "account_number": doc.account_number
 	}

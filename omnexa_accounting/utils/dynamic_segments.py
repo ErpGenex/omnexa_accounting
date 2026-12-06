@@ -252,7 +252,7 @@ def _resolve_segment(seg: dict, doc, company: str) -> str | None:
 
 
 def _render_prefix(segments: list[dict], doc, company: str) -> tuple[str, dict | None]:
-	parts = []
+	parts: list[str] = []
 	serial_seg = None
 	for seg in segments:
 		seg_type = (seg.get("segment_type") or "").strip()
@@ -262,29 +262,44 @@ def _render_prefix(segments: list[dict], doc, company: str) -> tuple[str, dict |
 		resolved = _resolve_segment(seg, doc, company)
 		if resolved is None:
 			continue
-		sep = seg.get("separator") or ""
-		parts.append(f"{sep}{resolved}")
+		if parts:
+			parts.append(seg.get("separator") or "")
+		parts.append(resolved)
 	return "".join(parts), serial_seg
+
+
+def _escape_like(value: str) -> str:
+	return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
 def _next_serial(prefix: str, company: str, serial_seg: dict) -> str:
 	length = cint0(serial_seg.get("length")) or 4
 	pad_char = (serial_seg.get("pad_char") or "0")[:1] or "0"
-	existing = {
-		r[0]
-		for r in frappe.db.sql(
+	sep = serial_seg.get("separator") or ""
+	serial_sep = sep if prefix else ""
+	# Scope the uniqueness scan to this prefix instead of the whole table.
+	if prefix:
+		rows = frappe.db.sql(
+			"""
+			SELECT account_number FROM `tabGL Account`
+			WHERE company <=> %s AND account_number LIKE %s
+			""",
+			(company, _escape_like(prefix) + "%"),
+		)
+	else:
+		rows = frappe.db.sql(
 			"""
 			SELECT account_number FROM `tabGL Account`
 			WHERE company <=> %s AND account_number IS NOT NULL AND account_number != ''
 			""",
 			(company,),
 		)
-	}
+	existing = {r[0] for r in rows}
 	for n in range(1, MAX_SERIAL_TRIES + 1):
-		candidate = prefix + str(n).rjust(length, pad_char)
+		candidate = prefix + serial_sep + str(n).rjust(length, pad_char)
 		if candidate not in existing:
 			return candidate
-	return prefix + frappe.generate_hash(length=6).upper()
+	return prefix + serial_sep + frappe.generate_hash(length=6).upper()
 
 
 def build_account_number(doc, company: str | None = None,
@@ -494,7 +509,7 @@ def preview_configuration(company: str | None, segments: list[dict],
 					  project=sample.get("project"))
 	# render with for_preview so Draft configs still preview
 	fake_settings_segments = norm
-	prefix_parts = []
+	prefix_parts: list[str] = []
 	serial_seg = None
 	for seg in code_segments(fake_settings_segments):
 		if (seg.get("segment_type") or "") in SERIAL_TYPES:
@@ -505,8 +520,11 @@ def preview_configuration(company: str | None, segments: list[dict],
 			prefix_parts.append(f"<{seg.get('segment_key') or seg.get('segment_type')}?>")
 		else:
 			prefix_parts.append(f"{seg.get('separator') or ''}{resolved}")
-	prefix = "".join(prefix_parts)
-	preview_code = prefix + ("<serial>" if serial_seg else "")
+	# strip a leading separator artifact: separators belong *between* parts
+	preview_code = "".join(prefix_parts).lstrip("-_. ") if prefix_parts else ""
+	if serial_seg:
+		sep = serial_seg.get("separator") or ""
+		preview_code += (sep if preview_code else "") + "<serial>"
 	current = get_effective_segments(company) if company else []
 	current_code_segs = code_segments(current)
 	return {

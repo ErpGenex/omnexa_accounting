@@ -17,3 +17,4 @@ omnexa_accounting.patches.v1_0.sync_partner_legal_workspace
 omnexa_accounting.patches.v1_0.sync_partner_legal_print_center
 omnexa_accounting.patches.v1_0.seed_microlab_partner_legal_setup
 omnexa_accounting.patches.v1_0.seed_account_types
+omnexa_accounting.patches.v1_0.backfill_gl_segment_values
