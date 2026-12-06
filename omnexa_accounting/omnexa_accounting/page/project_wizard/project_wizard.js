@@ -168,7 +168,7 @@ frappe.pages["project-wizard"].on_page_load = function (wrapper) {
 				company: d.company,
 				status: d.status || "Active",
 			};
-			if (d.project_code) doc.project_code = d.project_code;
+			doc.project_code = d.project_code || ("PRJ-" + frappe.utils.get_random(6).toUpperCase());
 			["project_type", "start_date", "end_date", "priority", "branch", "activity",
 			 "customer", "project_manager", "cost_center", "default_expense_account",
 			 "default_income_account"].forEach(function (k) {

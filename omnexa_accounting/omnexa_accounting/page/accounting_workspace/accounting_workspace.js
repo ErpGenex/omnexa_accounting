@@ -155,6 +155,19 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			fields: ["account_name", "account_type", "root_type", "company"],
 		},
 
+		auditfindings: {
+			title: "حالات الرقابة",
+			kind: "doctype",
+			doctype: "Control Finding",
+			fields: ["rule_key", "severity", "status", "document_name", "company", "amount"],
+		},
+		auditrules: {
+			title: "قواعد الرقابة",
+			kind: "doctype",
+			doctype: "Audit Rule",
+			fields: ["rule_name", "severity", "is_active", "last_run"],
+		},
+
 		rp_tb: { title: "ميزان المراجعة", kind: "report", report: "Trial Balance" },
 		rp_gl: { title: "دفتر الأستاذ العام", kind: "report", report: "General Ledger" },
 		rp_ar: { title: "أعمار ذمم العملاء", kind: "report", report: "Receivables Aging" },
@@ -198,6 +211,9 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		{ label: "مراكز التكلفة", key: "costcenter" },
 		{ label: "الميزانيات", key: "budget" },
 		{ label: "دليل الحسابات", key: "gl" },
+		{ header: "الرقابة والتدقيق" },
+		{ label: "حالات الرقابة", key: "auditfindings" },
+		{ label: "قواعد الرقابة", key: "auditrules" },
 		{ header: "التقارير" },
 		{ label: "ميزان المراجعة", key: "rp_tb" },
 		{ label: "دفتر الأستاذ العام", key: "rp_gl" },

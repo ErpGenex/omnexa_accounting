@@ -321,6 +321,7 @@ doc_events = {
 scheduler_events = {
 	"daily": [
 		"omnexa_accounting.omnexa_accounting.doctype.financing_agreement.financing_agreement.scan_overdue_agreements",
+		"omnexa_accounting.audit.rules_engine.run_daily_audit",
 	],
 }
 
