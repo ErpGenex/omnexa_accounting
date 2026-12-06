@@ -25,7 +25,7 @@
    "fieldname": "segment_type",
    "fieldtype": "Select",
    "label": "Segment Type",
-   "options": "Fixed\nAccount Class\nCompany\nBranch\nActivity\nProject\nCost Center\nDepartment\nContract\nBusiness Unit\nLocation\nAccount Type\nSub Account Type\nNatural Account\nYear\nSerial\nCustom Field",
+   "options": "Fixed\nAccount Class\nCompany\nBranch\nActivity\nProject\nCost Center\nDepartment\nContract\nBusiness Unit\nLocation\nAccount Type\nMain Account Type Code\nSub Account Type Code\nSub Account Type\nNatural Account\nYear\nSerial\nCustom Field",
    "reqd": 1,
    "in_list_view": 1,
    "description": "Fixed=literal value · Account Class=mask prefix (or Value override) · Company=Company.abbr · Branch=Branch.branch_code · Activity=Activity.activity_code · Year=current year · Serial=auto-increment"

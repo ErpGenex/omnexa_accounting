@@ -20,3 +20,5 @@ omnexa_accounting.patches.v1_0.seed_account_types
 omnexa_accounting.patches.v1_0.backfill_gl_segment_values
 omnexa_accounting.patches.v1_0.backfill_gl_account_class
 omnexa_accounting.patches.v1_0.add_gl_account_company_number_unique
+omnexa_accounting.patches.v1_0.seed_segment_codes
+omnexa_accounting.patches.v1_0.configure_segmented_numbering

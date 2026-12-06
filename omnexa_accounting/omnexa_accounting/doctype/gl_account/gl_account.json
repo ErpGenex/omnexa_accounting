@@ -137,6 +137,18 @@
    "description": "Optional activity dimension for segment reporting (T1.5)."
   },
   {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
    "fieldname": "company_code",
    "fieldtype": "Data",
    "in_list_view": 1,

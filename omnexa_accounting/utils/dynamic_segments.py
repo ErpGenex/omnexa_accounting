@@ -198,7 +198,10 @@ def _resolve_link_source(seg_type: str, doc, company: str, seg: dict) -> str | N
 	spec = _LINK_SOURCES.get(seg_type)
 	if not spec:
 		return None
-	doctype, code_field = spec
+	doctype, default_code_field = spec
+	# ``value`` may name a different code field on the linked doctype
+	# (e.g. the ``segment_code`` custom field) instead of the default.
+	code_field = (seg.get("value") or "").strip() or default_code_field
 	# Determine the linked doc name: doc.<segment_type-lower> or doc.get(link_field)
 	link_field = {
 		"Company": "company", "Branch": "branch", "Activity": "activity",
@@ -230,6 +233,16 @@ def _resolve_segment(seg: dict, doc, company: str) -> str | None:
 	elif seg_type == "Custom Field":
 		field = value or (seg.get("segment_key") or "")
 		out = getattr(doc, field, None) or (doc.get(field) if hasattr(doc, "get") else None)
+	elif seg_type in ("Main Account Type Code", "Sub Account Type Code"):
+		link_field = ("main_account_type" if seg_type.startswith("Main")
+					  else "sub_account_type")
+		link = getattr(doc, link_field, None)
+		if not link and hasattr(doc, "get"):
+			link = doc.get(link_field)
+		out = (frappe.db.get_value("Account Type", link, "type_code")
+			   if link else None)
+		if not out:
+			out = _general_or_none(seg)
 	elif seg_type in _LINK_SOURCES:
 		out = _resolve_link_source(seg_type, doc, company, seg)
 	elif seg_type in _DOC_FIELD_SOURCES:

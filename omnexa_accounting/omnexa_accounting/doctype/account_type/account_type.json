@@ -90,6 +90,14 @@
    "label": "Sort Order"
   },
   {
+   "fieldname": "type_code",
+   "fieldtype": "Data",
+   "label": "Type Code",
+   "length": 4,
+   "description": "Numeric segment code used in dynamic account numbering (e.g. 01, 02).",
+   "insert_after": "seq"
+  },
+  {
    "fieldname": "default_pl_bucket",
    "fieldtype": "Select",
    "label": "Default P&L Bucket",
