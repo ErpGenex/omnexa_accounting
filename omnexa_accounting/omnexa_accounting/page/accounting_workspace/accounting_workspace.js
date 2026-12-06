@@ -175,6 +175,8 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 
 		projwizard: { title: "معالج مشروع", kind: "page", route: "project-wizard" },
 		projdash: { title: "لوحة المشروع", kind: "page", route: "project-dashboard" },
+		finwizard: { title: "معالج المعاملات المالية", kind: "page", route: "finance-transaction-wizard" },
+		invwizard: { title: "معالج الفواتير", kind: "page", route: "invoice-wizard" },
 		setup: { title: "إعداد النشاط", kind: "setup" },
 	};
 
@@ -193,6 +195,8 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		{ header: "الخزينة والقيود" },
 		{ label: "القيود اليومية", key: "je" },
 		{ label: "سندات الدفع والقبض", key: "pe" },
+		{ label: "معالج المعاملات المالية", key: "finwizard" },
+		{ label: "معالج الفواتير", key: "invwizard" },
 		{ header: "المخزون والأجور" },
 		{ label: "الأصناف", key: "item" },
 		{ label: "المستودعات", key: "warehouse" },
