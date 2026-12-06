@@ -25,6 +25,10 @@ def execute(filters=None):
 		conditions.append("jea.account = %(account)s")
 	if filters.get("branch"):
 		conditions.append("je.branch = %(branch)s")
+	if filters.get("activity"):
+		conditions.append("COALESCE(NULLIF(jea.activity, ''), ga.activity) = %(activity)s")
+	if filters.get("project"):
+		conditions.append("COALESCE(NULLIF(jea.project, ''), '') = %(project)s")
 	allowed = get_allowed_branches(company=company)
 	if allowed is not None:
 		if not allowed:

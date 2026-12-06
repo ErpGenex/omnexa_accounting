@@ -61,6 +61,8 @@ def _build_rows(filters):
 
 	if filters.get("activity"):
 		conditions.append("COALESCE(NULLIF(jea.activity, ''), ga.activity) = %(activity)s")
+	if filters.get("project"):
+		conditions.append("COALESCE(NULLIF(jea.project, ''), '') = %(project)s")
 
 	period_condition = "1=1"
 	opening_condition = "1=0"
