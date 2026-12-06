@@ -391,5 +391,10 @@ ignore_links_on_delete = [
 # Fixtures
 # ------------
 fixtures = [
-	{"dt": "Client Script", "filters": [["name", "in", ["journal-entry-dimension-guards"]]]},
+	{"dt": "Client Script", "filters": [["name", "in", [
+		"journal-entry-dimension-guards",
+		"sales-invoice-dimension-guards",
+		"purchase-invoice-dimension-guards",
+		"payment-entry-dimension-guards",
+	]]]},
 ]

@@ -5,7 +5,34 @@
   "view": "Form",
   "module": "Omnexa Accounting",
   "enabled": 1,
-  "script": "\n// ERPGenex \u2014 Journal Entry organizational dimension guards\n// Project filtered by row Activity; Account filtered by company;\n// selecting a Project auto-fills Activity when empty.\nfrappe.ui.form.on('Journal Entry', {\n\tonload: function(frm) {\n\t\tfrm.set_query('account', 'accounts', function() {\n\t\t\treturn { filters: { company: frm.doc.company, is_group: 0 } };\n\t\t});\n\t\tfrm.set_query('project', 'accounts', function(doc, cdt, cdn) {\n\t\t\tvar row = locals[cdt][cdn] || {};\n\t\t\treturn { filters: row.activity ? { activity: row.activity } : {} };\n\t\t});\n\t}\n});\n\nfrappe.ui.form.on('Journal Entry Account', {\n\tproject: function(frm, cdt, cdn) {\n\t\tvar row = locals[cdt][cdn];\n\t\tif (!row || !row.project) return;\n\t\tif (row.activity) return; // keep explicit user choice\n\t\tfrappe.db.get_value('Project', row.project, 'activity').then(function(r) {\n\t\t\tif (r.message && r.message.activity) {\n\t\t\t\tfrappe.model.set_value(cdt, cdn, 'activity', r.message.activity);\n\t\t\t}\n\t\t});\n\t}\n});\n",
+  "script": "\n// ERPGenex — Journal Entry organizational dimension guards\n// Project filtered by row Activity; Account filtered by company;\n// selecting a Project auto-fills Activity when empty.\nfrappe.ui.form.on('Journal Entry', {\n\tonload: function(frm) {\n\t\tfrm.set_query('account', 'accounts', function() {\n\t\t\treturn { filters: { company: frm.doc.company, is_group: 0 } };\n\t\t});\n\t\tfrm.set_query('project', 'accounts', function(doc, cdt, cdn) {\n\t\t\tvar row = locals[cdt][cdn] || {};\n\t\t\treturn { filters: row.activity ? { activity: row.activity } : {} };\n\t\t});\n\t}\n});\n\nfrappe.ui.form.on('Journal Entry Account', {\n\tproject: function(frm, cdt, cdn) {\n\t\tvar row = locals[cdt][cdn];\n\t\tif (!row || !row.project) return;\n\t\tif (row.activity) return; // keep explicit user choice\n\t\tfrappe.db.get_value('Project', row.project, 'activity').then(function(r) {\n\t\t\tif (r.message && r.message.activity) {\n\t\t\t\tfrappe.model.set_value(cdt, cdn, 'activity', r.message.activity);\n\t\t\t}\n\t\t});\n\t}\n});\n",
+  "doctype": "Client Script"
+ },
+ {
+  "name": "sales-invoice-dimension-guards",
+  "dt": "Sales Invoice",
+  "view": "Form",
+  "module": "Omnexa Accounting",
+  "enabled": 1,
+  "script": "\n// ERPGenex — Sales Invoice organizational dimension guards\n// Project filtered by Activity; selecting a Project auto-fills Activity when empty.\nfrappe.ui.form.on('Sales Invoice', {\n\tonload: function(frm) {\n\t\tfrm.set_query('project', function() {\n\t\t\treturn { filters: frm.doc.activity ? { activity: frm.doc.activity } : {} };\n\t\t});\n\t},\n\tactivity: function(frm) {\n\t\tfrm.set_query('project', function() {\n\t\t\treturn { filters: frm.doc.activity ? { activity: frm.doc.activity } : {} };\n\t\t});\n\t},\n\tproject: function(frm) {\n\t\tif (!frm.doc.project || frm.doc.activity) return;\n\t\tfrappe.db.get_value('Project', frm.doc.project, 'activity').then(function(r) {\n\t\t\tif (r.message && r.message.activity) {\n\t\t\t\tfrm.set_value('activity', r.message.activity);\n\t\t\t}\n\t\t});\n\t}\n});\n",
+  "doctype": "Client Script"
+ },
+ {
+  "name": "purchase-invoice-dimension-guards",
+  "dt": "Purchase Invoice",
+  "view": "Form",
+  "module": "Omnexa Accounting",
+  "enabled": 1,
+  "script": "\n// ERPGenex — Purchase Invoice organizational dimension guards\n// Project filtered by Activity; selecting a Project auto-fills Activity when empty.\nfrappe.ui.form.on('Purchase Invoice', {\n\tonload: function(frm) {\n\t\tfrm.set_query('project', function() {\n\t\t\treturn { filters: frm.doc.activity ? { activity: frm.doc.activity } : {} };\n\t\t});\n\t},\n\tactivity: function(frm) {\n\t\tfrm.set_query('project', function() {\n\t\t\treturn { filters: frm.doc.activity ? { activity: frm.doc.activity } : {} };\n\t\t});\n\t},\n\tproject: function(frm) {\n\t\tif (!frm.doc.project || frm.doc.activity) return;\n\t\tfrappe.db.get_value('Project', frm.doc.project, 'activity').then(function(r) {\n\t\t\tif (r.message && r.message.activity) {\n\t\t\t\tfrm.set_value('activity', r.message.activity);\n\t\t\t}\n\t\t});\n\t}\n});\n",
+  "doctype": "Client Script"
+ },
+ {
+  "name": "payment-entry-dimension-guards",
+  "dt": "Payment Entry",
+  "view": "Form",
+  "module": "Omnexa Accounting",
+  "enabled": 1,
+  "script": "\n// ERPGenex — Payment Entry organizational dimension guards\n// Project filtered by Activity; selecting a Project auto-fills Activity when empty.\nfrappe.ui.form.on('Payment Entry', {\n\tonload: function(frm) {\n\t\tfrm.set_query('project', function() {\n\t\t\treturn { filters: frm.doc.activity ? { activity: frm.doc.activity } : {} };\n\t\t});\n\t},\n\tactivity: function(frm) {\n\t\tfrm.set_query('project', function() {\n\t\t\treturn { filters: frm.doc.activity ? { activity: frm.doc.activity } : {} };\n\t\t});\n\t},\n\tproject: function(frm) {\n\t\tif (!frm.doc.project || frm.doc.activity) return;\n\t\tfrappe.db.get_value('Project', frm.doc.project, 'activity').then(function(r) {\n\t\t\tif (r.message && r.message.activity) {\n\t\t\t\tfrm.set_value('activity', r.message.activity);\n\t\t\t}\n\t\t});\n\t}\n});\n",
   "doctype": "Client Script"
  }
 ]
