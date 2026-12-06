@@ -218,9 +218,11 @@ doc_events = {
 	},
 	"Sales Order": {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context",
-		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc"
+		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc",
+		"before_submit": "omnexa_accounting.utils.posting_permissions.enforce_posting_permission"
 	},
 	"Purchase Order": {
+		"before_submit": "omnexa_accounting.utils.posting_permissions.enforce_posting_permission",
 		"on_submit": "omnexa_accounting.automation.sop_hooks.on_purchase_order_submit"
 	},
 	"Sales Quotation": {
@@ -228,7 +230,8 @@ doc_events = {
 		"validate": [
 			"omnexa_accounting.permissions.enforce_branch_access_for_doc",
 			"omnexa_accounting.utils.global_erp_strict_validations.validate_sales_quotation",
-		]},
+		],
+		"before_submit": "omnexa_accounting.utils.posting_permissions.enforce_posting_permission"},
 	"Sales Invoice": {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context",
 		"validate": [
@@ -236,6 +239,7 @@ doc_events = {
 			"omnexa_accounting.utils.global_erp_strict_validations.validate_sales_invoice",
 			"omnexa_accounting.utils.org_dimensions.validate_org_dimensions",
 		],
+		"before_submit": "omnexa_accounting.utils.posting_permissions.enforce_posting_permission",
 		"on_submit": "omnexa_accounting.utils.customer_balances.on_sales_invoice_submit",
 		"on_cancel": "omnexa_accounting.utils.customer_balances.on_sales_invoice_cancel"
 	},
@@ -245,7 +249,8 @@ doc_events = {
 			"omnexa_accounting.permissions.enforce_branch_access_for_doc",
 			"omnexa_accounting.utils.global_erp_strict_validations.validate_purchase_invoice",
 			"omnexa_accounting.utils.org_dimensions.validate_org_dimensions",
-		]},
+		],
+		"before_submit": "omnexa_accounting.utils.posting_permissions.enforce_posting_permission"},
 	"Item": {
 		"before_validate": "omnexa_accounting.utils.enterprise_hooks.ensure_item_code"
 	},
@@ -262,11 +267,13 @@ doc_events = {
 	},
 	"Purchase Receipt": {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context",
-		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc"
+		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc",
+		"before_submit": "omnexa_accounting.utils.posting_permissions.enforce_posting_permission"
 	},
 	"Delivery Note": {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context",
-		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc"
+		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc",
+		"before_submit": "omnexa_accounting.utils.posting_permissions.enforce_posting_permission"
 	},
 	"Payment Entry": {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context",
@@ -274,12 +281,14 @@ doc_events = {
 			"omnexa_accounting.permissions.enforce_branch_access_for_doc",
 			"omnexa_accounting.utils.org_dimensions.validate_org_dimensions",
 		],
+		"before_submit": "omnexa_accounting.utils.posting_permissions.enforce_posting_permission",
 		"on_submit": "omnexa_accounting.utils.customer_balances.on_payment_entry_submit",
 		"on_cancel": "omnexa_accounting.utils.customer_balances.on_payment_entry_cancel"
 	},
 	"Journal Entry": {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context",
 		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc",
+		"before_submit": "omnexa_accounting.utils.posting_permissions.enforce_posting_permission",
 		"on_submit": "omnexa_accounting.utils.gl_account_balances.on_journal_entry_submit",
 		"on_cancel": "omnexa_accounting.utils.gl_account_balances.on_journal_entry_cancel"
 	},
@@ -288,7 +297,8 @@ doc_events = {
 		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc"
 	},
 	"Stock Entry": {
-		"validate": "omnexa_accounting.utils.org_dimensions.validate_org_dimensions"
+		"validate": "omnexa_accounting.utils.org_dimensions.validate_org_dimensions",
+		"before_submit": "omnexa_accounting.utils.posting_permissions.enforce_posting_permission"
 	},
 	"Pipeline Lead": {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context"

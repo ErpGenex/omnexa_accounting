@@ -160,6 +160,8 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		rp_ar: { title: "أعمار ذمم العملاء", kind: "report", report: "Receivables Aging" },
 		rp_ap: { title: "أعمار ذمم الموردين", kind: "report", report: "Payables Aging" },
 
+		projwizard: { title: "معالج مشروع", kind: "page", route: "project-wizard" },
+		projdash: { title: "لوحة المشروع", kind: "page", route: "project-dashboard" },
 		setup: { title: "إعداد النشاط", kind: "setup" },
 	};
 
@@ -191,6 +193,8 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		{ header: "الأبعاد والحسابات" },
 		{ label: "الأنشطة", key: "activity" },
 		{ label: "المشروعات", key: "project" },
+		{ label: "معالج مشروع", key: "projwizard" },
+		{ label: "لوحة المشروع", key: "projdash" },
 		{ label: "مراكز التكلفة", key: "costcenter" },
 		{ label: "الميزانيات", key: "budget" },
 		{ label: "دليل الحسابات", key: "gl" },
@@ -324,6 +328,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		try {
 			if (cfg.kind === "doctype") renderDoctype(cfg);
 			else if (cfg.kind === "report") renderReport(cfg);
+			else if (cfg.kind === "page") renderPage(cfg);
 			else if (cfg.kind === "setup") renderSetup(cfg);
 			else renderDashboard(cfg);
 		} catch (e) {
@@ -450,6 +455,21 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		);
 		content.find(".aws-open-report").on("click", function () {
 			frappe.set_route("query-report", cfg.report);
+		});
+		content.find(".aws-back").on("click", function () { renderDashboard(); });
+	}
+
+	function renderPage(cfg) {
+		content.html(
+			'<div style="max-width:560px">' +
+			"<h4>" + esc(cfg.title) + "</h4>" +
+			'<p style="color:#64748b">يفتح في صفحة مستقلة داخل النظام.</p>' +
+			'<button class="btn btn-primary aws-open-page">فتح</button>' +
+			'<button class="btn btn-default aws-back" style="margin-right:8px">رجوع</button>' +
+			"</div>"
+		);
+		content.find(".aws-open-page").on("click", function () {
+			frappe.set_route(cfg.route);
 		});
 		content.find(".aws-back").on("click", function () { renderDashboard(); });
 	}
