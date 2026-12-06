@@ -102,7 +102,7 @@ def _ensure_activity_default_account(
 	return doc.name
 
 
-def provision_activity_accounts(doc) -> None:
+def provision_activity_accounts(doc, method: str | None = None) -> None:
 	"""doc_events ``Activity.on_update`` — idempotent provisioning."""
 	if (doc.status or "") != "Active":
 		return
@@ -151,7 +151,7 @@ def _account_belongs_to_company(account: str | None, company: str) -> bool:
 	return acc_company == company
 
 
-def resolve_project_default_accounts(doc) -> None:
+def resolve_project_default_accounts(doc, method: str | None = None) -> None:
 	"""doc_events ``Project.on_update`` — fill empty default_*_account fields.
 
 	Resolution order per field: Project value (kept) → Activity default →

@@ -42,6 +42,7 @@ class JournalEntry(Document):
 			or frappe.db.get_value("Company", self.company, "currency")
 			or ""
 		).strip()
+		project_cache = {}
 		for row in self.accounts or []:
 			if not row.account:
 				continue
@@ -81,6 +82,39 @@ class JournalEntry(Document):
 					),
 					title=_("Activity"),
 				)
+			project = (row.project or "").strip()
+			if project:
+				pinfo = project_cache.get(project)
+				if pinfo is None:
+					pinfo = frappe.db.get_value(
+						"Project", project, ["company", "activity", "status"], as_dict=True
+					) or {}
+					project_cache[project] = pinfo
+				if not pinfo:
+					frappe.throw(
+						_("Row {0}: Project {1} does not exist.").format(row.idx, project),
+						title=_("Project"),
+					)
+				if pinfo.company and pinfo.company != self.company:
+					frappe.throw(
+						_("Row {0}: Project {1} belongs to a different company.").format(row.idx, project),
+						title=_("Company"),
+					)
+				p_activity = (pinfo.activity or "").strip()
+				if p_activity and row_activity and p_activity != row_activity:
+					frappe.throw(
+						_("Row {0}: Project {1} belongs to activity {2}, not {3}.").format(
+							row.idx, project, p_activity, row_activity
+						),
+						title=_("Activity"),
+					)
+				if (pinfo.status or "") in ("Completed", "Cancelled"):
+					frappe.throw(
+						_("Row {0}: Project {1} is {2} and cannot accept postings.").format(
+							row.idx, project, pinfo.status
+						),
+						title=_("Project"),
+					)
 			if not int(acc.allow_direct_posting or 0):
 				frappe.throw(
 					_("Row {0}: Direct posting is not allowed for account {1}.").format(row.idx, row.account),
