@@ -471,7 +471,7 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 			payload.company = company;
 			if (name) payload.name = name;
 			try {
-				const r = await call("save_account", payload);
+				const r = await call("save_account", { payload });
 				frappe.show_alert({ message: `${T("تم الحفظ", "Saved")}: ${r.account_number || r.name}`, indicator: "green" });
 				switchTab("chart");
 			} catch (e) {
@@ -595,7 +595,7 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 			payload.is_active = $m.find('[data-f="is_active"]').val() === "1" ? 1 : 0;
 			payload.seq = parseInt($m.find('[data-f="seq"]').val() || "0", 10);
 			try {
-				await call("save_account_type", payload);
+				await call("save_account_type", { payload });
 				$m.remove();
 				await loadTypes(); renderTypes();
 				frappe.show_alert({ message: T("تم الحفظ", "Saved"), indicator: "green" });
