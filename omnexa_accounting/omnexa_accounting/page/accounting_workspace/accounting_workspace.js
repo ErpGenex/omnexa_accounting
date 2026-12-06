@@ -1,23 +1,29 @@
-/* Accounting Workspace — مساحة العمل المحاسبية الموحّدة
- * Role-aware: تبويب «محاسب» (عمليات يومية + جودة بيانات) وتبويب «مدير» (رقابة + نشاط الأنشطة).
- * Backend: omnexa_accounting.accounting_workspace_api.get_workspace_context
+/* Accounting Workspace — مساحة العمل المحاسبية الموحّدة (v2 rebuild)
+ * Static shell renders synchronously; context loads async with visible
+ * error surfacing. Backend: accounting_workspace_api.get_workspace_context
  */
 frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
-	const page = frappe.ui.make_app_page({
-		parent: wrapper,
-		title: __("مساحة العمل المحاسبية"),
-		single_column: true,
-	});
-	page.main.addClass("coa-desk");
+	let page;
+	try {
+		page = frappe.ui.make_app_page({
+			parent: wrapper,
+			title: __("مساحة العمل المحاسبية"),
+			single_column: true,
+		});
+	} catch (e) {
+		$(wrapper).html(`<div class="text-muted" style="padding:20px">${frappe.utils.escape_html(String(e))}</div>`);
+		return;
+	}
+	page.main.addClass("ws-desk");
 
 	const API = "omnexa_accounting.accounting_workspace_api";
 	const isRtl = (frappe.boot.lang || "").startsWith("ar");
 	const T = (ar, en) => (isRtl ? ar : en);
+	const esc = (v) => frappe.utils.escape_html(String(v ?? ""));
 
-	const state = { ctx: null, tab: "accountant" };
+	const state = { ctx: null, ctxError: null, tab: "accountant" };
 
-	const $style = $(`
-	<style>
+	const $style = $(`<style>
 	.ws-desk{font-family:var(--font-stack);color:#2b2620}
 	.ws-desk .ws-tabs{display:flex;gap:8px;margin-bottom:14px}
 	.ws-desk .ws-tab{padding:8px 18px;border-radius:999px;font-size:13px;font-weight:700;background:#f6f2e9;color:#8a8172;border:1px solid #e6dfd1;cursor:pointer}
@@ -45,73 +51,62 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 	.ws-desk .ws-note{background:#f6f2e9;border:1px dashed #e0d6c2;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#6b6353}
 	.ws-desk .ws-actions{display:flex;flex-wrap:wrap;gap:8px}
 	.ws-desk .ws-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+	.ws-desk .ws-muted{color:#8a8172;font-size:12.5px;padding:16px}
 	@media(max-width:900px){.ws-desk .ws-two{grid-template-columns:1fr}}
 	</style>`);
 	page.main.append($style);
 
-	const $root = $(`<div class="ws-tabs" data-v="tabs"></div>
-		<div data-v="body"><div class="ws-note">${T("جارٍ التحميل…", "Loading…")}</div></div>`);
+	const $root = $(`<div>
+		<div class="ws-tabs" data-v="tabs"></div>
+		<div data-v="banner"></div>
+		<div data-v="body"><div class="ws-muted">${T("جارٍ تحميل بيانات مساحة العمل…", "Loading workspace…")}</div></div>
+	</div>`);
 	page.main.append($root);
 
+	// ---------- API ----------
 	function call(args) {
 		return new Promise((resolve, reject) => {
-			const timer = setTimeout(() => reject(new Error(
-				"get_workspace_context: request timed out")), 20000);
-			frappe.call({ method: `${API}.get_workspace_context`, args: args || {}, callback: (r) => {
-				clearTimeout(timer);
-				if (r.exc) reject(r.exc); else resolve(r.message);
-			}, error: () => {
-				clearTimeout(timer);
-				reject(new Error("get_workspace_context: request failed"));
-			}});
+			const timer = setTimeout(() => reject(new Error("get_workspace_context: timed out")), 25000);
+			frappe.call({
+				method: `${API}.get_workspace_context`, args: args || {},
+				callback: (r) => { clearTimeout(timer); r.exc ? reject(r.exc) : resolve(r.message); },
+				error: () => { clearTimeout(timer); reject(new Error("get_workspace_context: request failed")); },
+			});
 		});
 	}
-	function esc(v) { return frappe.utils.escape_html(String(v ?? "")); }
 	function fmt(n) { return frappe.format(Number(n || 0), { fieldtype: "Currency" }); }
-	function go(route, dt, name) { frappe.set_route(route, dt, name); }
 
-	const JE_STATUS = { 0: ["مسودة", "ws-chip-draft", "draft"], 1: ["مرحّل", "ws-chip-sub", "submitted"], 2: ["ملغى", "ws-chip-can", "cancelled"] };
+	const JE_STATUS = { 0: ["مسودة", "ws-chip-draft"], 1: ["مرحّل", "ws-chip-sub"], 2: ["ملغى", "ws-chip-can"] };
 
-	// ---------------- shared ----------------
 	function kpiCard(v, l) {
 		return `<div class="ws-kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`;
 	}
-	function quickActions(canSetup) {
+	function qaRoutes(canSetup) {
 		const items = [
-			["New Journal Entry", "قيد يومية جديد", "Journal Entry", ""],
-			["New GL Account", "حساب جديد", "GL Account", ""],
-			["Chart of Accounts", "دليل الحسابات", "Page", "chart-of-accounts"],
-			["Activity Accounts", "حسابات الأنشطة", "Page", "activity-accounts"],
+			["New Journal Entry", "قيد يومية جديد", "new", "Journal Entry"],
+			["New GL Account", "حساب جديد", "new", "GL Account"],
+			["Chart of Accounts", "دليل الحسابات", "page", "chart-of-accounts"],
+			["Activity Accounts", "حسابات الأنشطة", "page", "activity-accounts"],
 		];
-		if (canSetup) items.push(["Setup Wizard", "معالج إعداد النشاط", "Page", "activity-setup-wizard"]);
-		items.push(["Trial Balance", "ميزان المراجعة", "Report", "Trial Balance"]);
-		items.push(["General Ledger", "دفتر الأستاذ", "Report", "General Ledger"]);
-		return `<div class="ws-card"><div class="ws-title">${T("إجراءات سريعة", "Quick actions")}</div>
-			<div class="ws-actions">${items.map(([en, ar, dt, rt], i) =>
-				`<a class="ws-btn ${i === 0 ? "ws-btn-primary" : ""}" href="#" data-qa="${i}">${T(ar, en)}</a>`).join("")}</div></div>`;
-	}
-
-	function qaItems(canSetup) {
-		const items = [
-			["Journal Entry", ""],
-			["GL Account", ""],
-			["Page", "chart-of-accounts"],
-			["Page", "activity-accounts"],
-		];
-		if (canSetup) items.push(["Page", "activity-setup-wizard"]);
-		items.push(["Report", "Trial Balance"], ["Report", "General Ledger"]);
+		if (canSetup) items.push(["Setup Wizard", "معالج إعداد النشاط", "page", "activity-setup-wizard"]);
+		items.push(["Trial Balance", "ميزان المراجعة", "report", "Trial Balance"]);
+		items.push(["General Ledger", "دفتر الأستاذ", "report", "General Ledger"]);
 		return items;
 	}
-
+	function quickActions(canSetup) {
+		return `<div class="ws-card"><div class="ws-title">${T("إجراءات سريعة", "Quick actions")}</div>
+			<div class="ws-actions">${qaRoutes(canSetup).map(([en, ar, kind, target], i) =>
+				`<a class="ws-btn ${i === 0 ? "ws-btn-primary" : ""}" href="#" data-qa="${i}">${T(ar, en)}</a>`).join("")}</div></div>`;
+	}
 	function bindQuick($card) {
-		const items = qaItems(!!state.ctx?.can_setup);
+		const items = qaRoutes(!!state.ctx?.can_setup);
 		$card.find(".ws-btn[data-qa]").each(function () {
-			const [dt, rt] = items[parseInt($(this).data("qa"), 10)] || [];
+			const [, , kind, target] = items[parseInt($(this).data("qa"), 10)] || [];
 			$(this).on("click", (e) => {
 				e.preventDefault();
-				if (dt === "Page") frappe.set_route("Page", rt);
-				else if (dt === "Report") frappe.set_route("query-report", rt, { company: state.ctx?.company });
-				else frappe.new_doc(dt);
+				if (kind === "page") frappe.set_route("Page", target);
+				else if (kind === "report") frappe.set_route("query-report", target, { company: state.ctx?.company });
+				else frappe.new_doc(target);
 			});
 		});
 	}
@@ -140,7 +135,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 					<th>${T("التاريخ", "Date")}</th><th>${T("الحالة", "Status")}</th>
 				</tr></thead><tbody>
 				${jes.length ? jes.map(j => {
-					const s = JE_STATUS[j.docstatus] || [j.docstatus, "", ""];
+					const s = JE_STATUS[j.docstatus] || [j.docstatus, ""];
 					return `<tr data-je="${esc(j.name)}" style="cursor:pointer">
 						<td><b>${esc(j.name)}</b></td><td>${esc(j.entry_type || "—")}</td>
 						<td>${esc(j.posting_date || "—")}</td>
@@ -227,9 +222,8 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 				`<div class="ws-err">${esc("render: " + (e.message || e))}</div>`);
 			return;
 		}
-		const $body = $root.find('[data-v="body"]');
 
-		// bindings
+		const $body = $root.find('[data-v="body"]');
 		$body.find('[data-go="list-je"]').on("click", (e) => { e.preventDefault(); frappe.set_route("List", "Journal Entry"); });
 		$body.find('[data-go="list-ba"]').on("click", (e) => { e.preventDefault(); frappe.set_route("List", "Branch Activity"); });
 		$body.find("tr[data-je]").on("click", function () {
@@ -238,16 +232,20 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		bindQuick($body);
 	}
 
+	// ---------- boot ----------
 	async function boot() {
 		try {
 			state.ctx = await call({ company: frappe.defaults.get_default("company") || null });
+			state.ctxError = null;
 		} catch (e) {
-			state.ctx = { error: e.message || String(e) };
+			state.ctxError = e.message || String(e);
 		}
-		if (state.ctx?.error) {
-			$root.find('[data-v="body"]').html(`<div class="ws-err">${esc(state.ctx.error)}</div>`);
+		if (state.ctxError) {
+			$root.find('[data-v="banner"]').html(`<div class="ws-err">${esc(state.ctxError)}</div>`);
+			$root.find('[data-v="body"]').html(`<div class="ws-muted">${T("تعذّر تحميل البيانات — أعد المحاولة بعد قليل.", "Could not load data — try again shortly.")}</div>`);
 			return;
 		}
+		$root.find('[data-v="banner"]').empty();
 		render();
 	}
 
@@ -255,5 +253,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		state.tab = $(this).data("tab");
 		render();
 	});
+
+	render(); // static tabs shell immediately
 	boot();
 };
