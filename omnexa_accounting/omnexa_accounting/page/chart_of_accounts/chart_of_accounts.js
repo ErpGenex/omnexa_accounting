@@ -76,6 +76,10 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 	.coa-desk .coa-modal .coa-modal-card{background:#fffdf8;border-radius:16px;max-width:560px;width:94%;max-height:88vh;overflow:auto;padding:20px;box-shadow:0 12px 40px rgba(40,35,28,.25)}
 	.coa-desk .coa-empty{text-align:center;color:#8a8172;padding:40px 10px}
 	.coa-desk .coa-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.coa-desk table.coa-table tr.seg-inactive td{opacity:.45}
+	.coa-desk .seg-in{height:30px;border:1px solid #e6dfd1;border-radius:6px;padding:0 6px;font-size:12.5px;background:#fff}
+	.coa-desk .seg-in:focus{border-color:#166e63;outline:none}
+	.coa-desk #seg-table td{padding:4px 6px}
 	</style>
 	`);
 	$(document.head).append($style);
@@ -599,37 +603,283 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		});
 	}
 
-	/* ---------------- numbering tab ---------------- */
+	/* ---------------- dynamic segment manager ---------------- */
+
+	const DS_API = "omnexa_accounting.dynamic_segment_api";
+	function dcall(method, args) {
+		return new Promise((resolve, reject) => {
+			frappe.call({ method: `${DS_API}.${method}`, args: args || {}, callback: (r) => {
+				if (r.exc) reject(r.exc); else resolve(r.message);
+			}});
+		});
+	}
+	const segState = { rows: [], catalog: [], meta: null, dirty: false };
+
+	function segDefaults() {
+		return {
+			segment_key: "", segment_name_en: "", segment_name_ar: "",
+			segment_category: "Analytical", data_type: "Code",
+			segment_type: "Fixed", value: "", length: 2, pad_char: "0",
+			separator: "-", is_required: 0, allow_general_value: 0,
+			general_value: "", parent_segment: "", validation_rule: "",
+			is_active: 1, include_in_account_code: 1,
+			include_in_account_combination: 1,
+			effective_from: "", effective_to: "", seq: (segState.rows.length + 1),
+		};
+	}
+
+	function segTypeLabel(t) {
+		const c = (segState.catalog || []).find((x) => x.segment_type === t);
+		return c ? c.category : "";
+	}
 
 	async function renderNumbering() {
 		const $v = $root.find('[data-view="numbering"]').empty().show();
 		if (!state.company) { $v.html(`<div class="coa-empty">${T("اختر شركة", "Select a company")}</div>`); return; }
-		const cfg = await call("get_numbering_config", { company: state.company });
-		const preview = await call("preview_account_number", { company: state.company, account_class: "Expense" }).catch(() => ({}));
-		const segRows = (cfg.segments || []).map((s) => `
-			<tr><td>${esc(s.seq)}</td><td>${esc(s.segment_type)}</td><td>${esc(s.value || "—")}</td>
-			<td>${esc(s.length || "—")}</td><td>${esc(s.pad_char || "0")}</td><td>${esc(s.separator || "")}</td></tr>`).join("");
-		const maskRows = Object.entries(cfg.masks || {}).map(([k, v]) => `<span class="coa-seg">${esc(k)}: <b>${esc(v)}</b></span>`).join(" ");
+		let st;
+		try { st = await dcall("get_manager_state", { company: state.company }); }
+		catch (e) { $v.html(`<div class="coa-empty">${esc(e.message || e)}</div>`); return; }
+		segState.rows = (st.segments || []).map((s) => Object.assign({}, s));
+		segState.catalog = st.catalog || [];
+		segState.meta = st;
+		segState.dirty = false;
+		const published = (st.settings && st.settings.status) || "Published";
+		const ver = st.settings ? st.settings.schema_version : 0;
+
+		const statusBadge = published === "Published"
+			? `<span class="coa-badge R">${T("منشور", "Published")}</span>`
+			: `<span class="coa-badge X">${T("مسودة", "Draft")}</span>`;
+
+		const typeOptions = segState.catalog.map((c) =>
+			`<option value="${esc(c.segment_type)}">${esc(c.segment_type)} — ${esc(c.category)}</option>`).join("");
+		const catOptions = (st.categories || []).map((c) => `<option>${esc(c)}</option>`).join("");
+		const dtOptions = (st.data_types || []).map((c) => `<option>${esc(c)}</option>`).join("");
+
+		const rowsHtml = segState.rows.map((s, i) => `
+		<tr data-idx="${i}" class="${cint0_(s.is_active) ? "" : "seg-inactive"}">
+			<td><input type="number" min="1" class="seg-in seq" value="${esc(s.seq)}" style="width:56px"></td>
+			<td><input class="seg-in key" value="${esc(s.segment_key || "")}" placeholder="${T("مفتاح", "key")}" style="width:110px"></td>
+			<td><input class="seg-in nen" value="${esc(s.segment_name_en || "")}" style="width:130px"></td>
+			<td><input class="seg-in nar" value="${esc(s.segment_name_ar || "")}" style="width:110px"></td>
+			<td><select class="seg-in stype">${typeOptions.replace(`value="${esc(s.segment_type)}"`, `value="${esc(s.segment_type)}" selected`)}</select></td>
+			<td><input type="number" min="0" class="seg-in len" value="${esc(s.length ?? "")}" style="width:60px"></td>
+			<td><input class="seg-in sep" value="${esc(s.separator || "")}" style="width:44px"></td>
+			<td style="text-align:center"><input type="checkbox" class="seg-in req" ${cint0_(s.is_required) ? "checked" : ""}></td>
+			<td style="text-align:center"><input type="checkbox" class="seg-in gen" ${cint0_(s.allow_general_value) ? "checked" : ""}></td>
+			<td><input class="seg-in gval" value="${esc(s.general_value || "")}" style="width:80px" placeholder="${T("عامة", "gen")}"></td>
+			<td style="text-align:center"><input type="checkbox" class="seg-in inc" ${s.include_in_account_code == null || cint0_(s.include_in_account_code) ? "checked" : ""}></td>
+			<td style="text-align:center"><input type="checkbox" class="seg-in act" ${s.is_active == null || cint0_(s.is_active) ? "checked" : ""}></td>
+			<td style="white-space:nowrap">
+				<button class="coa-btn coa-btn-ghost seg-up" data-i="${i}" title="${T("أعلى", "Up")}">↑</button>
+				<button class="coa-btn coa-btn-ghost seg-dn" data-i="${i}" title="${T("أسفل", "Down")}">↓</button>
+				<button class="coa-btn coa-btn-ghost seg-dup" data-i="${i}" title="${T("تكرار", "Duplicate")}">⧉</button>
+				<button class="coa-btn coa-btn-ghost seg-edit" data-i="${i}" title="${T("تحرير متقدم", "Advanced")}">✎</button>
+				<button class="coa-btn coa-btn-danger seg-del" data-i="${i}" title="${T("حذف/تعطيل", "Delete")}">✕</button>
+			</td></tr>`).join("");
+
+		const verRows = (st.versions || []).map((v) => `
+			<tr><td><code>${esc(v.name)}</code></td><td>${esc(v.version)}</td>
+			<td>${esc(v.segment_count)}</td><td>${esc(v.status)}</td>
+			<td>${esc(v.change_summary || "—")}</td><td>${esc(v.published_by || "—")}</td>
+			<td>${esc(v.published_on || "—")}</td></tr>`).join("");
 
 		$v.html(`
 		<div class="coa-card">
-			<h3 style="margin-top:0">${T("ترقيم الحسابات — المقاطع", "Account Numbering — Segments")}</h3>
-			<p style="color:#8a8172;font-size:13px">${T("يُبنى الرقم من مقاطع مُعدّة في CoA Settings (مثل Oracle): نوع ثابت، فئة، شركة، فرع، نشاط، سنة، تسلسل — مع فواصل مخصصة.", "Number is built from configured segments (Oracle-style): fixed, class, company, branch, activity, year, serial — with custom separators.")}</p>
-			${cfg.segments && cfg.segments.length ? `
-			<table class="coa-table"><thead><tr><th>#</th><th>${T("نوع المقطع", "Segment")}</th><th>${T("قيمة", "Value")}</th><th>${T("طول", "Len")}</th><th>${T("حشو", "Pad")}</th><th>${T("فاصل", "Sep")}</th></tr></thead><tbody>${segRows}</tbody></table>
-			<div style="margin-top:10px"><b>${T("معاينة الرقم التالي (Expense):", "Next number preview (Expense):")}</b> <code>${esc(preview.account_number || "—")}</code></div>`
-			: `<div class="coa-empty">${T("لا توجد مقاطع مُعدّة — تُستخدم أقنعة الفئات أو التسلسل الاحتياطي.", "No segments configured — class masks or fallback serial is used.")}</div>`}
-			<hr style="border:none;border-top:1px solid #efe9dc;margin:14px 0">
-			<h4>${T("أقنعة الفئات", "Class Masks")}</h4>
-			<div>${maskRows}</div>
-			<div class="coa-actions">
-				<button class="coa-btn coa-btn-ghost" data-act="open-coa-settings">${T("فتح CoA Settings", "Open CoA Settings")}</button>
+			<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+				<h3 style="margin:0">${T("مدير مقاطع الحسابات الديناميكي", "Dynamic Account Segment Manager")}</h3>
+				${statusBadge}
+				<span class="coa-badge E">v${esc(ver)}</span>
+				<span style="color:#8a8172;font-size:12px">${T("المقاطع الفعّالة في الكود:", "Code segments:")} <b>${esc(st.effective_count)}</b></span>
+				<span style="margin-inline-start:auto"></span>
+				<button class="coa-btn coa-btn-ghost" data-act="seg-add">${T("+ إضافة مقطع", "+ Add Segment")}</button>
+				<button class="coa-btn coa-btn-ghost" data-act="seg-preview">${T("معاينة", "Preview")}</button>
+				<button class="coa-btn coa-btn-ghost" data-act="seg-validate">${T("تحقق", "Validate")}</button>
+				<button class="coa-btn coa-btn-primary" data-act="seg-save">${T("حفظ مسودة", "Save Draft")}</button>
+				<button class="coa-btn coa-btn-primary" data-act="seg-publish" style="background:#3f7d4e">${T("نشر الإعداد", "Publish")}</button>
 			</div>
+			<p style="color:#8a8172;font-size:12.5px">${T("عدد المقاطع غير ثابت — أضف/احذف/أعد الترتيب من هنا. النشر ينشئ إصدار Schema جديداً ويجمّد اللقطات السابقة؛ الأكواد التاريخية لا تتغير.", "Segment count is dynamic — add/remove/reorder here. Publishing creates a new schema version snapshot; historical codes never change.")}</p>
+			<div class="coa-filters" style="margin-bottom:8px">
+				<input id="seg-summary" placeholder="${T("ملخص التغيير (اختياري)", "Change summary (optional)")}" style="flex:1;min-width:220px">
+			</div>
+			<div style="overflow:auto"><table class="coa-table" id="seg-table">
+				<thead><tr>
+					<th>${T("ترتيب", "Seq")}</th><th>${T("المفتاح", "Key")}</th>
+					<th>${T("الاسم EN", "Name EN")}</th><th>${T("الاسم AR", "Name AR")}</th>
+					<th>${T("المصدر", "Source")}</th><th>${T("الطول", "Len")}</th>
+					<th>${T("فاصل", "Sep")}</th><th>${T("إلزامي", "Req")}</th>
+					<th>${T("قيمة عامة", "Gen?")}</th><th>${T("القيمة", "Gen val")}</th>
+					<th>${T("في الكود", "In code")}</th><th>${T("فعّال", "Active")}</th>
+					<th>${T("إجراءات", "Actions")}</th>
+				</tr></thead><tbody>${rowsHtml || `<tr><td colspan="13" class="coa-empty">${T("لا مقاطع — الترقيم يستخدم الأقنعة/التسلسل", "No segments — mask/serial fallback")}</td></tr>`}</tbody>
+			</table></div>
+			<div id="seg-result" style="margin-top:10px"></div>
+			<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">${T("سجل الإصدارات", "Version history")}</summary>
+				<table class="coa-table" style="margin-top:8px"><thead><tr>
+					<th>${T("الإصدار", "Version")}</th><th>${T("المقاطع", "Segs")}</th>
+					<th>${T("الحالة", "Status")}</th><th>${T("الملخص", "Summary")}</th>
+					<th>${T("بواسطة", "By")}</th><th>${T("التاريخ", "On")}</th>
+				</tr></thead><tbody>${verRows || `<tr><td colspan="6" class="coa-empty">—</td></tr>`}</tbody></table>
+			</details>
+			<hr style="border:none;border-top:1px solid #efe9dc;margin:14px 0">
+			<h4>${T("معاينة الرقم التالي (منشور):", "Next number preview (published):")}</h4>
+			<div id="seg-live-preview" style="font-family:monospace"></div>
 		</div>`);
-		$v.on("click", '[data-act="open-coa-settings"]', () => frappe.set_route("Form", "CoA Settings", cfg.settings || undefined));
+
+		// live preview
+		dcall("preview_account_number", { company: state.company, dims: { account_class: "Expense" } })
+			.then((r) => { $v.find("#seg-live-preview").text(r.account_number || T("(لا ترقيم مقطعي)", "(no segment numbering)")); })
+			.catch(() => {});
+
+		function collectRows() {
+			segState.rows = [];
+			$v.find("#seg-table tbody tr[data-idx]").each(function () {
+				const i = cint0_($(this).attr("data-idx"));
+				const r = segState.rows[i] || {};
+				const g = (sel) => $(this).find(sel).val();
+				const c = (sel) => $(this).find(sel).is(":checked") ? 1 : 0;
+				segState.rows[i] = Object.assign({}, r, {
+					seq: cint0_(g(".seq")), segment_key: g(".key"),
+					segment_name_en: g(".nen"), segment_name_ar: g(".nar"),
+					segment_type: g(".stype"), length: cint0_(g(".len")),
+					separator: g(".sep"), is_required: c(".req"),
+					allow_general_value: c(".gen"), general_value: g(".gval"),
+					include_in_account_code: c(".inc"), is_active: c(".act"),
+				});
+			});
+			segState.rows = segState.rows.filter(Boolean);
+			segState.rows.forEach((r, i) => { r.seq = i + 1; });
+			return segState.rows;
+		}
+
+		function showResult(html) { $v.find("#seg-result").html(html); }
+		function fmtCheck(r) {
+			let h = "";
+			(r.errors || []).forEach((e) => { h += `<div style="color:#a5443a">✖ ${esc(e)}</div>`; });
+			(r.warnings || []).forEach((w) => { h += `<div style="color:#b45309">⚠ ${esc(w)}</div>`; });
+			if (r.current_preview !== undefined) {
+				h += `<div style="margin-top:6px;font-family:monospace;font-size:12px">
+					${T("الحالي:", "Current:")} <b>${esc(r.current_preview || "—")}</b><br>
+					${T("الجديد:", "New:")} <b>${esc(r.new_preview || "—")}</b><br>
+					${T("المقاطع:", "Segments:")} ${esc(r.current_segment_count)} → ${esc(r.new_segment_count)}</div>`;
+			}
+			if (r.impact) {
+				h += `<div style="margin-top:4px;color:#8a8172;font-size:12px">${T("متأثر:", "Affected:")} ${esc(r.impact.accounts)} ${T("حساب،", "accounts,")} ${esc(r.impact.journal_entries)} ${T("قيد مرحّل", "posted JEs")}</div>`;
+			}
+			return h || `<div style="color:#3f7d4e">✓ ${T("لا أخطاء", "No errors")}</div>`;
+		}
+
+		$v.on("input change", "#seg-table .seg-in", () => { segState.dirty = true; });
+
+		$v.on("click", '[data-act="seg-add"]', () => {
+			const r = segDefaults();
+			segState.rows.push(r); segState.dirty = true; renderNumbering();
+		});
+		$v.on("click", ".seg-up,.seg-dn", function () {
+			const rows = collectRows();
+			let i = cint0_($(this).attr("data-i"));
+			const j = $(this).hasClass("seg-up") ? i - 1 : i + 1;
+			if (j < 0 || j >= rows.length) return;
+			[rows[i], rows[j]] = [rows[j], rows[i]];
+			segState.rows = rows; segState.dirty = true; renderNumbering();
+		});
+		$v.on("click", ".seg-dup", function () {
+			const rows = collectRows();
+			const i = cint0_($(this).attr("data-i"));
+			const copy = Object.assign({}, rows[i], { segment_key: (rows[i].segment_key || "seg") + "_copy" });
+			rows.splice(i + 1, 0, copy);
+			segState.rows = rows; segState.dirty = true; renderNumbering();
+		});
+		$v.on("click", ".seg-del", function () {
+			const rows = collectRows();
+			const i = cint0_($(this).attr("data-i"));
+			const used = frappe.confirm(
+				T("الحذف الفعلي غير مسموح للمقاطع المستخدمة — سيتم إيقافه (Active=0). متابعة؟",
+				  "Hard delete is unsafe for used segments — it will be deactivated instead. Continue?"),
+				() => {
+					rows[i].is_active = 0; segState.rows = rows; segState.dirty = true; renderNumbering();
+				});
+		});
+		$v.on("click", ".seg-edit", function () {
+			const rows = collectRows();
+			const i = cint0_($(this).attr("data-i"));
+			const r = rows[i];
+			const keys = Object.keys(r).filter((k) => !["seq","segment_key","segment_name_en","segment_name_ar","segment_type","length","separator","is_required","allow_general_value","general_value","is_active","include_in_account_code","segment_category","data_type"].includes(k));
+			const fields = keys.map((k) => `
+				<div class="coa-field"><label>${esc(k)}</label>
+				<input data-k="${esc(k)}" value="${esc(r[k] == null ? "" : r[k])}"></div>`).join("");
+			const cats = catOptions, dts = dtOptions;
+			const html = `
+			<div class="coa-modal" id="seg-modal"><div class="coa-modal-card">
+				<h3 style="margin-top:0">${T("تحرير متقدم —", "Advanced edit —")} ${esc(r.segment_key || r.segment_type)}</h3>
+				<div class="coa-form">
+					<div class="coa-field"><label>${T("الفئة", "Category")}</label><select data-k="segment_category">${cats}</select></div>
+					<div class="coa-field"><label>${T("نوع البيانات", "Data Type")}</label><select data-k="data_type">${dts}</select></div>
+					${fields}
+					<div class="coa-field wide"><label>${T("قاعدة التحقق", "Validation Rule")}</label><textarea data-k="validation_rule">${esc(r.validation_rule || "")}</textarea></div>
+				</div>
+				<div class="coa-actions">
+					<button class="coa-btn coa-btn-ghost" id="seg-modal-cancel">${T("إلغاء", "Cancel")}</button>
+					<button class="coa-btn coa-btn-primary" id="seg-modal-ok">${T("تطبيق", "Apply")}</button>
+				</div></div></div>`;
+			$(page.body).append(html);
+			const $m = $("#seg-modal");
+			$m.find('[data-k="segment_category"]').val(r.segment_category || "Analytical");
+			$m.find('[data-k="data_type"]').val(r.data_type || "Code");
+			$m.find('[data-k="validation_rule"]').val(r.validation_rule || "");
+			$m.on("click", "#seg-modal-cancel", () => $m.remove());
+			$m.on("click", "#seg-modal-ok", () => {
+				$m.find("[data-k]").each(function () {
+					const k = $(this).attr("data-k");
+					rows[i][k] = $(this).val();
+				});
+				segState.rows = rows; segState.dirty = true; $m.remove(); renderNumbering();
+			});
+		});
+		$v.on("click", '[data-act="seg-preview"]', async () => {
+			const rows = collectRows();
+			showResult(`<div style="color:#8a8172">${T("جارٍ المعاينة…", "Previewing…")}</div>`);
+			try {
+				const r = await dcall("preview_configuration", { company: state.company, segments: rows });
+				showResult(fmtCheck(r));
+			} catch (e) { showResult(`<div style="color:#a5443a">${esc(e.message || e)}</div>`); }
+		});
+		$v.on("click", '[data-act="seg-validate"]', async () => {
+			const rows = collectRows();
+			try {
+				const r = await dcall("validate_configuration", { company: state.company, segments: rows });
+				showResult(fmtCheck(r));
+			} catch (e) { showResult(`<div style="color:#a5443a">${esc(e.message || e)}</div>`); }
+		});
+		$v.on("click", '[data-act="seg-save"]', async () => {
+			const rows = collectRows();
+			const summary = $v.find("#seg-summary").val();
+			try {
+				const r = await dcall("save_draft", { company: state.company, segments: rows, summary });
+				frappe.show_alert({ message: T("حُفظت المسودة", "Draft saved"), indicator: "green" });
+				showResult(fmtCheck({ warnings: r.warnings }));
+				segState.dirty = false; renderNumbering();
+			} catch (e) { showResult(`<div style="color:#a5443a">${esc(e.message || e)}</div>`); }
+		});
+		$v.on("click", '[data-act="seg-publish"]', () => {
+			const rows = collectRows();
+			const summary = $v.find("#seg-summary").val();
+			frappe.confirm(
+				T("نشر الإعداد ينشئ إصدار Schema جديداً ويبدأ محرّك الترقيم باستخدامه فوراً. متابعة؟",
+				  "Publishing creates a new schema version and the numbering engine uses it immediately. Continue?"),
+				async () => {
+					try {
+						await dcall("save_draft", { company: state.company, segments: rows, summary });
+						const r = await dcall("publish", { company: state.company, summary });
+						frappe.show_alert({ message: `${T("نُشر الإصدار", "Published v")}${r.version}`, indicator: "green" });
+						segState.dirty = false; renderNumbering();
+					} catch (e) { showResult(`<div style="color:#a5443a">${esc(e.message || e)}</div>`); }
+				});
+		});
 	}
 
-	boot().catch((e) => {
+	function cint0_(v) { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; }
+
+boot().catch((e) => {
 		$(page.body).html(`<div class="coa-empty">${esc(e.message || String(e))}</div>`);
 	});
 };

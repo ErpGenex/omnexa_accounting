@@ -191,17 +191,33 @@ def get_numbering_config(company: str) -> dict:
 	settings_name = frappe.db.get_value("CoA Settings", {"company": company}, "name")
 	segments = []
 	masks = get_company_masks(company) or {}
+	meta = {}
 	if settings_name:
 		segments = frappe.get_all(
 			"CoA Numbering Segment",
 			filters={"parent": settings_name, "parenttype": "CoA Settings"},
-			fields=["seq", "segment_type", "value", "length", "pad_char", "separator"],
+			fields=[
+				"seq", "segment_key", "segment_name_en", "segment_name_ar",
+				"segment_category", "data_type", "segment_type", "value",
+				"length", "pad_char", "separator", "is_required",
+				"allow_general_value", "general_value", "parent_segment",
+				"validation_rule", "is_active", "include_in_account_code",
+				"include_in_account_combination", "effective_from", "effective_to",
+			],
 			order_by="seq asc",
 		)
+		meta = frappe.db.get_value(
+			"CoA Settings", settings_name,
+			["config_status", "schema_version", "published_at", "published_by"],
+			as_dict=True) or {}
 	return {
 		"settings": settings_name,
 		"segments": segments,
 		"masks": masks,
+		"config_status": meta.get("config_status") or "Published",
+		"schema_version": meta.get("schema_version") or 0,
+		"published_at": meta.get("published_at"),
+		"published_by": meta.get("published_by"),
 		"engine_enabled": bool(frappe.db.get_value("CoA Settings", settings_name, "enable_numbering_engine")) if settings_name else False,
 	}
 

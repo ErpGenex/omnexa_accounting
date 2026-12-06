@@ -326,6 +326,19 @@
    "label": "External Reference"
   },
   {
+   "fieldname": "segment_values",
+   "fieldtype": "JSON",
+   "label": "Segment Values",
+   "read_only": 1,
+   "description": "Resolved dynamic segment values (JSON) — Dynamic Segment Manager."
+  },
+  {
+   "fieldname": "account_schema_version",
+   "fieldtype": "Int",
+   "label": "Account Schema Version",
+   "read_only": 1
+  },
+  {
    "fieldname": "column_break_omnexa_1",
    "fieldtype": "Column Break"
   },

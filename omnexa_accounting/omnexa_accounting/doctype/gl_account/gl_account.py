@@ -1,6 +1,8 @@
 # Copyright (c) 2026, Omnexa and contributors
 # License: MIT. See license.txt
 
+import json
+
 import frappe
 from frappe import _
 from frappe.utils.nestedset import NestedSet
@@ -61,6 +63,7 @@ class GLAccount(NestedSet):
 	def validate(self):
 		self._normalize_class_fields()
 		self._apply_auto_numbering()
+		self._sync_segment_values()
 		self._enforce_manual_override_permission()
 		self._sync_account_label()
 		self._sync_advanced_mode_display_code()
@@ -116,6 +119,23 @@ class GLAccount(NestedSet):
 		if (self.account_number or "").strip():
 			return
 		assign_fallback_gl_account_number(self)
+
+	def _sync_segment_values(self):
+		"""Persist resolved dynamic-segment values + schema version (JSON)."""
+		try:
+			from omnexa_accounting.utils.dynamic_segments import (
+				get_settings, resolve_doc_segments,
+			)
+			settings = get_settings(self.company)
+			self.account_schema_version = settings.get("schema_version") or 0
+			values = resolve_doc_segments(self, self.company)
+			if values:
+				self.segment_values = json.dumps(values, default=str, ensure_ascii=False)
+			elif self.segment_values:
+				self.segment_values = None
+		except Exception:
+			# Never block account save on segment bookkeeping.
+			frappe.log_error(frappe.get_traceback(), "GL Account segment_values sync")
 
 	def _enforce_manual_override_permission(self):
 		if not cint(getattr(self, "manual_number_override", 0)):
