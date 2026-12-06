@@ -128,12 +128,155 @@ def rule_sales_below_cost(thresholds: dict) -> list[dict]:
 	return rows
 
 
+def rule_invoice_missing_journal(thresholds: dict) -> list[dict]:
+	"""Submitted invoices whose posting journal is missing or not submitted."""
+	rows = _rows(
+		"""
+		SELECT i.name, i.company, i.branch, i.posting_date, i.grand_total,
+		       i.posting_journal_entry, %s AS document_type
+		FROM `tabSales Invoice` i
+		WHERE i.docstatus = 1
+		  AND (
+			i.posting_journal_entry IS NULL OR i.posting_journal_entry = ''
+			OR NOT EXISTS (
+				SELECT 1 FROM `tabJournal Entry` je
+				WHERE je.name = i.posting_journal_entry AND je.docstatus = 1
+			)
+		  )
+		""",
+		("Sales Invoice",),
+	)
+	rows += _rows(
+		"""
+		SELECT i.name, i.company, i.branch, i.posting_date, i.grand_total,
+		       i.posting_journal_entry, 'Purchase Invoice' AS document_type
+		FROM `tabPurchase Invoice` i
+		WHERE i.docstatus = 1
+		  AND (
+			i.posting_journal_entry IS NULL OR i.posting_journal_entry = ''
+			OR NOT EXISTS (
+				SELECT 1 FROM `tabJournal Entry` je
+				WHERE je.name = i.posting_journal_entry AND je.docstatus = 1
+			)
+		  )
+		"""
+	)
+	for r in rows:
+		r["document_name"] = r["name"]
+		r["amount"] = r.get("grand_total")
+		r["reason"] = "فاتورة مرحّلة بدون قيد يومية معتمد"
+	return rows
+
+
+def rule_cancelled_doc_active_journal(thresholds: dict) -> list[dict]:
+	"""Cancelled invoices still pointing at a live (submitted) journal entry."""
+	rows = []
+	for dt in ("Sales Invoice", "Purchase Invoice"):
+		rows += _rows(
+			f"""
+			SELECT i.name, i.company, i.branch, i.posting_date, i.posting_journal_entry,
+			       '{dt}' AS document_type
+			FROM `tab{dt}` i
+			JOIN `tabJournal Entry` je
+			  ON je.name = i.posting_journal_entry AND je.docstatus = 1
+			WHERE i.docstatus = 2
+			"""
+		)
+	for r in rows:
+		r["document_name"] = r["name"]
+		r["reason"] = f"مستند ملغى ({r['posting_journal_entry']}) وما زال قيده فعّالاً — عكس محاسبي مفقود"
+	return rows
+
+
+def rule_party_dimension_missing(thresholds: dict) -> list[dict]:
+	"""Journal lines carrying party_type but no party — breaks sub-ledger reconciliation."""
+	rows = _rows(
+		"""
+		SELECT a.parent AS name, je.company, je.branch, je.posting_date,
+		       COUNT(*) AS missing_lines
+		FROM `tabJournal Entry Account` a
+		JOIN `tabJournal Entry` je ON je.name = a.parent AND je.docstatus = 1
+		WHERE a.party_type IS NOT NULL AND a.party_type != ''
+		  AND (a.party IS NULL OR a.party = '')
+		GROUP BY a.parent
+		"""
+	)
+	for r in rows:
+		r["document_name"], r["document_type"] = r["name"], "Journal Entry"
+		r["reason"] = f"{r['missing_lines']} بنداً عليه party_type بدون طرف — يمنع تسوية دفتر الأستاذ الفرعي"
+	return rows
+
+
+def rule_negative_outstanding(thresholds: dict) -> list[dict]:
+	"""Submitted invoices with negative outstanding (over-allocation)."""
+	rows = []
+	for dt in ("Sales Invoice", "Purchase Invoice"):
+		rows += _rows(
+			f"""
+			SELECT name, company, branch, posting_date, outstanding_amount,
+			       grand_total, '{dt}' AS document_type
+			FROM `tab{dt}`
+			WHERE docstatus = 1 AND outstanding_amount < -0.01
+			"""
+		)
+	for r in rows:
+		r["document_name"] = r["name"]
+		r["amount"] = r.get("outstanding_amount")
+		r["reason"] = f"رصيد مستحق سالب ({r['outstanding_amount']}) — مبالغ مخصصة زائدة"
+	return rows
+
+
+def rule_payment_missing_journal(thresholds: dict) -> list[dict]:
+	"""Submitted receipts/payments with no auto journal entry."""
+	rows = _rows(
+		"""
+		SELECT pe.name, pe.company, pe.branch, pe.posting_date, pe.paid_amount,
+		       pe.payment_purpose
+		FROM `tabPayment Entry` pe
+		WHERE pe.docstatus = 1
+		  AND pe.payment_purpose IN ('Customer Receipt', 'Supplier Payment')
+		  AND NOT EXISTS (
+			SELECT 1 FROM `tabJournal Entry` je
+			WHERE je.reference = CONCAT('Payment Entry:', pe.name)
+		  )
+		"""
+	)
+	for r in rows:
+		r["document_name"], r["document_type"] = r["name"], "Payment Entry"
+		r["amount"] = r.get("paid_amount")
+		r["reason"] = f"سند {r.get('payment_purpose')} بدون قيد يومية — الخزينة غير ممثلة في الأستاذ"
+	return rows
+
+
+def rule_journal_missing_reference(thresholds: dict) -> list[dict]:
+	"""Manual journal entries with no source reference and no remarks."""
+	rows = _rows(
+		"""
+		SELECT name, company, branch, posting_date, entry_type
+		FROM `tabJournal Entry`
+		WHERE docstatus = 1
+		  AND (reference IS NULL OR reference = '')
+		  AND (remarks IS NULL OR remarks = '')
+		"""
+	)
+	for r in rows:
+		r["document_name"], r["document_type"] = r["name"], "Journal Entry"
+		r["reason"] = "قيد يدوي بدون مرجع أو ملاحظات — ضعف في التتبع التدقيقي"
+	return rows
+
+
 RULES = {
 	"unbalanced_journal_entry": rule_unbalanced_journal_entry,
 	"duplicate_supplier_invoice": rule_duplicate_supplier_invoice,
 	"negative_stock_balance": rule_negative_stock_balance,
 	"stale_draft_documents": rule_stale_draft_documents,
 	"sales_below_cost": rule_sales_below_cost,
+	"invoice_missing_journal": rule_invoice_missing_journal,
+	"cancelled_doc_active_journal": rule_cancelled_doc_active_journal,
+	"party_dimension_missing": rule_party_dimension_missing,
+	"negative_outstanding": rule_negative_outstanding,
+	"payment_missing_journal": rule_payment_missing_journal,
+	"journal_missing_reference": rule_journal_missing_reference,
 }
 
 DEFAULT_RULES = {
@@ -142,6 +285,12 @@ DEFAULT_RULES = {
 	"negative_stock_balance": ("رصيد مخزون سالب", "Critical"),
 	"stale_draft_documents": ("مستندات مسودة متأخرة", "Medium"),
 	"sales_below_cost": ("بيع بأقل من التكلفة", "High"),
+	"invoice_missing_journal": ("فاتورة بدون قيد محاسبي", "Critical"),
+	"cancelled_doc_active_journal": ("مستند ملغى بقيد فعّال", "Critical"),
+	"party_dimension_missing": ("بُعد الطرف مفقود في القيود", "High"),
+	"negative_outstanding": ("مستحق سالب على الفواتير", "High"),
+	"payment_missing_journal": ("سند دفع بدون قيد محاسبي", "Critical"),
+	"journal_missing_reference": ("قيد يدوي بلا توثيق", "Low"),
 }
 
 

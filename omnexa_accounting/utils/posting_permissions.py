@@ -44,6 +44,8 @@ def user_can_post() -> dict:
 
 def enforce_posting_permission(doc, method: str | None = None) -> None:
 	"""``before_submit`` hook — block submit without posting rights."""
+	if frappe.flags.get("in_auto_posting"):
+		return
 	if can_post_documents():
 		return
 	frappe.throw(

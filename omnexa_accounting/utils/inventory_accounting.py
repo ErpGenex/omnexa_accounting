@@ -167,7 +167,11 @@ def post_stock_entry_gl(doc) -> str | None:
 	for l in lines:
 		je.append("accounts", l)
 	je.insert(ignore_permissions=True)
-	je.submit()
+	frappe.flags.in_auto_posting = True
+	try:
+		je.submit()
+	finally:
+		frappe.flags.in_auto_posting = False
 	return je.name
 
 

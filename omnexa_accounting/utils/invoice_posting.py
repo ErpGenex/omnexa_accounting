@@ -71,7 +71,13 @@ def _make_je(*, company: str, branch: str | None, posting_date, reference: str, 
 	for line in lines:
 		je.append("accounts", line)
 	je.insert(ignore_permissions=True)
-	je.submit()
+	# Auto-posted JEs are system postings, not manual submissions — they must
+	# not be blocked by the manual posting-permission gate.
+	frappe.flags.in_auto_posting = True
+	try:
+		je.submit()
+	finally:
+		frappe.flags.in_auto_posting = False
 	return je.name
 
 

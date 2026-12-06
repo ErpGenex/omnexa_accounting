@@ -44,8 +44,14 @@ class PaymentEntry(Document):
 	def on_submit(self):
 		assert_posting_date_open(self.company, self.posting_date)
 		self._update_reference_outstanding_amounts()
+		from omnexa_accounting.utils.payment_posting import post_payment_entry_gl
+
+		post_payment_entry_gl(self)
 
 	def on_cancel(self):
+		from omnexa_accounting.utils.payment_posting import cancel_payment_entry_posting
+
+		cancel_payment_entry_posting(self)
 		self._update_reference_outstanding_amounts()
 
 	def _validate_bank_account(self):
