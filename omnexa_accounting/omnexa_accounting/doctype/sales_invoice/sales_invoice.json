@@ -211,19 +211,19 @@
    "label": "Tourism Booking (Optional Ref.)"
   },
   {
-   "depends_on": "eval:doc.party_activity == 'Healthcare'",
+   "depends_on": "eval:doc.party_kind == 'hospital'",
    "fieldname": "healthcare_patient",
    "fieldtype": "Link",
    "label": "Patient (مريض)",
-   "mandatory_depends_on": "eval:doc.party_activity == 'Healthcare'",
+   "mandatory_depends_on": "eval:doc.party_kind == 'hospital'",
    "options": "Healthcare Patient"
   },
   {
-   "depends_on": "eval:doc.party_activity == 'Education'",
+   "depends_on": "eval:doc.party_kind == 'education'",
    "fieldname": "education_student",
    "fieldtype": "Link",
    "label": "Student (طالب)",
-   "mandatory_depends_on": "eval:doc.party_activity == 'Education'",
+   "mandatory_depends_on": "eval:doc.party_kind == 'education'",
    "options": "Education Student"
   },
   {
@@ -231,6 +231,12 @@
    "fieldtype": "Data",
    "hidden": 1,
    "label": "Party Activity"
+  },
+  {
+   "fieldname": "party_kind",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Party Kind"
   },
   {
    "fieldname": "column_break_context_2",

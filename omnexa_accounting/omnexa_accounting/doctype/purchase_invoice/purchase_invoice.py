@@ -19,15 +19,19 @@ class PurchaseInvoice(Document):
 		ensure_invoice_name(self, prefix="PINV-", date_field="posting_date", digits=5)
 
 	def onload(self):
-		from omnexa_core.omnexa_core.party_scope import activity_for_context
+		from omnexa_core.omnexa_core.party_scope import (
+			activity_for_context, party_kind_for_context)
 		self.party_activity = activity_for_context(self)
+		self.party_kind = party_kind_for_context(self)
 
 	def validate(self):
-		from omnexa_core.omnexa_core.party_scope import activity_for_context
+		from omnexa_core.omnexa_core.party_scope import (
+			activity_for_context, party_kind_for_context)
 		self.party_activity = activity_for_context(self)
-		if self.party_activity != "Healthcare":
+		self.party_kind = party_kind_for_context(self)
+		if self.party_kind != "hospital":
 			self.healthcare_patient = None
-		if self.party_activity != "Education":
+		if self.party_kind != "education":
 			self.education_student = None
 		# Amend copies may carry cancelled workflow state; reset so Frappe workflow can start from draft.
 		if self.is_new() and self.amended_from and self.meta.has_field("workflow_state"):

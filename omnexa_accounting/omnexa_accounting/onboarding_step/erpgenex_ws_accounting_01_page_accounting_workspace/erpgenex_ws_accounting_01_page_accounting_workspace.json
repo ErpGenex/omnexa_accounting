@@ -1,0 +1,21 @@
+{
+ "action": "Go to Page",
+ "action_label": "Open",
+ "creation": "2026-12-06 19:08:55.739034",
+ "description": "Jump to the **\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644 \u0627\u0644\u0645\u062d\u0627\u0633\u0628\u064a\u0629** page.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-06 20:24:16.435778",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-accounting-01-page-accounting_workspace",
+ "owner": "Administrator",
+ "path": "accounting-workspace",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Open \u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644 \u0627\u0644\u0645\u062d\u0627\u0633\u0628\u064a\u0629",
+ "validate_action": 1
+}

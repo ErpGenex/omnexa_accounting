@@ -28,12 +28,16 @@ class SalesInvoice(Document):
 		ensure_invoice_name(self, prefix="SINV-", date_field="posting_date", digits=5)
 
 	def onload(self):
-		from omnexa_core.omnexa_core.party_scope import activity_for_context
+		from omnexa_core.omnexa_core.party_scope import (
+			activity_for_context, party_kind_for_context)
 		self.party_activity = activity_for_context(self)
+		self.party_kind = party_kind_for_context(self)
 
 	def validate(self):
-		from omnexa_core.omnexa_core.party_scope import activity_for_context
+		from omnexa_core.omnexa_core.party_scope import (
+			activity_for_context, party_kind_for_context)
 		self.party_activity = activity_for_context(self)
+		self.party_kind = party_kind_for_context(self)
 		self._apply_activity_party()
 		# Amend copies may carry cancelled workflow state; reset so Frappe workflow can start from draft.
 		if self.is_new() and self.amended_from and self.meta.has_field("workflow_state"):
@@ -56,18 +60,18 @@ class SalesInvoice(Document):
 		self._set_outstanding_amount()
 
 	def _apply_activity_party(self):
-		"""Party master follows company activity: Patient / Student / Customer."""
-		act = self.party_activity
-		if act == "Healthcare":
+		"""Party master follows company activity: Hospital→Patient, Education→Student, else Customer."""
+		kind = self.party_kind
+		if kind == "hospital":
 			if not self.get("healthcare_patient"):
-				frappe.throw(_("Patient is required for the Healthcare activity."), title=_("Party"))
+				frappe.throw(_("Patient is required for a hospital company."), title=_("Party"))
 			if not self.customer:
 				self.customer = frappe.db.get_value(
 					"Healthcare Patient", self.healthcare_patient, "billing_customer"
 				)
-		elif act == "Education":
+		elif kind == "education":
 			if not self.get("education_student"):
-				frappe.throw(_("Student is required for the Education activity."), title=_("Party"))
+				frappe.throw(_("Student is required for an education company."), title=_("Party"))
 			if not self.customer:
 				self.customer = frappe.db.get_value(
 					"Education Student", self.education_student, "customer"
