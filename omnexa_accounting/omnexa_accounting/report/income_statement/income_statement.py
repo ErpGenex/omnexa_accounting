@@ -118,6 +118,8 @@ def _rows_for_type(filters, account_type, section_label, consolidation_view=Fals
 
 	if filters.get("activity"):
 		conditions.append("COALESCE(NULLIF(jea.activity, ''), ga.activity) = %(activity)s")
+	if filters.get("project"):
+		conditions.append("COALESCE(NULLIF(jea.project, ''), '') = %(project)s")
 
 	rows = frappe.db.sql(
 		f"""
