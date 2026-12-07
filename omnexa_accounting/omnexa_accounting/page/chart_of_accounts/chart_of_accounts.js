@@ -468,7 +468,8 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 			const opts = [`<option value="">—</option>`];
 			(list || []).forEach((t) => {
 				const sel = (t.name === current) ? "selected" : "";
-				opts.push(`<option value="${esc(t.name)}" ${sel}>${esc(t.type_name)}${t.label_ar ? ` · ${esc(t.label_ar)}` : ""}</option>`);
+				const code = t.type_code ? `${esc(t.type_code)} — ` : "";
+				opts.push(`<option value="${esc(t.name)}" ${sel}>${code}${esc(t.type_name)}${t.label_ar ? ` · ${esc(t.label_ar)}` : ""}</option>`);
 			});
 			return opts.join("");
 		};
@@ -663,9 +664,12 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 				? `<a href="#" data-tgl-type="${esc(t.name)}" style="color:#166e63;text-decoration:none;display:inline-block;width:16px">${collapsed ? "▸" : "▾"}</a>`
 				: `<span style="display:inline-block;width:16px"></span>`;
 			const badge = main ? `<span class="coa-badge E" style="font-size:10px">${T("رئيسي", "MAIN")}</span>` : "";
+			const codeBadge = t.type_code
+				? `<span class="coa-badge" style="font-size:10px;font-family:monospace;background:#eef2ff;color:#3730a3">${esc(t.type_code)}</span> `
+				: "";
 			const kidsHtml = (kids.length && !collapsed) ? kids.map((k) => rowHtml(k, depth + 1)).join("") : "";
 			return `<tr${main ? ' style="background:#f8f5ee;font-weight:700"' : ""}>
-				<td>${indent}${arrow}${main ? "" : "↳ "}${esc(t.type_name)} ${badge}</td>
+				<td>${indent}${arrow}${main ? "" : "↳ "}${codeBadge}${esc(t.type_name)} ${badge}</td>
 				<td>${esc(t.label_ar || "—")}</td>
 				<td>${esc(t.account_class || "—")}</td>
 				<td>${cint0js(t.is_active) ? "✓" : "—"}</td>
@@ -750,6 +754,8 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 			<div class="coa-form">
 				<div class="coa-field"><label>${T("اسم النوع (EN) *", "Type Name (EN) *")}</label>
 				<input data-f="type_name" value="${esc(existing.type_name || "")}" ${existing.name ? "disabled" : ""}></div>
+				<div class="coa-field"><label>${T("كود النوع", "Type Code")}</label>
+				<input data-f="type_code" value="${esc(existing.type_code || "")}" placeholder="${T("مثال: 02", "e.g. 02")}"></div>
 				<div class="coa-field"><label>${T("الاسم (عربي)", "Arabic Label")}</label>
 				<input data-f="label_ar" value="${esc(existing.label_ar || "")}" dir="rtl"></div>
 				<div class="coa-field"><label>${T("فئة الحساب", "Account Class")}</label>
@@ -780,7 +786,7 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		});
 		$m.on("click", '[data-act="save-type"]', async function () {
 			const payload = { name: existing.name || undefined };
-			["type_name", "label_ar", "account_class", "parent_type", "default_pl_bucket",
+			["type_name", "type_code", "label_ar", "account_class", "parent_type", "default_pl_bucket",
 				"default_cash_flow_section", "default_working_capital_bucket", "description"].forEach((f) => {
 				const val = $m.find(`[data-f="${f}"]`).val();
 				if (val) payload[f] = val;

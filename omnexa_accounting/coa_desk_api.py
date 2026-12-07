@@ -378,7 +378,7 @@ def get_numbering_config(company: str) -> dict:
 # ---------- Account Type management ----------
 
 _TYPE_FIELDS = [
-	"name", "type_name", "label_ar", "account_class", "parent_type", "is_main",
+	"name", "type_name", "type_code", "label_ar", "account_class", "parent_type", "is_main",
 	"is_active", "level", "seq", "default_pl_bucket", "default_cash_flow_section",
 	"default_working_capital_bucket", "description",
 ]
