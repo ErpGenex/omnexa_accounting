@@ -23,14 +23,16 @@ class TestActivitySetupAPI(FrappeTestCase):
 				"warehouses": [], "gl_accounts": []}
 
 	def tearDown(self):
-		# GL accounts first (leaves before groups), then dependents, then Activity.
+		# GL leaves first, then COA group nodes (ACT roots), then dependents.
 		if self.created["activity"]:
-			rows = frappe.get_all(
-				"GL Account", filters={"activity": self.activity_code},
-				fields=["name", "is_group"],
-			)
-			for r in sorted(rows, key=lambda x: int(x.is_group)):
-				frappe.delete_doc("GL Account", r.name, force=True, ignore_permissions=True)
+			for r in frappe.get_all(
+				"GL Account", filters={"activity": self.activity_code}, pluck="name"
+			):
+				frappe.delete_doc("GL Account", r, force=True, ignore_permissions=True)
+			for r in frappe.get_all(
+				"Chart of Account", filters={"activity": self.activity_code}, pluck="name"
+			):
+				frappe.delete_doc("Chart of Account", r, force=True, ignore_permissions=True)
 		for name in self.created["warehouses"]:
 			if frappe.db.exists("Warehouse", name):
 				frappe.delete_doc("Warehouse", name, force=True, ignore_permissions=True)
@@ -101,8 +103,8 @@ class TestActivitySetupAPI(FrappeTestCase):
 		self.assertTrue(frappe.db.exists("Activity", self.activity_code))
 		for ba in self.created["branch_activities"]:
 			self.assertTrue(frappe.db.exists("Branch Activity", ba))
-		# ACT root + canonical accounts provisioned by the existing hook
-		roots = frappe.get_all("GL Account", filters={"activity": self.activity_code, "is_group": 1},
+		# ACT root (Chart of Account) + canonical leaf accounts provisioned
+		roots = frappe.get_all("Chart of Account", filters={"activity": self.activity_code},
 							   pluck="name")
 		self.assertTrue(roots, "expected ACT root group")
 		self.assertTrue(self.created["warehouses"])

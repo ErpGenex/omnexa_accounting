@@ -20,6 +20,9 @@ from omnexa_accounting.utils.coa_settings import get_coa_settings
 
 
 class ChartofAccount(NestedSet):
+	nsm_parent_field = "parent_account"
+	nsm_oldparent_field = "old_parent"
+
 	def autoname(self):
 		"""Prefer the account number as document name (same convention as the
 		legacy GL Account groups) so leaf parent links keep resolving. Falls back
@@ -75,6 +78,10 @@ class ChartofAccount(NestedSet):
 			frappe.throw(_("Parent Account {0} does not exist.").format(self.parent_account))
 		if parent.company != self.company:
 			frappe.throw(_("Parent Account belongs to a different company."), title=_("Company"))
+		# ACT-{code} activity roots are dimension containers spanning multiple
+		# account classes — exempt from class matching.
+		if (self.account_name or "").startswith("ACT-"):
+			return
 		p_class = (parent.account_class or "").strip()
 		if p_class and self.account_class and p_class != self.account_class:
 			frappe.throw(

@@ -32,7 +32,17 @@ class TestGLAccountEnterprise(FrappeTestCase):
 		self.assertTrue(doc.account_number)
 
 	def test_invalid_parent_class_blocked(self):
-		parent = self._new_account(account_name="Parent Liability", account_class="Liability", is_group=1, posting_type="Header")
+		# COA split: group/header nodes live in "Chart of Account".
+		parent = frappe.get_doc({
+			"doctype": "Chart of Account",
+			"company": self.company,
+			"account_number": f"T{random_string(6)}",
+			"account_name": f"Parent Liability {random_string(6)}",
+			"account_class": "Liability",
+			"account_type": "Liability",
+		})
+		parent.insert(ignore_permissions=True)
+		self.addCleanup(lambda: frappe.delete_doc("Chart of Account", parent.name, force=1, ignore_permissions=True))
 		with self.assertRaises(ValidationError):
 			self._new_account(
 				account_name="Child Asset Under Liability",
@@ -40,6 +50,11 @@ class TestGLAccountEnterprise(FrappeTestCase):
 				parent_account=parent.name,
 				posting_type="Posting",
 			)
+
+	def test_gl_account_rejects_group(self):
+		# COA split: GL Account is leaf-only.
+		with self.assertRaises(ValidationError):
+			self._new_account(account_name="No Groups Here", is_group=1, posting_type="Header")
 
 	def test_control_account_requires_reconcilable(self):
 		with self.assertRaises(ValidationError):

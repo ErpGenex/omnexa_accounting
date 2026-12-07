@@ -204,9 +204,13 @@ class GLAccount(Document):
 			return
 		# COA split: group nodes live in "Chart of Account"; GL Account is leaf-only.
 		parent = frappe.db.get_value(
-			"Chart of Account", self.parent_account, ["account_class", "account_type"], as_dict=True
+			"Chart of Account", self.parent_account, ["account_class", "account_type", "account_name"], as_dict=True
 		)
 		if not parent:
+			return
+		# ACT-{code} activity roots are dimension containers spanning multiple
+		# account classes — exempt from class matching.
+		if (parent.account_name or "").startswith("ACT-"):
 			return
 		parent_class = _normalize_account_class((parent.account_class or parent.account_type or "").strip())
 		if parent_class and self.account_class and parent_class != self.account_class:
