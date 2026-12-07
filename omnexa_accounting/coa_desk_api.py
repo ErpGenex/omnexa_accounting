@@ -81,9 +81,43 @@ def get_activities(company: str | None = None) -> list[dict]:
 	)
 
 
+def _desk_scope() -> dict:
+	"""Company/branch/activity from the global desk (navbar) context."""
+	try:
+		from omnexa_core.omnexa_core.session_context import get_view_context
+		ctx = get_view_context() or {}
+	except Exception:
+		ctx = {}
+	return {
+		"company": ctx.get("company"),
+		"branch": None if ctx.get("view_all_branches") else ctx.get("branch"),
+		"activity": ctx.get("selected_activity"),
+		"label": ctx.get("label"),
+	}
+
+
+def _resolve_scope(company=None, branch=None, activity=None) -> tuple:
+	"""Explicit args win; empty args fall back to the global desk context."""
+	sc = _desk_scope()
+	company = company or sc["company"]
+	branch = branch if branch is not None else sc["branch"]
+	activity = activity or sc["activity"]
+	return company, branch, activity
+
+
 @frappe.whitelist()
-def get_coa_stats(company: str, branch: str | None = None, activity: str | None = None) -> dict:
+def get_desk_scope() -> dict:
+	"""Current global scope for page headers / form defaults."""
 	_check_read()
+	return _desk_scope()
+
+
+@frappe.whitelist()
+def get_coa_stats(company: str | None = None, branch: str | None = None, activity: str | None = None) -> dict:
+	_check_read()
+	company, branch, activity = _resolve_scope(company, branch, activity)
+	if not company:
+		return {"total": 0, "groups": 0, "posting": 0, "frozen": 0, "by_class": {}}
 	filters = {"company": company, "is_group": 0}
 	if branch:
 		filters["branch"] = branch
@@ -121,9 +155,12 @@ def get_coa_stats(company: str, branch: str | None = None, activity: str | None 
 
 
 @frappe.whitelist()
-def get_coa_tree(company: str, branch: str | None = None, activity: str | None = None, query: str | None = None) -> list[dict]:
+def get_coa_tree(company: str | None = None, branch: str | None = None, activity: str | None = None, query: str | None = None) -> list[dict]:
 	"""Flat account rows for client-side tree building (lft/rgt order)."""
 	_check_read()
+	company, branch, activity = _resolve_scope(company, branch, activity)
+	if not company:
+		return []
 	filters = {"company": company, "is_group": 0}
 	if branch:
 		filters["branch"] = branch
