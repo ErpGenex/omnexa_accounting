@@ -80,7 +80,6 @@ def get_or_create_activity_root(company: str, activity: str, parent_account: str
 		}
 	)
 	doc.insert(ignore_permissions=True)
-	frappe.db.commit()
 	return doc.name
 
 
