@@ -106,6 +106,15 @@
    "in_standard_filter": 0
   },
   {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "options": "Activity",
+   "label": "Activity",
+   "insert_after": "company",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
    "fieldname": "stock_uom",
    "fieldtype": "Link",
    "in_list_view": 1,
