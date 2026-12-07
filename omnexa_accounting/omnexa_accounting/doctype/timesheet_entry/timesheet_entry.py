@@ -16,6 +16,18 @@ class TimesheetEntry(Document):
 	def on_submit(self):
 		if self.is_billable and flt(self.billable_amount) > 0:
 			self._create_sales_invoice_bridge()
+		try:
+			from omnexa_accounting.utils.timesheet_posting import post_timesheet_gl
+			post_timesheet_gl(self)
+		except Exception:
+			frappe.log_error(frappe.get_traceback(), "Omnexa Posting: Timesheet GL failed")
+
+	def on_cancel(self):
+		try:
+			from omnexa_accounting.utils.timesheet_posting import cancel_timesheet_gl
+			cancel_timesheet_gl(self)
+		except Exception:
+			frappe.log_error(frappe.get_traceback(), "Omnexa Posting: Timesheet GL cancel failed")
 
 	def _validate_company_scope(self):
 		project = frappe.get_doc("Project Template", self.project_template)
