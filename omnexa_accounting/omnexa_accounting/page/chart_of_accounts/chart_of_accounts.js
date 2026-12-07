@@ -600,6 +600,8 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 
 	/* ---------------- account types tab ---------------- */
 
+	const typeCollapsed = new Set();
+
 	function renderTypes() {
 		const $v = $root.find('[data-view="types"]').empty().show();
 		const all = state.types.all || [];
@@ -619,10 +621,14 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 			if (visited.has(t.name)) return "";
 			visited.add(t.name);
 			const kids = byParent[t.name] || [];
+			const collapsed = typeCollapsed.has(t.name);
 			const main = isRoot(t);
 			const indent = `<span class="coa-indent" style="width:${depth * 22}px"></span>`;
-			const arrow = kids.length ? `<span style="color:#166e63">${kids.length} ▸ </span>` : "";
+			const arrow = kids.length
+				? `<a href="#" data-tgl-type="${esc(t.name)}" style="color:#166e63;text-decoration:none;display:inline-block;width:16px">${collapsed ? "▸" : "▾"}</a>`
+				: `<span style="display:inline-block;width:16px"></span>`;
 			const badge = main ? `<span class="coa-badge E" style="font-size:10px">${T("رئيسي", "MAIN")}</span>` : "";
+			const kidsHtml = (kids.length && !collapsed) ? kids.map((k) => rowHtml(k, depth + 1)).join("") : "";
 			return `<tr${main ? ' style="background:#f8f5ee;font-weight:700"' : ""}>
 				<td>${indent}${arrow}${main ? "" : "↳ "}${esc(t.type_name)} ${badge}</td>
 				<td>${esc(t.label_ar || "—")}</td>
@@ -632,7 +638,7 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 					<button class="coa-btn coa-btn-ghost" data-act="new-type" data-parent="${esc(t.name)}" style="padding:3px 9px;font-size:12px">${T("+ فرعي", "+ Sub")}</button>
 					<button class="coa-btn coa-btn-ghost" data-edit-type="${esc(t.name)}" style="padding:3px 9px;font-size:12px">${T("تعديل", "Edit")}</button>
 					<button class="coa-btn coa-btn-ghost" data-del-type="${esc(t.name)}" style="padding:3px 9px;font-size:12px">${T("حذف", "Del")}</button>
-				</td></tr>` + kids.map((k) => rowHtml(k, depth + 1)).join("");
+				</td></tr>` + kidsHtml;
 		};
 
 		// Roots: explicit mains first, then orphans whose parent is missing.
@@ -655,12 +661,28 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 					<button class="coa-btn coa-btn-primary" data-act="new-type" data-parent="__main__">${T("+ نوع رئيسي", "+ Main type")}</button>
 				</div>
 			</div>
+			<div class="coa-filters" style="margin-bottom:8px">
+				<button class="coa-btn coa-btn-ghost" data-act="type-expand-all" style="padding:4px 12px;font-size:12px">${T("⤢ فتح الكل", "Expand all")}</button>
+				<button class="coa-btn coa-btn-ghost" data-act="type-collapse-all" style="padding:4px 12px;font-size:12px">${T("⤡ طي الكل", "Collapse all")}</button>
+			</div>
 			<table class="coa-table"><thead><tr>
 				<th>${T("النوع", "Type")}</th><th>${T("الاسم (ع)", "AR")}</th><th>${T("الفئة", "Class")}</th><th>${T("نشط", "Active")}</th><th></th>
 			</tr></thead><tbody>
 			${treeHtml || `<tr><td colspan="5" class="coa-empty">—</td></tr>`}
 			</tbody></table>
 		</div>`);
+
+		$v.on("click", "[data-tgl-type]", function (e) {
+			e.preventDefault(); e.stopPropagation();
+			const n = $(this).data("tgl-type");
+			typeCollapsed.has(n) ? typeCollapsed.delete(n) : typeCollapsed.add(n);
+			renderTypes();
+		});
+		$v.on("click", '[data-act="type-expand-all"]', function () { typeCollapsed.clear(); renderTypes(); });
+		$v.on("click", '[data-act="type-collapse-all"]', function () {
+			all.forEach((t) => { if ((byParent[t.name] || []).length) typeCollapsed.add(t.name); });
+			renderTypes();
+		});
 
 		$v.on("click", "[data-act='new-type']", function () {
 			openTypeModal(null, $(this).data("parent") || "");
