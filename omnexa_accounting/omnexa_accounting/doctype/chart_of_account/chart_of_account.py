@@ -39,6 +39,7 @@ class ChartofAccount(NestedSet):
 		self._sync_labels()
 		self._sync_segment_values()
 		self._validate_frozen_guardrails()
+		self._sync_is_group_flag()
 
 	# ------------------------------------------------------------------
 
@@ -131,3 +132,37 @@ class ChartofAccount(NestedSet):
 		for fieldname in ("account_number", "account_name", "account_class", "parent_account", "company"):
 			if (before.get(fieldname) or "") != (self.get(fieldname) or ""):
 				frappe.throw(_("Group node structure fields cannot be changed casually."), title=_("Chart of Account"))
+
+	def _sync_is_group_flag(self):
+		"""is_group mirrors reality: set when other accounts use this as parent."""
+		if self.is_new():
+			self.is_group = 0
+			return
+		has_children = bool(
+			frappe.get_all("Chart of Account", filters={"parent_account": self.name}, limit=1)
+		)
+		self.is_group = 1 if has_children else 0
+
+	def _resync_is_group_flags(self):
+		candidates = {self.name, self.parent_account}
+		try:
+			before = self.get_doc_before_save()
+			if before and before.get("parent_account"):
+				candidates.add(before.get("parent_account"))
+		except Exception:
+			pass
+		for coa in candidates:
+			if not coa:
+				continue
+			has_children = bool(
+				frappe.get_all("Chart of Account", filters={"parent_account": coa}, limit=1)
+			)
+			frappe.db.set_value(
+				"Chart of Account", coa, "is_group", 1 if has_children else 0, update_modified=False
+			)
+
+	def on_update(self):
+		self._resync_is_group_flags()
+
+	def on_trash(self):
+		self._resync_is_group_flags()

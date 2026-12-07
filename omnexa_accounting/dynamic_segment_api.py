@@ -96,7 +96,8 @@ def preview_account_number(company: str, dims=None) -> dict:
 
 	dims = frappe.parse_json(dims) if isinstance(dims, str) else (dims or {})
 	return _p(company, dims.get("account_class"), dims.get("branch"),
-			  dims.get("activity"), dims.get("project"))
+			  dims.get("activity"), dims.get("project"),
+			  dims.get("parent_account"))
 
 
 @frappe.whitelist()

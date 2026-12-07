@@ -19,6 +19,7 @@ import frappe
 from omnexa_accounting.utils.dynamic_segments import (
 	build_account_number,
 	get_effective_segments,
+	preview_account_shape,
 	preview_configuration,
 )
 
@@ -47,6 +48,11 @@ def preview_account_number(company: str, account_class: str | None = None,
 		"activity": activity, "project": project,
 	}
 	result = preview_configuration(company, _rows_to_dicts(segments), sample)
+	shape = preview_account_shape(company, {
+		"account_class": account_class, "branch": branch,
+		"activity": activity, "project": project,
+		"parent_account": parent_account,
+	})
 	number = ""
 	if segments:
 		doc = frappe._dict(company=company, account_class=account_class,
@@ -55,6 +61,8 @@ def preview_account_number(company: str, account_class: str | None = None,
 		number = build_account_number(doc, company)
 	return {
 		"account_number": number,
+		"shape": shape["shape"],
+		"parts": shape["parts"],
 		"segment_count": result["current_segment_count"],
 		"segments": [
 			{

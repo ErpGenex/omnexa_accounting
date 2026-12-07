@@ -75,7 +75,7 @@ def get_activities(company: str | None = None) -> list[dict]:
 	_check_read()
 	return frappe.get_all(
 		"Activity",
-		filters={"status": "Active"},
+		filters={"status": "Active", "is_system": 0},
 		fields=["name", "activity_code", "activity_name_en", "activity_name_ar", "app_slug"],
 		order_by="name",
 	)
@@ -522,3 +522,77 @@ def ensure_activity_root(activity: str, company: str | None = None) -> dict:
 
 	name = get_or_create_activity_root(company, activity)
 	return {"ok": True, "root_account": name}
+
+
+@frappe.whitelist()
+def delete_account(name: str) -> dict:
+	"""Delete an unused leaf GL Account.
+
+	Refuses group nodes, accounts with children, and accounts referenced by
+	posted transactions (journal entries, invoices, payments) or used as
+	Activity default accounts.
+	"""
+	_check_write()
+	if not frappe.db.exists("GL Account", name):
+		frappe.throw(_("Account not found"), frappe.DoesNotExistError)
+	doc = frappe.get_doc("GL Account", name)
+	if cint0(doc.is_group):
+		frappe.throw(_("Group accounts cannot be deleted."))
+	if frappe.db.exists("GL Account", {"parent_account": name}) or \
+			frappe.db.exists("Chart of Account", {"parent_account": name}):
+		frappe.throw(_("Account has child accounts and cannot be deleted."))
+	usage = []
+	for dt, field in (
+		("Journal Entry Account", "account"),
+		("Sales Invoice Item", "account"),
+		("Purchase Invoice Item", "account"),
+		("Payment Entry Reference", "reference_name"),
+	):
+		try:
+			if frappe.db.exists(dt, {field: name}):
+				usage.append(dt)
+		except frappe.db.TableMissingError:
+			pass
+	for field in ("default_income_account", "default_expense_account",
+				  "default_cogs_account"):
+		if frappe.db.exists("Activity", {field: name}):
+			usage.append("Activity defaults")
+			break
+	if usage:
+		frappe.throw(_("Account has transactions/references and cannot be deleted: {0}").format(", ".join(usage)))
+	doc.delete()
+	frappe.db.commit()
+	return {"ok": True, "deleted": name}
+
+
+@frappe.whitelist()
+def export_coa_excel(company: str | None = None, branch: str | None = None,
+					activity: str | None = None, query: str | None = None) -> None:
+	"""Download the chart of accounts as a styled XLSX file."""
+	_check_read()
+	from frappe.utils.xlsxutils import build_xlsx_response
+
+	company, branch, activity = _resolve_scope(company, branch, activity)
+	if not company:
+		frappe.throw(_("No company in scope"))
+	rows = get_coa_tree(company, branch, activity, query)
+	data = [[
+		"#", "Account Number", "Account Name", "الاسم العربي", "Node",
+		"Class", "Account Type", "Branch", "Activity", "Posting", "Frozen",
+	]]
+	for i, r in enumerate(rows, 1):
+		data.append([
+			i,
+			r.get("account_number") or "",
+			r.get("account_name") or "",
+			r.get("account_name_ar") or "",
+			"Group" if r.get("node_type") == "coa" or cint0(r.get("is_group")) else "Posting",
+			r.get("account_class") or "",
+			r.get("account_type") or r.get("main_account_type") or "",
+			r.get("branch") or "",
+			r.get("activity") or "",
+			r.get("posting_type") or "",
+			"Yes" if cint0(r.get("is_frozen")) else "",
+		])
+	fname = "chart_of_accounts_{0}".format((company or "all").replace(" ", "_"))
+	build_xlsx_response(data, fname)

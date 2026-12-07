@@ -201,6 +201,10 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		const $card = $(`<div class="coa-card"><div class="coa-filters">
 			<input data-f="q" placeholder="${T("بحث برقم أو اسم الحساب…", "Search number or name…")}" style="min-width:240px">
 			<span style="color:#8a8172;font-size:12px">${T(`${rows.length} حساب`, `${rows.length} accounts`)}</span>
+			<span style="margin-inline-start:auto"></span>
+			<button class="coa-btn coa-btn-ghost" data-act="expand-all">${T("⤢ فتح الكل", "Expand all")}</button>
+			<button class="coa-btn coa-btn-ghost" data-act="export-excel" title="${T("تصدير Excel", "Export Excel")}">⬇ ${T("Excel", "Excel")}</button>
+			<button class="coa-btn coa-btn-ghost" data-act="print-pdf" title="${T("طباعة / PDF", "Print / PDF")}">🖨 ${T("طباعة", "Print")}</button>
 		</div><div data-tbl></div></div>`);
 		$v.append(`
 			<div class="coa-card"><div class="coa-grid">
@@ -250,6 +254,7 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 					<td style="white-space:nowrap">
 						<button class="coa-btn coa-btn-ghost" data-edit="${esc(r.name)}" style="padding:4px 10px;font-size:12px">${T("تعديل", "Edit")}</button>
 						${canWrite() ? `<button class="coa-btn coa-btn-ghost" data-addchild="${esc(r.name)}" style="padding:4px 10px;font-size:12px">${T("+ فرعي", "+ Child")}</button>` : ""}
+						${canWrite() && (r.node_type || "gl") === "gl" && !cint0js(r.is_group) ? `<button class="coa-btn coa-btn-ghost" data-del="${esc(r.name)}" title="${T("حذف (بدون حركات)", "Delete (unused)")}" style="padding:4px 10px;font-size:12px;color:#a5443a">🗑</button>` : ""}
 					</td></tr>`);
 				if (hasKids && open) renderNodes(byParent[r.name], depth + 1);
 			});
@@ -276,6 +281,30 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 			e.stopPropagation();
 			openForm(null, $(this).data("addchild"));
 		});
+		$card.on("click", "[data-del]", async function (e) {
+			e.stopPropagation();
+			const name = $(this).data("del");
+			const row = rows.find((r) => r.name === name) || {};
+			frappe.confirm(
+				T(`حذف الحساب "${name}"؟ سيتم رفض الحذف إن كان له حركات أو حسابات فرعية.`,
+				  `Delete account "${name}"? Deletion is refused if it has transactions or children.`),
+				async () => {
+					try {
+						await call("delete_account", { name });
+						frappe.show_alert({ message: T("تم الحذف", "Deleted"), indicator: "green" });
+						renderChart();
+					} catch (err) { frappe.msgprint(__(err.message || err)); }
+				});
+		});
+		$card.on("click", '[data-act="expand-all"]', function () {
+			state.rows.forEach((r) => expanded.add(r.name));
+			draw();
+		});
+		$card.on("click", '[data-act="export-excel"]', function () {
+			const p = $.param({ company: state.company, branch: state.branch || "", activity: state.activity || "" });
+			window.open(`/api/method/omnexa_accounting.coa_desk_api.export_coa_excel?${p}`, "_blank");
+		});
+		$card.on("click", '[data-act="print-pdf"]', function () { printCoa(rows); });
 		$card.on("click", "tr[data-name]", function (e) {
 			if ($(e.target).is("button,a")) return;
 			const name = $(this).data("name");
@@ -291,11 +320,106 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		return frappe.session.user === "Administrator" || roles.includes("System Manager") || roles.includes("Accounts Manager");
 	}
 
+	/* ---------------- print / PDF ---------------- */
+
+	function printCoa(rows) {
+		const comp = (state.companies || []).find((c) => c.name === state.company) || {};
+		const title = isRtl ? "دليل الحسابات" : "Chart of Accounts";
+		const compName = comp.company_name || state.company || "—";
+		const dateStr = frappe.datetime.str_to_user(frappe.datetime.get_datetime_as_string());
+		const scopeBits = [state.scopeLabel || ""].filter(Boolean).join(" · ");
+
+		// tree via parent_account with lft/rgt ordering fallback
+		const byParent = {};
+		const ids = new Set(rows.map((r) => r.name));
+		rows.forEach((r) => {
+			const p = r.parent_account && ids.has(r.parent_account) ? r.parent_account : "";
+			(byParent[p] = byParent[p] || []).push(r);
+		});
+		let body = "";
+		const walk = (nodes, depth) => {
+			nodes.forEach((r) => {
+				const kids = byParent[r.name] || [];
+				const isGroup = cint0js(r.is_group) || r.node_type === "coa";
+				const num = esc(r.account_number || "—");
+				const name = esc(r.account_name || "—");
+				const ar = esc(r.account_name_ar || "—");
+				const cls = esc(r.account_class || "—");
+				const typ = esc(r.main_account_type || r.account_type || "—");
+				body += `<tr class="${isGroup ? "grp" : ""}">
+					<td style="padding-inline-start:${depth * 18}px">${isGroup ? "▸ " : ""}${num}</td>
+					<td style="padding-inline-start:${depth * 14}px;font-weight:${isGroup ? 700 : 400}">${name}${r.account_name_ar ? ` <span style="color:#666">(${ar})</span>` : ""}</td>
+					<td>${ar}</td><td>${cls}</td><td>${typ}</td>
+					<td>${isGroup ? (isRtl ? "مجموعة" : "Group") : (isRtl ? "ترحيل" : "Posting")}</td>
+				</tr>`;
+				if (kids.length) walk(kids, depth + 1);
+			});
+		};
+		walk(byParent[""] || [], 0);
+
+		const html = `<!DOCTYPE html><html dir="${isRtl ? "rtl" : "ltr"}" lang="${isRtl ? "ar" : "en"}"><head><meta charset="utf-8"><title>${title} — ${esc(compName)}</title>
+		<style>
+			*{font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+			body{margin:24px;color:#1c1a17;font-size:11.5px}
+			.hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #166e63;padding-bottom:10px;margin-bottom:14px}
+			.hdr h1{margin:0;font-size:20px;color:#166e63}
+			.hdr .sub{color:#8a8172;font-size:11px;margin-top:4px}
+			.meta{text-align:${isRtl ? "left" : "right"};font-size:10.5px;color:#555}
+			table{width:100%;border-collapse:collapse}
+			th{background:#166e63;color:#fff;padding:7px 8px;text-align:start;font-size:11px}
+			td{padding:5px 8px;border-bottom:1px solid #e8e2d4;vertical-align:top}
+			tr.grp td{background:#f6f3ec}
+			tr:nth-child(even) td{background:#fbfaf6}
+			tr.grp:nth-child(even) td{background:#f0ede4}
+			.foot{margin-top:14px;font-size:9.5px;color:#999;text-align:center}
+			@media print{body{margin:10mm}}
+		</style></head><body>
+		<div class="hdr">
+			<div><h1>${title}</h1><div class="sub">${esc(compName)}${scopeBits ? " · " + esc(scopeBits) : ""}</div></div>
+			<div class="meta">${T("تاريخ الطباعة:", "Printed:")} ${esc(dateStr)}<br>${T("الحسابات:", "Accounts:")} ${rows.length}<br>${T("بواسطة:", "By:")} ${esc(frappe.session.user)}</div>
+		</div>
+		<table><thead><tr>
+			<th style="width:14%">${T("رقم الحساب", "Account No.")}</th>
+			<th style="width:34%">${T("اسم الحساب", "Account Name")}</th>
+			<th style="width:20%">${T("الاسم (ع)", "Name (AR)")}</th>
+			<th style="width:12%">${T("الفئة", "Class")}</th>
+			<th style="width:12%">${T("النوع", "Type")}</th>
+			<th style="width:8%">${T("النوع", "Kind")}</th>
+		</tr></thead><tbody>${body}</tbody></table>
+		<div class="foot">ERPGenex · ${title} · ${esc(compName)} — ${esc(dateStr)}</div>
+		<script>window.onload=function(){window.print();}</script>
+		</body></html>`;
+
+		const w = window.open("", "_blank", "width=900,height=700");
+		if (!w) { frappe.msgprint(T("اسمح بالنوافذ المنبثقة للطباعة", "Allow pop-ups to print")); return; }
+		w.document.write(html);
+		w.document.close();
+	}
+
 	async function openForm(name, parent) {
 		state.editing = name || null;
 		$root.find('[data-view="chart"],[data-view="types"],[data-view="numbering"]').hide();
 		$root.find('[data-view="form"]').show();
 		renderForm(name, parent);
+	}
+
+	/* ---------------- numbering preview chips ---------------- */
+
+	function renderNumberPreview(r) {
+		if (!r) return "";
+		const parts = r.parts || [];
+		if (!parts.length) {
+			return `<div style="font-family:monospace;font-size:12px;color:#166e63">${esc(r.account_number || T("(لا ترقيم مقطعي)", "(no segment numbering)"))}</div>`;
+		}
+		const chips = parts.map((p) => {
+			const label = esc(isRtl ? (p.name_ar || p.name_en || p.key || p.type) : (p.name_en || p.name_ar || p.key || p.type));
+			const val = p.resolved ? esc(p.value) : `<span style="color:#b45309;font-style:italic">${esc(p.placeholder || "?")}</span>`;
+			return `<span class="coa-seg" title="${label}"><b style="color:#166e63">${label}</b> ${val}</span>`;
+		}).join("");
+		const next = r.account_number
+			? `<div style="margin-top:6px;font-family:monospace;font-size:13px;font-weight:700;color:#166e63">${T("الرقم التالي:", "Next:")} ${esc(r.account_number)}</div>`
+			: `<div style="margin-top:6px;font-size:11.5px;color:#8a8172">${T("اختر الفرع/النشاط لعرض الرقم الكامل", "Pick branch/activity for the full number")}</div>`;
+		return `<div>${chips}</div>${next}`;
 	}
 
 	/* ---------------- account form ---------------- */
@@ -423,7 +547,7 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		$v.on("click", '[data-act="open-doctype"]', () => { if (name) frappe.set_route("Form", "GL Account", name); });
 		$v.on("click", '[data-act="preview-num"]', async function () {
 			const $hint = $v.find('[data-f="num-preview"]');
-			$hint.text(T("…", "…"));
+			$hint.html(`<span style="color:#8a8172">${T("…", "…")}</span>`);
 			try {
 				const r = await call("preview_account_number", {
 					company: $v.find('[data-f="company"]').val(),
@@ -432,7 +556,7 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 					activity: $v.find('[data-f="activity"]').val() || null,
 					parent_account: $v.find('[data-f="parent_account"]').val() || null,
 				});
-				$hint.text(r.account_number ? `${T("التالي:", "Next:")} ${r.account_number}` : T("لا يوجد ترقيم مقطعي مُعد — يُستخدم القناع/التسلسل", "No segment config — mask/serial fallback"));
+				$hint.html(renderNumberPreview(r));
 			} catch (e) { $hint.text(""); }
 		});
 		$v.on("click", '[data-act="save-account"]', async function () {
@@ -473,25 +597,54 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 
 	function renderTypes() {
 		const $v = $root.find('[data-view="types"]').empty().show();
-		const { main, subs } = state.types;
-		const subRows = (parentName) => subs
-			.filter((s) => s.parent_type === parentName)
-			.map((s) => `
-				<tr>
-					<td style="padding-inline-start:26px">↳ ${esc(s.type_name)}</td>
-					<td>${esc(s.label_ar || "—")}</td>
-					<td>${esc(s.account_class || "—")}</td>
-					<td>${cint0js(s.is_active) ? "✓" : "—"}</td>
-					<td style="white-space:nowrap">
-						<button class="coa-btn coa-btn-ghost" data-edit-type="${esc(s.name)}" style="padding:3px 9px;font-size:12px">${T("تعديل", "Edit")}</button>
-						<button class="coa-btn coa-btn-ghost" data-del-type="${esc(s.name)}" style="padding:3px 9px;font-size:12px">${T("حذف", "Del")}</button>
-					</td>
-				</tr>`).join("");
+		const all = state.types.all || [];
+
+		// Build a real multi-level tree: children keyed by parent_type -> name.
+		const byParent = {};
+		const isRoot = (t) => cint0js(t.is_main) || !t.parent_type;
+		all.forEach((t) => {
+			const p = t.parent_type || "";
+			(byParent[p] = byParent[p] || []).push(t);
+		});
+		Object.values(byParent).forEach((list) => list.sort((a, b) =>
+			(cint0_(a.seq) - cint0_(b.seq)) || String(a.type_name || "").localeCompare(String(b.type_name || ""))));
+
+		const visited = new Set();
+		const rowHtml = (t, depth) => {
+			if (visited.has(t.name)) return "";
+			visited.add(t.name);
+			const kids = byParent[t.name] || [];
+			const main = isRoot(t);
+			const indent = `<span class="coa-indent" style="width:${depth * 22}px"></span>`;
+			const arrow = kids.length ? `<span style="color:#166e63">${kids.length} ▸ </span>` : "";
+			const badge = main ? `<span class="coa-badge E" style="font-size:10px">${T("رئيسي", "MAIN")}</span>` : "";
+			return `<tr${main ? ' style="background:#f8f5ee;font-weight:700"' : ""}>
+				<td>${indent}${arrow}${main ? "" : "↳ "}${esc(t.type_name)} ${badge}</td>
+				<td>${esc(t.label_ar || "—")}</td>
+				<td>${esc(t.account_class || "—")}</td>
+				<td>${cint0js(t.is_active) ? "✓" : "—"}</td>
+				<td style="white-space:nowrap">
+					<button class="coa-btn coa-btn-ghost" data-act="new-type" data-parent="${esc(t.name)}" style="padding:3px 9px;font-size:12px">${T("+ فرعي", "+ Sub")}</button>
+					<button class="coa-btn coa-btn-ghost" data-edit-type="${esc(t.name)}" style="padding:3px 9px;font-size:12px">${T("تعديل", "Edit")}</button>
+					<button class="coa-btn coa-btn-ghost" data-del-type="${esc(t.name)}" style="padding:3px 9px;font-size:12px">${T("حذف", "Del")}</button>
+				</td></tr>` + kids.map((k) => rowHtml(k, depth + 1)).join("");
+		};
+
+		// Roots: explicit mains first, then orphans whose parent is missing.
+		const rootList = [];
+		const seen = new Set();
+		all.filter(isRoot).forEach((t) => { rootList.push(t); seen.add(t.name); });
+		all.forEach((t) => {
+			if (!seen.has(t.name) && (!t.parent_type || !all.some((x) => x.name === t.parent_type))) {
+				rootList.push(t); seen.add(t.name);
+			}
+		});
+		const treeHtml = rootList.map((t) => rowHtml(t, 0)).join("");
 
 		$v.html(`
 		<div class="coa-card">
 			<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-				<h3 style="margin:0">${T("أنواع الحسابات الرئيسية والفرعية", "Main & Sub Account Types")}</h3>
+				<h3 style="margin:0">${T("أنواع الحسابات — الشجرة الكاملة", "Account Types — Full Tree")}</h3>
 				<div>
 					<button class="coa-btn coa-btn-ghost" data-act="new-type" data-parent="">${T("+ نوع فرعي مستقل", "+ Standalone type")}</button>
 					<button class="coa-btn coa-btn-primary" data-act="new-type" data-parent="__main__">${T("+ نوع رئيسي", "+ Main type")}</button>
@@ -500,18 +653,7 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 			<table class="coa-table"><thead><tr>
 				<th>${T("النوع", "Type")}</th><th>${T("الاسم (ع)", "AR")}</th><th>${T("الفئة", "Class")}</th><th>${T("نشط", "Active")}</th><th></th>
 			</tr></thead><tbody>
-			${main.map((m) => `
-				<tr style="background:#f8f5ee;font-weight:700">
-					<td>${esc(m.type_name)} <span class="coa-badge E" style="font-size:10px">${T("رئيسي", "MAIN")}</span></td>
-					<td>${esc(m.label_ar || "—")}</td>
-					<td>${esc(m.account_class || "—")}</td>
-					<td>${cint0js(m.is_active) ? "✓" : "—"}</td>
-					<td style="white-space:nowrap">
-						<button class="coa-btn coa-btn-ghost" data-act="new-type" data-parent="${esc(m.name)}" style="padding:3px 9px;font-size:12px">${T("+ فرعي", "+ Sub")}</button>
-						<button class="coa-btn coa-btn-ghost" data-edit-type="${esc(m.name)}" style="padding:3px 9px;font-size:12px">${T("تعديل", "Edit")}</button>
-						<button class="coa-btn coa-btn-ghost" data-del-type="${esc(m.name)}" style="padding:3px 9px;font-size:12px">${T("حذف", "Del")}</button>
-					</td>
-				</tr>${subRows(m.name)}`).join("")}
+			${treeHtml || `<tr><td colspan="5" class="coa-empty">—</td></tr>`}
 			</tbody></table>
 		</div>`);
 
@@ -716,7 +858,7 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 
 		// live preview
 		dcall("preview_account_number", { company: state.company, dims: { account_class: "Expense" } })
-			.then((r) => { $v.find("#seg-live-preview").text(r.account_number || T("(لا ترقيم مقطعي)", "(no segment numbering)")); })
+			.then((r) => { $v.find("#seg-live-preview").html(renderNumberPreview(r)); })
 			.catch(() => {});
 
 		function collectRows() {

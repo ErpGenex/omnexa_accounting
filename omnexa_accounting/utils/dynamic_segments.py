@@ -338,6 +338,50 @@ def build_account_number(doc, company: str | None = None,
 	return prefix or ""
 
 
+def preview_account_shape(company: str | None, sample: dict | None = None) -> dict:
+	"""Render the full account-number *shape*: every code segment in order,
+	resolved value when dimensions are known, ``<key>`` placeholder otherwise.
+
+	Returns ``{"shape": "02-SM-HO-<activity>-…-<serial>", "parts": [...]}`` so
+	the UI can show per-segment chips instead of a misleading short number.
+	"""
+	company = company or (sample or {}).get("company")
+	sample = sample or {}
+	doc = frappe._dict(
+		company=company,
+		account_class=sample.get("account_class"),
+		branch=sample.get("branch"),
+		activity=sample.get("activity"),
+		project=sample.get("project"),
+		parent_account=sample.get("parent_account"),
+	)
+	segments = code_segments(get_effective_segments(company, for_preview=True))
+	parts: list[dict] = []
+	shape_parts: list[str] = []
+	for seg in segments:
+		seg_type = (seg.get("segment_type") or "").strip()
+		key = (seg.get("segment_key") or seg_type or "").strip()
+		sep = seg.get("separator") or ""
+		if seg_type in SERIAL_TYPES:
+			shape_parts.append((sep if shape_parts else "") + "<serial>")
+			parts.append({
+				"seq": seg.get("seq"), "key": key, "type": seg_type,
+				"name_en": seg.get("segment_name_en"), "name_ar": seg.get("segment_name_ar"),
+				"value": None, "resolved": False, "placeholder": "<serial>",
+			})
+			continue
+		resolved = _resolve_segment(seg, doc, company or "")
+		display = resolved if resolved is not None else f"<{key or seg_type}>"
+		shape_parts.append((sep if shape_parts else "") + display)
+		parts.append({
+			"seq": seg.get("seq"), "key": key, "type": seg_type,
+			"name_en": seg.get("segment_name_en"), "name_ar": seg.get("segment_name_ar"),
+			"value": resolved, "resolved": resolved is not None,
+			"placeholder": None if resolved is not None else f"<{key or seg_type}>",
+		})
+	return {"shape": "".join(shape_parts), "parts": parts}
+
+
 def resolve_doc_segments(doc, company: str | None = None,
 						 for_preview: bool = False) -> dict:
 	"""Resolve every effective segment value for a document -> {key: value}."""
