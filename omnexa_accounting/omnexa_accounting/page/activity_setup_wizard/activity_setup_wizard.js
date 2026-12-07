@@ -427,7 +427,7 @@ frappe.pages["activity-setup-wizard"].on_page_load = function (wrapper) {
 	// ---------- boot ----------
 	async function boot() {
 		try {
-			state.payload.company = frappe.defaults.get_default("company") || null;
+			state.payload.company = (window.omnexa_core && omnexa_core.view_scope ? omnexa_core.view_scope.get().company : "") || frappe.defaults.get_default("company") || null;
 			state.ctx = await call("get_setup_context", { company: state.payload.company });
 			state.ctxError = null;
 			if (!state.payload.company && state.ctx.companies?.length) {

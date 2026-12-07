@@ -57,7 +57,7 @@ frappe.pages["finance-transaction-wizard"].on_page_load = function (wrapper) {
 
 	function makeCompanyControl() {
 		var ctrl = frappe.ui.form.make_control({
-			df: { fieldtype: "Link", fieldname: "company", label: "الشركة", options: "Company", reqd: 1, default: state.company },
+			df: { fieldtype: "Link", fieldname: "company", label: "الشركة", options: "Company", reqd: 1, default: state.company || (window.omnexa_core && omnexa_core.view_scope ? omnexa_core.view_scope.get().company : "") || frappe.defaults.get_default("company") },
 			parent: $("#ftw-company"),
 			render_input: true,
 		});

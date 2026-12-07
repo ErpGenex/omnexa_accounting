@@ -14,7 +14,7 @@ frappe.pages["activity-accounts"].on_page_load = function (wrapper) {
 	const isRtl = (frappe.boot.lang || "").startsWith("ar");
 	const T = (ar, en) => (isRtl ? ar : en);
 
-	const state = { companies: [], company: null, data: null, accounts: [] };
+	const state = { company: null, activity: null, scopeLabel: "", data: null, accounts: [] };
 
 	const $style = $(`
 	<style>
@@ -51,7 +51,7 @@ frappe.pages["activity-accounts"].on_page_load = function (wrapper) {
 				<div class="coa-sub">${T("الحسابات الافتراضية وجذر الدليل لكل نشاط داخل الشركة", "Default accounts & CoA root per activity within the company")}</div>
 			</div>
 			<div class="coa-filters">
-				<select data-f="company"><option value="">${T("— الشركة —", "— Company —")}</option></select>
+				<span class="coa-badge ok" data-scope-badge>${T("…", "…")}</span>
 				<button class="coa-btn coa-btn-primary" data-act="reload">${T("تحديث", "Reload")}</button>
 			</div>
 		</div>
@@ -74,19 +74,13 @@ frappe.pages["activity-accounts"].on_page_load = function (wrapper) {
 	}
 
 	async function boot() {
-		state.companies = await call("get_companies");
-		const $sel = $root.find('[data-f="company"]');
-		state.companies.forEach((c) => $sel.append(`<option value="${esc(c.name)}">${esc(c.name)}</option>`));
-		const def = frappe.defaults.get_default("company");
-		state.company = state.companies.some((c) => c.name === def) ? def : (state.companies[0] || {}).name;
-		if (state.company) $sel.val(state.company);
+		const scope = await call("get_desk_scope");
+		state.company = scope.company || null;
+		state.activity = scope.activity || null;
+		state.scopeLabel = scope.label || state.company || "";
+		$root.find("[data-scope-badge]").text(state.scopeLabel);
 		await render();
 	}
-
-	$root.on("change", '[data-f="company"]', async function () {
-		state.company = $(this).val();
-		await render();
-	});
 	$root.on("click", '[data-act="reload"]', render);
 	$root.on("click", '[data-act="save"]', async function () {
 		const $tr = $(this).closest("tr");
@@ -130,9 +124,12 @@ frappe.pages["activity-accounts"].on_page_load = function (wrapper) {
 		const $v = $root.find("[data-view]").empty();
 		if (!state.company) { $v.html(`<div class="coa-empty">${T("اختر شركة", "Select a company")}</div>`); return; }
 		$v.html(`<div class="coa-empty">${T("جارٍ التحميل…", "Loading…")}</div>`);
+		const args = {};
+		if (state.company) args.company = state.company;
+		if (state.activity) args.activity = state.activity;
 		const [data, accounts] = await Promise.all([
-			call("get_activity_overview", { company: state.company }),
-			call("get_posting_accounts", { company: state.company }),
+			call("get_activity_overview", args),
+			call("get_posting_accounts", args),
 		]);
 		state.data = data; state.accounts = accounts;
 

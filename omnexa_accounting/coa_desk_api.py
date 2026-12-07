@@ -388,13 +388,23 @@ _ACTIVITY_FIELDS = [
 
 
 @frappe.whitelist()
-def get_activity_overview(company: str) -> dict:
+def get_activity_overview(company: str | None = None, activity: str | None = None) -> dict:
 	"""Per-activity CoA overview for a company: root node, account counts,
-	default accounts and posted journal-line counts."""
+	default accounts and posted journal-line counts.
+
+	Scope resolves from the global desk context when args are omitted;
+	``activity`` narrows the table to the navbar-selected activity.
+	"""
 	_check_read()
+	company, _branch, activity = _resolve_scope(company, None, activity)
+	if not company:
+		return {"activities": [], "general": {"gl_accounts": 0, "journal_lines": 0}}
+	filters = {"status": "Active"}
+	if activity:
+		filters["name"] = activity
 	activities = frappe.get_all(
 		"Activity",
-		filters={"status": "Active"},
+		filters=filters,
 		fields=_ACTIVITY_FIELDS,
 		order_by="activity_name_en asc",
 	)
@@ -440,16 +450,27 @@ def get_activity_overview(company: str) -> dict:
 
 
 @frappe.whitelist()
-def get_posting_accounts(company: str) -> list[dict]:
-	"""Leaf posting accounts of a company for default-account pickers."""
+def get_posting_accounts(company: str | None = None, activity: str | None = None) -> list[dict]:
+	"""Leaf posting accounts for default-account pickers.
+
+	Scope resolves from the global desk context; when an activity is
+	selected, accounts tagged to OTHER activities are excluded (untagged
+	"general" accounts remain available).
+	"""
 	_check_read()
+	company, _branch, activity = _resolve_scope(company, None, activity)
+	if not company:
+		return []
+	filters = {"company": company, "is_group": 0}
 	rows = frappe.get_all(
 		"GL Account",
-		filters={"company": company, "is_group": 0},
+		filters=filters,
 		fields=["name", "account_number", "account_name", "account_name_ar", "account_label", "activity"],
 		order_by="account_number asc",
 		limit_page_length=0,
 	)
+	if activity:
+		rows = [r for r in rows if not r.get("activity") or r.activity == activity]
 	for r in rows:
 		for k, v in list(r.items()):
 			if hasattr(v, "isoformat"):
@@ -489,9 +510,12 @@ def save_activity_defaults(activity: str, default_income_account: str | None = N
 
 
 @frappe.whitelist()
-def ensure_activity_root(activity: str, company: str) -> dict:
+def ensure_activity_root(activity: str, company: str | None = None) -> dict:
 	"""Idempotently create the ACT-{code} group root for an activity."""
 	_check_write()
+	company, _b, _a = _resolve_scope(company, None, None)
+	if not company:
+		frappe.throw(_("No company in scope"))
 	from omnexa_accounting.utils.activity_coa import get_or_create_activity_root
 
 	name = get_or_create_activity_root(company, activity)
