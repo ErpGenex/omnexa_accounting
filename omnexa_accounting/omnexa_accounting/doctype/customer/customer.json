@@ -57,6 +57,7 @@
   "sec_dims",
   "branch",
   "activity",
+  "party",
   "cost_center",
   "attachments_section",
   "balance_snapshot"
@@ -348,6 +349,14 @@
    "fieldtype": "Link",
    "label": "Activity",
    "options": "Activity"
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Link",
+   "label": "Party",
+   "options": "Party",
+   "description": "Universal party registry (omnexa_customer_core).",
+   "in_standard_filter": 0
   },
   {
    "fieldname": "cost_center",

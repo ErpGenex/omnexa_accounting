@@ -46,6 +46,7 @@
   "probation_end_date",
   "work_location",
   "cost_center",
+  "party",
   "leave_policy",
   "external_reference",
   "column_break_employment",
@@ -119,6 +120,14 @@
    "insert_after": "branch",
    "in_list_view": 1,
    "in_standard_filter": 1
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Link",
+   "label": "Party",
+   "options": "Party",
+   "description": "Universal party registry (omnexa_customer_core).",
+   "in_standard_filter": 0
   },
   {
    "fieldname": "department",
