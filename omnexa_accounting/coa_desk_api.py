@@ -232,6 +232,69 @@ def get_coa_tree(company: str | None = None, branch: str | None = None, activity
 
 
 @frappe.whitelist()
+def get_parent_candidates(company: str | None = None,
+						  main_account_type: str | None = None,
+						  sub_account_type: str | None = None,
+						  account_class: str | None = None) -> list[dict]:
+	"""Group accounts (Chart of Account, is_group=1) eligible as parents.
+
+	Filtered by the chosen account class / main / sub account types so the
+	account form only offers parents that match the new account's typing.
+	"""
+	_check_read()
+	company, _branch, _activity = _resolve_scope(company, None, None)
+	if not company:
+		return []
+	rows = frappe.get_all(
+		"Chart of Account",
+		filters={"company": company, "is_group": 1},
+		fields=["name", "account_number", "account_name", "account_name_ar",
+				"account_label", "tree_label", "account_class",
+				"main_account_type", "sub_account_type", "parent_account",
+				"lft", "rgt"],
+		order_by="lft asc",
+		limit_page_length=0,
+	)
+	# Type-aware matching: a parent is eligible when each chosen criterion
+	# either matches its stored type or the parent is untyped in that slot.
+	# For the main type we also accept ancestors — e.g. a group typed
+	# "Current Assets" can parent an account typed "Bank" (child of Current
+	# Assets) only when the *main* selection is Current Assets/Assets.
+	chain_cache: dict = {}
+
+	def type_chain(type_name: str | None) -> set:
+		if not type_name:
+			return set()
+		if type_name in chain_cache:
+			return chain_cache[type_name]
+		chain = set()
+		seen = set()
+		cur = type_name
+		while cur and cur not in seen:
+			seen.add(cur)
+			chain.add(cur)
+			cur = frappe.db.get_value("Account Type", cur, "parent_type")
+		chain_cache[type_name] = chain
+		return chain
+
+	def eligible(r) -> bool:
+		if account_class and r.get("account_class") \
+				and r["account_class"] != account_class:
+			return False
+		if main_account_type:
+			# match against the group's main type or (fallback) its sub type
+			anchors = [r.get("main_account_type"), r.get("sub_account_type")]
+			if not any(main_account_type in type_chain(a) for a in anchors if a):
+				return False
+		if sub_account_type and r.get("sub_account_type") \
+				and not (type_chain(r["sub_account_type"]) & type_chain(sub_account_type)):
+			return False
+		return True
+
+	return [r for r in rows if eligible(r)]
+
+
+@frappe.whitelist()
 def get_account(name: str) -> dict:
 	_check_read()
 	if not frappe.db.exists("GL Account", name):

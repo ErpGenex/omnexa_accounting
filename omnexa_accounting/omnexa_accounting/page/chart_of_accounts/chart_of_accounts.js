@@ -161,6 +161,32 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		);
 	}
 
+	async function loadParentCandidates($sel, opts) {
+		opts = opts || {};
+		const current = $sel.val();
+		$sel.empty().append(`<option value="">—</option>`);
+		const comp = opts.company || state.company;
+		if (!comp) return;
+		const rows = await call("get_parent_candidates", {
+			company: comp,
+			main_account_type: opts.main_account_type || null,
+			sub_account_type: opts.sub_account_type || null,
+			account_class: opts.account_class || null,
+		});
+		(rows || []).forEach((r) => {
+			const label = r.account_label || r.account_name || r.name;
+			const num = r.account_number ? `${r.account_number} — ` : "";
+			$sel.append(`<option value="${esc(r.name)}">${esc(num + label)}</option>`);
+		});
+		// keep the existing value selectable even if it falls outside the
+		// current type filter, so editing never silently clears the parent
+		if (current && !(rows || []).some((r) => r.name === current)) {
+			$sel.append(`<option value="${esc(current)}">${esc(current)} (${T("خارج الفلتر", "outside filter")})</option>`);
+		}
+		if (current) $sel.val(current);
+		else if (opts.preset && (rows || []).some((r) => r.name === opts.preset)) $sel.val(opts.preset);
+	}
+
 	async function loadTypes() {
 		state.types = await call("get_account_types");
 	}
@@ -467,9 +493,8 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 				<div class="coa-field"><label>${T("النشاط", "Activity")}</label>
 					<select data-f="activity"><option value="">—</option></select></div>
 				<div class="coa-field"><label>${T("الحساب الأب", "Parent Account")}</label>
-					<input data-f="parent_account" list="coa-accounts-list" value="${esc(parentVal)}" placeholder="${T("اسم الحساب الأب (مجموعة)", "Parent group account")}">
-					<datalist id="coa-accounts-list">${state.rows.filter((r) => cint0js(r.is_group)).map((r) => `<option value="${esc(r.name)}">${esc(r.account_label || r.account_name || r.name)}</option>`).join("")}</datalist>
-					<div class="coa-hint">${T("يجب أن يكون الأب مجموعة (Is Group)", "Parent must be a group account")}</div></div>
+					<select data-f="parent_account"><option value="">—</option></select>
+					<div class="coa-hint">${T("يُفلتر حسب فئة ونوع الحساب المختار — يجب أن يكون مجموعة", "Filtered by the selected account class/type — must be a group")}</div></div>
 				<div class="coa-field"><label>${T("رقم الحساب", "Account Number")}</label>
 					<div style="display:flex;gap:6px">
 						<input data-f="account_number" value="${esc(doc.account_number || "")}" placeholder="${T("يُولّد تلقائياً حسب الترقيم", "Auto-generated from numbering")}">
@@ -539,10 +564,20 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		loadActivities($v.find('[data-f="activity"]')).then(() => {
 			if (doc.activity) $v.find('[data-f="activity"]').val(doc.activity);
 		});
+		const refreshParents = () => loadParentCandidates($v.find('[data-f="parent_account"]'), {
+			company: $v.find('[data-f="company"]').val(),
+			main_account_type: $v.find('[data-f="main_account_type"]').val() || null,
+			sub_account_type: $v.find('[data-f="sub_account_type"]').val() || null,
+			account_class: $v.find('[data-f="account_class"]').val() || null,
+			preset: parentVal || null,
+		});
+		refreshParents();
+		$v.on("change", '[data-f="main_account_type"], [data-f="sub_account_type"], [data-f="account_class"]', refreshParents);
 		$v.on("change", '[data-f="company"]', async function () {
 			const c = $(this).val();
 			await loadBranches($v.find('[data-f="branch"]'), c);
 			await loadActivities($v.find('[data-f="activity"]'));
+			await refreshParents();
 		});
 		frappe.db.get_list("Currency", { fields: ["name"], limit_page_length: 200, order_by: "name" }).then((ccy) => {
 			(ccy || []).forEach((c) => $v.find('[data-f="account_currency"]').append(`<option ${c.name === doc.account_currency ? "selected" : ""}>${esc(c.name)}</option>`));
