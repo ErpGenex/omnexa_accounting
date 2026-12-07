@@ -399,7 +399,7 @@ def get_activity_overview(company: str | None = None, activity: str | None = Non
 	company, _branch, activity = _resolve_scope(company, None, activity)
 	if not company:
 		return {"activities": [], "general": {"gl_accounts": 0, "journal_lines": 0}}
-	filters = {"status": "Active"}
+	filters = {"status": "Active", "is_system": 0}
 	if activity:
 		filters["name"] = activity
 	activities = frappe.get_all(
@@ -516,6 +516,8 @@ def ensure_activity_root(activity: str, company: str | None = None) -> dict:
 	company, _b, _a = _resolve_scope(company, None, None)
 	if not company:
 		frappe.throw(_("No company in scope"))
+	if frappe.db.get_value("Activity", activity, "is_system"):
+		frappe.throw(_("Static/system activities have no CoA accounts."))
 	from omnexa_accounting.utils.activity_coa import get_or_create_activity_root
 
 	name = get_or_create_activity_root(company, activity)
