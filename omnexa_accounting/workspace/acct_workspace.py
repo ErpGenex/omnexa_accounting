@@ -122,6 +122,7 @@ WORKSPACE_SECTIONS: list[tuple[str, list[WorkspaceLink]]] = [
 			("Report", "Overdue Receivables", "Overdue Receivables"),
 			("Report", "Customer Ledger", "Customer Ledger"),
 			("Report", "Supplier Ledger", "Supplier Ledger"),
+			("Report", "Party Outstanding Summary", "Party Outstanding Summary"),
 			("Report", "Tax Configuration Summary", "Tax Configuration Summary"),
 			("Report", "Project Financial Statement", "Project Financial Statement"),
 		],
