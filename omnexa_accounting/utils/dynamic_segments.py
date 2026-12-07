@@ -368,6 +368,7 @@ def preview_account_shape(company: str | None, sample: dict | None = None) -> di
 				"seq": seg.get("seq"), "key": key, "type": seg_type,
 				"name_en": seg.get("segment_name_en"), "name_ar": seg.get("segment_name_ar"),
 				"value": None, "resolved": False, "placeholder": "<serial>",
+				"separator": sep,
 			})
 			continue
 		resolved = _resolve_segment(seg, doc, company or "")
@@ -378,6 +379,7 @@ def preview_account_shape(company: str | None, sample: dict | None = None) -> di
 			"name_en": seg.get("segment_name_en"), "name_ar": seg.get("segment_name_ar"),
 			"value": resolved, "resolved": resolved is not None,
 			"placeholder": None if resolved is not None else f"<{key or seg_type}>",
+			"separator": sep,
 		})
 	return {"shape": "".join(shape_parts), "parts": parts}
 

@@ -411,10 +411,15 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		if (!parts.length) {
 			return `<div style="font-family:monospace;font-size:12px;color:#166e63">${esc(r.account_number || T("(لا ترقيم مقطعي)", "(no segment numbering)"))}</div>`;
 		}
-		const chips = parts.map((p) => {
+		const chips = parts.map((p, i) => {
+			const sep = i > 0 ? (p.separator || "-") : "";
 			const label = esc(isRtl ? (p.name_ar || p.name_en || p.key || p.type) : (p.name_en || p.name_ar || p.key || p.type));
-			const val = p.resolved ? esc(p.value) : `<span style="color:#b45309;font-style:italic">${esc(p.placeholder || "?")}</span>`;
-			return `<span class="coa-seg" title="${label}"><b style="color:#166e63">${label}</b> ${val}</span>`;
+			const val = p.resolved
+				? `<b style="font-family:monospace;font-size:13px;color:#166e63">${esc(p.value)}</b>`
+				: `<b style="font-family:monospace;font-size:12px;color:#b45309;font-style:italic">${esc(p.placeholder || "?")}</b>`;
+			return `${sep ? `<span style="font-family:monospace;font-weight:800;color:#166e63">${esc(sep)}</span>` : ""}
+			<span class="coa-seg" style="flex-direction:column;align-items:center;gap:1px;padding:5px 9px" title="${label}">
+				<span style="font-size:10px;color:#8a8172;font-weight:600">${label}</span>${val}</span>`;
 		}).join("");
 		const next = r.account_number
 			? `<div style="margin-top:6px;font-family:monospace;font-size:13px;font-weight:700;color:#166e63">${T("الرقم التالي:", "Next:")} ${esc(r.account_number)}</div>`
