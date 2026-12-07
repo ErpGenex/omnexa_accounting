@@ -52,7 +52,7 @@ Add at least one stock reconciliation item.,إضافة في الأقل one سه�
 Address,العنوان
 Adjusted Closing Cr,Adjusted Closing Cr
 Adjusted Closing Dr,Adjusted Closing Dr
-Adjusted Trial Balance,Adjusted Trial Balance
+Adjusted Trial Balance,ميزان المراجعة المعدّل
 Adjusted Trial Balance — Book + Audit Adjustments,Adjusted Trial Balance — Book + Audit Adjustments
 Adjustment,تسوية
 Adjustment Cr,تسوية Cr
@@ -138,11 +138,11 @@ Bank Account does not exist.,بنك حساب غير موجود
 Bank Account is required for bank remittance modes.,Bank Account is required for bank remittance modes.
 Bank Balance Summary,ملخص بنك الرصيد
 Bank Name,اسم بنك
-Bank Reconciliation,بنك تسوية
+Bank Reconciliation,تسوية البنك
 Bank Reconciliation Suggestions,Bank Reconciliation Suggestions
 Bank Ref,Bank Ref
 Bank Statement,Bank Statement
-Bank Statement Import,Bank Statement Import
+Bank Statement Import,استيراد كشوف البنك
 Bank Statement Line,Bank Statement Line
 Bank Unmatched Statement Lines,بنود كشف بنك غير مطابقة
 Banking Controls,مصرفي ضوابط
@@ -189,7 +189,7 @@ Budget Amount,ميزانية المبلغ
 Budget is required.,ميزانية مطلوب
 Budget Line,ميزانية خط
 Budget Lines,ميزانية البنود
-Budget vs Actual,ميزانية vs فعلي
+Budget vs Actual,الميزانية مقابل الفعلي
 Business Context Links,أعمال السياق روابط
 Buy,المشتريات
 C. Cash flows from financing activities,C. Cash flows from financing activities
@@ -219,7 +219,7 @@ Carrier,Carrier
 Carrier Code,Carrier الرمز
 Carrier Name,Carrier الاسم
 Cash,نقدي
-Cash Activity Summary,ملخص نقدي النشاط
+Cash Activity Summary,ملخص حركة النقدية
 Cash Flow (Simplified),Cash Flow (Simplified)
 Cash Flow Section,نقدي تدفق قسم
 "Cash Flow Section must be empty, Exclude, Operating Activities, Investing Activities, or Financing Activities.","Cash Flow Section must be empty, Exclude, Operating Activities, Investing Activities, or Financing Activities."
@@ -290,7 +290,7 @@ Component,مكوّن
 Configuration Change Summary,ملخص إعداد تغيير
 Confirm Text,Confirm Text
 Consolidated and elimination rows use intercompany GL accounts and consolidation codes.,Consolidated and elimination rows use intercompany GL accounts and consolidation codes.
-Consolidated Financial Statements,Consolidated Financial Statements
+Consolidated Financial Statements,القوائم المالية الموحدة
 Consolidated Group,Consolidated Group
 Consolidated Trial Balance,Consolidated Trial Balance
 Consolidation Account Code,Consolidation Account الرمز
@@ -369,7 +369,7 @@ Customer and Company must match the Sales Order.,يجب أن العميل و ا�
 Customer belongs to a different company.,العميل belongs to a different company.
 Customer Code,رمز العميل
 Customer Code must be unique per company.,العميل الرمز must be unique per company.
-Customer Ledger,العميل دفتر
+Customer Ledger,كشف حساب العميل
 Customer must match the Sales Order.,يجب أن العميل مطابقة the مبيعات أمر.
 Customer must match the selected Sales Quotation.,يجب أن العميل مطابقة the محدد مبيعات عرض سعر.
 Customer Name,اسم العميل
@@ -510,7 +510,7 @@ Exclude,Exclude
 Executed By,نُفّذ بواسطة
 Executed On,نُفّذ في
 Executed Stock Entry,نُفّذ مخزون قيد
-Executive Dashboard,لوحة المدير التنفيذية
+Executive Dashboard,لوحة المؤشرات التنفيذية
 exempt,exempt
 Expected Delivery,متوقع تسليم
 Expected Delivery Date,تاريخ متوقع تسليم
@@ -546,7 +546,7 @@ Finance Group,المجموعة المالية
 Finance Posting Rule,مالية ترحيل قاعدة
 Finance SoD Blocks,حظر فصل المهام (SoD)
 Finance Workcenter,مركز عمل المالية
-Financial KPI Summary,ملخص مالي KPI
+Financial KPI Summary,الملخص المالي KPI
 Financial Risks,مالي مخاطر
 Financial Statements & Reports,Financial Statements & Reports
 Financial statements for {0} — fiscal year {1}.,Financial statements for {0} — fiscal year {1}.
@@ -556,7 +556,7 @@ Financing — bank JE (classified),Financing — bank JE (classified)
 Financing — Journal Entry via bank GL (classified),Financing — Journal Entry via bank GL (classified)
 Finished Good,Finished Good
 First Receipt Date,تاريخ أول الإيصال
-Fiscal Year,Fiscal Year
+Fiscal Year,السنة المالية
 Fiscal Year is required,Fiscal Year is required
 Fiscal Year overlaps with {0},Fiscal Year overlaps with {0}
 Fiscal Year Period,Fiscal Year Period
@@ -587,7 +587,7 @@ Full-time,كامل الوقت
 Funding Partner,Funding Partner
 Further,المزيد
 General & Administrative,عام و إداري
-General Journal,عام يومية
+General Journal,اليومية العامة
 General Ledger,دفتر الأستاذ العام
 Generate COA,إنشاء COA
 Generated,مُنشأ
@@ -783,7 +783,7 @@ Leave Policy,إجازة سياسة
 Leave Policy belongs to a different company.,Leave سياسة belongs to a different company.
 Left,يسار
 Legal Case Reference,القانون قضية المرجع
-Legal Claim Statement,القانون Claim Statement
+Legal Claim Statement,كشف المطالبات القانونية
 Legal Notes,القانون ملاحظات
 Liabilities,التزامات
 Liability,التزام
@@ -898,7 +898,7 @@ Not permitted,Not permitted
 Not Required,لا مطلوب
 Note,ملاحظة
 Notes,ملاحظات
-Notes to Financial Statements,ملاحظات to Financial Statements
+Notes to Financial Statements,إيضاحات القوائم المالية
 Notifications,الإشعارات
 Number Card,بطاقة رقمية
 Occupancy,الإشغال
@@ -1001,7 +1001,7 @@ Partner Contribution Gap,Partner Contribution Gap
 Partner Contribution Report,Partner Contribution تقرير
 Partner Current Account,Partner Current Account
 Partner Debt Certificate amount.,Partner Debt Certificate amount.
-Partner Debt Statement,Partner Debt Statement
+Partner Debt Statement,كشف مديونية الشريك
 Partner Debt — Cumulative,Partner Debt — Cumulative
 Partner legal setup must include one funding partner and one liable partner.,Partner legal setup must include one funding partner and one liable partner.
 Partner Loss Allocation Report,تقرير شريك خسارة تخصيص
@@ -1021,7 +1021,7 @@ Paused,موقوف
 Payable,مستحق الدفع
 Payable bucket requires Liability account type.,Payable bucket requires Liability account type.
 Payables,Payables
-Payables Aging,Payables Aging
+Payables Aging,أعمار الذمم الدائنة
 payload must be a JSON object,payload must be a JSON object
 Payment,السداد
 Payment Amount,السداد المبلغ
@@ -1117,7 +1117,7 @@ Products and Services,منتجات و الخدمات
 Profile,الملف الشخصي
 Profile Name,اسم الملف الشخصي
 Profit and Loss,الأرباح والخسائر
-Profit and Loss Statement,Profit and Loss Statement
+Profit and Loss Statement,قائمة الدخل
 Project,مشروع
 Project Contract,مشروع عقد
 Project Contract (Optional Ref.),مشروع عقد (اختياري Ref.)
@@ -1208,8 +1208,8 @@ Receipts,Receipts
 Receipts from customers (Payment Entry),Receipts from customers (سند قبض/صرف)
 Receivable,Receivable
 Receivables,Receivables
-Receivables Aging,Receivables Aging
-Receivables and DSO,Receivables and DSO
+Receivables Aging,أعمار الذمم المدينة
+Receivables and DSO,الذمم المدينة وDSO
 Received Qty,مستلم الكمية
 Reconciled,Reconciled
 Reconciliation,تسوية
@@ -1448,7 +1448,7 @@ Statement Credits,Statement Credits
 Statement Date,Statement التاريخ
 Statement Debits,Statement Debits
 Statement Lines,Statement بنود
-Statement of Changes in Equity,Statement of Changes in Equity
+Statement of Changes in Equity,قائمة التغيرات في حقوق الملكية
 Statement Reference,Statement المرجع
 Status,الحالة
 Status cannot be Reconciled while difference amount is not zero.,الحالة cannot be Reconciled while difference amount is not zero.
@@ -1497,7 +1497,7 @@ Supplier Code must be unique per company.,المورد الرمز must be unique
 Supplier Contract,المورد عقد
 Supplier Contract Item,المورد عقد الصنف
 Supplier Contract requires at least one item row.,يتطلب المورد عقد في الأقل one صنف صف.
-Supplier Ledger,المورد دفتر
+Supplier Ledger,كشف حساب المورد
 Supplier Name,اسم المورد
 Supplier Name (Arabic),المورد الاسم (Arabic)
 Supplier Name must be unique per company.,المورد الاسم must be unique per company.
@@ -1520,7 +1520,7 @@ Tax Breakdown,Tax Breakdown
 Tax Category,ضريبة الفئة
 Tax category,ضريبة فئة
 Tax Category does not exist.,ضريبة الفئة غير موجود
-Tax Configuration Summary,ملخص ضريبة إعداد
+Tax Configuration Summary,ملخص الإعدادات الضريبية
 Tax ID,ضريبة المعرّف
 Tax Rate (%),ضريبة السعر (%)
 Tax Rate cannot be negative.,ضريبة السعر لا يمكن يكون سالب.
@@ -1638,7 +1638,7 @@ Value Date,تاريخ القيمة
 Variance,انحراف
 Variance Qty,انحراف الكمية
 VAT,VAT
-VAT Position,VAT منصب
+VAT Position,المركز الضريبي
 VAT Registered,VAT مسجّل
 VAT Side,VAT Side
 Vehicle Finance,تمويل المركبات
@@ -1718,3 +1718,49 @@ zero,zero
 🔗 Integration,🔗 التكامل
 🚚 Field operations,🚚 العمليات الميدانية
 🛡️ Compliance,🛡️ الامتثال
+🧭 Workspaces,🧭 مساحات العمل
+⚖️ Legal Partners,⚖️ الشركاء القانونيون
+📒 Chart of Accounts,📒 دليل الحسابات
+📒 Journals & Reconciliation,📒 القيود والتسويات
+🏦 Banking & Treasury,🏦 البنوك والخزينة
+⚙️ Settings & Controls,⚙️ الإعدادات والرقابة
+📈 Financial Reports,📈 التقارير المالية
+Accounting Workspace,مساحة العمل المحاسبية
+Activity Accounts,حسابات الأنشطة
+Activity Setup Wizard,معالج إعداد النشاط
+Finance Control Center,مركز الرقابة المالية
+Close Dashboard,لوحة إقفال الفترة
+Legal Partner Setup,إعداد الشركاء القانوني
+Legal Documents Print Center,طباعة المستندات القانونية
+Partner Contribution,تقرير مساهمات الشركاء
+Partner Loss Allocation,توزيع خسائر الشركاء
+Partner Recovery,تقرير تحصيل الشركاء
+Liquidation Historical,التصفية التاريخية
+GL Accounts,الحسابات العامة
+CoA Tree,شجرة الدليل
+Account Types,أنواع الحسابات
+Numbering Settings,إعدادات الترقيم
+CoA Templates,قوالب الدليل
+Cost Centers,مراكز التكلفة
+Currency Rates,أسعار الصرف
+Journal Entries,قيود اليومية
+Payment Entries,سندات الدفع والتحصيل
+Intercompany Transactions,معاملات بين الشركات
+Bank Accounts,الحسابات البنكية
+Treasury Accounts,حسابات الخزينة
+Treasury Transfers,تحويلات الخزينة
+Modes of Payment,طرق الدفع
+Budgets,الموازنات
+Approval Limits,حدود الاعتماد
+Finance Posting Rules,قواعد الترحيل المالي
+Account Mapping Profiles,ملفات ربط الحسابات
+Account Mapping Templates,قوالب ربط الحسابات
+Tax Rules,القواعد الضريبية
+Tax Categories,الفئات الضريبية
+Companies,الشركات
+Branches,الفروع
+Intercompany Reconciliation,تسوية بين الشركات
+Treasury Position,المركز الخزيني
+Cash Flow Statement,قائمة التدفقات النقدية
+Overdue Receivables,الذمم المتأخرة
+Project Financial Statement,القائمة المالية للمشروع

@@ -17,7 +17,7 @@
    "label": "Accounting \u00b7 Journal Entry Vol"
   }
  ],
- "content": "[{\"id\":\"erpgenex-onboarding\",\"type\":\"onboarding\",\"data\":{\"onboarding_name\":\"ERPGENEX \\u2014 Accounting\",\"col\":12}},{\"id\":\"acct-title\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Accounting</b></span>\",\"col\":12}},{\"id\":\"acct-sec-0\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83e\\udded \\u0645\\u0633\\u0627\\u062d\\u0627\\u062a \\u0627\\u0644\\u0639\\u0645\\u0644</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u0633\\u0627\\u062d\\u0629 \\u0627\\u0644\\u0639\\u0645\\u0644 \\u0627\\u0644\\u0645\\u062d\\u0627\\u0633\\u0628\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062d\\u0633\\u0627\\u0628\\u0627\\u062a \\u0627\\u0644\\u0623\\u0646\\u0634\\u0637\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u0639\\u0627\\u0644\\u062c \\u0625\\u0639\\u062f\\u0627\\u062f \\u0627\\u0644\\u0646\\u0634\\u0627\\u0637\",\"col\":4}},{\"id\":\"acct-lnk-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u0631\\u0643\\u0632 \\u0627\\u0644\\u0631\\u0642\\u0627\\u0628\\u0629 \\u0627\\u0644\\u0645\\u0627\\u0644\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-sp-1\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcca \\u0644\\u0648\\u062d\\u0627\\u062a \\u0627\\u0644\\u0645\\u0639\\u0644\\u0648\\u0645\\u0627\\u062a</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0644\\u0648\\u062d\\u0629 \\u0627\\u0644\\u0645\\u0624\\u0634\\u0631\\u0627\\u062a \\u0627\\u0644\\u062a\\u0646\\u0641\\u064a\\u0630\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0644\\u0648\\u062d\\u0629 \\u0625\\u0642\\u0641\\u0627\\u0644 \\u0627\\u0644\\u0641\\u062a\\u0631\\u0629\",\"col\":4}},{\"id\":\"acct-sp-2\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-2\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\u2696\\ufe0f \\u0627\\u0644\\u0634\\u0631\\u0643\\u0627\\u0621 \\u0627\\u0644\\u0642\\u0627\\u0646\\u0648\\u0646\\u064a\\u0648\\u0646</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0625\\u0639\\u062f\\u0627\\u062f \\u0627\\u0644\\u0634\\u0631\\u0643\\u0627\\u0621 \\u0627\\u0644\\u0642\\u0627\\u0646\\u0648\\u0646\\u064a\",\"col\":4}},{\"id\":\"acct-lnk-7\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0637\\u0628\\u0627\\u0639\\u0629 \\u0627\\u0644\\u0645\\u0633\\u062a\\u0646\\u062f\\u0627\\u062a \\u0627\\u0644\\u0642\\u0627\\u0646\\u0648\\u0646\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0643\\u0634\\u0641 \\u0645\\u062f\\u064a\\u0648\\u0646\\u064a\\u0629 \\u0627\\u0644\\u0634\\u0631\\u064a\\u0643\",\"col\":4}},{\"id\":\"acct-lnk-9\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062a\\u0642\\u0631\\u064a\\u0631 \\u0645\\u0633\\u0627\\u0647\\u0645\\u0627\\u062a \\u0627\\u0644\\u0634\\u0631\\u0643\\u0627\\u0621\",\"col\":4}},{\"id\":\"acct-lnk-10\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062a\\u0648\\u0632\\u064a\\u0639 \\u062e\\u0633\\u0627\\u0626\\u0631 \\u0627\\u0644\\u0634\\u0631\\u0643\\u0627\\u0621\",\"col\":4}},{\"id\":\"acct-lnk-11\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062a\\u0642\\u0631\\u064a\\u0631 \\u062a\\u062d\\u0635\\u064a\\u0644 \\u0627\\u0644\\u0634\\u0631\\u0643\\u0627\\u0621\",\"col\":4}},{\"id\":\"acct-lnk-12\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0643\\u0634\\u0641 \\u0627\\u0644\\u0645\\u0637\\u0627\\u0644\\u0628\\u0627\\u062a \\u0627\\u0644\\u0642\\u0627\\u0646\\u0648\\u0646\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-13\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u062a\\u0635\\u0641\\u064a\\u0629 \\u0627\\u0644\\u062a\\u0627\\u0631\\u064a\\u062e\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-sp-3\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-3\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcd2 \\u062f\\u0644\\u064a\\u0644 \\u0627\\u0644\\u062d\\u0633\\u0627\\u0628\\u0627\\u062a</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-14\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062f\\u0644\\u064a\\u0644 \\u0627\\u0644\\u062d\\u0633\\u0627\\u0628\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-15\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u062d\\u0633\\u0627\\u0628\\u0627\\u062a \\u0627\\u0644\\u0639\\u0627\\u0645\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-16\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0634\\u062c\\u0631\\u0629 \\u0627\\u0644\\u062f\\u0644\\u064a\\u0644\",\"col\":4}},{\"id\":\"acct-lnk-17\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0623\\u0646\\u0648\\u0627\\u0639 \\u0627\\u0644\\u062d\\u0633\\u0627\\u0628\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-18\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0625\\u0639\\u062f\\u0627\\u062f\\u0627\\u062a \\u0627\\u0644\\u062a\\u0631\\u0642\\u064a\\u0645\",\"col\":4}},{\"id\":\"acct-lnk-19\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0642\\u0648\\u0627\\u0644\\u0628 \\u0627\\u0644\\u062f\\u0644\\u064a\\u0644\",\"col\":4}},{\"id\":\"acct-lnk-20\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u0631\\u0627\\u0643\\u0632 \\u0627\\u0644\\u062a\\u0643\\u0644\\u0641\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-21\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0633\\u0646\\u0629 \\u0627\\u0644\\u0645\\u0627\\u0644\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-22\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0623\\u0633\\u0639\\u0627\\u0631 \\u0627\\u0644\\u0635\\u0631\\u0641\",\"col\":4}},{\"id\":\"acct-sp-4\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-4\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcd2 \\u0627\\u0644\\u0642\\u064a\\u0648\\u062f \\u0648\\u0627\\u0644\\u062a\\u0633\\u0648\\u064a\\u0627\\u062a</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-23\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0642\\u064a\\u0648\\u062f \\u0627\\u0644\\u064a\\u0648\\u0645\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-24\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0633\\u0646\\u062f\\u0627\\u062a \\u0627\\u0644\\u062f\\u0641\\u0639 \\u0648\\u0627\\u0644\\u062a\\u062d\\u0635\\u064a\\u0644\",\"col\":4}},{\"id\":\"acct-lnk-25\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062a\\u0633\\u0648\\u064a\\u0629 \\u0627\\u0644\\u0628\\u0646\\u0643\",\"col\":4}},{\"id\":\"acct-lnk-26\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0633\\u062a\\u064a\\u0631\\u0627\\u062f \\u0643\\u0634\\u0648\\u0641 \\u0627\\u0644\\u0628\\u0646\\u0643\",\"col\":4}},{\"id\":\"acct-lnk-27\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u0639\\u0627\\u0645\\u0644\\u0627\\u062a \\u0628\\u064a\\u0646 \\u0627\\u0644\\u0634\\u0631\\u0643\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-28\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0633\\u0646\\u062f\\u0627\\u062a \\u0627\\u0644\\u062a\\u0643\\u0644\\u0641\\u0629 \\u0627\\u0644\\u0645\\u0636\\u0627\\u0641\\u0629\",\"col\":4}},{\"id\":\"acct-sp-5\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-5\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcbc \\u0627\\u0644\\u0645\\u0628\\u064a\\u0639\\u0627\\u062a \\u0648\\u0627\\u0644\\u0645\\u0634\\u062a\\u0631\\u064a\\u0627\\u062a</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-29\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0641\\u0648\\u0627\\u062a\\u064a\\u0631 \\u0627\\u0644\\u0645\\u0628\\u064a\\u0639\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-30\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0641\\u0648\\u0627\\u062a\\u064a\\u0631 \\u0627\\u0644\\u0645\\u0634\\u062a\\u0631\\u064a\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-31\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0623\\u0648\\u0627\\u0645\\u0631 \\u0627\\u0644\\u0628\\u064a\\u0639\",\"col\":4}},{\"id\":\"acct-lnk-32\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0639\\u0631\\u0648\\u0636 \\u0623\\u0633\\u0639\\u0627\\u0631 \\u0627\\u0644\\u0628\\u064a\\u0639\",\"col\":4}},{\"id\":\"acct-lnk-33\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0623\\u0648\\u0627\\u0645\\u0631 \\u0627\\u0644\\u0634\\u0631\\u0627\\u0621\",\"col\":4}},{\"id\":\"acct-lnk-34\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0639\\u0631\\u0648\\u0636 \\u0623\\u0633\\u0639\\u0627\\u0631 \\u0627\\u0644\\u0634\\u0631\\u0627\\u0621\",\"col\":4}},{\"id\":\"acct-lnk-35\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0637\\u0644\\u0628\\u0627\\u062a \\u0627\\u0644\\u0634\\u0631\\u0627\\u0621\",\"col\":4}},{\"id\":\"acct-lnk-36\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0625\\u0634\\u0639\\u0627\\u0631\\u0627\\u062a \\u0627\\u0633\\u062a\\u0644\\u0627\\u0645 \\u0627\\u0644\\u0645\\u0634\\u062a\\u0631\\u064a\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-37\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u0648\\u0627\\u0632\\u0646\\u0627\\u062a \\u0627\\u0644\\u0634\\u0631\\u0627\\u0621\",\"col\":4}},{\"id\":\"acct-lnk-38\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0642\\u0648\\u0627\\u0639\\u062f \\u0627\\u0639\\u062a\\u0645\\u0627\\u062f \\u0627\\u0644\\u0645\\u0634\\u062a\\u0631\\u064a\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-39\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0639\\u0645\\u0644\\u0627\\u0621\",\"col\":4}},{\"id\":\"acct-lnk-40\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0645\\u0648\\u0631\\u062f\\u0648\\u0646\",\"col\":4}},{\"id\":\"acct-sp-6\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-6\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83c\\udfe6 \\u0627\\u0644\\u0628\\u0646\\u0648\\u0643 \\u0648\\u0627\\u0644\\u062e\\u0632\\u064a\\u0646\\u0629</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-41\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u062d\\u0633\\u0627\\u0628\\u0627\\u062a \\u0627\\u0644\\u0628\\u0646\\u0643\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-42\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062d\\u0633\\u0627\\u0628\\u0627\\u062a \\u0627\\u0644\\u062e\\u0632\\u064a\\u0646\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-43\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062a\\u062d\\u0648\\u064a\\u0644\\u0627\\u062a \\u0627\\u0644\\u062e\\u0632\\u064a\\u0646\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-44\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0637\\u0631\\u0642 \\u0627\\u0644\\u062f\\u0641\\u0639\",\"col\":4}},{\"id\":\"acct-sp-7\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-7\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udce6 \\u0627\\u0644\\u0645\\u062e\\u0632\\u0648\\u0646 \\u0648\\u0627\\u0644\\u062a\\u0642\\u064a\\u064a\\u0645</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-45\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0623\\u0635\\u0646\\u0627\\u0641\",\"col\":4}},{\"id\":\"acct-lnk-46\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0645\\u0633\\u062a\\u0648\\u062f\\u0639\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-sp-8\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-8\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\u2699\\ufe0f \\u0627\\u0644\\u0625\\u0639\\u062f\\u0627\\u062f\\u0627\\u062a \\u0648\\u0627\\u0644\\u0631\\u0642\\u0627\\u0628\\u0629</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-47\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0645\\u0648\\u0627\\u0632\\u0646\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-48\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062d\\u062f\\u0648\\u062f \\u0627\\u0644\\u0627\\u0639\\u062a\\u0645\\u0627\\u062f\",\"col\":4}},{\"id\":\"acct-lnk-49\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0642\\u0648\\u0627\\u0639\\u062f \\u0627\\u0644\\u062a\\u0631\\u062d\\u064a\\u0644 \\u0627\\u0644\\u0645\\u0627\\u0644\\u064a\",\"col\":4}},{\"id\":\"acct-lnk-50\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u0644\\u0641\\u0627\\u062a \\u0631\\u0628\\u0637 \\u0627\\u0644\\u062d\\u0633\\u0627\\u0628\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-51\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0642\\u0648\\u0627\\u0644\\u0628 \\u0631\\u0628\\u0637 \\u0627\\u0644\\u062d\\u0633\\u0627\\u0628\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-52\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0642\\u0648\\u0627\\u0639\\u062f \\u0627\\u0644\\u0636\\u0631\\u064a\\u0628\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-53\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0641\\u0626\\u0627\\u062a \\u0627\\u0644\\u0636\\u0631\\u064a\\u0628\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-54\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0634\\u0631\\u0643\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-55\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0641\\u0631\\u0648\\u0639\",\"col\":4}},{\"id\":\"acct-sp-9\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-9\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 \\u0627\\u0644\\u062a\\u0642\\u0627\\u0631\\u064a\\u0631 \\u0627\\u0644\\u0645\\u0627\\u0644\\u064a\\u0629</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-56\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062f\\u0641\\u062a\\u0631 \\u0627\\u0644\\u0623\\u0633\\u062a\\u0627\\u0630 \\u0627\\u0644\\u0639\\u0627\\u0645\",\"col\":4}},{\"id\":\"acct-lnk-57\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u064a\\u0632\\u0627\\u0646 \\u0627\\u0644\\u0645\\u0631\\u0627\\u062c\\u0639\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-58\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u064a\\u0632\\u0627\\u0646 \\u0627\\u0644\\u0645\\u0631\\u0627\\u062c\\u0639\\u0629 \\u0627\\u0644\\u0645\\u0639\\u062f\\u0651\\u0644\",\"col\":4}},{\"id\":\"acct-lnk-59\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0642\\u0627\\u0626\\u0645\\u0629 \\u0627\\u0644\\u062f\\u062e\\u0644\",\"col\":4}},{\"id\":\"acct-lnk-60\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0645\\u064a\\u0632\\u0627\\u0646\\u064a\\u0629 \\u0627\\u0644\\u0639\\u0645\\u0648\\u0645\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-61\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u062a\\u063a\\u064a\\u0631\\u0627\\u062a \\u0641\\u064a \\u062d\\u0642\\u0648\\u0642 \\u0627\\u0644\\u0645\\u0644\\u0643\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-62\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0642\\u0648\\u0627\\u0626\\u0645 \\u0627\\u0644\\u0645\\u0627\\u0644\\u064a\\u0629 \\u0627\\u0644\\u0645\\u0648\\u062d\\u062f\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-63\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0625\\u064a\\u0636\\u0627\\u062d\\u0627\\u062a \\u0627\\u0644\\u0642\\u0648\\u0627\\u0626\\u0645 \\u0627\\u0644\\u0645\\u0627\\u0644\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-64\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0645\\u0631\\u0643\\u0632 \\u0627\\u0644\\u0636\\u0631\\u064a\\u0628\\u064a\",\"col\":4}},{\"id\":\"acct-lnk-65\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u064a\\u0648\\u0645\\u064a\\u0629 \\u0627\\u0644\\u0639\\u0627\\u0645\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-66\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062a\\u0633\\u0648\\u064a\\u0629 \\u0628\\u064a\\u0646 \\u0627\\u0644\\u0634\\u0631\\u0643\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-67\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0645\\u0644\\u062e\\u0635 \\u0627\\u0644\\u0645\\u0627\\u0644\\u064a KPI\",\"col\":4}},{\"id\":\"acct-lnk-68\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0645\\u064a\\u0632\\u0627\\u0646\\u064a\\u0629 \\u0645\\u0642\\u0627\\u0628\\u0644 \\u0627\\u0644\\u0641\\u0639\\u0644\\u064a\",\"col\":4}},{\"id\":\"acct-lnk-69\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0645\\u0631\\u0643\\u0632 \\u0627\\u0644\\u062e\\u0632\\u064a\\u0646\\u064a\",\"col\":4}},{\"id\":\"acct-lnk-70\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u0644\\u062e\\u0635 \\u062d\\u0631\\u0643\\u0629 \\u0627\\u0644\\u0646\\u0642\\u062f\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-71\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0642\\u0627\\u0626\\u0645\\u0629 \\u0627\\u0644\\u062a\\u062f\\u0641\\u0642\\u0627\\u062a \\u0627\\u0644\\u0646\\u0642\\u062f\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-72\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0623\\u0639\\u0645\\u0627\\u0631 \\u0627\\u0644\\u0630\\u0645\\u0645 \\u0627\\u0644\\u0645\\u062f\\u064a\\u0646\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-73\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0623\\u0639\\u0645\\u0627\\u0631 \\u0627\\u0644\\u0630\\u0645\\u0645 \\u0627\\u0644\\u062f\\u0627\\u0626\\u0646\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-74\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0630\\u0645\\u0645 \\u0627\\u0644\\u0645\\u062f\\u064a\\u0646\\u0629 \\u0648DSO\",\"col\":4}},{\"id\":\"acct-lnk-75\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0630\\u0645\\u0645 \\u0627\\u0644\\u0645\\u062a\\u0623\\u062e\\u0631\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-76\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0643\\u0634\\u0641 \\u062d\\u0633\\u0627\\u0628 \\u0627\\u0644\\u0639\\u0645\\u064a\\u0644\",\"col\":4}},{\"id\":\"acct-lnk-77\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0643\\u0634\\u0641 \\u062d\\u0633\\u0627\\u0628 \\u0627\\u0644\\u0645\\u0648\\u0631\\u062f\",\"col\":4}},{\"id\":\"acct-lnk-78\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u0644\\u062e\\u0635 \\u0627\\u0644\\u0625\\u0639\\u062f\\u0627\\u062f\\u0627\\u062a \\u0627\\u0644\\u0636\\u0631\\u064a\\u0628\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-79\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0642\\u0627\\u0626\\u0645\\u0629 \\u0627\\u0644\\u0645\\u0627\\u0644\\u064a\\u0629 \\u0644\\u0644\\u0645\\u0634\\u0631\\u0648\\u0639\",\"col\":4}},{\"id\":\"acct-sp-10\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-10\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83e\\uddfe \\u062a\\u0642\\u0627\\u0631\\u064a\\u0631 \\u0627\\u0644\\u0645\\u0628\\u064a\\u0639\\u0627\\u062a \\u0648\\u0627\\u0644\\u0645\\u0634\\u062a\\u0631\\u064a\\u0627\\u062a</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-80\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0633\\u062c\\u0644 \\u0627\\u0644\\u0645\\u0628\\u064a\\u0639\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-81\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0633\\u062c\\u0644 \\u0627\\u0644\\u0645\\u0634\\u062a\\u0631\\u064a\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-82\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0645\\u0628\\u064a\\u0639\\u0627\\u062a \\u062d\\u0633\\u0628 \\u0627\\u0644\\u0639\\u0645\\u064a\\u0644\",\"col\":4}},{\"id\":\"acct-lnk-83\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0645\\u0628\\u064a\\u0639\\u0627\\u062a \\u062d\\u0633\\u0628 \\u0627\\u0644\\u0635\\u0646\\u0641\",\"col\":4}},{\"id\":\"acct-lnk-84\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0645\\u0628\\u064a\\u0639\\u0627\\u062a \\u062d\\u0633\\u0628 \\u0627\\u0644\\u062f\\u0648\\u0644\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-85\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062a\\u062d\\u0644\\u064a\\u0644 \\u0627\\u0644\\u0625\\u064a\\u0631\\u0627\\u062f\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-86\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0623\\u062f\\u0627\\u0621 \\u0627\\u0644\\u0645\\u0628\\u064a\\u0639\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-87\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062a\\u062d\\u0644\\u064a\\u0644 ABC\",\"col\":4}},{\"id\":\"acct-lnk-88\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062a\\u062d\\u0644\\u064a\\u0644 \\u062a\\u0643\\u0644\\u0641\\u0629 \\u0627\\u0644\\u0645\\u0634\\u062a\\u0631\\u064a\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-89\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0623\\u062f\\u0627\\u0621 \\u062a\\u0633\\u0644\\u064a\\u0645 \\u0627\\u0644\\u0645\\u0634\\u062a\\u0631\\u064a\\u0627\\u062a\",\"col\":4}},{\"id\":\"acct-lnk-90\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u0642\\u0627\\u0631\\u0646\\u0629 \\u0639\\u0631\\u0648\\u0636 \\u0627\\u0644\\u0634\\u0631\\u0627\\u0621\",\"col\":4}},{\"id\":\"acct-lnk-91\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0641\\u0648\\u0627\\u062a\\u064a\\u0631 \\u0646\\u0642\\u0627\\u0637 \\u0627\\u0644\\u0628\\u064a\\u0639\",\"col\":4}},{\"id\":\"acct-lnk-92\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0623\\u0648\\u0627\\u0645\\u0631 \\u0628\\u064a\\u0639 \\u063a\\u064a\\u0631 \\u0645\\u0641\\u0648\\u062a\\u0631\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-93\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0623\\u0648\\u0627\\u0645\\u0631 \\u0634\\u0631\\u0627\\u0621 \\u063a\\u064a\\u0631 \\u0645\\u0641\\u0648\\u062a\\u0631\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-94\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0628\\u0646\\u0648\\u062f \\u0623\\u0648\\u0627\\u0645\\u0631 \\u0627\\u0644\\u0634\\u0631\\u0627\\u0621 \\u0627\\u0644\\u0645\\u0641\\u062a\\u0648\\u062d\\u0629\",\"col\":4}},{\"id\":\"acct-sp-11\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-11\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udce6 \\u062a\\u0642\\u0627\\u0631\\u064a\\u0631 \\u0627\\u0644\\u0645\\u062e\\u0632\\u0648\\u0646</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-95\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062a\\u0642\\u064a\\u064a\\u0645 \\u0627\\u0644\\u0645\\u062e\\u0632\\u0648\\u0646 GL\",\"col\":4}},{\"id\":\"acct-lnk-96\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u0644\\u062e\\u0635 \\u062a\\u0642\\u064a\\u064a\\u0645 \\u0627\\u0644\\u0645\\u062e\\u0632\\u0648\\u0646\",\"col\":4}},{\"id\":\"acct-lnk-97\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0623\\u0631\\u0635\\u062f\\u0629 \\u0623\\u0635\\u0646\\u0627\\u0641 \\u0627\\u0644\\u0645\\u062e\\u0632\\u0648\\u0646\",\"col\":4}},{\"id\":\"acct-lnk-98\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062f\\u0641\\u062a\\u0631 \\u0627\\u0644\\u0645\\u062e\\u0632\\u0648\\u0646\",\"col\":4}},{\"id\":\"acct-lnk-99\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0623\\u0631\\u0635\\u062f\\u0629 \\u0627\\u0644\\u0645\\u062e\\u0632\\u0648\\u0646\",\"col\":4}},{\"id\":\"acct-lnk-100\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0645\\u0644\\u062e\\u0635 \\u0627\\u0644\\u0645\\u062e\\u0632\\u0648\\u0646\",\"col\":4}},{\"id\":\"acct-lnk-101\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062d\\u0631\\u0643\\u0629 \\u0627\\u0644\\u0645\\u062e\\u0632\\u0648\\u0646\",\"col\":4}},{\"id\":\"acct-lnk-102\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062a\\u0642\\u0627\\u062f\\u0645 \\u0627\\u0644\\u0645\\u062e\\u0632\\u0648\\u0646\",\"col\":4}},{\"id\":\"acct-lnk-103\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0633\\u062c\\u0644 \\u0633\\u0646\\u062f\\u0627\\u062a \\u0627\\u0644\\u0645\\u062e\\u0632\\u0648\\u0646\",\"col\":4}},{\"id\":\"acct-lnk-104\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0645\\u062e\\u0632\\u0648\\u0646 \\u0627\\u0644\\u0645\\u0646\\u062e\\u0641\\u0636\",\"col\":4}},{\"id\":\"acct-lnk-105\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0644\\u0645\\u062e\\u0632\\u0648\\u0646 \\u0627\\u0644\\u0631\\u0627\\u0643\\u062f\",\"col\":4}},{\"id\":\"acct-lnk-106\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062a\\u0642\\u0631\\u064a\\u0631 \\u0627\\u0646\\u062a\\u0647\\u0627\\u0621 \\u0627\\u0644\\u0635\\u0644\\u0627\\u062d\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-107\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u0627\\u0633\\u062a\\u0644\\u0627\\u0645\\u0627\\u062a \\u063a\\u064a\\u0631 \\u0645\\u0641\\u0648\\u062a\\u0631\\u0629\",\"col\":4}},{\"id\":\"acct-lnk-108\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"\\u062a\\u0642\\u0631\\u064a\\u0631 \\u0627\\u0644\\u062a\\u062d\\u0648\\u064a\\u0644\\u0627\\u062a \\u0627\\u0644\\u0645\\u062e\\u0632\\u0646\\u064a\\u0629\",\"col\":4}},{\"id\":\"acct-kpi-sp\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-kpi-h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcca KPIs</b></span>\",\"col\":12}},{\"id\":\"acct-nc-0\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"GL Accounts\",\"col\":4}},{\"id\":\"acct-nc-1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Journal Entries\",\"col\":4}},{\"id\":\"acct-nc-2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Payment Entries\",\"col\":4}},{\"id\":\"acct-nc-3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Bank Reconciliations\",\"col\":4}},{\"id\":\"acct-nc-4\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Fiscal Years\",\"col\":4}},{\"id\":\"acct-nc-5\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Tax Rules\",\"col\":4}},{\"id\":\"acct-nc-6\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Budgets\",\"col\":4}},{\"id\":\"acct-nc-7\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Account Mapping Profile\",\"col\":4}},{\"id\":\"acct-nc-8\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Account Mapping Template\",\"col\":4}},{\"id\":\"acct-nc-9\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Account Type\",\"col\":4}},{\"id\":\"acct-nc-10\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Approval Limit\",\"col\":4}},{\"id\":\"acct-nc-11\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Audit Rule\",\"col\":4}},{\"id\":\"acct-ch-sp\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-ch-h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Charts</b></span>\",\"col\":12}},{\"id\":\"acct-ch-0\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Accounting \\u00b7 Journal Entry Trend\",\"col\":4}},{\"id\":\"acct-ch-1\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Accounting \\u00b7 Payment Entry Trend\",\"col\":4}},{\"id\":\"acct-ch-2\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Accounting \\u00b7 Bank Reconciliation Trend\",\"col\":4}},{\"id\":\"acct-ch-3\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Accounting \\u00b7 Journal Entry Vol\",\"col\":4}}]",
+ "content": "[{\"id\":\"erpgenex-onboarding\",\"type\":\"onboarding\",\"data\":{\"onboarding_name\":\"ERPGENEX \\u2014 Accounting\",\"col\":12}},{\"id\":\"acct-title\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Accounting</b></span>\",\"col\":12}},{\"id\":\"acct-sec-0\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83e\\udded Workspaces</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Accounting Workspace\",\"col\":4}},{\"id\":\"acct-lnk-1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Activity Accounts\",\"col\":4}},{\"id\":\"acct-lnk-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Activity Setup Wizard\",\"col\":4}},{\"id\":\"acct-lnk-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Finance Control Center\",\"col\":4}},{\"id\":\"acct-sp-1\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcca Dashboards</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Executive Dashboard\",\"col\":4}},{\"id\":\"acct-lnk-5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Close Dashboard\",\"col\":4}},{\"id\":\"acct-sp-2\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-2\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\u2696\\ufe0f Legal Partners</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Legal Partner Setup\",\"col\":4}},{\"id\":\"acct-lnk-7\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Legal Documents Print Center\",\"col\":4}},{\"id\":\"acct-lnk-8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Partner Debt Statement\",\"col\":4}},{\"id\":\"acct-lnk-9\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Partner Contribution\",\"col\":4}},{\"id\":\"acct-lnk-10\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Partner Loss Allocation\",\"col\":4}},{\"id\":\"acct-lnk-11\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Partner Recovery\",\"col\":4}},{\"id\":\"acct-lnk-12\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Legal Claim Statement\",\"col\":4}},{\"id\":\"acct-lnk-13\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Liquidation Historical\",\"col\":4}},{\"id\":\"acct-sp-3\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-3\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcd2 Chart of Accounts</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-14\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Chart of Accounts\",\"col\":4}},{\"id\":\"acct-lnk-15\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"GL Accounts\",\"col\":4}},{\"id\":\"acct-lnk-16\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"CoA Tree\",\"col\":4}},{\"id\":\"acct-lnk-17\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Account Types\",\"col\":4}},{\"id\":\"acct-lnk-18\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Numbering Settings\",\"col\":4}},{\"id\":\"acct-lnk-19\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"CoA Templates\",\"col\":4}},{\"id\":\"acct-lnk-20\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cost Centers\",\"col\":4}},{\"id\":\"acct-lnk-21\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Fiscal Year\",\"col\":4}},{\"id\":\"acct-lnk-22\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Currency Rates\",\"col\":4}},{\"id\":\"acct-sp-4\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-4\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcd2 Journals & Reconciliation</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-23\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Journal Entries\",\"col\":4}},{\"id\":\"acct-lnk-24\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payment Entries\",\"col\":4}},{\"id\":\"acct-lnk-25\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Reconciliation\",\"col\":4}},{\"id\":\"acct-lnk-26\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Statement Import\",\"col\":4}},{\"id\":\"acct-lnk-27\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Intercompany Transactions\",\"col\":4}},{\"id\":\"acct-sp-5\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-5\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83c\\udfe6 Banking & Treasury</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-28\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Accounts\",\"col\":4}},{\"id\":\"acct-lnk-29\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Treasury Accounts\",\"col\":4}},{\"id\":\"acct-lnk-30\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Treasury Transfers\",\"col\":4}},{\"id\":\"acct-lnk-31\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Modes of Payment\",\"col\":4}},{\"id\":\"acct-sp-6\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-6\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\u2699\\ufe0f Settings & Controls</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-32\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Budgets\",\"col\":4}},{\"id\":\"acct-lnk-33\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Approval Limits\",\"col\":4}},{\"id\":\"acct-lnk-34\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Finance Posting Rules\",\"col\":4}},{\"id\":\"acct-lnk-35\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Account Mapping Profiles\",\"col\":4}},{\"id\":\"acct-lnk-36\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Account Mapping Templates\",\"col\":4}},{\"id\":\"acct-lnk-37\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tax Rules\",\"col\":4}},{\"id\":\"acct-lnk-38\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tax Categories\",\"col\":4}},{\"id\":\"acct-lnk-39\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Companies\",\"col\":4}},{\"id\":\"acct-lnk-40\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Branches\",\"col\":4}},{\"id\":\"acct-sp-7\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-sec-7\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Financial Reports</b></span>\",\"col\":12}},{\"id\":\"acct-lnk-41\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"General Ledger\",\"col\":4}},{\"id\":\"acct-lnk-42\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Trial Balance\",\"col\":4}},{\"id\":\"acct-lnk-43\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Adjusted Trial Balance\",\"col\":4}},{\"id\":\"acct-lnk-44\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Profit and Loss Statement\",\"col\":4}},{\"id\":\"acct-lnk-45\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Balance Sheet\",\"col\":4}},{\"id\":\"acct-lnk-46\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Statement of Changes in Equity\",\"col\":4}},{\"id\":\"acct-lnk-47\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Consolidated Financial Statements\",\"col\":4}},{\"id\":\"acct-lnk-48\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Notes to Financial Statements\",\"col\":4}},{\"id\":\"acct-lnk-49\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"VAT Position\",\"col\":4}},{\"id\":\"acct-lnk-50\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"General Journal\",\"col\":4}},{\"id\":\"acct-lnk-51\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Intercompany Reconciliation\",\"col\":4}},{\"id\":\"acct-lnk-52\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Financial KPI Summary\",\"col\":4}},{\"id\":\"acct-lnk-53\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Budget vs Actual\",\"col\":4}},{\"id\":\"acct-lnk-54\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Treasury Position\",\"col\":4}},{\"id\":\"acct-lnk-55\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cash Activity Summary\",\"col\":4}},{\"id\":\"acct-lnk-56\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cash Flow Statement\",\"col\":4}},{\"id\":\"acct-lnk-57\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Receivables Aging\",\"col\":4}},{\"id\":\"acct-lnk-58\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payables Aging\",\"col\":4}},{\"id\":\"acct-lnk-59\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Receivables and DSO\",\"col\":4}},{\"id\":\"acct-lnk-60\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Overdue Receivables\",\"col\":4}},{\"id\":\"acct-lnk-61\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Customer Ledger\",\"col\":4}},{\"id\":\"acct-lnk-62\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Supplier Ledger\",\"col\":4}},{\"id\":\"acct-lnk-63\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tax Configuration Summary\",\"col\":4}},{\"id\":\"acct-lnk-64\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Project Financial Statement\",\"col\":4}},{\"id\":\"acct-kpi-sp\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-kpi-h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcca KPIs</b></span>\",\"col\":12}},{\"id\":\"acct-nc-0\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"GL Accounts\",\"col\":4}},{\"id\":\"acct-nc-1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Journal Entries\",\"col\":4}},{\"id\":\"acct-nc-2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Payment Entries\",\"col\":4}},{\"id\":\"acct-nc-3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Bank Reconciliations\",\"col\":4}},{\"id\":\"acct-nc-4\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Fiscal Years\",\"col\":4}},{\"id\":\"acct-nc-5\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Tax Rules\",\"col\":4}},{\"id\":\"acct-nc-6\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Budgets\",\"col\":4}},{\"id\":\"acct-nc-7\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Account Mapping Profile\",\"col\":4}},{\"id\":\"acct-nc-8\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Account Mapping Template\",\"col\":4}},{\"id\":\"acct-nc-9\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Account Type\",\"col\":4}},{\"id\":\"acct-nc-10\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Approval Limit\",\"col\":4}},{\"id\":\"acct-nc-11\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Audit Rule\",\"col\":4}},{\"id\":\"acct-ch-sp\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"acct-ch-h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>\\ud83d\\udcc8 Charts</b></span>\",\"col\":12}},{\"id\":\"acct-ch-0\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Accounting \\u00b7 Journal Entry Trend\",\"col\":4}},{\"id\":\"acct-ch-1\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Accounting \\u00b7 Payment Entry Trend\",\"col\":4}},{\"id\":\"acct-ch-2\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Accounting \\u00b7 Bank Reconciliation Trend\",\"col\":4}},{\"id\":\"acct-ch-3\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Accounting \\u00b7 Journal Entry Vol\",\"col\":4}}]",
  "creation": "2026-07-20 03:58:21.186451",
  "custom_blocks": [],
  "docstatus": 0,
@@ -32,7 +32,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\ud83e\udded \u0645\u0633\u0627\u062d\u0627\u062a \u0627\u0644\u0639\u0645\u0644",
+   "label": "\ud83e\udded Workspaces",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -41,7 +41,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644 \u0627\u0644\u0645\u062d\u0627\u0633\u0628\u064a\u0629",
+   "label": "Accounting Workspace",
    "link_count": 0,
    "link_to": "accounting-workspace",
    "link_type": "Page",
@@ -51,7 +51,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0623\u0646\u0634\u0637\u0629",
+   "label": "Activity Accounts",
    "link_count": 0,
    "link_to": "activity-accounts",
    "link_type": "Page",
@@ -61,7 +61,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0645\u0639\u0627\u0644\u062c \u0625\u0639\u062f\u0627\u062f \u0627\u0644\u0646\u0634\u0627\u0637",
+   "label": "Activity Setup Wizard",
    "link_count": 0,
    "link_to": "activity-setup-wizard",
    "link_type": "Page",
@@ -71,7 +71,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0645\u0631\u0643\u0632 \u0627\u0644\u0631\u0642\u0627\u0628\u0629 \u0627\u0644\u0645\u0627\u0644\u064a\u0629",
+   "label": "Finance Control Center",
    "link_count": 0,
    "link_to": "finance-control-center",
    "link_type": "Page",
@@ -81,7 +81,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\ud83d\udcca \u0644\u0648\u062d\u0627\u062a \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a",
+   "label": "\ud83d\udcca Dashboards",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -90,7 +90,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062a \u0627\u0644\u062a\u0646\u0641\u064a\u0630\u064a\u0629",
+   "label": "Executive Dashboard",
    "link_count": 0,
    "link_to": "acct-executive-dashboard",
    "link_type": "Page",
@@ -100,7 +100,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0644\u0648\u062d\u0629 \u0625\u0642\u0641\u0627\u0644 \u0627\u0644\u0641\u062a\u0631\u0629",
+   "label": "Close Dashboard",
    "link_count": 0,
    "link_to": "accounting-close-dashboard",
    "link_type": "Page",
@@ -110,7 +110,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u2696\ufe0f \u0627\u0644\u0634\u0631\u0643\u0627\u0621 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a\u0648\u0646",
+   "label": "\u2696\ufe0f Legal Partners",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -119,7 +119,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0625\u0639\u062f\u0627\u062f \u0627\u0644\u0634\u0631\u0643\u0627\u0621 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a",
+   "label": "Legal Partner Setup",
    "link_count": 0,
    "link_to": "Company Partner Legal Setup",
    "link_type": "DocType",
@@ -129,7 +129,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0637\u0628\u0627\u0639\u0629 \u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a\u0629",
+   "label": "Legal Documents Print Center",
    "link_count": 0,
    "link_to": "partner-legal-print-center",
    "link_type": "Page",
@@ -139,7 +139,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0643\u0634\u0641 \u0645\u062f\u064a\u0648\u0646\u064a\u0629 \u0627\u0644\u0634\u0631\u064a\u0643",
+   "label": "Partner Debt Statement",
    "link_count": 0,
    "link_to": "Partner Debt Statement",
    "link_type": "Report",
@@ -150,7 +150,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u062a\u0642\u0631\u064a\u0631 \u0645\u0633\u0627\u0647\u0645\u0627\u062a \u0627\u0644\u0634\u0631\u0643\u0627\u0621",
+   "label": "Partner Contribution",
    "link_count": 0,
    "link_to": "Partner Contribution Report",
    "link_type": "Report",
@@ -161,7 +161,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u062a\u0648\u0632\u064a\u0639 \u062e\u0633\u0627\u0626\u0631 \u0627\u0644\u0634\u0631\u0643\u0627\u0621",
+   "label": "Partner Loss Allocation",
    "link_count": 0,
    "link_to": "Partner Loss Allocation Report",
    "link_type": "Report",
@@ -172,7 +172,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u062a\u0642\u0631\u064a\u0631 \u062a\u062d\u0635\u064a\u0644 \u0627\u0644\u0634\u0631\u0643\u0627\u0621",
+   "label": "Partner Recovery",
    "link_count": 0,
    "link_to": "Partner Recovery Report",
    "link_type": "Report",
@@ -183,7 +183,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0643\u0634\u0641 \u0627\u0644\u0645\u0637\u0627\u0644\u0628\u0627\u062a \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a\u0629",
+   "label": "Legal Claim Statement",
    "link_count": 0,
    "link_to": "Legal Claim Statement",
    "link_type": "Report",
@@ -194,7 +194,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0627\u0644\u062a\u0635\u0641\u064a\u0629 \u0627\u0644\u062a\u0627\u0631\u064a\u062e\u064a\u0629",
+   "label": "Liquidation Historical",
    "link_count": 0,
    "link_to": "Liquidation Historical Report",
    "link_type": "Report",
@@ -205,7 +205,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\ud83d\udcd2 \u062f\u0644\u064a\u0644 \u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a",
+   "label": "\ud83d\udcd2 Chart of Accounts",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -214,7 +214,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u062f\u0644\u064a\u0644 \u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a",
+   "label": "Chart of Accounts",
    "link_count": 0,
    "link_to": "chart-of-accounts",
    "link_type": "Page",
@@ -224,7 +224,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0639\u0627\u0645\u0629",
+   "label": "GL Accounts",
    "link_count": 0,
    "link_to": "GL Account",
    "link_type": "DocType",
@@ -234,7 +234,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0634\u062c\u0631\u0629 \u0627\u0644\u062f\u0644\u064a\u0644",
+   "label": "CoA Tree",
    "link_count": 0,
    "link_to": "Chart of Account",
    "link_type": "DocType",
@@ -244,7 +244,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a",
+   "label": "Account Types",
    "link_count": 0,
    "link_to": "Account Type",
    "link_type": "DocType",
@@ -254,7 +254,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u062a\u0631\u0642\u064a\u0645",
+   "label": "Numbering Settings",
    "link_count": 0,
    "link_to": "CoA Settings",
    "link_type": "DocType",
@@ -264,7 +264,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0642\u0648\u0627\u0644\u0628 \u0627\u0644\u062f\u0644\u064a\u0644",
+   "label": "CoA Templates",
    "link_count": 0,
    "link_to": "COA Template",
    "link_type": "DocType",
@@ -274,7 +274,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0645\u0631\u0627\u0643\u0632 \u0627\u0644\u062a\u0643\u0644\u0641\u0629",
+   "label": "Cost Centers",
    "link_count": 0,
    "link_to": "Cost Center",
    "link_type": "DocType",
@@ -284,7 +284,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0627\u0644\u0633\u0646\u0629 \u0627\u0644\u0645\u0627\u0644\u064a\u0629",
+   "label": "Fiscal Year",
    "link_count": 0,
    "link_to": "Fiscal Year",
    "link_type": "DocType",
@@ -294,7 +294,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0635\u0631\u0641",
+   "label": "Currency Rates",
    "link_count": 0,
    "link_to": "Currency Exchange Rate",
    "link_type": "DocType",
@@ -304,7 +304,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\ud83d\udcd2 \u0627\u0644\u0642\u064a\u0648\u062f \u0648\u0627\u0644\u062a\u0633\u0648\u064a\u0627\u062a",
+   "label": "\ud83d\udcd2 Journals & Reconciliation",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -313,7 +313,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0642\u064a\u0648\u062f \u0627\u0644\u064a\u0648\u0645\u064a\u0629",
+   "label": "Journal Entries",
    "link_count": 0,
    "link_to": "Journal Entry",
    "link_type": "DocType",
@@ -323,7 +323,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0633\u0646\u062f\u0627\u062a \u0627\u0644\u062f\u0641\u0639 \u0648\u0627\u0644\u062a\u062d\u0635\u064a\u0644",
+   "label": "Payment Entries",
    "link_count": 0,
    "link_to": "Payment Entry",
    "link_type": "DocType",
@@ -333,7 +333,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u062a\u0633\u0648\u064a\u0629 \u0627\u0644\u0628\u0646\u0643",
+   "label": "Bank Reconciliation",
    "link_count": 0,
    "link_to": "Bank Reconciliation",
    "link_type": "DocType",
@@ -343,7 +343,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0627\u0633\u062a\u064a\u0631\u0627\u062f \u0643\u0634\u0648\u0641 \u0627\u0644\u0628\u0646\u0643",
+   "label": "Bank Statement Import",
    "link_count": 0,
    "link_to": "Bank Statement Import",
    "link_type": "DocType",
@@ -353,7 +353,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0645\u0639\u0627\u0645\u0644\u0627\u062a \u0628\u064a\u0646 \u0627\u0644\u0634\u0631\u0643\u0627\u062a",
+   "label": "Intercompany Transactions",
    "link_count": 0,
    "link_to": "Intercompany Transaction",
    "link_type": "DocType",
@@ -363,17 +363,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0633\u0646\u062f\u0627\u062a \u0627\u0644\u062a\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0636\u0627\u0641\u0629",
-   "link_count": 0,
-   "link_to": "Landed Cost Voucher",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\ud83d\udcbc \u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a \u0648\u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
+   "label": "\ud83c\udfe6 Banking & Treasury",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -382,136 +372,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0641\u0648\u0627\u062a\u064a\u0631 \u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a",
-   "link_count": 0,
-   "link_to": "Sales Invoice",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0641\u0648\u0627\u062a\u064a\u0631 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
-   "link_count": 0,
-   "link_to": "Purchase Invoice",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0628\u064a\u0639",
-   "link_count": 0,
-   "link_to": "Sales Order",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0639\u0631\u0648\u0636 \u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0628\u064a\u0639",
-   "link_count": 0,
-   "link_to": "Sales Quotation",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621",
-   "link_count": 0,
-   "link_to": "Purchase Order",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0639\u0631\u0648\u0636 \u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0634\u0631\u0627\u0621",
-   "link_count": 0,
-   "link_to": "Purchase Quotation",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0637\u0644\u0628\u0627\u062a \u0627\u0644\u0634\u0631\u0627\u0621",
-   "link_count": 0,
-   "link_to": "Purchase Request",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0625\u0634\u0639\u0627\u0631\u0627\u062a \u0627\u0633\u062a\u0644\u0627\u0645 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
-   "link_count": 0,
-   "link_to": "Purchase Receipt",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0645\u0648\u0627\u0632\u0646\u0627\u062a \u0627\u0644\u0634\u0631\u0627\u0621",
-   "link_count": 0,
-   "link_to": "Purchase Budget",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0642\u0648\u0627\u0639\u062f \u0627\u0639\u062a\u0645\u0627\u062f \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
-   "link_count": 0,
-   "link_to": "Purchase Approval Rule",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0627\u0644\u0639\u0645\u0644\u0627\u0621",
-   "link_count": 0,
-   "link_to": "Customer",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0627\u0644\u0645\u0648\u0631\u062f\u0648\u0646",
-   "link_count": 0,
-   "link_to": "Supplier",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\ud83c\udfe6 \u0627\u0644\u0628\u0646\u0648\u0643 \u0648\u0627\u0644\u062e\u0632\u064a\u0646\u0629",
-   "link_count": 0,
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0628\u0646\u0643\u064a\u0629",
+   "label": "Bank Accounts",
    "link_count": 0,
    "link_to": "Bank Account",
    "link_type": "DocType",
@@ -521,7 +382,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u062e\u0632\u064a\u0646\u0629",
+   "label": "Treasury Accounts",
    "link_count": 0,
    "link_to": "Treasury Account",
    "link_type": "DocType",
@@ -531,7 +392,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u062a\u062d\u0648\u064a\u0644\u0627\u062a \u0627\u0644\u062e\u0632\u064a\u0646\u0629",
+   "label": "Treasury Transfers",
    "link_count": 0,
    "link_to": "Treasury Transfer",
    "link_type": "DocType",
@@ -541,7 +402,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0637\u0631\u0642 \u0627\u0644\u062f\u0641\u0639",
+   "label": "Modes of Payment",
    "link_count": 0,
    "link_to": "Mode of Payment",
    "link_type": "DocType",
@@ -551,7 +412,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\ud83d\udce6 \u0627\u0644\u0645\u062e\u0632\u0648\u0646 \u0648\u0627\u0644\u062a\u0642\u064a\u064a\u0645",
+   "label": "\u2699\ufe0f Settings & Controls",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -560,36 +421,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0627\u0644\u0623\u0635\u0646\u0627\u0641",
-   "link_count": 0,
-   "link_to": "Item",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639\u0627\u062a",
-   "link_count": 0,
-   "link_to": "Warehouse",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u2699\ufe0f \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0648\u0627\u0644\u0631\u0642\u0627\u0628\u0629",
-   "link_count": 0,
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\u0627\u0644\u0645\u0648\u0627\u0632\u0646\u0627\u062a",
+   "label": "Budgets",
    "link_count": 0,
    "link_to": "Budget",
    "link_type": "DocType",
@@ -599,7 +431,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u062d\u062f\u0648\u062f \u0627\u0644\u0627\u0639\u062a\u0645\u0627\u062f",
+   "label": "Approval Limits",
    "link_count": 0,
    "link_to": "Approval Limit",
    "link_type": "DocType",
@@ -609,7 +441,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0642\u0648\u0627\u0639\u062f \u0627\u0644\u062a\u0631\u062d\u064a\u0644 \u0627\u0644\u0645\u0627\u0644\u064a",
+   "label": "Finance Posting Rules",
    "link_count": 0,
    "link_to": "Finance Posting Rule",
    "link_type": "DocType",
@@ -619,7 +451,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0645\u0644\u0641\u0627\u062a \u0631\u0628\u0637 \u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a",
+   "label": "Account Mapping Profiles",
    "link_count": 0,
    "link_to": "Account Mapping Profile",
    "link_type": "DocType",
@@ -629,7 +461,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0642\u0648\u0627\u0644\u0628 \u0631\u0628\u0637 \u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a",
+   "label": "Account Mapping Templates",
    "link_count": 0,
    "link_to": "Account Mapping Template",
    "link_type": "DocType",
@@ -639,7 +471,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0627\u0644\u0642\u0648\u0627\u0639\u062f \u0627\u0644\u0636\u0631\u064a\u0628\u064a\u0629",
+   "label": "Tax Rules",
    "link_count": 0,
    "link_to": "Tax Rule",
    "link_type": "DocType",
@@ -649,7 +481,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0627\u0644\u0641\u0626\u0627\u062a \u0627\u0644\u0636\u0631\u064a\u0628\u064a\u0629",
+   "label": "Tax Categories",
    "link_count": 0,
    "link_to": "Tax Category",
    "link_type": "DocType",
@@ -659,7 +491,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0627\u0644\u0634\u0631\u0643\u0627\u062a",
+   "label": "Companies",
    "link_count": 0,
    "link_to": "Company",
    "link_type": "DocType",
@@ -669,7 +501,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\u0627\u0644\u0641\u0631\u0648\u0639",
+   "label": "Branches",
    "link_count": 0,
    "link_to": "Branch",
    "link_type": "DocType",
@@ -679,7 +511,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "\ud83d\udcc8 \u0627\u0644\u062a\u0642\u0627\u0631\u064a\u0631 \u0627\u0644\u0645\u0627\u0644\u064a\u0629",
+   "label": "\ud83d\udcc8 Financial Reports",
    "link_count": 0,
    "link_type": "DocType",
    "onboard": 0,
@@ -688,7 +520,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u062f\u0641\u062a\u0631 \u0627\u0644\u0623\u0633\u062a\u0627\u0630 \u0627\u0644\u0639\u0627\u0645",
+   "label": "General Ledger",
    "link_count": 0,
    "link_to": "General Ledger",
    "link_type": "Report",
@@ -699,7 +531,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0645\u064a\u0632\u0627\u0646 \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629",
+   "label": "Trial Balance",
    "link_count": 0,
    "link_to": "Trial Balance",
    "link_type": "Report",
@@ -710,7 +542,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0645\u064a\u0632\u0627\u0646 \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u0645\u0639\u062f\u0651\u0644",
+   "label": "Adjusted Trial Balance",
    "link_count": 0,
    "link_to": "Adjusted Trial Balance",
    "link_type": "Report",
@@ -721,7 +553,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062f\u062e\u0644",
+   "label": "Profit and Loss Statement",
    "link_count": 0,
    "link_to": "Profit and Loss Statement",
    "link_type": "Report",
@@ -732,7 +564,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0627\u0644\u0645\u064a\u0632\u0627\u0646\u064a\u0629 \u0627\u0644\u0639\u0645\u0648\u0645\u064a\u0629",
+   "label": "Balance Sheet",
    "link_count": 0,
    "link_to": "Balance Sheet",
    "link_type": "Report",
@@ -743,7 +575,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0627\u0644\u062a\u063a\u064a\u0631\u0627\u062a \u0641\u064a \u062d\u0642\u0648\u0642 \u0627\u0644\u0645\u0644\u0643\u064a\u0629",
+   "label": "Statement of Changes in Equity",
    "link_count": 0,
    "link_to": "Statement of Changes in Equity",
    "link_type": "Report",
@@ -754,7 +586,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0627\u0644\u0642\u0648\u0627\u0626\u0645 \u0627\u0644\u0645\u0627\u0644\u064a\u0629 \u0627\u0644\u0645\u0648\u062d\u062f\u0629",
+   "label": "Consolidated Financial Statements",
    "link_count": 0,
    "link_to": "Consolidated Financial Statements",
    "link_type": "Report",
@@ -765,7 +597,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0625\u064a\u0636\u0627\u062d\u0627\u062a \u0627\u0644\u0642\u0648\u0627\u0626\u0645 \u0627\u0644\u0645\u0627\u0644\u064a\u0629",
+   "label": "Notes to Financial Statements",
    "link_count": 0,
    "link_to": "Notes to Financial Statements",
    "link_type": "Report",
@@ -776,7 +608,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0636\u0631\u064a\u0628\u064a",
+   "label": "VAT Position",
    "link_count": 0,
    "link_to": "VAT Position",
    "link_type": "Report",
@@ -787,7 +619,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0627\u0644\u064a\u0648\u0645\u064a\u0629 \u0627\u0644\u0639\u0627\u0645\u0629",
+   "label": "General Journal",
    "link_count": 0,
    "link_to": "General Journal",
    "link_type": "Report",
@@ -798,7 +630,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u062a\u0633\u0648\u064a\u0629 \u0628\u064a\u0646 \u0627\u0644\u0634\u0631\u0643\u0627\u062a",
+   "label": "Intercompany Reconciliation",
    "link_count": 0,
    "link_to": "Intercompany Reconciliation",
    "link_type": "Report",
@@ -809,7 +641,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0627\u0644\u0645\u0644\u062e\u0635 \u0627\u0644\u0645\u0627\u0644\u064a KPI",
+   "label": "Financial KPI Summary",
    "link_count": 0,
    "link_to": "Financial KPI Summary",
    "link_type": "Report",
@@ -820,7 +652,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0627\u0644\u0645\u064a\u0632\u0627\u0646\u064a\u0629 \u0645\u0642\u0627\u0628\u0644 \u0627\u0644\u0641\u0639\u0644\u064a",
+   "label": "Budget vs Actual",
    "link_count": 0,
    "link_to": "Budget vs Actual",
    "link_type": "Report",
@@ -831,7 +663,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062e\u0632\u064a\u0646\u064a",
+   "label": "Treasury Position",
    "link_count": 0,
    "link_to": "Treasury Position",
    "link_type": "Report",
@@ -842,7 +674,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0645\u0644\u062e\u0635 \u062d\u0631\u0643\u0629 \u0627\u0644\u0646\u0642\u062f\u064a\u0629",
+   "label": "Cash Activity Summary",
    "link_count": 0,
    "link_to": "Cash Activity Summary",
    "link_type": "Report",
@@ -853,7 +685,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062a\u062f\u0641\u0642\u0627\u062a \u0627\u0644\u0646\u0642\u062f\u064a\u0629",
+   "label": "Cash Flow Statement",
    "link_count": 0,
    "link_to": "Cash Flow Statement (Indirect)",
    "link_type": "Report",
@@ -864,7 +696,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0623\u0639\u0645\u0627\u0631 \u0627\u0644\u0630\u0645\u0645 \u0627\u0644\u0645\u062f\u064a\u0646\u0629",
+   "label": "Receivables Aging",
    "link_count": 0,
    "link_to": "Receivables Aging",
    "link_type": "Report",
@@ -875,7 +707,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0623\u0639\u0645\u0627\u0631 \u0627\u0644\u0630\u0645\u0645 \u0627\u0644\u062f\u0627\u0626\u0646\u0629",
+   "label": "Payables Aging",
    "link_count": 0,
    "link_to": "Payables Aging",
    "link_type": "Report",
@@ -886,7 +718,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0627\u0644\u0630\u0645\u0645 \u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0648DSO",
+   "label": "Receivables and DSO",
    "link_count": 0,
    "link_to": "Receivables and DSO",
    "link_type": "Report",
@@ -897,7 +729,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0627\u0644\u0630\u0645\u0645 \u0627\u0644\u0645\u062a\u0623\u062e\u0631\u0629",
+   "label": "Overdue Receivables",
    "link_count": 0,
    "link_to": "Overdue Receivables",
    "link_type": "Report",
@@ -908,7 +740,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0643\u0634\u0641 \u062d\u0633\u0627\u0628 \u0627\u0644\u0639\u0645\u064a\u0644",
+   "label": "Customer Ledger",
    "link_count": 0,
    "link_to": "Customer Ledger",
    "link_type": "Report",
@@ -919,7 +751,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0643\u0634\u0641 \u062d\u0633\u0627\u0628 \u0627\u0644\u0645\u0648\u0631\u062f",
+   "label": "Supplier Ledger",
    "link_count": 0,
    "link_to": "Supplier Ledger",
    "link_type": "Report",
@@ -930,7 +762,7 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0645\u0644\u062e\u0635 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0636\u0631\u064a\u0628\u064a\u0629",
+   "label": "Tax Configuration Summary",
    "link_count": 0,
    "link_to": "Tax Configuration Summary",
    "link_type": "Report",
@@ -941,353 +773,16 @@
   {
    "hidden": 0,
    "is_query_report": 1,
-   "label": "\u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u0627\u0644\u064a\u0629 \u0644\u0644\u0645\u0634\u0631\u0648\u0639",
+   "label": "Project Financial Statement",
    "link_count": 0,
    "link_to": "Project Financial Statement",
    "link_type": "Report",
    "onboard": 0,
    "report_ref_doctype": "Journal Entry",
    "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\ud83e\uddfe \u062a\u0642\u0627\u0631\u064a\u0631 \u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a \u0648\u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
-   "link_count": 0,
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0633\u062c\u0644 \u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a",
-   "link_count": 0,
-   "link_to": "Sales Register",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0633\u062c\u0644 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
-   "link_count": 0,
-   "link_to": "Purchase Register",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Purchase Invoice",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a \u062d\u0633\u0628 \u0627\u0644\u0639\u0645\u064a\u0644",
-   "link_count": 0,
-   "link_to": "Sales by Customer",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a \u062d\u0633\u0628 \u0627\u0644\u0635\u0646\u0641",
-   "link_count": 0,
-   "link_to": "Sales by Item",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a \u062d\u0633\u0628 \u0627\u0644\u062f\u0648\u0644\u0629",
-   "link_count": 0,
-   "link_to": "Sales by Country",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0625\u064a\u0631\u0627\u062f\u0627\u062a",
-   "link_count": 0,
-   "link_to": "Revenue Analysis",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0623\u062f\u0627\u0621 \u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a",
-   "link_count": 0,
-   "link_to": "Sales Performance",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u062a\u062d\u0644\u064a\u0644 ABC",
-   "link_count": 0,
-   "link_to": "ABC Analysis Report",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Item",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u062a\u062d\u0644\u064a\u0644 \u062a\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
-   "link_count": 0,
-   "link_to": "Purchase Cost Analysis",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Purchase Invoice",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0623\u062f\u0627\u0621 \u062a\u0633\u0644\u064a\u0645 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
-   "link_count": 0,
-   "link_to": "Purchase Delivery Performance",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Purchase Order",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0645\u0642\u0627\u0631\u0646\u0629 \u0639\u0631\u0648\u0636 \u0627\u0644\u0634\u0631\u0627\u0621",
-   "link_count": 0,
-   "link_to": "Purchase Quotation Comparison",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Purchase Quotation",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0641\u0648\u0627\u062a\u064a\u0631 \u0646\u0642\u0627\u0637 \u0627\u0644\u0628\u064a\u0639",
-   "link_count": 0,
-   "link_to": "Point of Sale Invoices",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0623\u0648\u0627\u0645\u0631 \u0628\u064a\u0639 \u063a\u064a\u0631 \u0645\u0641\u0648\u062a\u0631\u0629",
-   "link_count": 0,
-   "link_to": "Unbilled Sales Orders",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Sales Order",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0623\u0648\u0627\u0645\u0631 \u0634\u0631\u0627\u0621 \u063a\u064a\u0631 \u0645\u0641\u0648\u062a\u0631\u0629",
-   "link_count": 0,
-   "link_to": "Unbilled Purchase Orders",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Purchase Order",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0628\u0646\u0648\u062f \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621 \u0627\u0644\u0645\u0641\u062a\u0648\u062d\u0629",
-   "link_count": 0,
-   "link_to": "Open Purchase Order Lines",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Purchase Order",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "\ud83d\udce6 \u062a\u0642\u0627\u0631\u064a\u0631 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_count": 0,
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0645\u062e\u0632\u0648\u0646 GL",
-   "link_count": 0,
-   "link_to": "Inventory Valuation (GL)",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Item",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0645\u0644\u062e\u0635 \u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_count": 0,
-   "link_to": "Inventory Valuation Summary",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Item",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0623\u0631\u0635\u062f\u0629 \u0623\u0635\u0646\u0627\u0641 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_count": 0,
-   "link_to": "Item Stock Balance",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Item",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u062f\u0641\u062a\u0631 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_count": 0,
-   "link_to": "Stock Ledger",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Stock Entry",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0623\u0631\u0635\u062f\u0629 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_count": 0,
-   "link_to": "Stock Balance",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Item",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0645\u0644\u062e\u0635 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_count": 0,
-   "link_to": "Stock Summary",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Item",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u062d\u0631\u0643\u0629 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_count": 0,
-   "link_to": "Stock Movement",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Stock Entry",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u062a\u0642\u0627\u062f\u0645 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_count": 0,
-   "link_to": "Stock Aging Report",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Item",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0633\u062c\u0644 \u0633\u0646\u062f\u0627\u062a \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_count": 0,
-   "link_to": "Stock Voucher Register",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Stock Entry",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0627\u0644\u0645\u062e\u0632\u0648\u0646 \u0627\u0644\u0645\u0646\u062e\u0641\u0636",
-   "link_count": 0,
-   "link_to": "Low Stock",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Item",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0627\u0644\u0645\u062e\u0632\u0648\u0646 \u0627\u0644\u0631\u0627\u0643\u062f",
-   "link_count": 0,
-   "link_to": "Dead Stock Report",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Item",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u062a\u0642\u0631\u064a\u0631 \u0627\u0646\u062a\u0647\u0627\u0621 \u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0629",
-   "link_count": 0,
-   "link_to": "Expiry Report",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Item",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u0627\u0633\u062a\u0644\u0627\u0645\u0627\u062a \u063a\u064a\u0631 \u0645\u0641\u0648\u062a\u0631\u0629",
-   "link_count": 0,
-   "link_to": "Uninvoiced Goods Receipts",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Purchase Receipt",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "\u062a\u0642\u0631\u064a\u0631 \u0627\u0644\u062a\u062d\u0648\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u062e\u0632\u0646\u064a\u0629",
-   "link_count": 0,
-   "link_to": "Warehouse Transfer Report",
-   "link_type": "Report",
-   "onboard": 0,
-   "report_ref_doctype": "Stock Entry",
-   "type": "Link"
   }
  ],
- "modified": "2026-12-07 19:49:48.157552",
+ "modified": "2026-12-07 20:07:45.127193",
  "modified_by": "Administrator",
  "module": "Omnexa Accounting",
  "name": "Accounting",
@@ -1352,823 +847,486 @@
   {
    "color": "Blue",
    "doc_view": "",
-   "label": "\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644 \u0627\u0644\u0645\u062d\u0627\u0633\u0628\u064a\u0629",
+   "label": "Accounting Workspace",
    "link_to": "accounting-workspace",
    "type": "Page"
   },
   {
    "color": "Green",
    "doc_view": "",
-   "label": "\u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0623\u0646\u0634\u0637\u0629",
+   "label": "Activity Accounts",
    "link_to": "activity-accounts",
    "type": "Page"
   },
   {
    "color": "Orange",
    "doc_view": "",
-   "label": "\u0645\u0639\u0627\u0644\u062c \u0625\u0639\u062f\u0627\u062f \u0627\u0644\u0646\u0634\u0627\u0637",
+   "label": "Activity Setup Wizard",
    "link_to": "activity-setup-wizard",
    "type": "Page"
   },
   {
    "color": "Red",
    "doc_view": "",
-   "label": "\u0645\u0631\u0643\u0632 \u0627\u0644\u0631\u0642\u0627\u0628\u0629 \u0627\u0644\u0645\u0627\u0644\u064a\u0629",
+   "label": "Finance Control Center",
    "link_to": "finance-control-center",
    "type": "Page"
   },
   {
    "color": "Cyan",
    "doc_view": "",
-   "label": "\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062a \u0627\u0644\u062a\u0646\u0641\u064a\u0630\u064a\u0629",
+   "label": "Executive Dashboard",
    "link_to": "acct-executive-dashboard",
    "type": "Page"
   },
   {
    "color": "Purple",
    "doc_view": "",
-   "label": "\u0644\u0648\u062d\u0629 \u0625\u0642\u0641\u0627\u0644 \u0627\u0644\u0641\u062a\u0631\u0629",
+   "label": "Close Dashboard",
    "link_to": "accounting-close-dashboard",
    "type": "Page"
   },
   {
    "color": "Teal",
    "doc_view": "",
-   "label": "\u0637\u0628\u0627\u0639\u0629 \u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a\u0629",
+   "label": "Legal Documents Print Center",
    "link_to": "partner-legal-print-center",
    "type": "Page"
   },
   {
    "color": "Pink",
    "doc_view": "",
-   "label": "\u062f\u0644\u064a\u0644 \u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a",
+   "label": "Chart of Accounts",
    "link_to": "chart-of-accounts",
    "type": "Page"
   },
   {
    "color": "Yellow",
    "doc_view": "List",
-   "label": "\u0625\u0639\u062f\u0627\u062f \u0627\u0644\u0634\u0631\u0643\u0627\u0621 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a",
+   "label": "Legal Partner Setup",
    "link_to": "Company Partner Legal Setup",
    "type": "DocType"
   },
   {
    "color": "Blue",
    "doc_view": "List",
-   "label": "\u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0639\u0627\u0645\u0629",
+   "label": "GL Accounts",
    "link_to": "GL Account",
    "type": "DocType"
   },
   {
    "color": "Green",
    "doc_view": "List",
-   "label": "\u0634\u062c\u0631\u0629 \u0627\u0644\u062f\u0644\u064a\u0644",
+   "label": "CoA Tree",
    "link_to": "Chart of Account",
    "type": "DocType"
   },
   {
    "color": "Orange",
    "doc_view": "List",
-   "label": "\u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a",
+   "label": "Account Types",
    "link_to": "Account Type",
    "type": "DocType"
   },
   {
    "color": "Red",
    "doc_view": "List",
-   "label": "\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u062a\u0631\u0642\u064a\u0645",
+   "label": "Numbering Settings",
    "link_to": "CoA Settings",
    "type": "DocType"
   },
   {
    "color": "Cyan",
    "doc_view": "List",
-   "label": "\u0642\u0648\u0627\u0644\u0628 \u0627\u0644\u062f\u0644\u064a\u0644",
+   "label": "CoA Templates",
    "link_to": "COA Template",
    "type": "DocType"
   },
   {
    "color": "Purple",
    "doc_view": "List",
-   "label": "\u0645\u0631\u0627\u0643\u0632 \u0627\u0644\u062a\u0643\u0644\u0641\u0629",
+   "label": "Cost Centers",
    "link_to": "Cost Center",
    "type": "DocType"
   },
   {
    "color": "Teal",
    "doc_view": "List",
-   "label": "\u0627\u0644\u0633\u0646\u0629 \u0627\u0644\u0645\u0627\u0644\u064a\u0629",
+   "label": "Fiscal Year",
    "link_to": "Fiscal Year",
    "type": "DocType"
   },
   {
    "color": "Pink",
    "doc_view": "List",
-   "label": "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0635\u0631\u0641",
+   "label": "Currency Rates",
    "link_to": "Currency Exchange Rate",
    "type": "DocType"
   },
   {
    "color": "Yellow",
    "doc_view": "List",
-   "label": "\u0642\u064a\u0648\u062f \u0627\u0644\u064a\u0648\u0645\u064a\u0629",
+   "label": "Journal Entries",
    "link_to": "Journal Entry",
    "type": "DocType"
   },
   {
    "color": "Blue",
    "doc_view": "List",
-   "label": "\u0633\u0646\u062f\u0627\u062a \u0627\u0644\u062f\u0641\u0639 \u0648\u0627\u0644\u062a\u062d\u0635\u064a\u0644",
+   "label": "Payment Entries",
    "link_to": "Payment Entry",
    "type": "DocType"
   },
   {
    "color": "Green",
    "doc_view": "List",
-   "label": "\u062a\u0633\u0648\u064a\u0629 \u0627\u0644\u0628\u0646\u0643",
+   "label": "Bank Reconciliation",
    "link_to": "Bank Reconciliation",
    "type": "DocType"
   },
   {
    "color": "Orange",
    "doc_view": "List",
-   "label": "\u0627\u0633\u062a\u064a\u0631\u0627\u062f \u0643\u0634\u0648\u0641 \u0627\u0644\u0628\u0646\u0643",
+   "label": "Bank Statement Import",
    "link_to": "Bank Statement Import",
    "type": "DocType"
   },
   {
    "color": "Red",
    "doc_view": "List",
-   "label": "\u0645\u0639\u0627\u0645\u0644\u0627\u062a \u0628\u064a\u0646 \u0627\u0644\u0634\u0631\u0643\u0627\u062a",
+   "label": "Intercompany Transactions",
    "link_to": "Intercompany Transaction",
    "type": "DocType"
   },
   {
    "color": "Cyan",
    "doc_view": "List",
-   "label": "\u0633\u0646\u062f\u0627\u062a \u0627\u0644\u062a\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0636\u0627\u0641\u0629",
-   "link_to": "Landed Cost Voucher",
-   "type": "DocType"
-  },
-  {
-   "color": "Purple",
-   "doc_view": "List",
-   "label": "\u0641\u0648\u0627\u062a\u064a\u0631 \u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a",
-   "link_to": "Sales Invoice",
-   "type": "DocType"
-  },
-  {
-   "color": "Teal",
-   "doc_view": "List",
-   "label": "\u0641\u0648\u0627\u062a\u064a\u0631 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
-   "link_to": "Purchase Invoice",
-   "type": "DocType"
-  },
-  {
-   "color": "Pink",
-   "doc_view": "List",
-   "label": "\u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0628\u064a\u0639",
-   "link_to": "Sales Order",
-   "type": "DocType"
-  },
-  {
-   "color": "Yellow",
-   "doc_view": "List",
-   "label": "\u0639\u0631\u0648\u0636 \u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0628\u064a\u0639",
-   "link_to": "Sales Quotation",
-   "type": "DocType"
-  },
-  {
-   "color": "Blue",
-   "doc_view": "List",
-   "label": "\u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621",
-   "link_to": "Purchase Order",
-   "type": "DocType"
-  },
-  {
-   "color": "Green",
-   "doc_view": "List",
-   "label": "\u0639\u0631\u0648\u0636 \u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0634\u0631\u0627\u0621",
-   "link_to": "Purchase Quotation",
-   "type": "DocType"
-  },
-  {
-   "color": "Orange",
-   "doc_view": "List",
-   "label": "\u0637\u0644\u0628\u0627\u062a \u0627\u0644\u0634\u0631\u0627\u0621",
-   "link_to": "Purchase Request",
-   "type": "DocType"
-  },
-  {
-   "color": "Red",
-   "doc_view": "List",
-   "label": "\u0625\u0634\u0639\u0627\u0631\u0627\u062a \u0627\u0633\u062a\u0644\u0627\u0645 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
-   "link_to": "Purchase Receipt",
-   "type": "DocType"
-  },
-  {
-   "color": "Cyan",
-   "doc_view": "List",
-   "label": "\u0645\u0648\u0627\u0632\u0646\u0627\u062a \u0627\u0644\u0634\u0631\u0627\u0621",
-   "link_to": "Purchase Budget",
-   "type": "DocType"
-  },
-  {
-   "color": "Purple",
-   "doc_view": "List",
-   "label": "\u0642\u0648\u0627\u0639\u062f \u0627\u0639\u062a\u0645\u0627\u062f \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
-   "link_to": "Purchase Approval Rule",
-   "type": "DocType"
-  },
-  {
-   "color": "Teal",
-   "doc_view": "List",
-   "label": "\u0627\u0644\u0639\u0645\u0644\u0627\u0621",
-   "link_to": "Customer",
-   "type": "DocType"
-  },
-  {
-   "color": "Pink",
-   "doc_view": "List",
-   "label": "\u0627\u0644\u0645\u0648\u0631\u062f\u0648\u0646",
-   "link_to": "Supplier",
-   "type": "DocType"
-  },
-  {
-   "color": "Yellow",
-   "doc_view": "List",
-   "label": "\u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0628\u0646\u0643\u064a\u0629",
+   "label": "Bank Accounts",
    "link_to": "Bank Account",
    "type": "DocType"
   },
   {
-   "color": "Blue",
-   "doc_view": "List",
-   "label": "\u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u062e\u0632\u064a\u0646\u0629",
-   "link_to": "Treasury Account",
-   "type": "DocType"
-  },
-  {
-   "color": "Green",
-   "doc_view": "List",
-   "label": "\u062a\u062d\u0648\u064a\u0644\u0627\u062a \u0627\u0644\u062e\u0632\u064a\u0646\u0629",
-   "link_to": "Treasury Transfer",
-   "type": "DocType"
-  },
-  {
-   "color": "Orange",
-   "doc_view": "List",
-   "label": "\u0637\u0631\u0642 \u0627\u0644\u062f\u0641\u0639",
-   "link_to": "Mode of Payment",
-   "type": "DocType"
-  },
-  {
-   "color": "Red",
-   "doc_view": "List",
-   "label": "\u0627\u0644\u0623\u0635\u0646\u0627\u0641",
-   "link_to": "Item",
-   "type": "DocType"
-  },
-  {
-   "color": "Cyan",
-   "doc_view": "List",
-   "label": "\u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639\u0627\u062a",
-   "link_to": "Warehouse",
-   "type": "DocType"
-  },
-  {
    "color": "Purple",
    "doc_view": "List",
-   "label": "\u0627\u0644\u0645\u0648\u0627\u0632\u0646\u0627\u062a",
-   "link_to": "Budget",
+   "label": "Treasury Accounts",
+   "link_to": "Treasury Account",
    "type": "DocType"
   },
   {
    "color": "Teal",
    "doc_view": "List",
-   "label": "\u062d\u062f\u0648\u062f \u0627\u0644\u0627\u0639\u062a\u0645\u0627\u062f",
-   "link_to": "Approval Limit",
+   "label": "Treasury Transfers",
+   "link_to": "Treasury Transfer",
    "type": "DocType"
   },
   {
    "color": "Pink",
    "doc_view": "List",
-   "label": "\u0642\u0648\u0627\u0639\u062f \u0627\u0644\u062a\u0631\u062d\u064a\u0644 \u0627\u0644\u0645\u0627\u0644\u064a",
-   "link_to": "Finance Posting Rule",
+   "label": "Modes of Payment",
+   "link_to": "Mode of Payment",
    "type": "DocType"
   },
   {
    "color": "Yellow",
    "doc_view": "List",
-   "label": "\u0645\u0644\u0641\u0627\u062a \u0631\u0628\u0637 \u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a",
-   "link_to": "Account Mapping Profile",
+   "label": "Budgets",
+   "link_to": "Budget",
    "type": "DocType"
   },
   {
    "color": "Blue",
    "doc_view": "List",
-   "label": "\u0642\u0648\u0627\u0644\u0628 \u0631\u0628\u0637 \u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a",
-   "link_to": "Account Mapping Template",
+   "label": "Approval Limits",
+   "link_to": "Approval Limit",
    "type": "DocType"
   },
   {
    "color": "Green",
    "doc_view": "List",
-   "label": "\u0627\u0644\u0642\u0648\u0627\u0639\u062f \u0627\u0644\u0636\u0631\u064a\u0628\u064a\u0629",
-   "link_to": "Tax Rule",
+   "label": "Finance Posting Rules",
+   "link_to": "Finance Posting Rule",
    "type": "DocType"
   },
   {
    "color": "Orange",
    "doc_view": "List",
-   "label": "\u0627\u0644\u0641\u0626\u0627\u062a \u0627\u0644\u0636\u0631\u064a\u0628\u064a\u0629",
-   "link_to": "Tax Category",
+   "label": "Account Mapping Profiles",
+   "link_to": "Account Mapping Profile",
    "type": "DocType"
   },
   {
    "color": "Red",
    "doc_view": "List",
-   "label": "\u0627\u0644\u0634\u0631\u0643\u0627\u062a",
-   "link_to": "Company",
+   "label": "Account Mapping Templates",
+   "link_to": "Account Mapping Template",
    "type": "DocType"
   },
   {
    "color": "Cyan",
    "doc_view": "List",
-   "label": "\u0627\u0644\u0641\u0631\u0648\u0639",
-   "link_to": "Branch",
+   "label": "Tax Rules",
+   "link_to": "Tax Rule",
    "type": "DocType"
   },
   {
    "color": "Purple",
+   "doc_view": "List",
+   "label": "Tax Categories",
+   "link_to": "Tax Category",
+   "type": "DocType"
+  },
+  {
+   "color": "Teal",
+   "doc_view": "List",
+   "label": "Companies",
+   "link_to": "Company",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "label": "Branches",
+   "link_to": "Branch",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
    "doc_view": "",
-   "label": "\u0643\u0634\u0641 \u0645\u062f\u064a\u0648\u0646\u064a\u0629 \u0627\u0644\u0634\u0631\u064a\u0643",
+   "label": "Partner Debt Statement",
    "link_to": "Partner Debt Statement",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Teal",
+   "color": "Blue",
    "doc_view": "",
-   "label": "\u062a\u0642\u0631\u064a\u0631 \u0645\u0633\u0627\u0647\u0645\u0627\u062a \u0627\u0644\u0634\u0631\u0643\u0627\u0621",
+   "label": "Partner Contribution",
    "link_to": "Partner Contribution Report",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Pink",
+   "color": "Green",
    "doc_view": "",
-   "label": "\u062a\u0648\u0632\u064a\u0639 \u062e\u0633\u0627\u0626\u0631 \u0627\u0644\u0634\u0631\u0643\u0627\u0621",
+   "label": "Partner Loss Allocation",
    "link_to": "Partner Loss Allocation Report",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Yellow",
+   "color": "Orange",
    "doc_view": "",
-   "label": "\u062a\u0642\u0631\u064a\u0631 \u062a\u062d\u0635\u064a\u0644 \u0627\u0644\u0634\u0631\u0643\u0627\u0621",
+   "label": "Partner Recovery",
    "link_to": "Partner Recovery Report",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Blue",
+   "color": "Red",
    "doc_view": "",
-   "label": "\u0643\u0634\u0641 \u0627\u0644\u0645\u0637\u0627\u0644\u0628\u0627\u062a \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a\u0629",
+   "label": "Legal Claim Statement",
    "link_to": "Legal Claim Statement",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Green",
+   "color": "Cyan",
    "doc_view": "",
-   "label": "\u0627\u0644\u062a\u0635\u0641\u064a\u0629 \u0627\u0644\u062a\u0627\u0631\u064a\u062e\u064a\u0629",
+   "label": "Liquidation Historical",
    "link_to": "Liquidation Historical Report",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Orange",
+   "color": "Purple",
    "doc_view": "",
-   "label": "\u062f\u0641\u062a\u0631 \u0627\u0644\u0623\u0633\u062a\u0627\u0630 \u0627\u0644\u0639\u0627\u0645",
+   "label": "General Ledger",
    "link_to": "General Ledger",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Red",
+   "color": "Teal",
    "doc_view": "",
-   "label": "\u0645\u064a\u0632\u0627\u0646 \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629",
+   "label": "Trial Balance",
    "link_to": "Trial Balance",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Cyan",
+   "color": "Pink",
    "doc_view": "",
-   "label": "\u0645\u064a\u0632\u0627\u0646 \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u0645\u0639\u062f\u0651\u0644",
+   "label": "Adjusted Trial Balance",
    "link_to": "Adjusted Trial Balance",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Purple",
+   "color": "Yellow",
    "doc_view": "",
-   "label": "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062f\u062e\u0644",
+   "label": "Profit and Loss Statement",
    "link_to": "Profit and Loss Statement",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Teal",
+   "color": "Blue",
    "doc_view": "",
-   "label": "\u0627\u0644\u0645\u064a\u0632\u0627\u0646\u064a\u0629 \u0627\u0644\u0639\u0645\u0648\u0645\u064a\u0629",
+   "label": "Balance Sheet",
    "link_to": "Balance Sheet",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Pink",
+   "color": "Green",
    "doc_view": "",
-   "label": "\u0627\u0644\u062a\u063a\u064a\u0631\u0627\u062a \u0641\u064a \u062d\u0642\u0648\u0642 \u0627\u0644\u0645\u0644\u0643\u064a\u0629",
+   "label": "Statement of Changes in Equity",
    "link_to": "Statement of Changes in Equity",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Yellow",
+   "color": "Orange",
    "doc_view": "",
-   "label": "\u0627\u0644\u0642\u0648\u0627\u0626\u0645 \u0627\u0644\u0645\u0627\u0644\u064a\u0629 \u0627\u0644\u0645\u0648\u062d\u062f\u0629",
+   "label": "Consolidated Financial Statements",
    "link_to": "Consolidated Financial Statements",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Blue",
+   "color": "Red",
    "doc_view": "",
-   "label": "\u0625\u064a\u0636\u0627\u062d\u0627\u062a \u0627\u0644\u0642\u0648\u0627\u0626\u0645 \u0627\u0644\u0645\u0627\u0644\u064a\u0629",
+   "label": "Notes to Financial Statements",
    "link_to": "Notes to Financial Statements",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Green",
+   "color": "Cyan",
    "doc_view": "",
-   "label": "\u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u0636\u0631\u064a\u0628\u064a",
+   "label": "VAT Position",
    "link_to": "VAT Position",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Orange",
+   "color": "Purple",
    "doc_view": "",
-   "label": "\u0627\u0644\u064a\u0648\u0645\u064a\u0629 \u0627\u0644\u0639\u0627\u0645\u0629",
+   "label": "General Journal",
    "link_to": "General Journal",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Red",
+   "color": "Teal",
    "doc_view": "",
-   "label": "\u062a\u0633\u0648\u064a\u0629 \u0628\u064a\u0646 \u0627\u0644\u0634\u0631\u0643\u0627\u062a",
+   "label": "Intercompany Reconciliation",
    "link_to": "Intercompany Reconciliation",
    "report_ref_doctype": "Intercompany Transaction",
    "type": "Report"
   },
   {
-   "color": "Cyan",
+   "color": "Pink",
    "doc_view": "",
-   "label": "\u0627\u0644\u0645\u0644\u062e\u0635 \u0627\u0644\u0645\u0627\u0644\u064a KPI",
+   "label": "Financial KPI Summary",
    "link_to": "Financial KPI Summary",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Purple",
+   "color": "Yellow",
    "doc_view": "",
-   "label": "\u0627\u0644\u0645\u064a\u0632\u0627\u0646\u064a\u0629 \u0645\u0642\u0627\u0628\u0644 \u0627\u0644\u0641\u0639\u0644\u064a",
+   "label": "Budget vs Actual",
    "link_to": "Budget vs Actual",
    "report_ref_doctype": "Budget",
    "type": "Report"
   },
   {
-   "color": "Teal",
+   "color": "Blue",
    "doc_view": "",
-   "label": "\u0627\u0644\u0645\u0631\u0643\u0632 \u0627\u0644\u062e\u0632\u064a\u0646\u064a",
+   "label": "Treasury Position",
    "link_to": "Treasury Position",
    "report_ref_doctype": "Treasury Account",
    "type": "Report"
   },
   {
-   "color": "Pink",
+   "color": "Green",
    "doc_view": "",
-   "label": "\u0645\u0644\u062e\u0635 \u062d\u0631\u0643\u0629 \u0627\u0644\u0646\u0642\u062f\u064a\u0629",
+   "label": "Cash Activity Summary",
    "link_to": "Cash Activity Summary",
    "report_ref_doctype": "Payment Entry",
    "type": "Report"
   },
   {
-   "color": "Yellow",
+   "color": "Orange",
    "doc_view": "",
-   "label": "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062a\u062f\u0641\u0642\u0627\u062a \u0627\u0644\u0646\u0642\u062f\u064a\u0629",
+   "label": "Cash Flow Statement",
    "link_to": "Cash Flow Statement (Indirect)",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Blue",
+   "color": "Red",
    "doc_view": "",
-   "label": "\u0623\u0639\u0645\u0627\u0631 \u0627\u0644\u0630\u0645\u0645 \u0627\u0644\u0645\u062f\u064a\u0646\u0629",
+   "label": "Receivables Aging",
    "link_to": "Receivables Aging",
    "report_ref_doctype": "Sales Invoice",
    "type": "Report"
   },
   {
-   "color": "Green",
+   "color": "Cyan",
    "doc_view": "",
-   "label": "\u0623\u0639\u0645\u0627\u0631 \u0627\u0644\u0630\u0645\u0645 \u0627\u0644\u062f\u0627\u0626\u0646\u0629",
+   "label": "Payables Aging",
    "link_to": "Payables Aging",
    "report_ref_doctype": "Purchase Invoice",
    "type": "Report"
   },
   {
-   "color": "Orange",
+   "color": "Purple",
    "doc_view": "",
-   "label": "\u0627\u0644\u0630\u0645\u0645 \u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0648DSO",
+   "label": "Receivables and DSO",
    "link_to": "Receivables and DSO",
    "report_ref_doctype": "Sales Invoice",
    "type": "Report"
   },
   {
-   "color": "Red",
+   "color": "Teal",
    "doc_view": "",
-   "label": "\u0627\u0644\u0630\u0645\u0645 \u0627\u0644\u0645\u062a\u0623\u062e\u0631\u0629",
+   "label": "Overdue Receivables",
    "link_to": "Overdue Receivables",
    "report_ref_doctype": "Sales Invoice",
    "type": "Report"
   },
   {
-   "color": "Cyan",
+   "color": "Pink",
    "doc_view": "",
-   "label": "\u0643\u0634\u0641 \u062d\u0633\u0627\u0628 \u0627\u0644\u0639\u0645\u064a\u0644",
+   "label": "Customer Ledger",
    "link_to": "Customer Ledger",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Purple",
+   "color": "Yellow",
    "doc_view": "",
-   "label": "\u0643\u0634\u0641 \u062d\u0633\u0627\u0628 \u0627\u0644\u0645\u0648\u0631\u062f",
+   "label": "Supplier Ledger",
    "link_to": "Supplier Ledger",
    "report_ref_doctype": "Journal Entry",
    "type": "Report"
   },
   {
-   "color": "Teal",
+   "color": "Blue",
    "doc_view": "",
-   "label": "\u0645\u0644\u062e\u0635 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0636\u0631\u064a\u0628\u064a\u0629",
+   "label": "Tax Configuration Summary",
    "link_to": "Tax Configuration Summary",
    "report_ref_doctype": "Tax Rule",
    "type": "Report"
   },
   {
-   "color": "Pink",
+   "color": "Green",
    "doc_view": "",
-   "label": "\u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u0627\u0644\u064a\u0629 \u0644\u0644\u0645\u0634\u0631\u0648\u0639",
+   "label": "Project Financial Statement",
    "link_to": "Project Financial Statement",
    "report_ref_doctype": "Journal Entry",
-   "type": "Report"
-  },
-  {
-   "color": "Yellow",
-   "doc_view": "",
-   "label": "\u0633\u062c\u0644 \u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a",
-   "link_to": "Sales Register",
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Report"
-  },
-  {
-   "color": "Blue",
-   "doc_view": "",
-   "label": "\u0633\u062c\u0644 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
-   "link_to": "Purchase Register",
-   "report_ref_doctype": "Purchase Invoice",
-   "type": "Report"
-  },
-  {
-   "color": "Green",
-   "doc_view": "",
-   "label": "\u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a \u062d\u0633\u0628 \u0627\u0644\u0639\u0645\u064a\u0644",
-   "link_to": "Sales by Customer",
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Report"
-  },
-  {
-   "color": "Orange",
-   "doc_view": "",
-   "label": "\u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a \u062d\u0633\u0628 \u0627\u0644\u0635\u0646\u0641",
-   "link_to": "Sales by Item",
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Report"
-  },
-  {
-   "color": "Red",
-   "doc_view": "",
-   "label": "\u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a \u062d\u0633\u0628 \u0627\u0644\u062f\u0648\u0644\u0629",
-   "link_to": "Sales by Country",
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Report"
-  },
-  {
-   "color": "Cyan",
-   "doc_view": "",
-   "label": "\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0625\u064a\u0631\u0627\u062f\u0627\u062a",
-   "link_to": "Revenue Analysis",
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Report"
-  },
-  {
-   "color": "Purple",
-   "doc_view": "",
-   "label": "\u0623\u062f\u0627\u0621 \u0627\u0644\u0645\u0628\u064a\u0639\u0627\u062a",
-   "link_to": "Sales Performance",
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Report"
-  },
-  {
-   "color": "Teal",
-   "doc_view": "",
-   "label": "\u062a\u062d\u0644\u064a\u0644 ABC",
-   "link_to": "ABC Analysis Report",
-   "report_ref_doctype": "Item",
-   "type": "Report"
-  },
-  {
-   "color": "Pink",
-   "doc_view": "",
-   "label": "\u062a\u062d\u0644\u064a\u0644 \u062a\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
-   "link_to": "Purchase Cost Analysis",
-   "report_ref_doctype": "Purchase Invoice",
-   "type": "Report"
-  },
-  {
-   "color": "Yellow",
-   "doc_view": "",
-   "label": "\u0623\u062f\u0627\u0621 \u062a\u0633\u0644\u064a\u0645 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
-   "link_to": "Purchase Delivery Performance",
-   "report_ref_doctype": "Purchase Order",
-   "type": "Report"
-  },
-  {
-   "color": "Blue",
-   "doc_view": "",
-   "label": "\u0645\u0642\u0627\u0631\u0646\u0629 \u0639\u0631\u0648\u0636 \u0627\u0644\u0634\u0631\u0627\u0621",
-   "link_to": "Purchase Quotation Comparison",
-   "report_ref_doctype": "Purchase Quotation",
-   "type": "Report"
-  },
-  {
-   "color": "Green",
-   "doc_view": "",
-   "label": "\u0641\u0648\u0627\u062a\u064a\u0631 \u0646\u0642\u0627\u0637 \u0627\u0644\u0628\u064a\u0639",
-   "link_to": "Point of Sale Invoices",
-   "report_ref_doctype": "Sales Invoice",
-   "type": "Report"
-  },
-  {
-   "color": "Orange",
-   "doc_view": "",
-   "label": "\u0623\u0648\u0627\u0645\u0631 \u0628\u064a\u0639 \u063a\u064a\u0631 \u0645\u0641\u0648\u062a\u0631\u0629",
-   "link_to": "Unbilled Sales Orders",
-   "report_ref_doctype": "Sales Order",
-   "type": "Report"
-  },
-  {
-   "color": "Red",
-   "doc_view": "",
-   "label": "\u0623\u0648\u0627\u0645\u0631 \u0634\u0631\u0627\u0621 \u063a\u064a\u0631 \u0645\u0641\u0648\u062a\u0631\u0629",
-   "link_to": "Unbilled Purchase Orders",
-   "report_ref_doctype": "Purchase Order",
-   "type": "Report"
-  },
-  {
-   "color": "Cyan",
-   "doc_view": "",
-   "label": "\u0628\u0646\u0648\u062f \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621 \u0627\u0644\u0645\u0641\u062a\u0648\u062d\u0629",
-   "link_to": "Open Purchase Order Lines",
-   "report_ref_doctype": "Purchase Order",
-   "type": "Report"
-  },
-  {
-   "color": "Purple",
-   "doc_view": "",
-   "label": "\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0645\u062e\u0632\u0648\u0646 GL",
-   "link_to": "Inventory Valuation (GL)",
-   "report_ref_doctype": "Item",
-   "type": "Report"
-  },
-  {
-   "color": "Teal",
-   "doc_view": "",
-   "label": "\u0645\u0644\u062e\u0635 \u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_to": "Inventory Valuation Summary",
-   "report_ref_doctype": "Item",
-   "type": "Report"
-  },
-  {
-   "color": "Pink",
-   "doc_view": "",
-   "label": "\u0623\u0631\u0635\u062f\u0629 \u0623\u0635\u0646\u0627\u0641 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_to": "Item Stock Balance",
-   "report_ref_doctype": "Item",
-   "type": "Report"
-  },
-  {
-   "color": "Yellow",
-   "doc_view": "",
-   "label": "\u062f\u0641\u062a\u0631 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_to": "Stock Ledger",
-   "report_ref_doctype": "Stock Entry",
-   "type": "Report"
-  },
-  {
-   "color": "Blue",
-   "doc_view": "",
-   "label": "\u0623\u0631\u0635\u062f\u0629 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_to": "Stock Balance",
-   "report_ref_doctype": "Item",
-   "type": "Report"
-  },
-  {
-   "color": "Green",
-   "doc_view": "",
-   "label": "\u0645\u0644\u062e\u0635 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_to": "Stock Summary",
-   "report_ref_doctype": "Item",
-   "type": "Report"
-  },
-  {
-   "color": "Orange",
-   "doc_view": "",
-   "label": "\u062d\u0631\u0643\u0629 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_to": "Stock Movement",
-   "report_ref_doctype": "Stock Entry",
-   "type": "Report"
-  },
-  {
-   "color": "Red",
-   "doc_view": "",
-   "label": "\u062a\u0642\u0627\u062f\u0645 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_to": "Stock Aging Report",
-   "report_ref_doctype": "Item",
-   "type": "Report"
-  },
-  {
-   "color": "Cyan",
-   "doc_view": "",
-   "label": "\u0633\u062c\u0644 \u0633\u0646\u062f\u0627\u062a \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
-   "link_to": "Stock Voucher Register",
-   "report_ref_doctype": "Stock Entry",
-   "type": "Report"
-  },
-  {
-   "color": "Purple",
-   "doc_view": "",
-   "label": "\u0627\u0644\u0645\u062e\u0632\u0648\u0646 \u0627\u0644\u0645\u0646\u062e\u0641\u0636",
-   "link_to": "Low Stock",
-   "report_ref_doctype": "Item",
-   "type": "Report"
-  },
-  {
-   "color": "Teal",
-   "doc_view": "",
-   "label": "\u0627\u0644\u0645\u062e\u0632\u0648\u0646 \u0627\u0644\u0631\u0627\u0643\u062f",
-   "link_to": "Dead Stock Report",
-   "report_ref_doctype": "Item",
-   "type": "Report"
-  },
-  {
-   "color": "Pink",
-   "doc_view": "",
-   "label": "\u062a\u0642\u0631\u064a\u0631 \u0627\u0646\u062a\u0647\u0627\u0621 \u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0629",
-   "link_to": "Expiry Report",
-   "report_ref_doctype": "Item",
-   "type": "Report"
-  },
-  {
-   "color": "Yellow",
-   "doc_view": "",
-   "label": "\u0627\u0633\u062a\u0644\u0627\u0645\u0627\u062a \u063a\u064a\u0631 \u0645\u0641\u0648\u062a\u0631\u0629",
-   "link_to": "Uninvoiced Goods Receipts",
-   "report_ref_doctype": "Purchase Receipt",
-   "type": "Report"
-  },
-  {
-   "color": "Blue",
-   "doc_view": "",
-   "label": "\u062a\u0642\u0631\u064a\u0631 \u0627\u0644\u062a\u062d\u0648\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u062e\u0632\u0646\u064a\u0629",
-   "link_to": "Warehouse Transfer Report",
-   "report_ref_doctype": "Stock Entry",
    "type": "Report"
   }
  ],
