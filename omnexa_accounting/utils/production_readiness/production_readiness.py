@@ -108,17 +108,45 @@ def _log_seed_operation(
 	return doc.name
 
 
+def _coa_account_class(value):
+	v = (value or "").strip()
+	if v == "Income":
+		return "Revenue"
+	return v if v in {"Asset", "Liability", "Equity", "Revenue", "Expense"} else ""
+
+
+def _ensure_coa_group(entry: dict, company: str, branch: str | None, parent_name: str | None) -> str:
+	"""COA split: group/header rows live in "Chart of Account"."""
+	filters = {"company": company, "account_number": entry["code"]}
+	if branch:
+		filters["branch"] = branch
+	name = frappe.db.get_value("Chart of Account", filters, "name")
+	values = {
+		"account_number": entry["code"],
+		"account_name": _localized_account_label(entry),
+		"company": company,
+		"branch": branch,
+		"account_class": _coa_account_class(entry.get("type")),
+		"account_type": _coa_account_class(entry.get("type")),
+		"main_account_type": _clean_main_account_type(entry.get("main")),
+		"sub_account_type": _clean_sub_account_type(entry.get("sub")),
+		"parent_account": parent_name,
+	}
+	if name:
+		doc = frappe.get_doc("Chart of Account", name)
+		doc.update({k: v for k, v in values.items() if v is not None})
+		doc.save(ignore_permissions=True)
+		return doc.name
+	doc = frappe.get_doc({"doctype": "Chart of Account", **{k: v for k, v in values.items() if v is not None}})
+	doc.insert(ignore_permissions=True)
+	return doc.name
+
+
 def _ensure_account(entry: dict, company: str, branch: str | None, parent_map: dict[str, str]) -> str:
 	parent_name = parent_map.get(entry.get("parent") or "")
-	if parent_name and not frappe.db.get_value("GL Account", parent_name, "is_group"):
-		# Defensive fix for fresh installs with partial/legacy rows:
-		# parent nodes must always be headers before any child is linked.
-		parent_doc = frappe.get_doc("GL Account", parent_name)
-		parent_doc.is_group = 1
-		if parent_doc.meta.has_field("posting_type"):
-			parent_doc.posting_type = "Header"
-		parent_doc.save(ignore_permissions=True)
-	filters = {"company": company, "account_number": entry["code"]
+	if int(entry.get("group") or 0):
+		return _ensure_coa_group(entry, company, branch, parent_name)
+	filters = {"company": company, "account_number": entry["code"], "is_group": 0
 	}
 	if branch:
 		filters["branch"] = branch
@@ -128,8 +156,9 @@ def _ensure_account(entry: dict, company: str, branch: str | None, parent_map: d
 		"account_name": _localized_account_label(entry),
 		"company": company,
 		"branch": branch,
-		"is_group": int(entry.get("group") or 0),
+		"is_group": 0,
 		"account_type": entry["type"],
+		"account_class": _coa_account_class(entry.get("type")) or entry["type"],
 		"main_account_type": _clean_main_account_type(entry.get("main")),
 		"sub_account_type": _clean_sub_account_type(entry.get("sub")),
 		"parent_account": parent_name

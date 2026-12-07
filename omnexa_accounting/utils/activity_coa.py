@@ -4,13 +4,17 @@
 """T1.7 — activity-scoped CoA subtree convention (Q8: unified CoA + dimensions).
 
 Activities with ``financial_mode = independent`` get a dedicated root node in
-the company chart: a group GL Account ``ACT-{activity_code}`` placed under the
-company's top-level group. All activity-owned accounts hang beneath it, giving
-segment-level statements without a parallel ledger.
+the company chart: a group node ``ACT-{activity_code}`` in **Chart of Account**
+placed under the company's top-level COA group. All activity-owned leaf
+accounts (GL Account) hang beneath it, giving segment-level statements without
+a parallel ledger.
 
 Dimension filtering on reports uses ``Journal Entry Account.activity`` with
 fallback to ``GL Account.activity`` (see balance_sheet/income_statement/
 trial_balance).
+
+COA split note: group/header nodes live in ``Chart of Account``; ``GL Account``
+is leaf-only (``parent_account`` links to a COA node).
 """
 
 from __future__ import annotations
@@ -27,10 +31,10 @@ def activity_root_account_name(activity: str) -> str:
 
 
 def get_activity_root(company: str, activity: str) -> str | None:
-	"""Return the activity root GL Account name for a company, or None."""
+	"""Return the activity root Chart of Account name for a company, or None."""
 	return frappe.db.get_value(
-		"GL Account",
-		{"company": company, "account_name": activity_root_account_name(activity), "is_group": 1},
+		"Chart of Account",
+		{"company": company, "account_name": activity_root_account_name(activity)},
 		"name",
 	)
 
@@ -38,7 +42,8 @@ def get_activity_root(company: str, activity: str) -> str | None:
 def get_or_create_activity_root(company: str, activity: str, parent_account: str | None = None) -> str:
 	"""Idempotently create the ``ACT-{code}`` group root for an activity.
 
-	``parent_account`` defaults to the company's first top-level group account.
+	``parent_account`` is a Chart of Account name; it defaults to the company's
+	first top-level COA node (empty parent).
 	"""
 	if not frappe.db.exists("Activity", activity):
 		frappe.throw(_("Unknown Activity: {0}").format(activity), title=_("Activity"))
@@ -49,28 +54,28 @@ def get_or_create_activity_root(company: str, activity: str, parent_account: str
 
 	if not parent_account:
 		parent_account = frappe.db.get_value(
-			"GL Account",
-			{"company": company, "is_group": 1, "parent_account": ["in", ("", None)]},
+			"Chart of Account",
+			{"company": company, "parent_account": ["in", ("", None)]},
 			"name",
 			order_by="lft asc",
 		)
 		if not parent_account:
 			parent_account = frappe.db.get_value(
-				"GL Account", {"company": company, "is_group": 1}, "name", order_by="lft asc"
+				"Chart of Account", {"company": company}, "name", order_by="lft asc"
 			)
 
 	account_name = activity_root_account_name(activity)
 	activity_name_en = frappe.db.get_value("Activity", activity, "activity_name_en") or activity
 	doc = frappe.get_doc(
 		{
-			"doctype": "GL Account",
+			"doctype": "Chart of Account",
 			"company": company,
+			"account_number": account_name,
 			"account_name": account_name,
 			"account_name_ar": frappe.db.get_value("Activity", activity, "activity_name_ar") or "",
-			"is_group": 1,
 			"parent_account": parent_account,
 			"activity": activity,
-			"allow_direct_posting": 0,
+			"account_class": "Expense",
 			"description": f"Activity root for {activity_name_en} (financial_mode=independent)",
 		}
 	)

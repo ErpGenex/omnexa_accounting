@@ -193,15 +193,34 @@ def reset_coa(
 		limit_page_length=100000,
 	)
 
-	backup_file = _make_backup_file(company, branch, gl_rows)
-	gl_before = len(gl_rows)
+	# COA split: group nodes live in "Chart of Account" — include them in the
+	# backup and reset scope so a full reset actually clears the whole tree.
+	coa_rows = []
+	if frappe.db.exists("DocType", "Chart of Account"):
+		coa_rows = frappe.get_all(
+			"Chart of Account",
+			filters=filters,
+			fields=[
+				"name", "company", "branch", "account_number", "account_name",
+				"account_type", "account_class", "parent_account", "lft", "rgt",
+			],
+			limit_page_length=100000,
+		)
+		for row in coa_rows:
+			row["_coa_node"] = 1
+
+	backup_file = _make_backup_file(company, branch, gl_rows + coa_rows)
+	gl_before = len(gl_rows) + len(coa_rows)
 
 	try:
 		# Clear defaults first to avoid dangling links.
 		_clear_company_gl_defaults(company, branch=branch)
 
-		# Delete GL accounts scoped to company (and branch if provided).
+		# Delete leaf GL accounts and COA group nodes scoped to company
+		# (and branch if provided).
 		frappe.db.delete("GL Account", filters)
+		if coa_rows:
+			frappe.db.delete("Chart of Account", filters)
 		frappe.db.commit()
 	except Exception as e:
 		_write_audit_log(
@@ -218,6 +237,8 @@ def reset_coa(
 
 	# Count remaining after delete.
 	remaining = frappe.db.count("GL Account", filters)
+	if coa_rows:
+		remaining += frappe.db.count("Chart of Account", filters)
 	gl_deleted = max(gl_before - int(remaining or 0), 0)
 	log_name = _write_audit_log(
 		company=company,

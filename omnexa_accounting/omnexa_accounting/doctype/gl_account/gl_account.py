@@ -5,7 +5,7 @@ import json
 
 import frappe
 from frappe import _
-from frappe.utils.nestedset import NestedSet
+from frappe.model.document import Document
 from frappe.utils import cint
 
 from omnexa_core.omnexa_core.feature_flags import is_feature_enabled
@@ -59,7 +59,7 @@ def _next_number_from_mask(mask: str, company: str) -> str:
 	return f"{prefix}{next_suffix}"
 
 
-class GLAccount(NestedSet):
+class GLAccount(Document):
 	def autoname(self):
 		"""Name new accounts after their generated account number so the
 		internal hash never becomes the visible identifier. Falls back to the
@@ -202,8 +202,9 @@ class GLAccount(NestedSet):
 	def _validate_parent_class_hierarchy(self):
 		if not self.parent_account:
 			return
+		# COA split: group nodes live in "Chart of Account"; GL Account is leaf-only.
 		parent = frappe.db.get_value(
-			"GL Account", self.parent_account, ["account_class", "account_type", "is_group"], as_dict=True
+			"Chart of Account", self.parent_account, ["account_class", "account_type"], as_dict=True
 		)
 		if not parent:
 			return
@@ -215,11 +216,17 @@ class GLAccount(NestedSet):
 				),
 				title=_("Account Hierarchy"),
 			)
-		if not cint(parent.is_group):
-			frappe.throw(_("Parent Account must be a Header/Group account."), title=_("Account Hierarchy"))
 
 	def _validate_posting_type_consistency(self):
 		pt = (self.posting_type or "Posting").strip()
+		# COA split: GL Account is leaf-only. Group/header nodes belong to
+		# "Chart of Account" — reject attempts to create them here.
+		if pt == "Header" or cint(self.is_group):
+			if self.is_new() or (self.get_doc_before_save() and not cint(self.get_doc_before_save().is_group)):
+				frappe.throw(
+					_("GL Account is leaf-only after the COA split. Create group/header nodes under Chart of Account."),
+					title=_("Chart of Account"),
+				)
 		if cint(self.is_group) and pt != "Header":
 			self.posting_type = "Header"
 			pt = "Header"

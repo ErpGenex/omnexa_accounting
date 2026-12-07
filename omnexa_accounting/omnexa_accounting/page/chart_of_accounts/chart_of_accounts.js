@@ -255,7 +255,7 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 				const indent = `<span class="coa-indent" style="width:${depth * 22}px"></span>`;
 				const toggle = hasKids ? `<a href="#" data-tgl="${esc(r.name)}" style="color:#166e63;text-decoration:none">${open ? "▾" : "▸"}</a> ` : `<span style="display:inline-block;width:14px"></span>`;
 				const status = r.is_frozen ? `<span class="coa-badge X">${T("مجمدة", "Frozen")}</span>` : (cint0js(r.is_group) ? `<span class="coa-badge E">${T("مجموعة", "Group")}</span>` : "");
-				$tb.append(`<tr data-name="${esc(r.name)}" style="cursor:pointer">
+				$tb.append(`<tr data-name="${esc(r.name)}" data-nt="${esc(r.node_type || "gl")}" style="cursor:pointer">
 					<td style="font-family:monospace;white-space:nowrap">${indent}${toggle}${esc(r.account_number || "—")}</td>
 					<td><b>${esc(r.account_name || "—")}</b> ${r.account_name_ar ? `<span style="color:#8a8172">· ${esc(r.account_name_ar)}</span>` : ""}</td>
 					<td>${esc(r.account_name_ar || "—")}</td>
@@ -283,7 +283,10 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		});
 		$card.on("click", "[data-edit]", function (e) {
 			e.stopPropagation();
-			openForm($(this).data("edit"));
+			const name = $(this).data("edit");
+			const nt = $(this).closest("tr").data("nt") || "gl";
+			if (nt === "coa") frappe.set_route("Form", "Chart of Account", name);
+			else openForm(name);
 		});
 		$card.on("click", "[data-addchild]", function (e) {
 			e.stopPropagation();
@@ -291,7 +294,10 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		});
 		$card.on("click", "tr[data-name]", function (e) {
 			if ($(e.target).is("button,a")) return;
-			openForm($(this).data("name"));
+			const name = $(this).data("name");
+			const nt = $(this).data("nt") || "gl";
+			if (nt === "coa") frappe.set_route("Form", "Chart of Account", name);
+			else openForm(name);
 		});
 	}
 

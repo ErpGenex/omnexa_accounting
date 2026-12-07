@@ -320,7 +320,7 @@
    "fieldname": "parent_account",
    "fieldtype": "Link",
    "label": "Parent Account",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "fieldname": "lft",
@@ -341,7 +341,7 @@
    "fieldtype": "Link",
    "hidden": 1,
    "label": "Old Parent",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "read_only": 1
   },
   {
@@ -440,7 +440,7 @@
    "permlevel": 0
   }
  ],
- "is_tree": 1,
+ "is_tree": 0,
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
@@ -453,7 +453,6 @@
  "search_fields": "account_number,account_name,account_label,display_code,external_reference,account_name_ar",
  "show_title_field_in_link": 1,
  "title_field": "account_label",
- "nsm_parent_field": "parent_account",
  "owner": "Administrator",
  "permissions": [
   {

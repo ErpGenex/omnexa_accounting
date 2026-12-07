@@ -84,7 +84,7 @@ def get_activities(company: str | None = None) -> list[dict]:
 @frappe.whitelist()
 def get_coa_stats(company: str, branch: str | None = None, activity: str | None = None) -> dict:
 	_check_read()
-	filters = {"company": company}
+	filters = {"company": company, "is_group": 0}
 	if branch:
 		filters["branch"] = branch
 	if activity:
@@ -94,14 +94,27 @@ def get_coa_stats(company: str, branch: str | None = None, activity: str | None 
 		filters=filters,
 		fields=["account_class", "is_group", "posting_type", "is_frozen"],
 	)
-	stats = {"total": len(rows), "groups": 0, "posting": 0, "frozen": 0, "by_class": {}}
+	stats = {"total": 0, "groups": 0, "posting": 0, "frozen": 0, "by_class": {}}
 	for r in rows:
-		if cint0(r.is_group):
-			stats["groups"] += 1
-		else:
-			stats["posting"] += 1
 		if cint0(r.is_frozen):
 			stats["frozen"] += 1
+		cls = r.account_class or "Unclassified"
+		stats["by_class"][cls] = stats["by_class"].get(cls, 0) + 1
+	# COA split: group/header nodes live in "Chart of Account".
+	coa_filters = {"company": company}
+	if branch:
+		coa_filters["branch"] = branch
+	if activity:
+		coa_filters["activity"] = activity
+	coa_rows = frappe.get_all(
+		"Chart of Account",
+		filters=coa_filters,
+		fields=["account_class"],
+	)
+	stats["groups"] = len(coa_rows)
+	stats["posting"] = len(rows)
+	stats["total"] = stats["groups"] + stats["posting"]
+	for r in coa_rows:
 		cls = r.account_class or "Unclassified"
 		stats["by_class"][cls] = stats["by_class"].get(cls, 0) + 1
 	return stats
@@ -111,7 +124,7 @@ def get_coa_stats(company: str, branch: str | None = None, activity: str | None 
 def get_coa_tree(company: str, branch: str | None = None, activity: str | None = None, query: str | None = None) -> list[dict]:
 	"""Flat account rows for client-side tree building (lft/rgt order)."""
 	_check_read()
-	filters = {"company": company}
+	filters = {"company": company, "is_group": 0}
 	if branch:
 		filters["branch"] = branch
 	if activity:
@@ -124,6 +137,46 @@ def get_coa_tree(company: str, branch: str | None = None, activity: str | None =
 		order_by="lft asc",
 		limit_page_length=0,
 	)
+	# COA split: prepend group/header nodes from "Chart of Account" so the
+	# client-side tree (keyed on parent_account -> name) renders the full
+	# hierarchy. GL leaves keep posting flags; COA rows are groups.
+	coa_filters = {"company": company}
+	if branch:
+		coa_filters["branch"] = branch
+	if activity:
+		coa_filters["activity"] = activity
+	coa_rows = frappe.get_all(
+		"Chart of Account",
+		filters=coa_filters,
+		fields=[
+			"name", "account_number", "account_name", "account_name_ar",
+			"account_label", "tree_label", "company", "branch", "activity",
+			"account_class", "account_type", "main_account_type",
+			"sub_account_type", "parent_account", "lft", "rgt", "modified",
+		],
+		order_by="lft asc",
+		limit_page_length=0,
+	)
+	coa_out = []
+	for r in coa_rows:
+		row = dict(r)
+		row["is_group"] = 1
+		row["posting_type"] = "Header"
+		row["node_type"] = "coa"
+		for k in ("is_frozen", "allow_direct_posting", "pl_bucket",
+				  "cash_flow_section", "working_capital_bucket",
+				  "consolidation_account_code", "group_reporting_tag",
+				  "intercompany_account", "is_stock_valuation",
+				  "is_reconcilable", "is_bank_account", "is_cash_account",
+				  "is_tax_account", "is_inventory_account",
+				  "requires_cost_center", "requires_project",
+				  "account_currency", "external_reference",
+				  "display_code", "manual_number_override"):
+			row.setdefault(k, None)
+		coa_out.append(row)
+	for r in rows:
+		r["node_type"] = "gl"
+	rows = coa_out + list(rows)
 	q = (query or "").strip().lower()
 	if q:
 		rows = [
@@ -326,11 +379,11 @@ def get_activity_overview(company: str) -> dict:
 			(company,),
 		)
 	)
-	# Existing activity roots: account_name = ACT-{code}
+	# Existing activity roots: ACT-{code} nodes now live in Chart of Account.
 	roots = dict(
 		frappe.db.sql(
-			"""SELECT account_name, name FROM `tabGL Account`
-			   WHERE company=%s AND is_group=1 AND account_name LIKE 'ACT-%%'""",
+			"""SELECT account_name, name FROM `tabChart of Account`
+			   WHERE company=%s AND account_name LIKE 'ACT-%%'""",
 			(company,),
 		)
 	)

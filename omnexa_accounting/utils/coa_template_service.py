@@ -192,6 +192,25 @@ def _sync_gl_labels(gl_doc) -> None:
 	)
 
 
+def _normalize_class(value: str | None) -> str:
+	v = (value or "").strip()
+	if v == "Income":
+		return "Revenue"
+	return v if v in {"Asset", "Liability", "Equity", "Revenue", "Expense"} else ""
+
+
+def _sync_coa_labels(coa_doc) -> None:
+	"""Same label convention as GL Account (account_label / tree_label)."""
+	name_value = (coa_doc.account_name or "").strip()
+	number_value = (coa_doc.account_number or "").strip()
+	coa_doc.account_label = name_value or _("Unnamed Account")
+	coa_doc.tree_label = (
+		f"{name_value} - {number_value}"
+		if name_value and number_value
+		else (name_value or number_value or _("Unnamed Account"))
+	)
+
+
 def _lang_is_ar(lang: str | None = None) -> bool:
 	lang = (lang or getattr(frappe.local, "lang", None) or "").lower()
 	return lang.startswith("ar")
@@ -451,56 +470,76 @@ def apply_coa_template_to_company(
 	# Parent-first ordering (simple + stable): shortest account_number first, then lexicographic.
 	lines.sort(key=lambda r: (len(r["account_number"]), r["account_number"]))
 
-	# Map account_number -> GL Account.name
+	# COA split: group/header rows materialize as "Chart of Account" nodes;
+	# posting rows materialize as leaf "GL Account" whose parent_account
+	# points at the COA node. mapping[code] holds the *COA* name for groups
+	# and the *GL* name for leaves — parents are always resolved through COA.
 	mapping: dict[str, str] = {}
 	created = 0
 	updated = 0
 
-	def _ensure_parent_is_group(gl_name: str | None) -> str | None:
-		if not gl_name:
+	def _find_coa(code: str) -> str | None:
+		if not code:
 			return None
-		if cint(frappe.db.get_value("GL Account", gl_name, "is_group")):
-			return gl_name
-		# Recover from legacy/partial trees: parent must be a group/header.
-		doc = frappe.get_doc("GL Account", gl_name)
-		doc.is_group = 1
-		if doc.meta.has_field("posting_type"):
-			doc.posting_type = "Header"
-		doc.save(ignore_permissions=True)
-		return doc.name
+		filters = {"company": company, "account_number": code}
+		if branch:
+			match = frappe.db.get_value("Chart of Account", dict(filters, branch=branch), "name")
+			if match:
+				return match
+			match = frappe.db.get_value(
+				"Chart of Account", dict(filters, branch=["in", ("", None)]), "name"
+			)
+			if match:
+				return match
+		return frappe.db.get_value("Chart of Account", filters, "name")
 
-	def find_existing_gl(code: str, require_group: bool = False) -> str | None:
+	def _ensure_coa_node(code: str, row: dict | None = None) -> str:
+		"""Return COA name for a group code; create a stub node if absent."""
+		existing = _find_coa(code)
+		if existing:
+			return existing
+		row = row or {}
+		coa = frappe.new_doc("Chart of Account")
+		coa.company = company
+		if branch:
+			coa.branch = branch
+		coa.account_number = code
+		coa.account_name = _row_account_name(row, lang=lang) or code
+		coa.account_name_ar = (row.get("account_name_ar") or "").strip() or None
+		coa.account_class = _normalize_class(row.get("account_type"))
+		coa.account_type = coa.account_class
+		coa.main_account_type = _clean_main_account_type(row.get("main_account_type"))
+		coa.sub_account_type = _clean_sub_account_type(row.get("sub_account_type"))
+		_sync_coa_labels(coa)
+		coa.insert(ignore_permissions=True)
+		return coa.name
+
+	def _resolve_parent_coa(parent_code: str | None) -> str | None:
+		if not parent_code:
+			return None
+		return mapping.get(parent_code) or _find_coa(parent_code) or _ensure_coa_node(parent_code)
+
+	def find_existing_gl(code: str) -> str | None:
 		if not code:
 			return None
 		if branch:
-			filters = {"company": company, "branch": branch, "account_number": code
-	}
-			if require_group:
-				filters["is_group"] = 1
-			match = frappe.db.get_value("GL Account", filters, "name")
+			match = frappe.db.get_value(
+				"GL Account",
+				{"company": company, "branch": branch, "account_number": code},
+				"name",
+			)
 			if match:
 				return match
-		# Prefer company-wide (empty branch) first.
-		filters = {"company": company, "branch": ["in", ("", None)], "account_number": code
-	}
-		if require_group:
-			filters["is_group"] = 1
-		match = frappe.db.get_value("GL Account", filters, "name")
+		match = frappe.db.get_value(
+			"GL Account",
+			{"company": company, "branch": ["in", ("", None)], "account_number": code},
+			"name",
+		)
 		if match:
 			return match
-		# Fallback: any match in company.
-		filters = {"company": company, "account_number": code
-	}
-		if require_group:
-			filters["is_group"] = 1
-		match = frappe.db.get_value("GL Account", filters, "name")
-		if match:
-			return match
-		if require_group:
-			# Last resort: promote any matching account to group.
-			return _ensure_parent_is_group(frappe.db.get_value("GL Account", {"company": company, "account_number": code
-	}, "name"))
-		return frappe.db.get_value("GL Account", filters, "name")
+		return frappe.db.get_value(
+			"GL Account", {"company": company, "account_number": code}, "name"
+		)
 
 	overwrite_names = int(overwrite_names or 0)
 
@@ -509,11 +548,50 @@ def apply_coa_template_to_company(
 		if not code:
 			continue
 
-		parent_gl = None
-		parent_code = r.get("parent_account_number")
-		if parent_code:
-			parent_gl = _ensure_parent_is_group(mapping.get(parent_code)) or find_existing_gl(parent_code, require_group=True)
+		parent_coa = _resolve_parent_coa(r.get("parent_account_number"))
+		is_group_row = int(r.get("is_group") or 0)
 
+		if is_group_row:
+			# ---- Chart of Account node ----
+			existing_coa = _find_coa(code)
+			if existing_coa:
+				coa = frappe.get_doc("Chart of Account", existing_coa)
+				name_value = _row_account_name(r, lang=lang)
+				if name_value and (overwrite_names or not (coa.account_name or "").strip()):
+					coa.account_name = name_value
+					coa.account_name_ar = (r.get("account_name_ar") or "").strip() or coa.account_name_ar
+				coa.account_class = _normalize_class(r.get("account_type")) or coa.account_class
+				coa.account_type = coa.account_class or coa.account_type
+				coa.main_account_type = _clean_main_account_type(r.get("main_account_type")) or coa.main_account_type
+				coa.sub_account_type = _clean_sub_account_type(r.get("sub_account_type")) or coa.sub_account_type
+				if parent_coa:
+					coa.parent_account = parent_coa
+				_sync_coa_labels(coa)
+				coa.save(ignore_permissions=True)
+				mapping[code] = coa.name
+				updated += 1
+				continue
+
+			coa = frappe.new_doc("Chart of Account")
+			coa.company = company
+			if branch:
+				coa.branch = branch
+			coa.account_number = code
+			coa.account_name = _row_account_name(r, lang=lang) or code
+			coa.account_name_ar = (r.get("account_name_ar") or "").strip() or None
+			coa.account_class = _normalize_class(r.get("account_type"))
+			coa.account_type = coa.account_class
+			coa.main_account_type = _clean_main_account_type(r.get("main_account_type"))
+			coa.sub_account_type = _clean_sub_account_type(r.get("sub_account_type"))
+			if parent_coa:
+				coa.parent_account = parent_coa
+			_sync_coa_labels(coa)
+			coa.insert(ignore_permissions=True)
+			mapping[code] = coa.name
+			created += 1
+			continue
+
+		# ---- leaf GL Account ----
 		existing = find_existing_gl(code)
 		if existing:
 			gl = frappe.get_doc("GL Account", existing)
@@ -521,11 +599,12 @@ def apply_coa_template_to_company(
 			if name_value and (overwrite_names or not (gl.account_name or "").strip() or gl.account_name == gl.name):
 				gl.account_name = name_value
 			gl.account_type = r.get("account_type") or gl.account_type
+			gl.account_class = _normalize_class(r.get("account_type")) or gl.account_class
 			incoming_main = _clean_main_account_type(r.get("main_account_type"))
 			incoming_sub = _clean_sub_account_type(r.get("sub_account_type"))
 			gl.main_account_type = incoming_main or gl.main_account_type
 			gl.sub_account_type = incoming_sub or gl.sub_account_type
-			gl.is_group = int(r.get("is_group") or 0)
+			gl.is_group = 0
 			gl.pl_bucket = r.get("pl_bucket") or gl.pl_bucket
 			gl.cash_flow_section = r.get("cash_flow_section") or gl.cash_flow_section
 			gl.working_capital_bucket = r.get("working_capital_bucket") or gl.working_capital_bucket
@@ -533,11 +612,8 @@ def apply_coa_template_to_company(
 			if gl.company != company:
 				# Safety: never cross-company mutate
 				frappe.throw(_("GL Account {0} belongs to a different company.").format(existing), title=_("COA Template"))
-			if branch and not gl.branch:
-				# Keep company-wide accounts company-wide unless explicitly created per-branch from scratch.
-				pass
-			if parent_gl:
-				gl.parent_account = parent_gl
+			if parent_coa:
+				gl.parent_account = parent_coa
 			_sync_gl_labels(gl)
 			gl.save(ignore_permissions=True)
 			mapping[code] = gl.name
@@ -551,15 +627,16 @@ def apply_coa_template_to_company(
 		gl.account_number = code
 		gl.account_name = _row_account_name(r, lang=lang) or code
 		gl.account_type = r.get("account_type")
+		gl.account_class = _normalize_class(r.get("account_type"))
 		gl.main_account_type = _clean_main_account_type(r.get("main_account_type"))
 		gl.sub_account_type = _clean_sub_account_type(r.get("sub_account_type"))
-		gl.is_group = int(r.get("is_group") or 0)
+		gl.is_group = 0
 		gl.pl_bucket = r.get("pl_bucket")
 		gl.cash_flow_section = r.get("cash_flow_section")
 		gl.working_capital_bucket = r.get("working_capital_bucket")
 		gl.is_stock_valuation = int(r.get("is_stock_valuation") or 0)
-		if parent_gl:
-			gl.parent_account = parent_gl
+		if parent_coa:
+			gl.parent_account = parent_coa
 		_sync_gl_labels(gl)
 		gl.insert(ignore_permissions=True)
 		mapping[code] = gl.name

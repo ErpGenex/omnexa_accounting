@@ -1,0 +1,296 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "hash",
+ "beta": 0,
+ "creation": "2026-12-07 00:00:00.000000",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_overview",
+  "account_number",
+  "manual_number_override",
+  "account_name",
+  "account_name_ar",
+  "account_label",
+  "tree_label",
+  "company",
+  "branch",
+  "activity",
+  "company_code",
+  "branch_code",
+  "display_code",
+  "account_class",
+  "account_type",
+  "main_account_type",
+  "sub_account_type",
+  "working_capital_bucket",
+  "tab_break_details",
+  "consolidation_account_code",
+  "group_reporting_tag",
+  "intercompany_account",
+  "parent_account",
+  "lft",
+  "rgt",
+  "old_parent",
+  "external_reference",
+  "segment_values",
+  "account_schema_version",
+  "column_break_omnexa_1",
+  "column_break_omnexa_2",
+  "attachments_section",
+  "supporting_attachment"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_overview",
+   "fieldtype": "Tab Break",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "account_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Account Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "manual_number_override",
+   "fieldtype": "Check",
+   "label": "Manual Number Override"
+  },
+  {
+   "fieldname": "account_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Account Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "account_name_ar",
+   "fieldtype": "Data",
+   "label": "Account Name (AR)"
+  },
+  {
+   "fieldname": "account_label",
+   "fieldtype": "Data",
+   "label": "Account Label",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tree_label",
+   "fieldtype": "Data",
+   "label": "Tree Label",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity"
+  },
+  {
+   "fieldname": "account_class",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Account Class",
+   "options": "Asset\nLiability\nEquity\nRevenue\nExpense",
+   "reqd": 1
+  },
+  {
+   "fieldname": "account_type",
+   "fieldtype": "Select",
+   "label": "Account Type",
+   "options": "Asset\nLiability\nEquity\nRevenue\nIncome\nExpense"
+  },
+  {
+   "fieldname": "main_account_type",
+   "fieldtype": "Link",
+   "label": "Main Account Type",
+   "options": "Account Type"
+  },
+  {
+   "fieldname": "sub_account_type",
+   "fieldtype": "Link",
+   "label": "Sub Account Type",
+   "options": "Account Type"
+  },
+  {
+   "fieldname": "working_capital_bucket",
+   "fieldtype": "Select",
+   "label": "Working Capital Bucket",
+   "options": "\nExclude\nTrade Receivables\nTrade Payables\nInventory\nOther\nReceivable\nPayable"
+  },
+  {
+   "fieldname": "tab_break_details",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "consolidation_account_code",
+   "fieldtype": "Data",
+   "label": "Consolidation Account Code"
+  },
+  {
+   "fieldname": "group_reporting_tag",
+   "fieldtype": "Data",
+   "label": "Group Reporting Tag"
+  },
+  {
+   "fieldname": "intercompany_account",
+   "fieldtype": "Check",
+   "label": "Intercompany Account"
+  },
+  {
+   "fieldname": "column_break_omnexa_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "parent_account",
+   "fieldtype": "Link",
+   "label": "Parent Account",
+   "options": "Chart of Account"
+  },
+  {
+   "fieldname": "lft",
+   "fieldtype": "Int",
+   "label": "Lft",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rgt",
+   "fieldtype": "Int",
+   "label": "Rgt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "old_parent",
+   "fieldtype": "Link",
+   "label": "Old Parent",
+   "options": "Chart of Account",
+   "read_only": 1
+  },
+  {
+   "fieldname": "external_reference",
+   "fieldtype": "Data",
+   "label": "External Reference"
+  },
+  {
+   "fieldname": "segment_values",
+   "fieldtype": "JSON",
+   "label": "Segment Values"
+  },
+  {
+   "fieldname": "account_schema_version",
+   "fieldtype": "Int",
+   "label": "Account Schema Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_omnexa_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company_code",
+   "fieldtype": "Data",
+   "label": "Company Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "branch_code",
+   "fieldtype": "Data",
+   "label": "Branch Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "display_code",
+   "fieldtype": "Data",
+   "label": "Display Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments"
+  },
+  {
+   "fieldname": "supporting_attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting Attachment"
+  }
+ ],
+ "hide_toolbar": 0,
+ "index_web_pages_for_search": 1,
+ "istable": 0,
+ "issingle": 0,
+ "is_submittable": 0,
+ "is_tree": 1,
+ "links": [],
+ "modified": "2026-12-07 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Omnexa Accounting",
+ "name": "Chart of Account",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "account_name",
+ "track_changes": 1
+}
