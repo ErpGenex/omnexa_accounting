@@ -103,6 +103,15 @@
    "in_standard_filter": 0
   },
   {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "options": "Activity",
+   "label": "Activity",
+   "insert_after": "branch",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
    "default": "0",
    "description": "Cutover / opening balance entry; allowed to post when fiscal period is frozen (controlled)",
    "fieldname": "is_opening",

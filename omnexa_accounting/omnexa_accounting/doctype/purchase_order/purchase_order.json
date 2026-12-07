@@ -63,6 +63,15 @@
    "in_standard_filter": 0
   },
   {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "options": "Activity",
+   "label": "Activity",
+   "insert_after": "branch",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
    "fieldname": "column_break_header_1",
    "fieldtype": "Column Break"
   },
