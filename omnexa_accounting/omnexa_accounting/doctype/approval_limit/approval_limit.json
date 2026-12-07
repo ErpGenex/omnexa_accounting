@@ -10,6 +10,7 @@
   "min_amount",
   "required_role",
   "company",
+  "activity",
   "is_active",
   "remarks"
  ],
@@ -53,6 +54,15 @@
    "label": "Company (الشركة — اختياري)",
    "options": "Company",
    "description": "اتركه فارغاً لتطبيق الحد على كل الشركات"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "options": "Activity",
+   "label": "Activity",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Owning business activity (org scope)."
   },
   {
    "fieldname": "is_active",
