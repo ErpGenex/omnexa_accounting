@@ -19,7 +19,7 @@ from frappe.utils import cint
 from omnexa_accounting.utils.coa_settings import get_coa_settings
 
 
-class ChartOfAccount(NestedSet):
+class ChartofAccount(NestedSet):
 	def autoname(self):
 		"""Prefer the account number as document name (same convention as the
 		legacy GL Account groups) so leaf parent links keep resolving. Falls back
