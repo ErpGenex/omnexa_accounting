@@ -339,11 +339,12 @@ def build_account_number(doc, company: str | None = None,
 
 
 def preview_account_shape(company: str | None, sample: dict | None = None) -> dict:
-	"""Render the full account-number *shape*: every code segment in order,
-	resolved value when dimensions are known, ``<key>`` placeholder otherwise.
+	"""Render the full account-number *shape*: every code segment in order.
 
-	Returns ``{"shape": "02-SM-HO-<activity>-…-<serial>", "parts": [...]}`` so
-	the UI can show per-segment chips instead of a misleading short number.
+	Resolved dimensions show their real code; anything missing renders as
+	zeros padded to the segment length (``<serial>`` shows zeros too), so
+	the preview always looks like a real account number, e.g.
+	``02-002-019-000-00-00-00000``.
 	"""
 	company = company or (sample or {}).get("company")
 	sample = sample or {}
@@ -362,23 +363,25 @@ def preview_account_shape(company: str | None, sample: dict | None = None) -> di
 		seg_type = (seg.get("segment_type") or "").strip()
 		key = (seg.get("segment_key") or seg_type or "").strip()
 		sep = seg.get("separator") or ""
+		length = cint0(seg.get("length")) or (5 if seg_type in SERIAL_TYPES else 2)
 		if seg_type in SERIAL_TYPES:
-			shape_parts.append((sep if shape_parts else "") + "<serial>")
+			display = "0" * length
+			shape_parts.append((sep if shape_parts else "") + display)
 			parts.append({
 				"seq": seg.get("seq"), "key": key, "type": seg_type,
 				"name_en": seg.get("segment_name_en"), "name_ar": seg.get("segment_name_ar"),
-				"value": None, "resolved": False, "placeholder": "<serial>",
+				"value": display, "resolved": False, "placeholder": "<serial>",
 				"separator": sep,
 			})
 			continue
-		resolved = _resolve_segment(seg, doc, company or "")
-		display = resolved if resolved is not None else f"<{key or seg_type}>"
+		raw = _resolve_segment(seg, doc, company or "")
+		display = raw if raw is not None else "0" * length
 		shape_parts.append((sep if shape_parts else "") + display)
 		parts.append({
 			"seq": seg.get("seq"), "key": key, "type": seg_type,
 			"name_en": seg.get("segment_name_en"), "name_ar": seg.get("segment_name_ar"),
-			"value": resolved, "resolved": resolved is not None,
-			"placeholder": None if resolved is not None else f"<{key or seg_type}>",
+			"value": display, "resolved": raw is not None,
+			"placeholder": None,
 			"separator": sep,
 		})
 	return {"shape": "".join(shape_parts), "parts": parts}
