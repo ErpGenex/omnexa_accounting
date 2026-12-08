@@ -127,6 +127,12 @@ WORKSPACE_SECTIONS: list[tuple[str, list[WorkspaceLink]]] = [
 			("Report", "Project Financial Statement", "Project Financial Statement"),
 		],
 	),
+	(
+		"🏗️ Projects",
+		[
+			("Page", "pm-project-wizard", "Project Wizard"),
+		],
+	),
 ]
 
 
