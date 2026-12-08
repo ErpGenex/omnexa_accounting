@@ -255,7 +255,10 @@ doc_events = {
 		"before_validate": "omnexa_accounting.utils.enterprise_hooks.ensure_item_code"
 	},
 	"Customer": {
-		"before_validate": "omnexa_accounting.utils.enterprise_hooks.ensure_customer_code",
+		"before_validate": [
+			"omnexa_accounting.utils.enterprise_hooks.ensure_customer_code",
+			"omnexa_core.omnexa_core.user_context.apply_client_org_defaults",
+		],
 		"validate": "omnexa_accounting.utils.party_gl_accounts.ensure_customer_receivable_account"
 	},
 	"Supplier": {

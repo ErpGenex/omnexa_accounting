@@ -87,8 +87,6 @@
    "label": "Company",
    "options": "Company",
    "in_list_view": 1,
-   "hidden": 1,
-   "read_only": 1,
    "in_standard_filter": 0
   },
   {
@@ -340,8 +338,6 @@
    "label": "Branch",
    "options": "Branch",
    "in_list_view": 1,
-   "hidden": 1,
-   "read_only": 1,
    "in_standard_filter": 0
   },
   {
