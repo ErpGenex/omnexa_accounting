@@ -231,7 +231,7 @@
    "depends_on": "eval:doc.party_kind == 'hospital'",
    "fieldname": "healthcare_patient",
    "fieldtype": "Link",
-   "label": "Patient (مريض)",
+   "label": "Customer (عميل)",
    "options": "Healthcare Patient"
   },
   {

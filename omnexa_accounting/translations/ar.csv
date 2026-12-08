@@ -1616,8 +1616,8 @@ Party Type,Party Type
 Passed through to Journal Entry lines when stock movements auto-post GL.,Passed through إلى قيد يومية قيد lines عند سهم movements آلي ترحيل الأستاذ العام.
 Passport,جواز سفر
 Passport Number,جواز سفر الرقم
-Patient (مريض),المريض (مريض)
-Patient is required for a hospital company.,المريض مطلوب لـ a مستشفى الشركة .
+Customer (عميل),العميل (عميل)
+Customer is required for a hospital company.,العميل مطلوب لشركة مستشفى.
 Paused,موقوف
 Payable,مستحق الدفع
 Payable bucket requires Liability account type.,يتطلب مستحق الدفع bucket التزام حساب نوع.

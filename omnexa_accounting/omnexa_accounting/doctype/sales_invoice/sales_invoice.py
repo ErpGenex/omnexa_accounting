@@ -64,7 +64,7 @@ class SalesInvoice(Document):
 		kind = self.party_kind
 		if kind == "hospital":
 			if not self.get("healthcare_patient"):
-				frappe.throw(_("Patient is required for a hospital company."), title=_("Party"))
+				frappe.throw(_("Customer is required for a hospital company."), title=_("Party"))
 			if not self.customer:
 				self.customer = frappe.db.get_value(
 					"Healthcare Patient", self.healthcare_patient, "billing_customer"
