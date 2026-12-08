@@ -14,6 +14,8 @@ class Item(Document):
 
 	def validate(self):
 		self._sync_product_type_logic()
+		self._sync_uoms()
+		self._validate_operations()
 		self._validate_inventory_control_gl()
 		existing = frappe.db.get_value(
 			"Item",
@@ -49,9 +51,36 @@ class Item(Document):
 			self.can_be_manufactured = 1
 			if not self.manufacturing_role or self.manufacturing_role == "Finished Good":
 				self.manufacturing_role = "Sub Assembly"
+		elif product_type == "Process Item":
+			# Operational process item: sold/delivered as a service-like output,
+			# costs and crew come from its routing/work-center defaults.
+			self.is_stock_item = 0
+			self.can_be_manufactured = 0
+			self.manufacturing_role = "Process"
 		else:
 			if not self.manufacturing_role or self.manufacturing_role == "Service":
 				self.manufacturing_role = "Finished Good"
+
+	def _sync_uoms(self):
+		"""Alternate UOMs default to the stock UOM when left empty."""
+		if not self.sales_uom:
+			self.sales_uom = self.stock_uom
+		if not self.purchase_uom:
+			self.purchase_uom = self.stock_uom
+
+	def _validate_operations(self):
+		"""Composition/operations coherence for Kit and Process items."""
+		if self.default_bom and not self.can_be_manufactured:
+			frappe.throw(
+				_("A default BOM requires the item to be manufacturable (Kit or Finished Good)."),
+				title=_("Validation"),
+			)
+		if self.default_routing and not frappe.db.exists("Manufacturing Routing", self.default_routing):
+			frappe.throw(_("Default Routing does not exist."), title=_("Validation"))
+		if self.default_work_center and not frappe.db.exists("Work Center", self.default_work_center):
+			frappe.throw(_("Default Work Center does not exist."), title=_("Validation"))
+		if (self.operation_setup_cost or 0) < 0 or (self.standard_crew_size or 0) < 0:
+			frappe.throw(_("Operation cost and crew size cannot be negative."), title=_("Validation"))
 
 	def _validate_inventory_control_gl(self):
 		if not self.inventory_control_account:

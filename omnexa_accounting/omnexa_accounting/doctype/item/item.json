@@ -14,6 +14,8 @@
   "product_type",
   "company",
   "stock_uom",
+  "sales_uom",
+  "purchase_uom",
   "classification_code",
   "disabled",
   "item_image",
@@ -41,6 +43,13 @@
   "has_batch_no",
   "inventory_control_account",
   "tab_break_manufacturing",
+  "operations_section",
+  "default_bom",
+  "default_routing",
+  "default_work_center",
+  "operation_setup_cost",
+  "standard_crew_size",
+  "standard_operation_hours",
   "manufacturing_role",
   "can_be_manufactured",
   "requires_dynamic_composition",
@@ -92,7 +101,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Product Type",
-   "options": "Traditional Product\nService\nRaw Material\nConsumable\nKit",
+   "options": "Traditional Product\nService\nRaw Material\nConsumable\nKit\nProcess Item",
    "reqd": 1
   },
   {
@@ -211,7 +220,7 @@
    "fieldname": "manufacturing_role",
    "fieldtype": "Select",
    "label": "Manufacturing Role",
-   "options": "Finished Good\nRaw Material\nConsumable\nSub Assembly\nService"
+   "options": "Finished Good\nRaw Material\nConsumable\nSub Assembly\nService\nProcess"
   },
   {
    "default": "0",
@@ -486,6 +495,64 @@
    "unique": 0,
    "bold": 0,
    "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "sales_uom",
+   "fieldtype": "Link",
+   "label": "Sales UOM",
+   "options": "UOM",
+   "insert_after": "stock_uom"
+  },
+  {
+   "fieldname": "purchase_uom",
+   "fieldtype": "Link",
+   "label": "Purchase UOM",
+   "options": "UOM",
+   "insert_after": "sales_uom"
+  },
+  {
+   "fieldname": "operations_section",
+   "fieldtype": "Section Break",
+   "label": "Operations & Composition"
+  },
+  {
+   "fieldname": "default_bom",
+   "fieldtype": "Link",
+   "label": "Default BOM",
+   "options": "Manufacturing BOM",
+   "insert_after": "operations_section"
+  },
+  {
+   "fieldname": "default_routing",
+   "fieldtype": "Link",
+   "label": "Default Routing",
+   "options": "Manufacturing Routing",
+   "insert_after": "default_bom"
+  },
+  {
+   "fieldname": "default_work_center",
+   "fieldtype": "Link",
+   "label": "Default Work Center",
+   "options": "Work Center",
+   "insert_after": "default_routing"
+  },
+  {
+   "fieldname": "operation_setup_cost",
+   "fieldtype": "Currency",
+   "label": "Operation Setup Cost",
+   "insert_after": "default_work_center"
+  },
+  {
+   "fieldname": "standard_crew_size",
+   "fieldtype": "Int",
+   "label": "Standard Crew / Team Size",
+   "insert_after": "operation_setup_cost"
+  },
+  {
+   "fieldname": "standard_operation_hours",
+   "fieldtype": "Float",
+   "label": "Standard Operation Hours",
+   "insert_after": "standard_crew_size"
   }
  ],
  "grid_page_length": 50,
