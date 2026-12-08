@@ -56,17 +56,21 @@ def get_setup_context(company: str | None = None) -> dict:
 	)
 	activities = frappe.get_all(
 		"Activity",
-		filters={"status": ["!=", "Retired"]},
+		filters={"status": ["!=", "Retired"], "is_system": 0},
 		fields=["name", "activity_code", "activity_name_en", "activity_name_ar",
 				"sector", "app_slug", "module", "status", "cost_center",
 				"default_income_account", "default_expense_account", "default_cogs_account"],
 		order_by="activity_name_en asc",
 	)
-	assignments = frappe.get_all(
-		"Branch Activity",
-		fields=["name", "company", "branch", "activity", "financial_mode", "status",
-				"effective_from", "effective_to"],
-	)
+	static_acts = set(frappe.get_all("Activity", filters={"is_system": 1}, pluck="name"))
+	assignments = [
+		a for a in frappe.get_all(
+			"Branch Activity",
+			fields=["name", "company", "branch", "activity", "financial_mode", "status",
+					"effective_from", "effective_to"],
+		)
+		if a.activity not in static_acts
+	]
 	cost_centers = frappe.get_all(
 		"Cost Center",
 		filters={"company": company} if company else {},
@@ -197,6 +201,8 @@ def validate_setup(payload: dict) -> tuple[dict, list[str], list[str]]:
 	# --- Activity ---
 	activity_name = ""
 	if act["mode"] == "existing":
+		if act["name"] and frappe.db.get_value("Activity", act["name"], "is_system"):
+			frappe.throw(_("Static activities cannot be managed from this wizard."), title=_("Validation"))
 		if not act["name"] or not frappe.db.exists("Activity", act["name"]):
 			errors.append(_("Selected activity does not exist."))
 		else:
