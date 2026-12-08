@@ -6,18 +6,73 @@
  "docstatus": 0,
  "doctype": "Report",
  "filters": [
-  {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "reqd": 1, "width": "180px"},
-  {"fieldname": "from_date", "fieldtype": "Date", "label": "From Date", "reqd": 1, "width": "120px"},
-  {"fieldname": "to_date", "fieldtype": "Date", "label": "To Date", "reqd": 1, "width": "120px"},
-  {"fieldname": "primary_partner_name", "fieldtype": "Data", "label": "Primary Partner Name", "width": "180px"},
-  {"fieldname": "secondary_partner_name", "fieldtype": "Data", "label": "Secondary Partner Name", "width": "180px"},
-  {"fieldname": "branch", "fieldtype": "Link", "label": "Branch", "options": "Branch", "width": "180px"},
-  {"fieldname": "primary_current_account", "fieldtype": "Link", "label": "Primary Current Account", "options": "GL Account", "width": "220px"},
-  {"fieldname": "secondary_pct", "fieldtype": "Float", "label": "Secondary Ownership %", "default": "20", "width": "120px"}
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "width": "180px"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "reqd": 1,
+   "width": "120px"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity",
+   "reqd": 0,
+   "width": "180px"
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "reqd": 1,
+   "width": "120px"
+  },
+  {
+   "fieldname": "primary_partner_name",
+   "fieldtype": "Data",
+   "label": "Primary Partner Name",
+   "width": "180px"
+  },
+  {
+   "fieldname": "secondary_partner_name",
+   "fieldtype": "Data",
+   "label": "Secondary Partner Name",
+   "width": "180px"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "width": "180px"
+  },
+  {
+   "fieldname": "primary_current_account",
+   "fieldtype": "Link",
+   "label": "Primary Current Account",
+   "options": "GL Account",
+   "width": "220px"
+  },
+  {
+   "fieldname": "secondary_pct",
+   "fieldtype": "Float",
+   "label": "Secondary Ownership %",
+   "default": "20",
+   "width": "120px"
+  }
  ],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2026-06-24 12:38:00",
+ "modified": "2026-12-08 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Omnexa Accounting",
  "name": "Partner Recovery Report",
@@ -28,9 +83,14 @@
  "report_name": "Partner Recovery Report",
  "report_type": "Script Report",
  "roles": [
-  {"role": "System Manager"},
-  {"role": "Accounts Manager"},
-  {"role": "Accounts User"}
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Accounts User"
+  }
  ]
 }
-

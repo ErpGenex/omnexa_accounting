@@ -21,6 +21,14 @@
    "width": "120px"
   },
   {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity",
+   "reqd": 0,
+   "width": "180px"
+  },
+  {
    "fieldname": "branch",
    "fieldtype": "Link",
    "label": "Branch",
@@ -30,7 +38,7 @@
  ],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2026-12-05 00:00:00",
+ "modified": "2026-12-08 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Omnexa Accounting",
  "name": "Balance Sheet",

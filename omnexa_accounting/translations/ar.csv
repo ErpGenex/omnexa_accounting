@@ -3,56 +3,101 @@
 (Elimination Matrix),(Elimination Matrix)
 (Elimination),(Elimination)
 (Unspecified),(Unspecified)
-1 unit of From Currency equals this many units of To Currency,1 unit of من العملة equals this many units of إلى العملة
+1 unit of From Currency equals this many units of To Currency,1 وحدة من من العملة equals هذا كثير وحدات من إلى العملة
+A,A
+A type with a Parent Type cannot be a main type.,نوع مع أب النوع لا يمكن يكون رئيسي نوع.
 A. Cash flows from operating activities,A. Cash flows from operating activities
+AA,AA
+AAA,AAA
 ABC Analysis Report,تقرير ABC التحليل
 ABC Class,ABC Class
+ABC Classification,ABC تصنيف
+Abstain,Abstain
 Access Control Summary,ملخص الوصول التحكم
 Account,حساب
 Account Class,حساب فئة
 "Account Class must be Asset, Liability, Equity, Revenue, or Expense.","يجب أن حساب فئة يكون أصل, التزام, حقوق ملكية, الإيراد, أو المصروف."
 Account Currency,حساب العملة
 Account Currency is invalid.,حساب العملة هو غير صالح.
+Account has child accounts and cannot be deleted.,حساب لديه فرعي حسابات و لا يمكن يكون حُذف.
+Account has transactions/references and cannot be deleted: {0},حساب لديه معاملات/مراجع و لا يمكن يكون حُذف: {0}
 Account Head,Account Head
 Account Hierarchy,Account Hierarchy
 Account Label,حساب التسمية
+Account Mapping Profile,حساب Mapping الملف الشخصي
+Account Mapping Template,Account Mapping Template
+Account Mapping Template Line,حساب Mapping قالب خط
 Account Name,اسم حساب
 Account Name (AR),حساب الاسم (AR)
-Account Name (Arabic),Account الاسم (Arabic)
+Account Name (Arabic),حساب الاسم (العربية)
 Account Name (EN),حساب الاسم (EN)
+Account not found,لم يُعثر على حساب
 Account Number,حساب الرقم
-Account number mask is required: {0},Account number mask is required: {0}
-Account Number Masks,Account الرقم Masks
+Account number mask is required: {0},حساب رقم mask هو مطلوب: {0}
+Account Number Masks,حساب الرقم Masks
 Account Number {0} already exists for company {1},حساب الرقم {0} موجود بالفعل لـ الشركة {1}
+Account Schema Version,حساب مخطط إصدار
 Account Title,حساب العنوان
 Account Type,نوع حساب
 "Account Type must be Asset, Liability, Equity, Revenue, or Expense.","يجب أن نوع حساب يكون أصل, التزام, حقوق ملكية, الإيراد, أو المصروف."
+Account {0} belongs to a different company.,حساب {0} ينتمي إلى مختلف شركة.
+"Account {0} belongs to {1}, not {2}.","حساب {0} ينتمي إلى {1}, لا {2}."
+Account {0} is a group account,حساب {0} هو a مجموعة حساب
+Account {0} is a group account.,حساب {0} هو a مجموعة حساب.
+Account {0} is frozen.,Account {0} is frozen.
+Account {0} not found.,لم يُعثر على حساب {0}
 Accounting,المحاسبة
+Accounting & Tax,المحاسبة و ضريبة
 Accounting Policies,المحاسبة سياسات
+Accounting Posted At,المحاسبة مرحّل في
+Accounting Posted By,المحاسبة مرحّل بواسطة
+Accounting Posting,المحاسبة ترحيل
+Accounting Treatment,المحاسبة علاج
 Accounts,حسابات
 Accounts Grid,حسابات شبكة
 Accounts Manager,حسابات مدير
 Accounts Payable,الذمم الدائنة
 Accounts Receivable,الذمم المدينة
-Accounts resolved via Company defaults → CoA account_number → name patterns. Sources shown per row.,Accounts resolved via Company defaults → CoA account_number → name patterns. Sources shown per row.
+Accounts resolved via Company defaults → CoA account_number → name patterns. Sources shown per row.,الحسابات محلول via الشركة الافتراضيات → Co account_number → اسم الأنماط. Sources معروض لكل صف.
 Accounts User,حسابات مستخدم
-Accruals,Accruals
+Accruals,المستحقات
+Accrued Profit Distribution,مستحق ربح التوزيع
+Acct #,Acct #
+Accumulated Depreciation,Accumulated Depreciation
+Achieved,Achieved
+Achieved Date,Achieved Date
 Action,إجراء
 Actions,إجراءات
 Active,نشط
 Activity,النشاط
+Activity already assigned to {0} — will update.,النشاط بالفعل مُسند إلى {0} — سوف تحديث.
+Activity code is required.,النشاط الرمز مطلوب
 Activity count,النشاط عدد
+Activity dimension — falls back to GL Account.activity in FS reports (T1.7).,النشاط بُعد — falls خلف إلى GL حساب . نشاط في FS التقارير (T1.7).
+Activity dimension — propagates to Journal Entry lines.,النشاط بُعد — propagates إلى قيد يومية قيد lines.
+Activity dimension — propagates to Stock Ledger Entry.,النشاط بُعد — propagates إلى مخزون دفتر أستاذ قيد.
+Activity dimension — used for activity-scoped stock isolation.,النشاط بُعد — مستخدم لـ نشاط scoped سهم isolation.
+Activity dimension.,النشاط بُعد.
+Activity is inactive.,النشاط هو غير نشط.
+Activity name (EN) is required.,النشاط الاسم (EN) مطلوب
 Activity Type,نوع النشاط
+Activity {0} differs from Project activity {1}.,النشاط {0} differs من مشروع نشاط {1}.
+ActivityCash,النشاط نقدي
+ActivityTreasury,Activity Treasury
 Actual,فعلي
 Actual Funding,Actual Funding
-Add at least one budget line.,إضافة في الأقل one ميزانية خط.
-Add at least one landed cost charge line.,Add at least one landed cost charge line.
-Add at least one line item.,إضافة في الأقل one خط صنف.
-Add at least one stock reconciliation item.,إضافة في الأقل one سهم تسوية صنف.
+Add at least one budget line.,إضافة في أقل واحد ميزانية خط.
+Add at least one landed cost charge line.,إضافة في أقل واحد landed تكلفة رسوم خط.
+Add at least one line item.,إضافة في أقل واحد خط صنف.
+Add at least one stock reconciliation item.,إضافة في أقل واحد سهم تسوية صنف.
 Address,العنوان
+Address Line 1,سطر العنوان 1
+Address Line 2,سطر العنوان 2
+Address Type,نوع العنوان
+Addresses,العناوين
 Adjusted Closing Cr,Adjusted Closing Cr
 Adjusted Closing Dr,Adjusted Closing Dr
-Adjusted Trial Balance,ميزان المراجعة المعدّل
+Adjusted Trial Balance,Adjusted تجربة الرصيد
 Adjusted Trial Balance — Book + Audit Adjustments,Adjusted Trial Balance — Book + Audit Adjustments
 Adjustment,تسوية
 Adjustment Cr,تسوية Cr
@@ -60,14 +105,22 @@ Adjustment Dr,تسوية Dr
 Adjustment Reason,تسوية السبب
 Adjustment Rule,تسوية قاعدة
 Adjustments — working capital,Adjustments — working capital
+Admin Reallocation,Admin Reallocation
 Administrator,المسؤول
 Ads,Ads
 Advanced,متقدم
-Aging Bucket,Aging Bucket
-Aging bucket,Aging bucket
-Aging Days,Aging Days
-"Aging days from due date, or posting date if due date is empty. Open invoices only.","Aging days from due date, or posting date if due date is empty. Open invoices only."
-"Aging from due date, or posting date if due date is empty. Unpaid supplier invoices only.","Aging from due date, or posting date if due date is empty. Unpaid supplier invoices only."
+Aging Bucket,أعمار الذمم Bucket
+Aging bucket,أعمار الذمم bucket
+Aging Days,أعمار الذمم الأيام
+"Aging days from due date, or posting date if due date is empty. Open invoices only.","أعمار الذمم الأيام من مستحق تاريخ, أو posting تاريخ إذا مستحق تاريخ هو فارغ. فتح الفواتير فقط."
+"Aging from due date, or posting date if due date is empty. Unpaid supplier invoices only.","أعمار الذمم من مستحق تاريخ, أو posting تاريخ إذا مستحق تاريخ هو فارغ. غير مدفوع مورد الفواتير فقط."
+Agreement,اتفاق
+Agreement already {0}.,اتفاق بالفعل {0}.
+Agreement defaulted,Agreement defaulted
+Agreement is {0} and version-locked. Create an amendment (new version) to change financial terms.,اتفاقية هو {0} و إصدار مقفل. أنشئ amendment (جديد إصدار) إلى تغيير مالي فترات.
+Agreement Number,اتفاق الرقم
+Agreement Status,حالة اتفاق
+Agreement terminated,Agreement terminated
 Agriculture,الزراعة
 AI & Intelligence,الذكاء الاصطناعي والتحليلات
 All,الكل
@@ -75,37 +128,56 @@ All activities,كل الأنشطة
 All Branches,الكل فروع
 All branches,كل الفروع
 All Items,الكل أصناف
-All Warehouses,الكل Warehouses
+All Warehouses,الكل المستودعات
 Allocated Amount,مخصص المبلغ
-Allocated Amount in row {0} exceeds outstanding reference amount.,Allocated Amount in row {0} exceeds outstanding reference amount.
-Allocated Amount must be greater than zero in row {0}.,Allocated Amount must be greater than zero in row {0}.
-Allocated GL value,مخصص GL القيمة
+Allocated Amount in row {0} exceeds outstanding reference amount.,مخصص المبلغ في صف {0} exceeds outstanding مرجع مبلغ.
+Allocated Amount must be greater than zero in row {0}.,يجب أن مخصص المبلغ يكون أكبر من من صفر في صف {0}.
+Allocated GL value,مخصص GL قيمة
 Allocation,تخصيص
-Allow Direct Posting,Allow Direct Posting
-Allow Direct Posting Default,Allow Direct Posting Default
-Allow manual account numbering override (restricted by role).,Allow manual account numbering override (restricted by role).
+Allow Direct Posting,السماح مباشر ترحيل
+Allow Direct Posting Default,السماح مباشر ترحيل افتراضي
+Allow General Value,السماح عام قيمة
+Allow manual account numbering override (restricted by role).,السماح يدوي حساب numbering override (مقيّد بواسطة دور).
+Allowed Transaction Types,مسموح معاملة أنواع
 ALM,إدارة الأصول والخصوم
 Amended From,معدّل من
 Amortization,استهلاك
 Amount,المبلغ
+Amount at Risk,المبلغ في مخاطر
 Amount cannot be negative.,المبلغ لا يمكن يكون سالب.
-An account cannot be both Bank and Cash at the same time.,An حساب لا يمكن يكون كلاهما بنك و نقدي في the نفس الوقت.
-"An exchange rate for this company, date, and currency pair already exists.","An exchange rate for this company, date, and currency pair already exists."
+Amount must be greater than zero.,يجب أن المبلغ يكون أكبر من من صفر.
+Amounts,المبالغ
+An account cannot be both Bank and Cash at the same time.,حساب لا يمكن يكون كلاهما بنك و نقدي في نفس وقت.
+An account type cannot be its own parent.,حساب نوع لا يمكن يكون خاصته own أب.
+An active mapping already exists for this scope and category.,نشط mapping بالفعل exists لـ هذا نطاق و فئة.
+"An exchange rate for this company, date, and currency pair already exists.","تبادل معدل لـ هذا شركة, تاريخ, و عملة pair موجود بالفعل"
+An open {0} event already exists for this agreement ({1}).,An مفتوح {0} حدث موجود بالفعل لـ هذا اتفاق ({1}).
+Analytical,Analytical
 Annual Leave Days,سنوي إجازة أيام
 Annual Leave Days cannot be negative.,سنوي إجازة أيام لا يمكن يكون سالب.
 API,واجهة API
 API Base URL,واجهة API Base URL
 API Key,واجهة API مفتاح
 API Secret,واجهة API سري
+Applied Amount,Applied Amount
 Approval,موافقة
+Approval Limit,موافقة حد
+Approval Policy,موافقة سياسة
 Approval Reference,موافقة المرجع
 Approval Rule,موافقة قاعدة
+Approval Status,حالة موافقة
 Approvals,الموافقات
 APPROVED,معتمد
 Approved,معتمد
+Approved By,معتمد بواسطة
 Approved by,معتمد بواسطة
 Approved By User,معتمد بواسطة مستخدم
+Approved Financing Limit must be greater than zero.,معتمد Financing حد يجب يكون أكبر من من صفر.
+Approved Limit,معتمد حد
+Approved On,معتمد في
+Approver,معتمد
 Approver Role,معتمد الدور
+Arabic Label,العربية تسمية
 As at {0},كـ في {0}
 As Of,كـ من
 As Of Date is required.,تاريخ كـ من مطلوب
@@ -114,54 +186,77 @@ Asset Insurance,تأمين الأصول
 Asset Mask,Asset Mask
 Assets,أصول
 Assets vs Liabilities vs Equity,أصول vs التزامات vs حقوق ملكية
+Assigned,مُسند
 Assigned To,مُسند إلى
 Assigned To Me,المُسند إليّ
-At least one bank statement line is required.,At least one bank statement line is required.
-At least one stock line is required.,في الأقل one سهم خط مطلوب
-At least one transfer row is required.,في الأقل one تحويل صف مطلوب
+Assignment row missing branch.,Assignment row missing branch.
+At least one bank statement line is required.,في أقل واحد بنك statement خط مطلوب
+At least one stock line is required.,في أقل واحد سهم خط مطلوب
+At least one transfer row is required.,في أقل واحد تحويل صف مطلوب
+Attachment,مرفق
 Attachments,المرفقات
 Audit,التدقيق
 Audit Engagement (Optional Ref.),تدقيق ارتباط (اختياري Ref.)
-Audit Trail Summary,تدقيق Trail ملخص
+Audit Rule,تدقيق قاعدة
+Audit Trail Summary,ملخص تدقيق Trail
+Auditor,مدقق
 Auto coding,Auto coding
 Avg invoice (base),Avg invoice (base)
+B,B
 B. Cash flows from investing activities,B. Cash flows from investing activities
 Backup File,النسخ الاحتياطي ملف
 Balance,الرصيد
 Balance Sheet,الميزانية العمومية
 Bank,بنك
+Bank & Documents,بنك و المستندات
 Bank / cash GL — Journal Entry (net debit − credit),Bank / cash GL — قيد يومية (net debit − credit)
 Bank Account,بنك حساب
-Bank Account belongs to a different company.,Bank Account belongs to a different company.
-Bank Account currency must match the company default currency (MVP).,يجب أن بنك حساب عملة مطابقة the الشركة افتراضي عملة (MVP).
+Bank Account belongs to a different company.,بنك حساب ينتمي إلى مختلف شركة.
+Bank Account currency must match the company default currency (MVP).,يجب أن بنك حساب عملة مطابقة شركة افتراضي عملة (MVP).
 Bank Account does not exist.,بنك حساب غير موجود
-Bank Account is required for bank remittance modes.,Bank Account is required for bank remittance modes.
+Bank Account is required for bank remittance modes.,بنك حساب هو مطلوب لـ بنك remittance modes.
+Bank Accounts,بنك حسابات
 Bank Balance Summary,ملخص بنك الرصيد
+Bank Country,بنك الدولة
 Bank Name,اسم بنك
-Bank Reconciliation,تسوية البنك
+Bank Reconciliation,بنك تسوية
 Bank Reconciliation Suggestions,Bank Reconciliation Suggestions
 Bank Ref,Bank Ref
-Bank Statement,Bank Statement
+Bank Statement,كشف بنك
 Bank Statement Import,استيراد كشوف البنك
 Bank Statement Line,Bank Statement Line
+Bank Transfer,بنك تحويل
 Bank Unmatched Statement Lines,بنود كشف بنك غير مطابقة
 Banking Controls,مصرفي ضوابط
 Barcode,الباركود
 Base,Base
-Base Grand Total,Base Grand الإجمالي
+Base Grand Total,Base الكلي الإجمالي
 Base Net Total,Base Net الإجمالي
-Base Tax Total,Base Tax الإجمالي
+Base Tax Total,Base ضريبة الإجمالي
+Basic,أساسي
 Basis of preparation,Basis of preparation
+Batch,دفعة
+Batch ID,دفعة المعرّف
+Batch ID {0} already exists for this item ({1}).,دفعة المعرّف {0} موجود بالفعل لـ هذا صنف ({1}).
+Batch No,دفعة لا
 Batch No.,دفعة لا.
+BB,BB
+BBB,BBB
+Beginner,مبتدئ
+Beneficiary,Beneficiary
 Best Offers,Best Offers
-Billable Amount,Billable المبلغ
+Billable Amount,Billable Amount
+Billing,الفوترة
 Billing & collections,الفوترة والتحصيل
 Billing Rate,الفوترة السعر
 Billing Rate cannot be negative.,الفوترة السعر لا يمكن يكون سالب.
 Billing Type,نوع الفوترة
+Blacklisted,Blacklisted
+BLOCK,كتلة
 blocked,محظور
 Blocked Reason,محظور السبب
-Book Closing Balance,Book Closing Balance
+Board,Board
+Book Closing Balance,Book إغلاق رصيد
 Book Period Cr,Book Period Cr
 Book Period Dr,Book Period Dr
 Booked,Booked
@@ -170,30 +265,43 @@ BOQ,جدول الكميات
 BOQ Cost Code,رمز جدول الكميات التكلفة
 BOQ Item,جدول الكميات الصنف
 Borrowings,Borrowings
+Box,Box
 Branch,الفرع
+Branch Activity,الفرع النشاط
+Branch Activity = activity scoped to a company+branch (per-company activity mapping). Project scope activates with T2.5.,الفرع النشاط = نشاط scoped إلى شركة + فرع ( لكل - شركة نشاط mapping ) . مشروع نطاق activates مع T2.5.
 Branch belongs to a different company.,الفرع ينتمي لشركة أخرى.
 Branch Code,رمز الفرع
 Branch does not belong to this company,الفرع يفعل لا ينتمي إلى هذا الشركة
-Branch filter is ignored when multiple companies are selected.,الفرع filter is ignored when multiple companies are selected.
+Branch filter is ignored when multiple companies are selected.,الفرع تصفية هو ignored عند متعدد الشركات هم محدد.
 Branch is required,الفرع مطلوب
-Branch is required — demo data is branch-scoped only,الفرع is required — demo data is branch scoped only
-Branch must match the Sales Order.,يجب أن الفرع مطابقة the مبيعات أمر.
+Branch is required — demo data is branch-scoped only,الفرع مطلوب — تجريبي بيانات هو فرع scoped فقط
+Branch is required.,الفرع مطلوب
+Branch must match the Sales Order.,يجب أن الفرع أمر مطابقة المبيعات.
+Branch Name,اسم الفرع
+"Branch {0} belongs to {1}, not {2}.","الفرع {0} ينتمي إلى {1}, لا {2}."
 Branch {0} does not belong to Company {1}.,الفرع {0} يفعل لا ينتمي إلى الشركة {1}.
+Branch {0} does not belong to company {1}.,الفرع {0} يفعل لا ينتمي إلى الشركة {1}.
 Branch {0} does not exist.,الفرع {0} غير موجود.
 Branch {0} has no company,الفرع {0} لديه لا الشركة
 Branch {0} must belong to company {1},الفرع {0} يجب ينتمي إلى الشركة {1}
 Branch {0} not found,لم يُعثر على الفرع {0}
+BranchTreasury,Branch Treasury
+Brand,العلامة
+Bridge,جسر
 Budget,ميزانية
 Budget & cost control,الميزانية وضبط التكلفة
 Budget Amount,ميزانية المبلغ
 Budget is required.,ميزانية مطلوب
 Budget Line,ميزانية خط
 Budget Lines,ميزانية البنود
-Budget vs Actual,الميزانية مقابل الفعلي
+Budget vs Actual,ميزانية vs فعلي
 Business Context Links,أعمال السياق روابط
+Business Unit,أعمال الوحدة
 Buy,المشتريات
+C,C
 C. Cash flows from financing activities,C. Cash flows from financing activities
 Cadence,Cadence
+Calculated,محسوب
 Call,Call
 CAM & recoveries,المصاريف المشتركة والاستردادات
 CAM Budget,ميزانية المصاريف المشتركة
@@ -202,123 +310,198 @@ Campaign Name,اسم حملة
 Campaign ROI,عائد الحملة
 Can Be Manufactured,Can Be Manufactured
 Cancel,إلغاء
+Cancel Reason,إلغاء السبب
+Cancellation,Cancellation
 Cancelled,ملغى
-Cannot distribute landed cost because invoice base total is zero.,Cannot distribute landed cost because invoice base total is zero.
-Cannot move stage after opportunity is closed (Won/Lost).,Cannot move stage after opportunity is closed (Won/Lost).
-Cannot return against another credit note (MVP).,Cannot return against another credit note (MVP).
-Cannot return against another debit note (MVP).,Cannot return against another debit note (MVP).
-Cannot submit a quotation marked as Lost.,Cannot submit a quotation marked as Lost.
-Cannot use a Lost Sales Quotation.,Cannot use a Lost Sales Quotation.
+Cannot approve from status {0}.,لا يمكن اعتماد من الحالة {0}.
+Cannot cancel a {0} custody.,لا يمكن إلغاء {0} حيازة.
+Cannot cancel — open/settled balance exists. Reverse settlements first.,لا يمكن إلغاء — مفتوح/مسوّى الرصيد exists. عكس settlements أول.
+"Cannot close: outstanding principal {0}, pending disbursements {1}.","Cannot close: outstanding principal {0}, pending disbursements {1}."
+Cannot create a return against another return.,لا يمكن إنشاء عائد against آخر عائد.
+Cannot delete: sub types exist under this type: {0},لا يمكن حذف: sub الأنواع exist تحت هذا نوع: {0}
+Cannot delete: {0} GL account(s) use this type.,لا يمكن حذف: {0} الأستاذ العام account(s) استخدام هذا نوع.
+Cannot distribute landed cost because invoice base total is zero.,لا يمكن distribute landed تكلفة لأن فاتورة base الإجمالي هو صفر.
+Cannot link a frozen GL Account.,لا يمكن رابط frozen الأستاذ العام حساب.
+Cannot map to a frozen GL Account.,لا يمكن خريطة إلى frozen الأستاذ العام حساب.
+Cannot move stage after opportunity is closed (Won/Lost).,لا يمكن نقل مرحلة بعد فرصة هو مغلق (فائز/Lost).
+Cannot post intercompany transaction — unresolved accounts: {0},Cannot post intercompany transaction — unresolved accounts: {0}
+Cannot publish,لا يمكن نشر
+Cannot recalculate in status {0}.,لا يمكن recalculate في الحالة {0}.
+Cannot reject a disbursement in status {0}.,لا يمكن رفض disbursement في حالة {0}.
+Cannot reject a distribution in status {0}.,لا يمكن رفض a التوزيع في الحالة {0}.
+Cannot reject a repayment in status {0}.,لا يمكن رفض repayment في الحالة {0}.
+Cannot reject a {0} transfer.,لا يمكن رفض a {0} تحويل.
+Cannot return against another credit note (MVP).,لا يمكن عائد against آخر ائتمان ملاحظة (MVP).
+Cannot return against another debit note (MVP).,لا يمكن عائد against آخر مدين ملاحظة (MVP).
+Cannot submit a quotation marked as Lost.,لا يمكن إرسال عرض سعر معلّم كـ Lost.
+Cannot use a Lost Sales Quotation.,لا يمكن استخدام Lost المبيعات عرض سعر.
+Canonical Project entity (omnexa_core).,Canonical Project entity (omnexa_core).
 Capacity (Qty),السعة (الكمية)
+Capacity / Notes,السعة / ملاحظات
 Capital,رأس المال
 Capital Contribution Deficiency,Capital Contribution Deficiency
 Car Rental,تأجير السيارات
 Card,بطاقة
 Card Break,قسم
-Carrier,Carrier
-Carrier Code,Carrier الرمز
-Carrier Name,Carrier الاسم
+Carrier,ناقل
+Carrier Code,رمز ناقل
+Carrier Name,اسم ناقل
 Cash,نقدي
-Cash Activity Summary,ملخص حركة النقدية
+Cash Activity Summary,ملخص نقدي النشاط
 Cash Flow (Simplified),Cash Flow (Simplified)
 Cash Flow Section,نقدي تدفق قسم
-"Cash Flow Section must be empty, Exclude, Operating Activities, Investing Activities, or Financing Activities.","Cash Flow Section must be empty, Exclude, Operating Activities, Investing Activities, or Financing Activities."
-Cash Flow Statement (Indirect),Cash Flow Statement (Indirect)
+"Cash Flow Section must be empty, Exclude, Operating Activities, Investing Activities, or Financing Activities.","نقدي تدفق قسم يجب يكون فارغ, Exclude, Operating الأنشطة, Investing الأنشطة, أو Financing الأنشطة."
+Cash Flow Statement (Indirect),نقدي تدفق Statement (غير مباشر)
 Cash Flow Statement Structured,Cash Flow Statement Structured
-Cash invoice cannot contain a payment schedule.,Cash invoice cannot contain a payment schedule.
+Cash invoice cannot contain a payment schedule.,نقدي فاتورة لا يمكن contain دفعة جدول.
+Cash/Bank account receiving or paying settlement in this company.,Cash/Bank account receiving or paying settlement in this company.
+Cashbox,Cashbox
+Category,الفئة
 Category code,الفئة الرمز
+Category Mappings,Category Mappings
 Category Name,اسم الفئة
-Category Name (Arabic),الفئة الاسم (Arabic)
+Category Name (Arabic),الفئة الاسم (العربية)
 Category Name is required.,اسم الفئة مطلوب
 Category Type,نوع الفئة
+CCC,CCC
+Certificate,شهادة
+Certifications,Certifications
+Certified,Certified
 CFO,CFO
 Change %,تغيير %
+Change Summary,ملخص تغيير
 Channel,قناة
-Charge row {0}: Amount must be greater than zero.,Charge row {0}: Amount must be greater than zero.
-Charged to Customer,Charged to العميل
+Character used for left-padding (e.g. 0 or space).,Character used for left-padding (e.g. 0 or space).
+Charge row {0}: Amount must be greater than zero.,يجب أن رسوم صف {0}: المبلغ يكون أكبر من من صفر.
+Charged to Customer,Charged إلى العميل
 Charges,الرسوم
 Chart,مخطط
+Chart of Account,الملف الطبي من حساب
 Chart of Accounts,دليل الحسابات
 Cheque,Cheque
-Cheque Date,Cheque التاريخ
+Cheque Date,Cheque Date
 Cheque No.,Cheque No.
+Child,فرعي
+City,المدينة
+Class,فئة
 Classification Code,رمز التصنيف
+Clearing,Clearing
 Closed,مغلق
+Closed On,مغلق في
 Closing,إغلاق
 Closing Balance,إغلاق الرصيد
 Closing Cr,إغلاق Cr
 Closing Date,تاريخ الإغلاق
-Closing Date is required for Won/Lost stage.,Closing التاريخ is required for Won/Lost stage.
+Closing Date is required for Won/Lost stage.,تاريخ الإغلاق مطلوب لـ فائز/Lost مرحلة.
 Closing Dr,إغلاق Dr
+CoA Numbering Segment,Co A Numbering Segment
 COA Reset Audit Log,سجل COA إعادة ضبط تدقيق
+CoA Segment Schema Version,Co A قطعة مخطط إصدار
 CoA Settings,إعدادات Co A
 COA Template,COA قالب
 COA Template Line,COA قالب خط
 COA Template Line: Account Number is required.,COA قالب خط: حساب الرقم مطلوب
+Code,الرمز
 Code / name,الرمز / الاسم
 COGS,COGS
 COGS (tagged accounts),COGS (tagged accounts)
+Collateral & Guarantees,ضمانات عينية و الضمانات
+Collateral Event,ضمان حدث
+Commercial Registration,تجاري تسجيل
 Commission Accrual,استحقاق العمولات
 Commission Schedule,جدول العمولات
+Committed,معتمد
+Committed Amount,معتمد المبلغ
+Committed amount cannot exceed approved limit.,معتمد مبلغ لا يمكن exceed معتمد حد.
 Company,الشركة
+Company (الشركة — اختياري),الشركة (الشركة — اختياري)
 Company and Account are required.,الشركة و حساب مطلوبة
-Company and Bank Account filters are required.,الشركة و بنك حساب المرشحات مطلوبة
+Company and Bank Account filters are required.,الشركة و بنك حساب filters مطلوبة
 Company Code,رمز الشركة
 Company does not exist.,الشركة غير موجود
 Company filter is required.,الشركة تصفية مطلوب
 Company is required,الشركة مطلوب
+Company is required and must exist.,يجب أن الشركة هو مطلوب و exist.
 Company is required.,الشركة مطلوب
-Company must match the Sales Order.,يجب أن الشركة مطابقة the مبيعات أمر.
+Company must match the Sales Order.,يجب أن الشركة أمر مطابقة المبيعات.
 Company Partner Legal Partner,الشركة شريك القانون شريك
 Company Partner Legal Setup,الشركة شريك القانون الإعداد
 Company {0} not found,لم يُعثر على الشركة {0}
+Company {0} not found.,لم يُعثر على الشركة {0}
+CompanyBank,الشركة بنك
+CompanyCashbox,Company Cashbox
 Compare Amount,قارن المبلغ
-Compare Cumulative,Compare Cumulative
-Compare Value,قارن القيمة
+Compare Cumulative,قارن تراكمي
+Compare Value,قارن قيمة
 Compare Year,قارن السنة
 Competency Level,كفاءة مستوى
-Complete Egypt ETA settings on Branch {0} (tab: Egypt ETA).,Complete Egypt ETA settings on Branch {0} (tab: Egypt ETA).
+Complete Egypt ETA settings on Branch {0} (tab: Egypt ETA).,مكتمل Egypt ETA إعدادات في الفرع {0} (علامة تبويب: Egypt ETA).
 Completed,مكتمل
 completed,مكتمل
+Completed At,مكتمل في
 Compliance checks complete,اكتملت فحوصات الامتثال
+Compliance Documents,امتثال المستندات
 Compliance Exceptions,استثناءات الامتثال
 Compliance Exceptions (IFRS),استثناءات الامتثال (IFRS)
 Compliance Exceptions (Tax),استثناءات الامتثال (ضريبي)
 Compliance Exceptions Dashboard,لوحة استثناءات الامتثال
 Compliance Reports,تقارير الامتثال
 Component,مكوّن
+Config Status,حالة إعداد
+Configurable,Configurable
 Configuration Change Summary,ملخص إعداد تغيير
-Confirm Text,Confirm Text
+Confirm Text,تأكيد Text
+Consignment,Consignment
 Consolidated and elimination rows use intercompany GL accounts and consolidation codes.,Consolidated and elimination rows use intercompany GL accounts and consolidation codes.
 Consolidated Financial Statements,القوائم المالية الموحدة
 Consolidated Group,Consolidated Group
 Consolidated Trial Balance,Consolidated Trial Balance
-Consolidation Account Code,Consolidation Account الرمز
+Consolidation Account Code,Consolidation Account Code
 Consolidation elimination — intercompany movement,Consolidation elimination — intercompany movement
 Construction,المقاولات
 Construction & Engineering,المقاولات والهندسة
 Consumable,Consumable
+Consumed,Consumed
 Consumer Finance,التمويل الاستهلاكي
+Contact & Address,جهة اتصال و العنوان
 Contact Email,جهة اتصال البريد الإلكتروني
+Contacts,جهات اتصال
+Container,حاوية
 Contract,عقد
+Contract End Date,تاريخ عقد النهاية
 Contract Items,عقد أصناف
+Contract Start Date,تاريخ عقد بدء
 Contract Terms,عقد فترات
 Contract Type,نوع عقد
 Control,التحكم
 Control Account,التحكم حساب
-Control Account must be marked as Reconcilable.,Control Account must be marked as Reconcilable.
+Control Account must be marked as Reconcilable.,التحكم حساب يجب يكون معلّم كـ Reconcilable.
+Control Finding,التحكم نتيجة
+Control findings cannot be deleted — close them instead.,التحكم findings لا يمكن يكون محذوف — إغلاق لهم بدلاً.
 Control GL,التحكم GL
+Conversational,Conversational
 Conversion Rate,تحويل السعر
-Conversion rate must be positive.,Conversion rate must be positive.
+Conversion rate must be positive.,يجب أن تحويل معدل يكون إيجابي.
 Core ERP,ERP الأساسي
+Corrective Action,إجراء تصحيحي
 Cost Amount,التكلفة المبلغ
 Cost Center,مركز التكلفة
-Cost Center belongs to a different company.,التكلفة Center belongs to a different company.
+Cost Center belongs to a different company.,التكلفة مركز ينتمي إلى مختلف شركة.
+Cost center belongs to a different company.,التكلفة مركز ينتمي إلى مختلف شركة.
 Cost Center Name,اسم مركز التكلفة
-Cost Center Name must be unique per company.,التكلفة Center الاسم must be unique per company.
+Cost center name is required.,التكلفة مركز الاسم مطلوب
+Cost Center Name must be unique per company.,يجب أن اسم مركز التكلفة يكون فريد لكل شركة.
+Cost of Goods Sold,التكلفة من بضائع Sold
 Cost Rate / Hour,التكلفة السعر / ساعة
+"Could not resolve accounts (debit={0}, credit={1}). Check company defaults.","تعذّر resolve الحسابات (debit={0}, credit={1}). فحص شركة الافتراضيات."
 Counted Qty,Counted Qty
+Counterparty,Counterparty
+Counterparty Account,Counterparty Account
+Counterparty Company,Counterparty Company
+Counterparty company must differ from this company.,Counterparty company must differ from this company.
 Country,الدولة
+Country of Origin,الدولة من منشأ
+CR,CR
 Create,إنشاء
 Create a Company Partner Legal Setup for {0} first.,أنشئ a الشركة شريك القانون الإعداد لـ {0} أول.
 Create or review your first **Company Partner Legal Setup** record from this workspace.,أنشئ أو راجع أول سجل **الشركة شريك القانون الإعداد** من مساحة العمل هذه.
@@ -330,159 +513,270 @@ Credit,دائن
 Credit Days,دائن أيام
 Credit Days cannot be negative.,دائن أيام لا يمكن يكون سالب.
 Credit Engine,محرك الائتمان
+Credit Hold,ائتمان معلق
 Credit Limit,دائن حد
 Credit limit cannot be negative.,دائن حد لا يمكن يكون سالب.
-Credit Limit Override Approved,Credit Limit Override معتمد
-Credit limit override can only be approved by Accounts Manager or System Manager.,Credit limit override can only be approved by Accounts Manager or System Manager.
-Credit Limit Override Reason,Credit Limit Override Reason
-Credit limit override reason is required.,Credit limit override reason is required.
-Credit note customer must match the original invoice customer.,يجب أن دائن ملاحظة عميل مطابقة the أصلي فاتورة عميل.
+Credit Limit Override Approved,ائتمان حد Override معتمد
+Credit limit override can only be approved by Accounts Manager or System Manager.,ائتمان حد override يمكن فقط يكون معتمد بواسطة الحسابات مدير أو النظام مدير.
+Credit Limit Override Reason,ائتمان حد Override السبب
+Credit limit override reason is required.,ائتمان حد override سبب مطلوب
+Credit note customer must match the original invoice customer.,يجب أن ائتمان ملاحظة عميل مطابقة أصلي فاتورة عميل.
+Credit Profile,دائن الملف الشخصي
+Credit Rating,دائن التقييم
 Credit Risk,مخاطر الائتمان
 Credit sales ({0} d),دائن مبيعات ({0} d)
-Credits posted as settlement (Due From Partner account) for {0}.,Credits posted as settlement (Due From Partner account) for {0}.
+Credits posted as settlement (Due From Partner account) for {0}.,الائتمانات مرحّل كـ settlement (مستحق من شريك حساب) لـ {0}.
+Critical,حرج
 CRM,إدارة العملاء
 CRM Activity,إدارة العملاء النشاط
 CRM Campaign,إدارة العملاء حملة
 Cross-module operations,عمليات متكاملة
 CSV,CSV
 CSV contains duplicate account_number: {0},CSV contains duplicate account_number: {0}
-CSV contains invalid account_type for account_number {0}.,CSV contains invalid account_type for account_number {0}.
-CSV contains invalid is_group for account_number {0}.,CSV contains invalid is_group for account_number {0}.
-CSV contains invalid is_stock_valuation for account_number {0}.,CSV contains invalid is_stock_valuation for account_number {0}.
+CSV contains invalid account_type for account_number {0}.,CSV contains غير صالح حساب نوع لـ حساب رقم { 0 } .
+CSV contains invalid is_group for account_number {0}.,CSV contains غير صالح هو مجموعة لـ حساب رقم { 0 } .
+CSV contains invalid is_stock_valuation for account_number {0}.,CSV contains غير صالح هو سهم تقييم لـ حساب رقم { 0 } .
 CSV is empty or invalid.,CSV هو فارغ أو غير صالح.
 CSV row missing account_number.,CSV صف مفقود حساب الرقم .
-Cumulative %,Cumulative %
-Cumulative Debt,Cumulative Debt
-Cumulative Recovery for {0},Cumulative Recovery for {0}
-Cumulative {0} Loss,Cumulative {0} Loss
+Cumulative %,تراكمي %
+Cumulative Debt,تراكمي دين
+Cumulative FX Difference,Cumulative FX Difference
+Cumulative Recovery for {0},تراكمي استرداد لـ {0}
+Cumulative {0} Loss,تراكمي {0} خسارة
 Currency,العملة
 Currency Exchange Rate,العملة صرف السعر
-Currency Mismatch,العملة Mismatch
-Current Assets,Current Assets
-Current Liabilities,Current Liabilities
-Current Qty,Current Qty
-Current Stock Qty,Current المخزون Qty
+Currency Mismatch,Currency Mismatch
+Current,حالي
+Current Assets,حالي الأصول
+Current Liabilities,حالي الالتزامات
+Current Qty,حالي الكمية
+Current Stock Qty,حالي مخزون الكمية
+Custodian,Custodian
+Custodian / Responsibility,Custodian / Responsibility
+Custodian Employee,Custodian Employee
+Custodian Employee is required for Employee custody.,Custodian الموظف هو مطلوب لـ الموظف حيازة.
+Custodian Type,Custodian Type
+Custodian Type and Custodian must be set together.,Custodian Type and Custodian must be set together.
+Custodian {0} not found in {1}.,Custodian {0} not found in {1}.
+Custody,حيازة
+Custody Date,تاريخ حيازة
+Custody Entry,حيازة قيد
+Custody is already {0}.,حيازة هو بالفعل {0}.
+Custody Issue,حيازة مشكلة
+Custody Return,حيازة ارجع
+Custody Settlement,Custody Settlement
+Custody Type,نوع حيازة
 Custom Documents,المستندات المخصصة
+Custom Field,مخصص حقل
 Customer,العميل
-Customer Advances,العميل Advances
-Customer and Company must match the Sales Order.,يجب أن العميل و الشركة مطابقة the مبيعات أمر.
-Customer belongs to a different company.,العميل belongs to a different company.
+Customer Advances,Customer Advances
+Customer and Company must match the Sales Order.,يجب أن العميل و الشركة أمر مطابقة المبيعات.
+Customer belongs to a different company.,العميل ينتمي إلى مختلف شركة.
 Customer Code,رمز العميل
-Customer Code must be unique per company.,العميل الرمز must be unique per company.
-Customer Ledger,كشف حساب العميل
-Customer must match the Sales Order.,يجب أن العميل مطابقة the مبيعات أمر.
-Customer must match the selected Sales Quotation.,يجب أن العميل مطابقة the محدد مبيعات عرض سعر.
+Customer Code must be unique per company.,يجب أن رمز العميل يكون فريد لكل شركة.
+Customer Ledger,العميل دفتر
+Customer must match the Sales Order.,يجب أن العميل أمر مطابقة المبيعات.
+Customer must match the selected Sales Quotation.,يجب أن العميل مطابقة محدد المبيعات عرض سعر.
 Customer Name,اسم العميل
-Customer Name must be unique per company.,العميل الاسم must be unique per company.
+Customer Name must be unique per company.,يجب أن اسم العميل يكون فريد لكل شركة.
 Customer Receipt,العميل الإيصال
+Customer Type,نوع العميل
 Customer {0} does not exist.,العميل {0} غير موجود
+Customers,عملاء
 Customers & Suppliers,عملاء و موردون
-Cutover / opening balance entry; allowed to post when fiscal period is frozen (controlled),Cutover / opening balance entry; allowed to post when fiscal period is frozen (controlled)
+CustomFormula,Custom Formula
+Customs & Logistics,جمارك و لوجستيات
+Cutover / opening balance entry; allowed to post when fiscal period is frozen (controlled),Cutover / opening رصيد قيد; مسموح إلى ترحيل عند مالي فترة هو frozen (خاضع للرقابة)
+D,D
+Daily,يومي
 Dashboard,لوحة معلومات
+Data Type,نوع بيانات
 Date,التاريخ
-Date of Joining,التاريخ of Joining
+Date of Birth,التاريخ من Birth
+Date of Joining,التاريخ من Joining
 Dates,تواريخ
-Dead Stock Report,Dead المخزون تقرير
+Days Overdue,أيام متأخر
+Dead Stock Report,تقرير Dead مخزون
 Debit,مدين
-Debit note supplier must match the original invoice supplier.,يجب أن مدين ملاحظة مورد مطابقة the أصلي فاتورة مورد.
+Debit and credit accounts must differ.,يجب أن مدين و ائتمان الحسابات differ.
+Debit note supplier must match the original invoice supplier.,يجب أن مدين ملاحظة مورد مطابقة أصلي فاتورة مورد.
 decimal,decimal
+Decision,Decision
+Decision Date,Decision Date
+Decision Maker,Decision Maker
+Default,افتراضي
 Default Billing Rate,افتراضي الفوترة السعر
 Default Billing Rate cannot be negative.,افتراضي الفوترة السعر لا يمكن يكون سالب.
-Default COGS/OPEX GL is required on Company for stock accounting.,Default COGS/OPEX GL is required on الشركة for stock accounting.
+Default can only be declared on Active/Suspended agreements.,افتراضي يمكن فقط يكون declared في نشط/معلق الاتفاقيات.
+Default Cash Flow Section,افتراضي نقدي تدفق قسم
+Default COGS/OPEX GL is required on Company for stock accounting.,افتراضي COGS/OPEX الأستاذ العام هو مطلوب في الشركة لـ stock accounting.
+Default Conditions,افتراضي شروط
 Default Consolidation View,Default Consolidation View
 Default Cost Center (payroll),افتراضي التكلفة مركز (رواتب)
+Default Currency,افتراضي العملة
 Default From Date,تاريخ افتراضي من
 Default Income Account,افتراضي دخل حساب
-Default Income Account belongs to a different company.,Default Income Account belongs to a different company.
+Default Income Account belongs to a different company.,افتراضي دخل حساب ينتمي إلى مختلف شركة.
 Default Mode of Payment,افتراضي وضع من السداد
+Default P&L Bucket,Default P&L Bucket
 Default Purchase Account,افتراضي شراء حساب
 Default Sales Account,افتراضي مبيعات حساب
 Default Tax Rule,افتراضي ضريبة قاعدة
-Default Tax Rule must belong to the same company.,يجب أن ينتمي افتراضي ضريبة قاعدة لنفس الشركة.
+Default Tax Rule must belong to the same company.,يجب أن افتراضي ضريبة قاعدة ينتمي إلى نفس شركة.
 Default Tax Rule Tax Category must match invoice Tax Category.,يجب أن افتراضي ضريبة قاعدة ضريبة الفئة مطابقة فاتورة ضريبة الفئة.
 Default tax treatment,افتراضي ضريبة علاج
 Default To Date,تاريخ افتراضي إلى
 Default Warehouse,افتراضي المستودع
+Default Working Capital Bucket,Default Working Capital Bucket
+Defaulted,Defaulted
+Defaults,الافتراضيات
+Defaults to Amount on full receipt; lower values mark a partial receipt (T4.4).,الافتراضيات إلى المبلغ في كامل إيصال; lower القيم mark جزئي إيصال (T4.4).
 Deferred Income,Deferred Income
-Deferred Revenue,Deferred الإيراد
-Delay (days vs expected),Delay (days vs expected)
+Deferred Revenue,Deferred Revenue
+Degree,Degree
+Delay (days vs expected),تأخير (الأيام vs متوقع)
 Delete,حذف
 Delivered,تم التسليم
-Delivered quantity exceeds remaining quantity on Sales Order for {0}.,Delivered quantity exceeds remaining quantity on Sales Order for {0}.
+Delivered quantity exceeds remaining quantity on Sales Order for {0}.,أمر تم التسليم كمية exceeds متبقٍ كمية في المبيعات لـ {0}.
 Delivery Note,تسليم ملاحظة
 Delivery Note customer/company must match this invoice.,يجب أن تسليم ملاحظة عميل/الشركة مطابقة هذا فاتورة.
 Delivery Note does not exist.,تسليم ملاحظة غير موجود
 Delivery Note Item,تسليم ملاحظة الصنف
 Delivery Note must be submitted.,يجب أن تسليم ملاحظة يكون مُرسل.
-Delivery Note must belong to the same Sales Order linked on this invoice.,يجب أن ينتمي تسليم ملاحظة لنفس مبيعات أمر مرتبط في هذا فاتورة.
-Delivery Note requires at least one item.,يتطلب تسليم ملاحظة في الأقل one صنف.
+Delivery Note must belong to the same Sales Order linked on this invoice.,يجب أن تسليم ملاحظة ينتمي إلى نفس المبيعات أمر مرتبط في هذا فاتورة.
+Delivery Note requires at least one item.,يتطلب تسليم ملاحظة في أقل واحد صنف.
 Delivery Schedule Date,تاريخ تسليم جدولة
 Delivery Term,تسليم فترة
 Delivery Terms,تسليم فترات
 Demo mode must be 6m or 12m (got {0}),تجريبي وضع يجب يكون 6m أو 12m (حصل {0})
 Department,قسم
+Dependent,Dependent
+Deposit,Deposit
 Depreciation,إهلاك
 Description,الوصف
 Design & quantities (BOQ),التصميم والكميات (جدول الكميات)
 Designation,مسمى
 Desk,المكتب
 Desk User,المكتب مستخدم
+Destination Receipt,وجهة الإيصال
+Destination Treasury,Destination Treasury
 Details,التفاصيل
+Detected,Detected
+Detected On,Detected On
 Development Budget,ميزانية التطوير
 Development Project,مشروع تطوير
 Development Project Register,سجل مشاريع التطوير
 Development project register,سجل مشاريع التطوير
 Difference,Difference
-Difference Amount,Difference المبلغ
+Difference Amount,Difference Amount
 Digital Channel,رقمي قناة
-Direct Labor,Direct Labor
-Direct Materials,Direct Materials
+Dimensions,الأبعاد
+Diploma,Diploma
+Direct account link — use when the template targets one company only.,مباشر حساب رابط — استخدام عند قالب الأهداف واحد شركة فقط.
+Direct Labor,مباشر عمالة
+Direct Materials,مباشر المواد
+Direct To Supplier,مباشر إلى المورد
+Direction,الاتجاه
 Disabled,معطّل
+Disbursed,Disbursed
+Disbursed Amount,Disbursed Amount
+Disbursed amount cannot exceed committed amount.,Disbursed مبلغ لا يمكن exceed معتمد مبلغ.
+Disbursed At,Disbursed At
+Disbursed By,Disbursed By
+Disbursed On,Disbursed On
+Disbursement Amount,Disbursement Amount
+Disbursement amount must be greater than zero.,Disbursement مبلغ يجب يكون أكبر من من صفر.
+Disbursement Number,Disbursement Number
+Disbursement would exceed the agreement limit.,Disbursement would exceed the agreement limit.
+"Disbursement {0} exceeds remaining capacity {1} (limit {2}, already disbursed {3}).","Disbursement {0} exceeds remaining capacity {1} (limit {2}, already disbursed {3})."
 Disclosure,Disclosure
 Discount %,خصم %
-Discounts & Returns,Discounts & Returns
+Discounts & Returns,الخصومات و مرتجعات
 Display Code,رمز العرض
+Dispute,نزاع
+Disputed,Disputed
+DistributableProfit,Distributable Profit
+Distribution Lines,التوزيع البنود
+Distribution Number,التوزيع الرقم
+Divorced,Divorced
 DocStatus,حالة Doc
 DocType,Doc النوع
 Document,مستند
+Document Name / Number,اسم مستند / الرقم
 Document not found in package: {0},لم يُعثر على مستند في حزمة: {0}
+Document Type,نوع مستند
+Document Type (نوع المستند),مستند النوع (نوع المستند)
+Documents,المستندات
 Documents & Integration,المستندات والتكامل
+Dr,Dr
 DRAFT,مسودة
 Draft,مسودة
+Draft = preview only; numbering engine uses Published (or legacy empty) config.,مسودة = معاينة فقط; numbering engine uses منشور (أو قديم فارغ) إعداد.
 Dry Run,Dry تشغيل
-DSO (days; 0 if no sales in period),DSO (أيام; 0 إذا لا مبيعات في فترة)
+DSO (days; 0 if no sales in period),DSO (الأيام; 0 إذا لا المبيعات في فترة)
+Dual Approval,Dual موافقة
 Due Date,تاريخ الاستحقاق
 Due Date cannot be before Posting Date.,مستحق التاريخ لا يمكن يكون قبل ترحيل التاريخ.
+Due From Account (override),مستحق من حساب (override)
 Due From Partner Account,مستحق من شريك حساب
+Due To Account (override),مستحق إلى حساب (override)
 Duplicate,نسخ
 Duplicate Account Number in template: {0},نسخ حساب الرقم في قالب: {0}
-Duplicate budget line for the same GL / Cost Center / Month.,مكرر budget line for the same GL / التكلفة Center / Month.
+Duplicate Batch,نسخ دفعة
+Duplicate branch assignment: {0},Duplicate branch assignment: {0}
+Duplicate budget line for the same GL / Cost Center / Month.,نسخ ميزانية خط لـ نفس الأستاذ العام / مركز التكلفة / شهر.
+Duplicate disbursement: idempotency key already used by {0}.,Duplicate disbursement: idempotency key already used by {0}.
+Duplicate intercompany transaction: idempotency key already used by {0}.,نسخ intercompany معاملة: idempotency مفتاح بالفعل مستخدم بواسطة {0}.
 Duplicate reference row for {0} {1}.,نسخ مرجع صف لـ {0} {1}.
+Duplicate repayment: idempotency key already used by {0}.,نسخ repayment: idempotency مفتاح بالفعل مستخدم بواسطة {0}.
+Duplicate Risk Event,نسخ مخاطر حدث
+Duplicate segment_key: {0},نسخ قطعة مفتاح : { 0 }
+Duplicate sequence numbers — ordering may be ambiguous.,Duplicate sequence numbers — ordering may be ambiguous.
+Duplicate Serial,نسخ تسلسلي
 E-Invoice,الفاتورة الإلكترونية
 E-Receipt,الإيصال الإلكتروني
-"e.g. Net 30 — if Credit Days is 0, ""Net N"" here sets default invoice due date","e.g. Net 30 — if Credit Days is 0, ""Net N"" here sets default invoice due date"
-"e.g. Net 45 — if Credit Days is 0, ""Net N"" here sets default bill due date","e.g. Net 45 — if Credit Days is 0, ""Net N"" here sets default bill due date"
+e.g. BR-AB-CON-HO-AR or ACT-education-COGS,e.g. BR-AB-CON-HO-AR or ACT-education-COGS
+"e.g. Net 30 — if Credit Days is 0, ""Net N"" here sets default invoice due date","e.g. صافي 30 — إذا ائتمان الأيام هو 0, ""صافي N"" هنا sets افتراضي فاتورة مستحق تاريخ"
+Early Settlement,Early Settlement
+Early Settlement Conditions,Early Settlement Conditions
 Economy,Economy
 Edit,تعديل
 Education,التعليم
-Effective Rate,Effective السعر
+Effective Date,Effective Date
+Effective From,ساري من
+Effective Rate,Effective Rate
+Effective To,ساري حتى
+Effective To before Effective From on {0}.,Effective To before Effective From on {0}.
 Egypt ETA,Egypt ETA
 Email,البريد الإلكتروني
+Emergency,طوارئ
+Emergency Contact,طوارئ جهة اتصال
+Emergency Contact Name,اسم طوارئ جهة اتصال
+Emergency Contact Phone,طوارئ جهة اتصال الهاتف
+Emergency Contact Relation,طوارئ جهة اتصال Relation
 Employee,الموظف
-Employee belongs to a different company.,الموظف belongs to a different company.
-Employee cannot be their own manager.,الموظف لا يمكن يكون الخاص بهم own مدير.
+Employee belongs to a different company.,الموظف ينتمي إلى مختلف شركة.
+Employee cannot be their own manager.,الموظف لا يمكن يكون خاصتهم own مدير.
 Employee Code,رمز الموظف
-Employee Code must be unique per company.,الموظف الرمز must be unique per company.
+Employee Code must be unique per company.,يجب أن رمز الموظف يكون فريد لكل شركة.
+Employee Family Member,الموظف Family عضو
+Employee Language,الموظف اللغة
 Employee Ledger,الموظف دفتر
 Employee Name,اسم الموظف
-Employee Name (Arabic),الموظف الاسم (Arabic)
-Employee Photo,الموظف Photo
-Employment Type,Employment النوع
+Employee Name (Arabic),الموظف الاسم (العربية)
+Employee Photo,الموظف صورة
+Employee Qualification,الموظف التأهيل
+Employee Skill,الموظف مهارة
+Employment & Contract,Employment & Contract
+Employment Type,Employment Type
+Empty = main account type. Set = sub type under the chosen main type.,فارغ = رئيسي حساب نوع. مجموعة = sub نوع تحت chosen رئيسي نوع.
 Enable Numbering Engine,Enable Numbering Engine
 End Date,تاريخ النهاية
-Enforce Account Currency Match,Enforce Account العملة Match
+End Year,النهاية السنة
+Enforce Account Currency Match,Enforce حساب العملة مطابقة
+Eng,Eng
 Engineering Consulting,الاستشارات الهندسية
-Enter at least one company code.,Enter at least one company code.
+Enter at least one company code.,Enter في أقل واحد شركة رمز.
 Enterprise Inventory,المؤسسات مخزون
 Enterprise Procurement,المؤسسات المشتريات
 Enterprise Warehouse,المؤسسات المستودع
@@ -490,8 +784,8 @@ Entry Type,نوع قيد
 Entry Type (optional),قيد النوع (اختياري)
 Equity,حقوق ملكية
 Equity Account,حقوق ملكية حساب
-Equity Mask,Equity Mask
-Equity Snapshot (book),Equity لقطة (book)
+Equity Mask,إنصاف Mask
+Equity Snapshot (book),إنصاف لقطة (book)
 Erpgenex Property Mgmt,إدارة العقارات
 Erpgenex Realestate Dev,التطوير العقاري
 Erpgenex Realestate Sales,التسويق العقاري
@@ -501,95 +795,156 @@ Escalation Rule,قاعدة تصعيد الإيجار
 Estimated Hours,Estimated Hours
 ETA,ETA
 Event,حدث
-Exactly one partner must be marked as Funding Partner.,Exactly one partner must be marked as Funding Partner.
-"Example: Opening, Closing, Adjustment, Customer Receipt","Example: Opening, Closing, Adjustment, Customer Receipt"
+Event Date,تاريخ حدث
+Event is already {0}.,حدث هو بالفعل {0}.
+Event Number,حدث الرقم
+Event Type,نوع حدث
+Evidence,دليل
+Exactly one partner must be marked as Funding Partner.,Exactly واحد شريك يجب يكون معلّم كـ Funding شريك.
+"Example: Opening, Closing, Adjustment, Customer Receipt","مثال: Opening, إغلاق, تسوية, العميل الإيصال"
 Exception,استثناء
 Exchange Rate,صرف السعر
-Exchange rate must be positive.,Exchange rate must be positive.
+Exchange rate must be positive.,يجب أن تبادل معدل يكون إيجابي.
 Exclude,Exclude
 Executed By,نُفّذ بواسطة
 Executed On,نُفّذ في
 Executed Stock Entry,نُفّذ مخزون قيد
-Executive Dashboard,لوحة المؤشرات التنفيذية
+Executive,تنفيذي
+Executive Dashboard,لوحة المدير التنفيذية
 exempt,exempt
 Expected Delivery,متوقع تسليم
 Expected Delivery Date,تاريخ متوقع تسليم
 Expected Delivery Date cannot be before Order Date.,متوقع تسليم التاريخ لا يمكن يكون قبل أمر التاريخ.
 Expense,المصروف
 Expense Account,المصروف حساب
-Expense Contribution Deficiency,المصروف Contribution Deficiency
+Expense Contribution Deficiency,Expense Contribution Deficiency
 Expense Mask,المصروف Mask
+Expense Recharge,Expense Recharge
 Expense Type,نوع المصروف
-Expenses,Expenses
+Expenses,المصروفات
+Expert,Expert
 Expired,منتهي
 Expiring Soon,Expiring Soon
 Expiry Date,تاريخ الانتهاء
-Expiry Report,تقرير انتهاء
+Expiry Report,تقرير انتهاء الصلاحية
 Explore this workspace,استكشف مساحة العمل
 Express,Express
+External Investor,External Investor
 External Reference,خارجي المرجع
+ExternalInvestor,External Investor
 Factoring,التخصيم
 Failed,فشل
 failed,فشل
-Fallback: Frappe Version table (Event Audit Log not available).,Fallback: Frappe Version table (Event Audit Log not available).
+Fallback: Frappe Version table (Event Audit Log not available).,Fallback: Frappe إصدار جدول (حدث تدقيق السجل ليس متاح).
+Family Members,Family Members
+Female,أنثى
+Field of Study,Field of Study
 Field PWA,تطبيق الميدان
+Field {0} is locked after posting — cancel and re-create instead.,حقل {0} هو مقفل بعد posting — إلغاء و re إنشاء بدلاً.
 FIFO,FIFO
 Filters,المرشحات
 Filters Applied,الفلاتر المطبقة
 Final Amount Due,نهائي المبلغ مستحق
+Finance,مالية
+Finance Accounting Controller,مالية المحاسبة Controller
 Finance Control Exceptions,استثناءات الضوابط المالية
 Finance Control Violations,مخالفات الضوابط المالية
 Finance Controls,الضوابط المالية
-Finance Costs,Finance Costs
+Finance Costs,مالية التكاليف
 Finance Engine,محرك التمويل
 Finance Group,المجموعة المالية
+Finance Group Executive,المدير التنفيذي للمجموعة المالية
 Finance Posting Rule,مالية ترحيل قاعدة
 Finance SoD Blocks,حظر فصل المهام (SoD)
+Finance Wizard,مالية معالج
 Finance Workcenter,مركز عمل المالية
-Financial KPI Summary,الملخص المالي KPI
+Financial & Risk,مالي و مخاطر
+Financial KPI Summary,ملخص مالي KPI
 Financial Risks,مالي مخاطر
 Financial Statements & Reports,Financial Statements & Reports
-Financial statements for {0} — fiscal year {1}.,Financial statements for {0} — fiscal year {1}.
+Financial statements for {0} — fiscal year {1}.,مالي statements لـ {0} — مالي سنة {1}.
+FinancialInstitution,Financial Institution
+Financier,Financier
 Financing,Financing
+Financing Accounting,Financing Accounting
 Financing Activities,Financing Activities
+Financing Agreement,Financing Agreement
+Financing Agreement {0} not found.,Financing اتفاقية {0} ليس وُجد.
+Financing Approval,Financing Approval
+Financing Clearing,Financing Clearing
+Financing Disbursement,Financing Disbursement
+Financing disbursement {0} — agreement {1},Financing disbursement {0} — agreement {1}
+Financing Milestone,Financing مرحلة رئيسية
+Financing Payable,Financing Payable
+Financing Portfolio,Financing Portfolio
+Financing Profit Distribution,Financing Profit Distribution
+Financing Receivable,Financing Receivable
+Financing Repayment,Financing Repayment
+Financing repayment {0} — agreement {1},Financing repayment {0} — agreement {1}
+Financing Risk,Financing Risk
+Financing Risk Event,Financing Risk Event
+Financing Source Allocation,Financing المصدر تخصيص
+Financing Structure,Financing Structure
 Financing — bank JE (classified),Financing — bank JE (classified)
 Financing — Journal Entry via bank GL (classified),Financing — Journal Entry via bank GL (classified)
-Finished Good,Finished Good
+Finding Type,نوع نتيجة
+Finished Good,منتهي جيد
+Finished Goods,منتهٍ بضائع
+First Name,اسم أول
 First Receipt Date,تاريخ أول الإيصال
 Fiscal Year,السنة المالية
-Fiscal Year is required,Fiscal Year is required
-Fiscal Year overlaps with {0},Fiscal Year overlaps with {0}
-Fiscal Year Period,Fiscal Year Period
-Fiscal Year {0},Fiscal Year {0}
+Fiscal Year is required,مالي السنة مطلوب
+Fiscal Year overlaps with {0},مالي السنة overlaps مع {0}
+Fiscal Year Period,مالي السنة الفترة
+Fiscal Year {0},مالي السنة {0}
+Fixed,ثابت
 Fixed Assets,الأصول الثابتة
+Fixed=literal value · Account Class=mask prefix (or Value override) · Company=Company.abbr · Branch=Branch.branch_code · Activity=Activity.activity_code · Year=current year · Serial=auto-increment,ثابت = حرفي قيمة · حساب فئة = mask prefix ( أو قيمة override ) · الشركة = الشركة . abbr · الفرع = الفرع . فرع رمز · النشاط = النشاط . نشاط رمز · السنة = حالي سنة · مسلسل = آلي - increment
+Flags,Flags
 Fleet Manager,أسطول مدير
-For Cash Flow Statement (Indirect): map balance-sheet accounts to working-capital lines (trade receivables / payables / inventory).,For Cash Flow Statement (Indirect): map balance-sheet accounts to working-capital lines (trade receivables / payables / inventory).
+Fluent,Fluent
+For Cash Flow Statement (Indirect): map balance-sheet accounts to working-capital lines (trade receivables / payables / inventory).,لـ نقدي تدفق Statement (غير مباشر): خريطة رصيد sheet الحسابات إلى working رأس مال lines (تجارة الذمم المدينة / الذمم الدائنة / مخزون).
 For Month,لـ شهر
 Forecast,توقعات
 Form,نموذج
-Foundation,Foundation
+Foundation,مؤسسة
 Framework,إطار
-Freelancer,Freelancer
+Friend,Friend
 From,من
-From and To currency must be different.,من and إلى currency must be different.
+From and To currency must be different.,يجب أن من و إلى عملة يكون مختلف.
 From Currency,من العملة
 From Date,تاريخ من
 From Date and To Date are required,تاريخ من التاريخ و إلى مطلوبة
 From Date and To Date are required.,تاريخ من التاريخ و إلى مطلوبة
 From Date cannot be after To Date.,من التاريخ لا يمكن يكون بعد إلى التاريخ.
 From Warehouse,من المستودع
-From Warehouse and To Warehouse cannot be the same.,من المستودع و إلى المستودع لا يمكن يكون the نفس.
+From Warehouse and To Warehouse cannot be the same.,من المستودع و إلى المستودع لا يمكن يكون نفس.
 Frozen,Frozen
-Frozen account cannot change core structure fields.,Frozen account cannot change core structure fields.
+Frozen account cannot change core structure fields.,Frozen حساب لا يمكن تغيير أساسي بنية الحقول.
+Frozen By,Frozen By
+Frozen On,Frozen On
 Frozen Period,Frozen Period
 FS GL Posting,FS GL ترحيل
+Full,كامل
+Full JSON snapshot of segment definitions at publish time.,Full JSON snapshot من قطعة تعريفات في نشر وقت.
+Full Name,اسم كامل
+Full Settlement,Full Settlement
 Full-time,كامل الوقت
 Funding Partner,Funding Partner
 Further,المزيد
+FX Diff,FX Diff
+FX Difference,FX Difference
+FX difference {0} recorded — resolve an exchange gain/loss account to post it to GL.,FX difference {0} recorded — resolve تبادل gain/خسارة حساب إلى ترحيل هو إلى الأستاذ العام.
+FX Gain Account (override),FX Gain Account (override)
+FX Loss Account (override),FX Loss Account (override)
+GCC ID,GCC المعرّف
+Gender,الجنس
+General,عام
 General & Administrative,عام و إداري
-General Journal,اليومية العامة
+General Journal,عام يومية
 General Ledger,دفتر الأستاذ العام
-Generate COA,إنشاء COA
+General Value,عام قيمة
+Generate COA,توليد COA
 Generated,مُنشأ
 Generated at,أُنشئ في
 Generated by,أُنشئ بواسطة
@@ -600,98 +955,153 @@ Get started with Journal Entry,ابدأ بـ قيد يومية
 Get started with Payment Entry,ابدأ بـ سند قبض/صرف
 GL,GL
 GL Account,حساب GL
-GL Account doctype is not installed.,GL حساب نوع المستند هو لا مُثبَّت .
+GL Account company must match the Branch company.,يجب أن الأستاذ العام حساب شركة مطابقة الفرع شركة.
+GL Account doctype is not installed.,الأستاذ العام حساب doctype هو ليس مُثبَّت.
+GL Account is leaf-only after the COA split. Create group/header nodes under Chart of Account.,الأستاذ العام حساب هو ورقة فقط بعد COA تقسيم. أنشئ مجموعة/ترويسة عقد تحت الملف الطبي من حساب.
 GL Account must be a leaf account (not a group).,يجب أن حساب GL يكون a ورقة حساب (لا a مجموعة).
-GL Account must belong to the same company.,يجب أن ينتمي حساب GL لنفس الشركة.
-GL Account {0} belongs to a different company.,GL Account {0} belongs to a different company.
+GL Account must belong to the same company.,يجب أن حساب GL ينتمي إلى نفس شركة.
+GL Account {0} belongs to a different company.,الأستاذ العام حساب {0} ينتمي إلى مختلف شركة.
 GL Account {0} does not exist.,GL حساب {0} غير موجود
-GL Account {0} must be company-wide or belong to branch {1}.,GL Account {0} must be company-wide or belong to branch {1}.
+GL Account {0} must be company-wide or belong to branch {1}.,يجب أن الأستاذ العام حساب {0} يكون شركة wide أو ينتمي إلى فرع {1}.
 GL Account {0} must belong to company {1}.,يجب أن GL حساب {0} ينتمي إلى الشركة {1}.
+GL Account {0} not found,لم يُعثر على GL حساب {0}
 GL Account {0} not found for company {1},لم يُعثر على GL حساب {0} لـ الشركة {1}
 GL Accounts Before,GL حسابات قبل
 GL Accounts Deleted,GL حسابات حُذف
 Global Defaults,الإعدادات العامة
-Global ERP strict mode: Delivery Note is required when invoicing stock items.,Global ERP strict mode: Delivery Note is required when invoicing stock items.
-Global ERP strict mode: Goods Receipt Reference is required when purchase invoicing stock items.,Global ERP strict mode: Goods Receipt Reference is required when purchase invoicing stock items.
-Global ERP strict mode: link a Pipeline Opportunity before saving the quotation.,Global ERP strict mode: link a Pipeline Opportunity before saving the quotation.
-Global ERP strict mode: Sales Order is required on this invoice.,Global ERP strict mode: Sales Order is required on this invoice.
-Goods Receipt company/supplier mismatch with invoice.,Goods Receipt company/supplier mismatch with invoice.
-Goods Receipt does not reference the selected Purchase Order.,بضائع الإيصال يفعل لا مرجع the محدد شراء أمر.
+Global ERP strict mode: Delivery Note is required when invoicing stock items.,عالمي تخطيط موارد المؤسسات strict وضع: تسليم ملاحظة هو مطلوب عند فوترة سهم الأصناف.
+Global ERP strict mode: Goods Receipt Reference is required when purchase invoicing stock items.,عالمي تخطيط موارد المؤسسات strict وضع: بضائع الإيصال المرجع هو مطلوب عند شراء فوترة سهم الأصناف.
+Global ERP strict mode: link a Pipeline Opportunity before saving the quotation.,عالمي تخطيط موارد المؤسسات strict وضع: رابط خط أنابيب فرصة قبل saving عرض سعر.
+Global ERP strict mode: Sales Order is required on this invoice.,عالمي تخطيط موارد المؤسسات strict وضع: المبيعات أمر هو مطلوب في هذا فاتورة.
+Goods Receipt company/supplier mismatch with invoice.,بضائع الإيصال شركة/مورد mismatch مع فاتورة.
+Goods Receipt does not reference the selected Purchase Order.,بضائع الإيصال يفعل ليس مرجع محدد شراء أمر.
 Goods Receipt Reference,بضائع الإيصال المرجع
 Governance,الحوكمة
-Governance Audit Trail,الحوكمة تدقيق Trail
+Governance Audit Trail,الحوكمة تدقيق مسار
 Governance Overview,نظرة عامة على الحوكمة
+Government,حكومي
+Grace Period (days),Grace الفترة (الأيام)
+Grade / GPA,درجة / GPA
 Grand Total,الكلي الإجمالي
-Gross margin %,Gross margin %
-Gross margin % (÷ Revenue bucket),Gross margin % (÷ Revenue bucket)
-Gross profit,Gross profit
-Gross profit (Revenue − COGS),Gross profit (Revenue − COGS)
+Gross margin %,إجمالي هامش %
+Gross margin % (÷ Revenue bucket),إجمالي هامش % (÷ الإيراد bucket)
+Gross profit,إجمالي ربح
+Gross profit (Revenue − COGS),إجمالي ربح (الإيراد − COGS)
+GrossProfit,إجمالي ربح
+Group accounts cannot be deleted.,مجموعة حسابات لا يمكن يكون حُذف.
+Group node structure fields cannot be changed casually.,مجموعة عقدة بنية الحقول لا يمكن يكون مغيّر casually.
 Group Reporting Tag,مجموعة تقارير وسم
 Guest,زائر
 Handover & defects (snagging),التسليم والعيوب
 Handover Package,حزمة التسليم
+Has Serial No,لديه تسلسلي لا
 Header,رأس
-Header maps to group accounts; Posting/Control are leaf posting accounts.,Header maps to group accounts; Posting/Control are leaf posting accounts.
+Header maps to group accounts; Posting/Control are leaf posting accounts.,ترويسة maps إلى مجموعة الحسابات; ترحيل/التحكم هم ورقة posting الحسابات.
 Healthcare,الرعاية الصحية
+Height (cm),ارتفاع (cm)
 Help,مساعدة
-Historical Liquidation Snapshot,Historical Liquidation لقطة
+High,مرتفع
+Highest Qualification,Highest Qualification
+Historical Liquidation Snapshot,Historical Liquidation Snapshot
 Home,الرئيسية
 Hours,ساعات
-Hours must be greater than zero.,Hours must be greater than zero.
+Hours must be greater than zero.,يجب أن الساعات يكون أكبر من من صفر.
 HR,الموارد البشرية
 HR Identity,الموارد البشرية Identity
+HS / Customs Code,رمز HS / جمارك
 IBAN,IBAN
 IC net / elimination,IC net / elimination
-"If set (>0), a single submitted invoice cannot exceed this amount (MVP check)","If set (>0), a single submitted invoice cannot exceed this amount (MVP check)"
-"If set, this line budget applies only to that calendar month (posting_date) and must fall inside the Budget From–To range.","If set, this line budget applies only to that calendar month (posting_date) and must fall inside the Budget From–To range."
+ID / Iqama Number,المعرّف / Iqama الرقم
+ID Number,المعرّف الرقم
+ID Type,نوع المعرّف
+Idempotency Key,Idempotency Key
+Identity,Identity
+Identity & Tax,Identity & Tax
+"If set (>0), a single submitted invoice cannot exceed this amount (MVP check)","إذا مجموعة (>0), مفرد مُرسل فاتورة لا يمكن exceed هذا مبلغ (MVP فحص)"
+"If set, the rule only applies to documents related to this activity.","إذا مجموعة, قاعدة فقط applies إلى المستندات related إلى هذا نشاط."
+"If set, this line budget applies only to that calendar month (posting_date) and must fall inside the Budget From–To range.","يجب أن إذا مجموعة, هذا خط ميزانية applies فقط إلى ذلك تقويم شهر ( posting تاريخ ) و fall داخل ميزانية From–To نطاق."
 IFRS 16 Liability,التزام الإيجار IFRS 16
-IFRS Equity Movement Report,IFRS Equity Movement تقرير
+IFRS Equity Movement Report,IFRS Equity Movement Report
+IFRS9_Asset,IFRS9_Asset
+IFRS9_Liability,IFRS9 التزام
 Ignored,Ignored
-Impairment & Provisions,Impairment & Provisions
+Impairment & Provisions,انخفاض قيمة و المخصصات
 Import Source,استيراد المصدر
+In Account Code,رمز في حساب
+In Account Combination,In Account Combination
 In company currency,في الشركة عملة
 In Progress,قيد التنفيذ
 In Qty,في الكمية
 In Transit,In Transit
+In Transit At,In Transit At
 Inactive,غير نشط
+Incharge,Incharge
 Income,دخل
 Income Account,دخل حساب
-Income Statement,Income Statement
-Income Statement by Year,Income Statement by Year
+Income Statement,كشف دخل
+Income Statement by Year,دخل Statement بواسطة السنة
 Indicative total,Indicative total
-Indicative total (PE net + bank JE net),Indicative total (PE net + bank JE net)
+Indicative total (PE net + bank JE net),Indicative الإجمالي (PE صافي + بنك JE صافي)
+Individual,Individual
 Industry Solutions,حلول القطاعات
 Industry Tag,صناعة وسم
+INHERIT,INHERIT
+Inheritance & Status,Inheritance & Status
+Inheritance Mode,Inheritance Mode
 Input / Output VAT Position,مدخلات / مخرجات VAT منصب
 Input VAT,مدخلات VAT
 Input VAT Recoverable,Input VAT Recoverable
+Inserted before this segment's value (e.g. '-' or '.').,Inserted قبل هذا قطعة ' s قيمة ( e . g . ' - ' أو ' . ' ) .
 Insights,رؤى وتحليلات
-Installment,تقسيط
+Installment,القسط
 Installment mode requires at least 2 schedule rows.,يتطلب القسط وضع في الأقل 2 جدول صفوف.
+Institution / University,Institution / University
 Intangible,Intangible
 Intangible Assets,Intangible Assets
 Intangibles,Intangibles
+Inter-Activity,Inter-Activity
+Inter-Branch,Inter-Branch
+Inter-Project,Inter-Project
+Intercompany,Intercompany
 Intercompany Account,Intercompany Account
-Intercompany accounts require Group Reporting Tag by policy.,Intercompany accounts require Group Reporting Tag by policy.
+Intercompany accounts require Group Reporting Tag by policy.,Intercompany الحسابات require مجموعة إبلاغ وسم بواسطة سياسة.
+Intercompany Due From,Intercompany Due From
+Intercompany Due To,Intercompany Due To
 Intercompany Elimination,Intercompany Elimination
 Intercompany offset,Intercompany offset
+Intercompany payable account in this company. Auto-resolved via account mapping if empty.,Intercompany دائن حساب في هذا شركة. آلي محلول via حساب mapping إذا فارغ.
+Intercompany receivable account in this company. Auto-resolved via account mapping if empty.,Intercompany مستحق حساب في هذا شركة. آلي محلول via حساب mapping إذا فارغ.
+Intercompany Reconciliation,تسوية بين الشركات
+Intercompany Settlement Line,Intercompany Settlement Line
+Intercompany settlement {0} — {1},Intercompany settlement {0} — {1}
+Intercompany Transaction,Intercompany Transaction
+Intercompany transfers require the Intercompany Transaction document.,Intercompany transfers require the Intercompany Transaction document.
+Intercompany {0} {1} — {2},Intercompany {0} {1} — {2}
 Intercompany {0} → {1},Intercompany {0} → {1}
 Interest Income,فائدة دخل
 Intermediate,Intermediate
+Intern,Intern
+Internal Company,داخلي الشركة
 Internal Transfer,داخلي تحويل
+InternalClearing,Internal Clearing
 International,دولي
 Invalid Account,حساب غير صالح
+Invalid account for {0}: {1},حساب لـ {0}: {1} غير صالح
 Invalid Category Type.,الفئة النوع. غير صالح
-Invalid hierarchy: child Account Class {0} must match parent Account Class {1}.,Invalid hierarchy: child Account Class {0} must match parent Account Class {1}.
+Invalid financial_mode: {0},مالي وضع : { 0 } غير صالح
+Invalid hierarchy: child Account Class {0} must match parent Account Class {1}.,يجب أن hierarchy: فرعي حساب فئة {0} غير صالح مطابقة أب حساب فئة {1}.
+Invalid hierarchy: child Account Class {0} must match parent {1}.,يجب أن hierarchy: فرعي حساب فئة {0} غير صالح مطابقة أب {1}.
 Invalid Purchase Request.,شراء طلب. غير صالح
+Invalid segment configuration,قطعة إعداد غير صالح
+Invalid transition {0} → {1}; expected {2}.,Invalid transition {0} → {1}; expected {2}.
 Invalid Working Capital Bucket.,Invalid Working Capital Bucket.
 Inventory,مخزون
 Inventory & development context,المخزون وسياق التطوير
 Inventory & Warehouse Reports,مخزون و المستودع تقارير
-Inventory & Warehouses,Inventory & Warehouses
+Inventory & Warehouses,مخزون و المستودعات
 Inventory Control GL,مخزون التحكم GL
 Inventory Control GL must be a leaf account.,يجب أن مخزون التحكم GL يكون a ورقة حساب.
-Inventory Control GL must belong to the same company.,يجب أن ينتمي مخزون التحكم GL لنفس الشركة.
+Inventory Control GL must belong to the same company.,يجب أن مخزون التحكم الأستاذ العام ينتمي إلى نفس شركة.
 Inventory Controls,مخزون ضوابط
 Inventory GL,مخزون GL
 Inventory GL Account,مخزون GL حساب
@@ -700,30 +1110,37 @@ Inventory KPIs,مؤشرات المخزون
 Inventory Low Stock Items,أصناف منخفضة المخزون
 Inventory Reorder Needed,أصناف تحتاج إعادة طلب
 Inventory Stock Items,أصناف المخزون
-Inventory Valuation (GL),Inventory Valuation (GL)
-Inventory Valuation Summary,Inventory Valuation ملخص
-Inventory value,مخزون القيمة
+Inventory Valuation (GL),مخزون تقييم (الأستاذ العام)
+Inventory Valuation Summary,ملخص مخزون تقييم
+Inventory value,مخزون قيمة
+Investigating,Investigating
 Investing,Investing
 Investing Activities,Investing Activities
 Investing — bank JE (classified),Investing — bank JE (classified)
 Investing — Journal Entry via bank GL (classified),Investing — Journal Entry via bank GL (classified)
-Investments,Investments
+Investment Balance,استثمار الرصيد
+Investments,الاستثمارات
 Invoice,الفاتورة
 Invoice Doctype,الفاتورة نوع المستند
-Invoice item {0} is not present in Purchase Order.,الفاتورة صنف { 0 } هو لا حاضر في شراء أمر.
+Invoice item {0} is not present in Purchase Order.,الفاتورة صنف {0} هو ليس حاضر في شراء أمر.
 Invoice not found.,لم يُعثر على الفاتورة
-Invoice Qty exceeds ordered Qty for item {0}.,Invoice Qty exceeds ordered Qty for item {0}.
-Invoice Qty exceeds received Qty for item {0}.,Invoice Qty exceeds received Qty for item {0}.
-Invoice Rate exceeds PO Rate for item {0}.,Invoice Rate exceeds PO Rate for item {0}.
+Invoice Qty exceeds ordered Qty for item {0}.,الفاتورة الكمية exceeds ordered الكمية لـ صنف {0}.
+Invoice Qty exceeds received Qty for item {0}.,الفاتورة الكمية exceeds مستلم الكمية لـ صنف {0}.
+Invoice Rate exceeds PO Rate for item {0}.,الفاتورة السعر exceeds أمر شراء السعر لـ صنف {0}.
+Invoice Wizard,الفاتورة معالج
+Invoiced Qty,مُفوتر الكمية
 Invoices,الفواتير
+Iqama,Iqama
 Is Active,هو نشط
+Is Active (نشط),هو نشط (نشط)
 Is Bank Account,هو بنك حساب
-Is Best,Is Best
+Is Best,هو أفضل
 Is Billable,Is Billable
 Is Cash Account,هو نقدي حساب
 Is Frozen,Is Frozen
 Is Group,هو مجموعة
 Is Inventory Account,هو مخزون حساب
+Is Main Type,نوع هو رئيسي
 Is Opening Entry,Is Opening Entry
 Is POS,هو نقطة البيع
 Is Purchase Item,هو شراء الصنف
@@ -733,46 +1150,72 @@ Is Return (Debit Note),هو ارجع (مدين ملاحظة)
 Is Sales Item,هو مبيعات الصنف
 Is Stock Item,هو مخزون الصنف
 Is Tax Account,هو ضريبة حساب
+Issue Date,تاريخ الإصدار
+Issued,صادر
+Issued Amount,صادر المبلغ
 Item,الصنف
 Item Code,رمز الصنف
-Item Code must be unique per company.,الصنف الرمز must be unique per company.
+Item Code must be unique per company.,يجب أن رمز الصنف يكون فريد لكل شركة.
+Item Image,الصنف صورة
 Item Name,اسم الصنف
-Item Name (Arabic),الصنف الاسم (Arabic)
-Item on this delivery note does not match any line on the Sales Order ({0}).,الصنف في هذا تسليم ملاحظة يفعل لا مطابقة أي خط في the مبيعات أمر ({0}).
+Item Name (Arabic),الصنف الاسم (العربية)
+Item on this delivery note does not match any line on the Sales Order ({0}).,الصنف في هذا تسليم ملاحظة يفعل ليس مطابقة أي خط في المبيعات أمر ({0}).
 Item Stock Balance,الصنف مخزون الرصيد
 Items,أصناف
-Items and Totals,Items and Totals
+Items and Totals,الأصناف و الإجماليات
 Items Grid,أصناف شبكة
 Items Subtotal,أصناف المجموع الفرعي
-Journal Entries for Fiscal Year {0},Journal Entries for Fiscal Year {0}
+JE (co),JE (co)
+JE (cp),JE (cp)
+Journal Entries for Fiscal Year {0},قيد يومية القيود لـ مالي السنة {0}
 Journal Entry,قيد يومية
+Journal Entry (counterparty),قيد يومية (counterparty)
+Journal Entry (this company),قيد يومية (this company)
 Journal Entry Account,يومية قيد حساب
+Journal Entry belongs to a different company.,قيد يومية قيد ينتمي إلى مختلف شركة.
+Journal entry not posted — missing account mapping: {0},قيد يومية قيد ليس مرحّل — مفقود حساب mapping: {0}
 Journal Entry with Entry Type = Adjustment,قيد يومية مع قيد النوع = تسوية
 Journal header,يومية رأس
+Jump to the **Accounting Workspace** page.,انتقل إلى صفحة **المحاسبة مساحة العمل**.
+Jump to the **Activity Accounts** page.,انتقل إلى صفحة **النشاط حسابات**.
+Jump to the **Activity Setup Wizard** page.,انتقل إلى صفحة **النشاط الإعداد معالج**.
 Jump to the **Close Dashboard** page.,انتقل إلى صفحة **لوحة إغلاق**.
 Jump to the **Executive Dashboard** page.,انتقل إلى صفحة **لوحة المدير التنفيذية**.
+Jump to the **Finance Control Center** page.,انتقل إلى صفحة **مالية التحكم مركز**.
+Jump to the **دليل حسابات** page.,انتقل إلى صفحة **دليل حسابات**.
 Jump to the **طباعة المستندات القانونية** page.,انتقل إلى صفحة **طباعة المستندات القانونية**.
 Kit,Kit
 KPI,KPI
 Land & project charter,الأرض وميثاق المشروع
 Land Parcel,قطعة أرض
-Landed Cost,Landed التكلفة
+Landed Cost,Landed Cost
 Landed Cost Amount,Landed التكلفة المبلغ
-Landed Cost Charge,Landed التكلفة Charge
-Landed Cost Voucher,Landed التكلفة Voucher
-Landed Cost Voucher requires a submitted Purchase Invoice.,Landed التكلفة Voucher requires a submitted Purchase Invoice.
-Landed Rate,Landed السعر
+Landed Cost Charge,Landed التكلفة رسوم
+Landed Cost Voucher,Landed Cost Voucher
+Landed Cost Voucher requires a submitted Purchase Invoice.,Landed التكلفة Voucher يتطلب مُرسل شراء الفاتورة.
+Landed Rate,Landed Rate
 Language,اللغة
+Languages,اللغات
+Last Change Summary,ملخص آخر تغيير
+Last Credit Review,آخر دائن مراجعة
 Last Month,الشهر الماضي
-Last Movement Date,Last Movement التاريخ
+Last Movement Date,أخير Movement التاريخ
+Last Name,اسم آخر
+Last Performance Review,آخر أداء مراجعة
 Last Rate,آخر السعر
+Last Recon,Last Recon
+Last Reconciled On,أخير مسوّى في
 Last Reconciliation,آخر تسوية
+Last Run,آخر تشغيل
+Last Settlement,Last Settlement
+Last Settlement Date,Last Settlement Date
 Last Stock Reconciliation Date,تاريخ آخر مخزون تسوية
 Last Week,الأسبوع الماضي
 Lead,عميل محتمل
 Lead acquisition & qualification,اكتساب العملاء وتأهيلهم
-Lead belongs to a different company.,Lead belongs to a different company.
+Lead belongs to a different company.,عميل محتمل ينتمي إلى مختلف شركة.
 Lead Name,اسم عميل محتمل
+Lead Time (Days),عميل محتمل الوقت (أيام)
 Lease,إيجار
 Lease Liabilities,إيجار التزامات
 Leases,Leases
@@ -780,128 +1223,215 @@ Leasing & occupancy (IFRS 16 / IPSAS rent),التأجير والإشغال (IFRS
 Leasing Finance,التمويل التأجيري
 Leasing Mandate,تفويض تأجير
 Leave Policy,إجازة سياسة
-Leave Policy belongs to a different company.,Leave سياسة belongs to a different company.
+Leave Policy belongs to a different company.,إجازة سياسة ينتمي إلى مختلف شركة.
 Left,يسار
+Legal Borrower/Investee,Legal Borrower/Investee
 Legal Case Reference,القانون قضية المرجع
-Legal Claim Statement,كشف المطالبات القانونية
+Legal Claim Statement,كشف القانون مطالبة
+Legal Identity,Legal Identity
 Legal Notes,القانون ملاحظات
+Length,طول
+Length (cm),طول (cm)
+Level,مستوى
+Lft,Lft
 Liabilities,التزامات
 Liability,التزام
-Liability Mask,Liability Mask
-License Expiry Date,تاريخ الترخيص انتهاء
-License Expiry Date cannot be before License Issue Date.,الترخيص انتهاء التاريخ لا يمكن يكون قبل الترخيص مشكلة التاريخ.
+Liability Mask,التزام Mask
+License,الترخيص
+License Expiry Date,تاريخ الترخيص انتهاء الصلاحية
+License Expiry Date cannot be before License Issue Date.,الترخيص انتهاء الصلاحية التاريخ لا يمكن يكون قبل الترخيص مشكلة التاريخ.
 License Issue Date,تاريخ الترخيص مشكلة
 License Number,الترخيص الرقم
 License Status,حالة الترخيص
+Limit,حد
+Limit Exceeded,Limit Exceeded
+Limit Name (اسم الحد),حد الاسم (اسم الحد)
 Line,خط
 Line Amount,خط المبلغ
 Line Cost Center,خط التكلفة مركز
 Line Item,خط الصنف
+Line Status After,خط الحالة بعد
+Line-level project override — falls back to Stock Entry header project.,خط مستوى مشروع override — falls back إلى مخزون قيد ترويسة مشروع.
 Lines,البنود
+Link,رابط
+Linked GL Account,مرتبط GL حساب
+Linked GL Account is required.,مرتبط GL حساب مطلوب
+Linked GL Account must be a posting (non-group) account.,يجب أن حساب مرتبط الأستاذ العام يكون posting (غير مجموعة) حساب.
+Linked GL Account must belong to the same company.,يجب أن حساب مرتبط الأستاذ العام ينتمي إلى نفس شركة.
+Linked GL Account {0} does not exist.,مرتبط GL حساب {0} غير موجود
 Linked Purchase Order must be submitted.,يجب أن مرتبط شراء أمر يكون مُرسل.
 Liquidation,Liquidation
 Liquidation Costs,Liquidation Costs
-Liquidation Historical Report,Liquidation Historical تقرير
+Liquidation Historical Report,Liquidation Historical Report
 List,قائمة
+Literal for Fixed; override code for Account Class. Leave empty to auto-resolve.,حرفي لـ ثابت; override رمز لـ حساب فئة. إجازة فارغ إلى auto-resolve.
+Loan,قرض
+Loan + Contractual Profit,Loan + Contractual Profit
 Local,محلي
+Location,الموقع
 Location/Bin Code,رمز الموقع/Bin
+Locked,مقفل
 Login,تسجيل الدخول
 Logout,تسجيل الخروج
+Loss,خسارة
 Loss Allocation,خسارة تخصيص
+Loss Allocation Rules,خسارة تخصيص قواعد
 Lost,Lost
+Low,منخفض
 Low Stock,منخفض مخزون
-Main,رئيسي
 Main Account Type,نوع رئيسي حساب
+Main Account Type Code,رمز نوع رئيسي حساب
+Main Account Type must be a main-level Account Type.,يجب أن نوع حساب رئيسي نوع حساب يكون رئيسي مستوى.
+Main types are selectable in GL Account.main_account_type; sub types in sub_account_type.,رئيسي الأنواع هم selectable في GL حساب . رئيسي حساب نوع ; sub الأنواع في sub حساب نوع .
 Maintenance — service requests,الصيانة — طلبات الخدمة
+Male,ذكر
+Managed in Account Type doctype (main/sub hierarchy).,Managed in Account Type doctype (main/sub hierarchy).
 Management Agreement,اتفاقية إدارة
-Management to document events after year-end before issuance.,Management to document events after year-end before issuance.
+Management Fee,إدارة رسوم
+Management to document events after year-end before issuance.,إدارة إلى مستند الأحداث بعد سنة نهاية قبل issuance.
 Manager,مدير
-Manager belongs to a different company.,Manager belongs to a different company.
+Manager belongs to a different company.,مدير ينتمي إلى مختلف شركة.
+Manager Only,مدير فقط
 Manual,يدوي
-Manual Number Override,يدوي الرقم Override
-Manual number override requires Accounts Manager or System Manager role.,يدوي number override requires Accounts Manager or System Manager role.
-Manual Number Override Roles,يدوي الرقم Override Roles
+Manual Number Override,Manual Number Override
+Manual number override requires Accounts Manager or System Manager role.,يتطلب Manual number override الحسابات مدير أو النظام مدير دور.
+Manual Number Override Roles,يدوي الرقم Override أدوار
 Manufacturing,التصنيع
-Manufacturing Overhead,التصنيع Overhead
+Manufacturing Costs,التصنيع التكاليف
+Manufacturing Date,تاريخ التصنيع
+Manufacturing Overhead,Manufacturing Overhead
 Manufacturing Role,التصنيع الدور
-Mark leaf inventory GL used for aggregate stock valuation / allocation in Inventory Valuation (GL) report.,Mark leaf inventory GL used for aggregate stock valuation / allocation in Inventory Valuation (GL) report.
+Mapping,Mapping
+Mapping must point to a posting (non-group) GL Account.,يجب أن Mapping حساب نقطة إلى posting (غير مجموعة) الأستاذ العام.
+Marital Status,Marital Status
+Mark leaf inventory GL used for aggregate stock valuation / allocation in Inventory Valuation (GL) report.,Mark ورقة مخزون الأستاذ العام مستخدم لـ إجمالي سهم تقييم / تخصيص في مخزون تقييم (الأستاذ العام) تقرير.
+Married,Married
 Mask {0} must contain at least one x placeholder.,Mask {0} must contain at least one x placeholder.
 Match Score,مطابقة درجة
 Match Status,حالة مطابقة
 Matched,مطابق
 Matched Payment Entry,مطابق السداد قيد
 Material Issue,مادة مشكلة
+Material Issue without a custodian — responsibility for issued stock is untracked.,Material Issue without a custodian — responsibility for issued stock is untracked.
 Material Receipt,مادة الإيصال
 Material Transfer,مادة تحويل
 Matrix lines are unbalanced,Matrix lines are unbalanced
+Maturity Date,تاريخ استحقاق
+Maturity Date cannot be before Effective Date.,استحقاق التاريخ لا يمكن يكون قبل Effective التاريخ.
+Max,الحد الأقصى
 Max Amount,الحد الأقصى المبلغ
 Max Amount cannot be less than Min Amount.,الحد الأقصى المبلغ لا يمكن يكون أقل من الحد الأدنى المبلغ.
-Max Amount must be greater than zero.,Max المبلغ must be greater than zero.
+Max Amount must be greater than zero.,يجب أن الحد الأقصى المبلغ يكون أكبر من من صفر.
+Max Balance,الحد الأقصى الرصيد
+Max Funding Amount,الحد الأقصى Funding المبلغ
+Medium,متوسط
 Meeting,اجتماع
 Menu,القائمة
 Metric,مقياس
 "Microlab company seeded (minimal chart, litigation reports ready).","Microlab company seeded (minimal chart, litigation reports ready)."
-Microlab seed started in background (job {0}).,Microlab seed started in background (job {0}).
+Microlab seed started in background (job {0}).,Microlab بذرة بدأ في خلفية (وظيفة {0}).
+Milestone,معلم
+Milestone-Based,مرحلة رئيسية Based
+MilestoneProfit,معلم ربح
+Milestones,المراحل الرئيسية
 Min Amount,الحد الأدنى المبلغ
 Min Amount cannot be negative.,الحد الأدنى المبلغ لا يمكن يكون سالب.
 Min Qty,الحد الأدنى الكمية
-Missing GL mapping for roles: {0}. Set Company defaults or omnexa_fs_gl_role_accounts in site_config.,Missing GL mapping for roles: {0}. Set Company defaults or omnexa_fs_gl_role_accounts in site_config.
+Minimum Amount (الحد الأدنى للمبلغ),الحد الأدنى المبلغ (الحد الأدنى للمبلغ)
+Minimum Order Qty,الحد الأدنى أمر الكمية
+Missing GL mapping for roles: {0}. Set Company defaults or omnexa_fs_gl_role_accounts in site_config.,الأستاذ العام mapping لـ الأدوار: {0}. مجموعة الشركة الافتراضيات أو omnexa_fs_gl_role_accounts في موقع إعداد . مفقود
+Mobile,الجوال
 Mode Name,اسم وضع
-Mode Name must be unique per company.,Mode الاسم must be unique per company.
+Mode Name must be unique per company.,يجب أن اسم وضع يكون فريد لكل شركة.
 Mode of Payment,وضع من السداد
-Mode of Payment belongs to a different company.,Mode of الدفع belongs to a different company.
-Mode of Payment is required when remittance metadata is set.,Mode of الدفع is required when remittance metadata is set.
+Mode of Payment belongs to a different company.,وضع من السداد ينتمي إلى مختلف شركة.
+Mode of Payment is required when remittance metadata is set.,وضع من السداد هو مطلوب عند remittance بيانات وصفية هو مجموعة.
+Model,نموذج
 Monthly,شهري
 More,المزيد
 Mortgage Finance,التمويل العقاري
 Movements in Period,Movements in Period
+Mr,Mr
+Mrs,Mrs
+Ms,Ms
+Multiple Sources,Multiple Sources
+Multiple Sources allocations must total 100%.,يجب أن متعدد Sources التخصيصات الإجمالي 100%.
 My work,عملي
+Name,الاسم
+Name (AR),الاسم (AR)
+Name (EN),الاسم (EN)
 National ID,الرقم القومي
+National ID / Iqama,الرقم القومي / Iqama
+Nationality,Nationality
+Native,Native
+Natural Account,Natural Account
 Negotiation,Negotiation
-Net,Net
+Net,صافي
 Net (Income − Expense),Net (دخل − المصروف)
-Net before tax (base),Net before tax (base)
-Net cash from financing activities,Net cash from financing activities
-Net cash from investing activities,Net cash from investing activities
-Net cash from operating activities,Net cash from operating activities
+Net before tax (base),صافي قبل ضريبة (base)
+Net cash from financing activities,صافي نقدي من financing الأنشطة
+Net cash from investing activities,صافي نقدي من investing الأنشطة
+Net cash from operating activities,صافي نقدي من operating الأنشطة
 Net change,Net تغيير
-Net change in cash (indicative),Net change in cash (indicative)
-Net from Payment Entry (receipts − payments),Net from Payment Entry (receipts − payments)
+Net change in cash (indicative),صافي تغيير في نقدي (indicative)
+Net from Payment Entry (receipts − payments),صافي من السداد قيد (الإيصالات − المدفوعات)
 Net income (Income − Expense),Net دخل (دخل − المصروف)
 Net increase (decrease) in cash and cash equivalents,Net increase (decrease) in cash and cash equivalents
 Net Liquidation Value,Net Liquidation Value
-Net liquidity movement (receipts − payments),Net liquidity movement (receipts − payments)
+Net liquidity movement (receipts − payments),صافي liquidity movement (الإيصالات − المدفوعات)
 Net margin %,Net هامش %
 Net margin % (÷ total income),Net هامش % (÷ الإجمالي دخل)
+Net Position,Net منصب
+Net Profit,صافي ربح
 Net Profit / Loss,Net ربح / خسارة
+Net profit must be greater than zero.,يجب أن صافي ربح يكون أكبر من من صفر.
 Net Qty,Net الكمية
 Net Result,Net النتيجة
-Net sales (base),Net sales (base)
+Net sales (base),صافي المبيعات (base)
 Net Total,Net الإجمالي
-Net VAT,Net VAT
+Net VAT,صافي ض.ق.م
 Net VAT (Payable + / Recoverable -),Net VAT (Payable + / Recoverable -)
+NetProfit,صافي ربح
 New,جديد
-Next Follow Up Date,Next Follow Up التاريخ
-Next Follow Up Date is required for open pipeline stages.,Next Follow Up التاريخ is required for open pipeline stages.
+New transactions start as Draft or Pending Approval.,جديد معاملات بدء كـ مسودة أو قيد الانتظار موافقة.
+Next Follow Up Date,تاريخ التالي Follow أعلى
+Next Follow Up Date is required for open pipeline stages.,تاريخ التالي Follow أعلى مطلوب لـ فتح خط أنابيب المراحل.
 Next Reconciliation Date,تاريخ التالي تسوية
 No,لا
+No CoA Settings found for company {0},لا Co A الإعدادات وُجد لـ الشركة {0}
+No company in scope,لا الشركة في نطاق
+No create permission on Activity,لا إنشاء صلاحية في النشاط
+No distribution lines — run Calculate first.,لا توزيع lines — تشغيل احتساب أول.
 No items with Inventory Control GL set.,لا أصناف مع مخزون التحكم GL تعيين.
-No lines on this budget.,لا البنود في هذا ميزانية .
+No journal lines resolved.,لا قيد يومية lines محلول.
+No lines on this budget.,لا lines في هذا ميزانية.
+No permission to set default accounts,لا صلاحية إلى تعيين افتراضي حسابات
 No posting lines,لا ترحيل البنود
 No receipt,لا إيصال
 No tax applied,No tax applied
-Non-Current Assets,Non-Current Assets
-Non-Current Liabilities,Non-Current Liabilities
+No write permission on Activity,لا كتابة صلاحية في النشاط
+No write permission on Branch Activity,لا كتابة صلاحية في الفرع النشاط
+No write permission on Cost Center,لا كتابة صلاحية في التكلفة مركز
+No write permission on Warehouse,لا كتابة صلاحية في المستودع
+Non-Current Assets,غير حالي الأصول
+Non-Current Liabilities,غير حالي الالتزامات
+Non-Profit,غير ربح
 None,لا شيء
 Not Found,لا وُجد
 Not permitted,Not permitted
+Not permitted to run audit rules.,Not permitted إلى تشغيل تدقيق القواعد.
 Not Required,لا مطلوب
+NOT_APPLICABLE,NOT_APPLICABLE
 Note,ملاحظة
 Notes,ملاحظات
-Notes to Financial Statements,إيضاحات القوائم المالية
+Notes to Financial Statements,ملاحظات إلى مالي Statements
 Notifications,الإشعارات
+Number,الرقم
 Number Card,بطاقة رقمية
+Numbering Segments,Numbering Segments
+"Numeric segment code used in dynamic account numbering (e.g. 01, 02).","Numeric قطعة رمز مستخدم في ديناميكي حساب numbering (e.g. 01, 02)."
 Occupancy,الإشغال
+Office,مكتب
 Official journal from {0} to {1},رسمي يومية من {0} إلى {1}
 Old Parent,قديم أب
 Omnexa Accounting Settings,إعدادات محاسبة Omnexa
@@ -910,30 +1440,52 @@ Omnexa Purchase Settings,إعدادات مشتريات Omnexa
 Omnexa Sales Settings,إعدادات مبيعات Omnexa
 Omnexa Settings,إعدادات Omnexa
 Omnexa Stock Settings,إعدادات مخزون Omnexa
+On Hold,في معلق
 On Leave,في إجازة
 On time,في الوقت
-One role per line allowed to use manual number override.,One role per line allowed to use manual number override.
-One-time,One الوقت
-Only Accounts Manager or System Manager can freeze fiscal periods.,Only Accounts Manager or System Manager can freeze fiscal periods.
-Only Administrator can run COA reset.,فقط المسؤول يمكن تشغيل COA إعادة ضبط.
-Only Purchase Orders with Expected Delivery Date set are included.,Only Purchase Orders with Expected Delivery التاريخ set are included.
-Only Sales/Purchase invoices can create shipments.,Only Sales/Purchase invoices can create shipments.
-Only System Manager can run full company wipe.,Only System Manager can run full company wipe.
+On-Time Delivery %,في الوقت تسليم %
+Onboarding Date,تاريخ انضمام
+"One per line, e.g. Transfer, Custody Issue, Reconciliation.","واحد لكل خط, e.g. تحويل, حيازة مشكلة, تسوية."
+One role per line allowed to use manual number override.,واحد دور لكل خط مسموح إلى استخدام يدوي رقم override.
+One-time,واحد وقت
+Only Accounts Manager or System Manager can freeze fiscal periods.,فقط الحسابات مدير أو النظام مدير يمكن freeze مالي الفترات.
+Only Accounts Manager or System Manager can reopen fiscal periods.,فقط الحسابات مدير أو النظام مدير يمكن reopen مالي الفترات.
+Only Active agreements can be suspended.,فقط نشط الاتفاقيات يمكن يكون معلّق.
+Only Administrator can run COA reset.,فقط المسؤول يمكن تشغيل COA RESET.
+Only Approved agreements can be activated.,فقط معتمد الاتفاقيات يمكن يكون مفعّل.
+Only Approved disbursements can be disbursed.,Only Approved disbursements can be disbursed.
+Only Approved distributions can be marked paid.,فقط معتمد التوزيعات يمكن يكون معلّم مدفوع.
+Only Approved repayments can be settled.,فقط معتمد repayments يمكن يكون مسوّى.
+Only Draft transactions can be submitted for approval.,فقط مسودة معاملات يمكن يكون مُرسل لـ موافقة.
+Only one primary row is allowed in {0}.,فقط واحد أساسي صف هو مسموح في {0}.
+Only Posted/Partially Settled transactions can be settled.,فقط مرحّل/جزئياً مسوّى المعاملات يمكن يكون مسوّى.
+Only Purchase Orders with Expected Delivery Date set are included.,فقط شراء الطلبات مع متوقع تسليم التاريخ مجموعة هم included.
+Only Resolved events can be closed.,فقط محلول الأحداث يمكن يكون مغلق.
+Only Sales/Purchase invoices can create shipments.,فقط المبيعات/شراء الفواتير يمكن إنشاء الشحنات.
+Only submitted journal entries can be reversed.,فقط مُرسل قيد يومية القيود يمكن يكون معكوس.
+Only Suspended agreements can be reactivated.,فقط معلق الاتفاقيات يمكن يكون reactivated.
+Only System Manager can run full company wipe.,فقط النظام مدير يمكن تشغيل كامل شركة wipe.
 Open,مفتوح
+Open Accounting Workspace,فتح المحاسبة مساحة العمل
+Open Activity Accounts,فتح النشاط حسابات
+Open Activity Setup Wizard,فتح النشاط الإعداد معالج
 Open AR,فتح AR
 Open AR (as of date),فتح AR (كـ من التاريخ)
+Open Balance,فتح الرصيد
 Open Close Dashboard,لوحة فتح إغلاق
 Open Executive Dashboard,لوحة فتح تنفيذي
+Open Finance Control Center,فتح مالية التحكم مركز
 Open Purchase Order Lines,فتح شراء أمر البنود
 Open report Compliance Exceptions Dashboard,فتح تقرير لوحة استثناءات الامتثال
+Open دليل حسابات,فتح دليل حسابات
 Open طباعة المستندات القانونية,فتح طباعة المستندات القانونية
 Opening,Opening
 Opening Balance,Opening Balance
-Opening balance for selected period.,Opening balance for selected period.
+Opening balance for selected period.,Opening رصيد لـ محدد فترة.
 Opening Cr,Opening Cr
 Opening Dr,Opening Dr
-Opening Equity,Opening Equity
-Opening Stock,Opening المخزون
+Opening Equity,Opening حقوق ملكية
+Opening Stock,Opening Stock
 Operating,Operating
 Operating Activities,Operating Activities
 Operating Expense,Operating المصروف
@@ -943,130 +1495,194 @@ Operating Scenarios,سيناريوهات التشغيل
 Operating total,Operating total
 Operating — bank JE (classified),Operating — bank JE (classified)
 Operating — Journal Entry via bank GL (classified),Operating — Journal Entry via bank GL (classified)
-Operating — net Payment Entry (receipts − payments),Operating — net Payment Entry (receipts − payments)
-"Operating — payments to suppliers (Payment Entry, shown positive)","Operating — payments to suppliers (Payment Entry, shown positive)"
+Operating — net Payment Entry (receipts − payments),Operating — صافي السداد قيد (الإيصالات − المدفوعات)
+"Operating — payments to suppliers (Payment Entry, shown positive)","Operating — payments إلى الموردون (السداد قيد, معروض إيجابي)"
 Operating — receipts from customers (Payment Entry),Operating — receipts from customers (سند قبض/صرف)
+OperatingProfit,Operating Profit
 Operation,عملية
 Operational Risk,المخاطر التشغيلية
 OPEX,OPEX
-Opportunities,Opportunities
+Opportunities,الفرص
 Opportunity,فرصة
 Opportunity Name,اسم فرصة
-Optional leaf Asset GL used to allocate consolidated inventory value across items in Inventory Valuation (GL).,Optional leaf Asset GL used to allocate consolidated inventory value across items in Inventory Valuation (GL).
+Optional activity dimension for segment reporting (T1.5).,اختياري نشاط بُعد لـ قطعة إبلاغ (T1.5).
+Optional activity this cost center serves (C5).,اختياري نشاط هذا تكلفة مركز serves (C5).
+Optional free-form project type this template applies to.,اختياري free نموذج مشروع نوع هذا قالب applies إلى.
+Optional leaf Asset GL used to allocate consolidated inventory value across items in Inventory Valuation (GL).,اختياري ورقة أصل الأستاذ العام مستخدم إلى تخصيص consolidated مخزون قيمة across الأصناف في مخزون تقييم (الأستاذ العام).
+Optional project this warehouse serves.,اختياري مشروع هذا مستودع serves.
+Optional — template defaults for this activity.,اختياري — قالب الافتراضيات لـ هذا نشاط.
+Optional: earmark this source for a project.,اختياري: earmark هذا مصدر لـ مشروع.
+Optional: earmark this source for an activity.,اختياري: earmark هذا مصدر لـ نشاط.
 Order Date,تاريخ أمر
 Order Status,حالة أمر
 Ordered,Ordered
 Ordered Qty,Ordered Qty
-Original invoice must belong to the same company.,يجب أن ينتمي أصلي فاتورة لنفس الشركة.
+Ordered segments build the full account_number. When rows exist they take precedence over the masks above.,Ordered segments build the full account_number. When rows exist they take precedence over the masks above.
+Organization,منظمة
+Organizational,Organizational
+Organizational Dimensions,Organizational Dimensions
+Original invoice must belong to the same company.,يجب أن أصلي فاتورة ينتمي إلى نفس شركة.
 Other,أخرى
 Other Expense,أخرى المصروف
-Other expense (bucket),أخرى expense (bucket)
-Other Expenses,أخرى Expenses
+Other expense (bucket),أخرى مصروف (bucket)
+Other Expenses,أخرى المصروفات
 Other Income,أخرى دخل
 Other income,أخرى دخل
-Other Non-Operating Expenses,أخرى Non Operating Expenses
-Other Non-Operating Income,أخرى Non Operating Income
-Other Receivables,أخرى Receivables
-Other Working Capital,أخرى Working Capital
+Other Non-Operating Expenses,أخرى غير Operating المصروفات
+Other Non-Operating Income,Other Non-Operating Income
+Other Receivables,أخرى الذمم المدينة
+Other Working Capital,أخرى Working رأس مال
 Out Qty,خارج الكمية
 out_of_scope,خارج من نطاق
 Output VAT,مخرجات VAT
 Output VAT Payable,مخرجات VAT مستحق الدفع
 Outstanding,Outstanding
-Outstanding Amount,Outstanding المبلغ
+Outstanding Amount,Outstanding Amount
 Outstanding by Aging Bucket,Outstanding by Aging Bucket
+Outstanding Principal,Outstanding Principal
 Overdue,متأخر
+Overdue Receivables,متأخر الذمم المدينة
 Overlap,تداخل
+OVERRIDE,OVERRIDE
+OVERRIDE=this mapping wins for the scope · INHERIT=defer to parent · BLOCK=explicitly unmapped,OVERRIDE=this mapping wins for the scope · INHERIT=defer to parent · BLOCK=explicitly unmapped
 Overview,نظرة عامة
 Owner,المالك
 Owner reporting & trust accounting,تقارير الملاك والحسابات الائتمانية
 Owner Statement,كشف حساب المالك
 Ownership %,Ownership %
+Owning business activity (org scope).,Owning أعمال نشاط (منظمة نطاق).
+P&L / expense / revenue account in the counterparty company's books.,P&L / expense / revenue account in the counterparty company's books.
+P&L / expense / revenue account in this company's books.,P&L / مصروف / إيراد حساب في هذا شركة ' s books .
 P&L Bucket,P&L Bucket
-"P&L Bucket for Expense must be empty, COGS, Operating Expense, or Other Expense.","P&L Bucket for Expense must be empty, COGS, Operating Expense, or Other Expense."
-"P&L Bucket for Income must be empty, Revenue, or Other Income.","P&L Bucket for Income must be empty, Revenue, or Other Income."
-P&L Reserve,P&L Reserve
-P&L Reserves,P&L Reserves
+"P&L Bucket for Expense must be empty, COGS, Operating Expense, or Other Expense.","P&L Bucket لـ يجب أن المصروف يكون فارغ, COGS, Operating المصروف, أو أخرى المصروف."
+"P&L Bucket for Income must be empty, Revenue, or Other Income.","يجب أن P&L Bucket for Income يكون فارغ, الإيراد, أو أخرى دخل."
+P&L Reserve,P&L احتياطي
+P&L Reserves,P&L الاحتياطيات
+P&L Sharing,P&L Sharing
+Package Type,نوع حزمة
+Pad Char,Pad Char
+Pad coded values to this width (Serial: number of digits). 0 = no padding.,Pad coded القيم إلى هذا عرض (مسلسل: رقم من digits). 0 = لا padding.
 Page,صفحة
+Paid,مدفوع
 Paid Amount,المبلغ المدفوع
 Paid by {0},مدفوع بواسطة {0}
+Paid Date,تاريخ مدفوع
+Paid On,مدفوع في
+Pallet,لوح
+Parent,أب
 Parent Account,أب حساب
-Parent Account must be a Header/Group account.,يجب أن أب حساب يكون a رأس/مجموعة حساب.
+Parent Account belongs to a different company.,أب حساب ينتمي إلى مختلف شركة.
 Parent Account Number,أب حساب الرقم
+Parent Account {0} does not exist.,أب حساب {0} غير موجود
+Parent Segment,أب قطعة
+Parent Type,نوع أب
+Parent Type {0} does not exist.,أب النوع {0} غير موجود
 Parent Warehouse,أب المستودع
-Parent Warehouse belongs to a different company.,Parent المستودع belongs to a different company.
+Parent Warehouse belongs to a different company.,أب المستودع ينتمي إلى مختلف شركة.
 Part-time,جزء الوقت
+Partial,جزئي
+Partial Receipt,جزئي الإيصال
+Partially Paid,مدفوع جزئياً
+Partially Settled,جزئياً مسوّى
 Partner,شريك
 Partner Contribution Gap,Partner Contribution Gap
-Partner Contribution Report,Partner Contribution تقرير
-Partner Current Account,Partner Current Account
-Partner Debt Certificate amount.,Partner Debt Certificate amount.
+Partner Contribution Report,Partner Contribution Report
+Partner Current Account,حساب شريك حالي
+Partner Debt Certificate amount.,شريك دين شهادة مبلغ.
 Partner Debt Statement,كشف مديونية الشريك
-Partner Debt — Cumulative,Partner Debt — Cumulative
-Partner legal setup must include one funding partner and one liable partner.,Partner legal setup must include one funding partner and one liable partner.
+Partner Debt — Cumulative,شريك دين — تراكمي
+Partner legal setup must include one funding partner and one liable partner.,شريك قانوني إعداد يجب include واحد funding شريك و واحد liable شريك.
 Partner Loss Allocation Report,تقرير شريك خسارة تخصيص
 Partner Name,اسم شريك
-Partner Name (Arabic),Partner الاسم (Arabic)
+Partner Name (Arabic),شريك الاسم (العربية)
 Partner Profit/Loss Allocation,شريك ربح/خسارة تخصيص
 Partner Recovery Report,تقرير شريك استرداد
-Partner Recovery Trend,Partner Recovery Trend
-Partner who funded company expenses (credited on partner current account).,Partner who funded company expenses (credited on partner current account).
-Partners,Partners
+Partner Recovery Trend,شريك استرداد اتجاه
+Partner who funded company expenses (credited on partner current account).,شريك من funded شركة المصروفات (credited في شريك حالي حساب).
+Partners,الشركاء
 Party,Party
-Party Type,Party النوع
-Passed through to Journal Entry lines when stock movements auto-post GL.,Passed through to Journal Entry lines when stock movements auto-post GL.
+Party Activity,Party Activity
+Party Address,Party العنوان
+Party Bank Account,Party بنك حساب
+Party Contact,Party جهة اتصال
+Party Document,Party Document
+Party Kind,Party Kind
+Party Name (AR),Party Name (AR)
+Party Name (EN),Party Name (EN)
+Party Outstanding Summary,Party Outstanding Summary
+Party responsible for the stock (required for Material Issue tracking).,Party responsible لـ سهم (مطلوب لـ مادة مشكلة تتبع).
+Party Tax Registration,Party ضريبة تسجيل
+Party Type,Party Type
+Passed through to Journal Entry lines when stock movements auto-post GL.,Passed through إلى قيد يومية قيد lines عند سهم movements آلي ترحيل الأستاذ العام.
+Passport,جواز سفر
 Passport Number,جواز سفر الرقم
 Patient (مريض),المريض (مريض)
+Patient is required for a hospital company.,المريض مطلوب لـ a مستشفى الشركة .
 Paused,موقوف
 Payable,مستحق الدفع
-Payable bucket requires Liability account type.,Payable bucket requires Liability account type.
-Payables,Payables
+Payable bucket requires Liability account type.,يتطلب مستحق الدفع bucket التزام حساب نوع.
+Payables,الذمم الدائنة
 Payables Aging,أعمار الذمم الدائنة
-payload must be a JSON object,payload must be a JSON object
+Payee,مستفيد
+payload must be a JSON object,يجب أن تكون الحمولة كائن JSON
 Payment,السداد
 Payment Amount,السداد المبلغ
+Payment Currency,السداد العملة
 Payment Entry,سند قبض/صرف
 Payment Entry Reference,السداد قيد المرجع
 Payment Mode,السداد وضع
 Payment Plan Item,بند خطة السداد
 Payment Purpose,السداد غرض
+Payment Reference,السداد المرجع
 Payment Schedule,السداد جدولة
 Payment Schedule Line,السداد جدولة خط
 Payment Schedule row {0}: Due Date cannot be before Posting Date.,السداد جدولة صف {0}: مستحق التاريخ لا يمكن يكون قبل ترحيل التاريخ.
-Payment Schedule row {0}: Payment Amount must be greater than zero.,Payment Schedule row {0}: Payment Amount must be greater than zero.
-Payment Schedule total must equal Grand Total.,الدفع جدولة total must equal Grand Total.
+Payment Schedule row {0}: Payment Amount must be greater than zero.,يجب أن السداد جدولة صف {0}: السداد المبلغ يكون أكبر من من صفر.
+Payment Schedule total must equal Grand Total.,يجب أن السداد جدولة الإجمالي متساوٍ الكلي الإجمالي.
 Payment Terms,السداد فترات
-Payments,Payments
+Payments,المدفوعات
 Payments to suppliers (Payment Entry),Payments to suppliers (سند قبض/صرف)
 Payroll,رواتب
 Payroll Liabilities,رواتب التزامات
 PENDING,قيد الانتظار
 Pending,قيد الانتظار
+Pending Approval,قيد الانتظار موافقة
 Pending Qty,قيد الانتظار الكمية
 PENDING_APPROVAL,قيد الموافقة
-Per-company detail only — enable Apply Eliminations for group totals.,Per-company detail only — enable Apply Eliminations for group totals.
+Per-company detail only — enable Apply Eliminations for group totals.,لكل شركة تفصيل فقط — تفعيل تطبيق Eliminations لـ مجموعة الإجماليات.
+Performance,أداء
 Performance Rating (0-5),أداء التقييم (0 5)
 Performed By,Performed By
 Performed On,Performed On
 Period,الفترة
 Period Cr,الفترة Cr
 Period Dr,الفترة Dr
+Period From,الفترة من
 Period Movement,Period Movement
 Period Name,اسم الفترة
-Period start must be on or before end.,يجب أن بداية الفترة يكون في أو قبل النهاية.
-Period {0} must fall within fiscal year dates.,Period {0} must fall within fiscal year dates.
+Period start must be on or before end.,يجب أن بداية الفترة يكون في أو قبل نهاية.
+Period To,الفترة إلى
+Period {0} must fall within fiscal year dates.,يجب أن الفترة {0} fall ضمن مالي سنة التواريخ.
 Periods,فترات
 Permission,صلاحية
 Permission rows,صلاحية صفوف
 Permit Milestone,معلم التصريح
+Permitted Expenses,Permitted Expenses
+Personal,شخصي
+Personal Email,شخصي البريد الإلكتروني
+Personal Phone,شخصي الهاتف
+Petty Cash Funding,Petty Cash Funding
+PettyCash,Petty Cash
 Phone,الهاتف
+Physical Cash,جسدي نقدي
+Pick Location,Pick الموقع
 Picked Up,Picked Up
-Pipeline Funnel,Pipeline Funnel
+Pipeline Funnel,خط أنابيب قمع
 Pipeline Lead,مسار عميل محتمل
 Pipeline Opportunity,مسار فرصة
 Planned,مخطط
 Platform & Administration,المنصة والإدارة
-PM WBS Task (Optional Ref.),م WBS مهمة (اختياري Ref.)
+PM WBS Task (Optional Ref.),م هيكل تجزئة العمل مهمة (اختياري Ref.)
 PMC Lease Liability Schedule,جدول التزام الإيجار IFRS 16
 PMC Leasing Mandate,تفويض تأجير
 PMC Management Agreement,اتفاقية إدارة
@@ -1080,112 +1696,183 @@ PMC Rent Aging,أعمار الإيجارات
 PMC Rent Billing Register,سجل فوترة الإيجار
 PMC Rent Roll,سجل الإيجارات
 PMC Rental Contract Register,سجل عقود الإيجار
+PO Box,أمر شراء Box
 PO Date,تاريخ أمر شراء
 PO Reference,أمر شراء المرجع
-PO Reference and Goods Receipt Reference are required by the approval rule.,أمر شراء المرجع و بضائع الإيصال المرجع هم مطلوب بواسطة the موافقة قاعدة.
+PO Reference and Goods Receipt Reference are required by the approval rule.,أمر شراء المرجع و بضائع الإيصال المرجع هم مطلوب بواسطة موافقة قاعدة.
 Point of Sale,نقطة من بيع
 Point of Sale Invoices,نقطة من بيع الفواتير
 Policy Controls,سياسة ضوابط
 Policy Name,اسم سياسة
 Policy Reference,مرجع الوثيقة
 Portfolio & asset registry,المحفظة وسجل الأصول
-POS,نقطة البيع
 POS Profile,نقطة البيع الملف الشخصي
-Posted,Posted
+Postal Code,رمز بريدي
+Posted,مرحّل
+Posted intercompany transactions cannot be deleted — cancel instead.,مرحّل intercompany المعاملات لا يمكن يكون محذوف — إلغاء بدلاً.
 Posted Movements,Posted Movements
+Posted On,مرحّل في
 Posting,ترحيل
 Posting Control,ترحيل التحكم
 Posting Date,تاريخ ترحيل
-Posting is blocked: fiscal period is frozen.,Posting is blocked: fiscal period is frozen.
+Posting date is in the future.,ترحيل تاريخ هو في عقود آجلة.
+Posting is blocked: fiscal period is frozen.,ترحيل هو محظور: مالي فترة هو frozen.
 Posting Journal Entry,ترحيل يومية قيد
+Posting Permission,ترحيل صلاحية
 Posting Stock Entry,ترحيل مخزون قيد
 Posting Type,نوع ترحيل
 PPE,PPE
+Preferred Supplier,مفضل المورد
 Prepared by,مُعد بواسطة
 Prepayments,Prepayments
-Primary current account was not resolved.,Primary current account was not resolved.
+Pricing & Suppliers,الأسعار و موردون
+Primary,أساسي
+Primary Account,أساسي حساب
+Primary Account (this company),أساسي حساب (هذا الشركة)
+Primary Address,أساسي العنوان
+Primary Contact,أساسي جهة اتصال
+Primary Contact (legacy fields),أساسي جهة اتصال (قديم حقول)
+Primary current account was not resolved.,أساسي حالي حساب كان ليس محلول.
+Primary Language,أساسي اللغة
 Primary License Type,نوع أساسي الترخيص
 Primary License Type and License Number are required when license tracking is used.,أساسي الترخيص النوع و الترخيص الرقم هم مطلوب عند ترخيص تتبع هو مستخدم.
 Primary Partner,أساسي شريك
+Principal,أصل
+Principal + profit cannot exceed total amount.,أصل + ربح لا يمكن exceed الإجمالي مبلغ.
+Principal and profit amounts cannot be negative.,أصل و ربح المبالغ لا يمكن يكون سلبي.
+Principal exceeds outstanding balance.,Principal exceeds outstanding balance.
+Principal Repaid,Principal Repaid
+Principal {0} exceeds outstanding principal {1}.,Principal {0} exceeds outstanding principal {1}.
 Printed at,مطبوع في
+Priority,الأولوية
 Probability,Probability
 Probability must be between 0 and 100.,Probability must be between 0 and 100.
+Probation End Date,تاريخ اختبار النهاية
 Product Type,نوع منتج
 Production Readiness Console,Production Readiness Console
 Production Seed Log,سجل إنتاج بذرة
 Products and Services,منتجات و الخدمات
+Proficiency,Proficiency
+Proficiency Level,Proficiency Level
 Profile,الملف الشخصي
+Profile Code,رمز الملف الشخصي
 Profile Name,اسم الملف الشخصي
 Profit and Loss,الأرباح والخسائر
 Profit and Loss Statement,قائمة الدخل
+Profit Basis,Profit Basis
+Profit Collected,ربح مجمّع
+Profit Distribution,ربح التوزيع
+Profit distribution accrual {0} — agreement {1},ربح توزيع استحقاق {0} — اتفاقية {1}
+Profit Distribution Line,ربح التوزيع خط
+Profit Distribution Payable,ربح التوزيع مستحق الدفع
+Profit distribution payment {0} — agreement {1},ربح التوزيع الدفع {0} — اتفاق {1}
+Profit Distribution Payout Line,ربح التوزيع Payout خط
+Profit Paid,ربح مدفوع
+Profit Share %,ربح مشاركة %
+Profit share percentage is recommended for {0}.,ربح سهم نسبة هو موصى به لـ {0}.
+Profit-Sharing Investment,ربح Sharing استثمار
+Profit/Interest,ربح/فائدة
 Project,مشروع
+Project allocation for stock movements — propagates to Stock Ledger Entry.,مشروع تخصيص لـ سهم movements — propagates إلى مخزون دفتر أستاذ قيد.
+Project allocation — propagates to Journal Entry lines.,مشروع تخصيص — propagates إلى قيد يومية قيد lines.
+Project allocation.,مشروع تخصيص.
+Project belongs to a different company.,مشروع ينتمي إلى مختلف شركة.
 Project Contract,مشروع عقد
 Project Contract (Optional Ref.),مشروع عقد (اختياري Ref.)
+Project Costs,مشروع التكاليف
 Project EV,القيمة المكتسبة للمشروع
+Project Financial Statement,القائمة المالية للمشروع
+Project Funding,Project Funding
+Project is required for Project custody.,مشروع مطلوب لـ مشروع حيازة.
+Project Net Result (Income - Expense),مشروع Net النتيجة (دخل المصروف)
 Project Reference,مشروع المرجع
-Project Reference belongs to a different company.,Project المرجع belongs to a different company.
+Project Reference belongs to a different company.,مشروع المرجع ينتمي إلى مختلف شركة.
 Project Reference does not exist.,مشروع المرجع غير موجود
+Project Return,مشروع ارجع
+Project Revenue,مشروع الإيراد
 Project Task Reference,مشروع مهمة المرجع
-Project Task Reference belongs to a different company.,Project Task المرجع belongs to a different company.
+Project Task Reference belongs to a different company.,مشروع مهمة المرجع ينتمي إلى مختلف شركة.
 Project Task Reference does not exist.,مشروع مهمة المرجع غير موجود
 Project Task Reference must belong to selected Project Reference.,يجب أن مشروع مهمة المرجع ينتمي إلى محدد مشروع المرجع.
 Project Task Template,مشروع مهمة قالب
 Project Template,مشروع قالب
-Project Template belongs to a different company.,Project قالب belongs to a different company.
-Project Template requires Customer for billable timesheet bridging.,Project قالب requires العميل for billable timesheet bridging.
-Project Template requires Default Income Account for billable timesheet bridging.,Project قالب requires Default Income Account for billable timesheet bridging.
+Project Template belongs to a different company.,مشروع قالب ينتمي إلى مختلف شركة.
+Project Template requires Customer for billable timesheet bridging.,Project Template requires Customer for billable timesheet bridging.
+Project Template requires Default Income Account for billable timesheet bridging.,Project Template requires Default Income Account for billable timesheet bridging.
+Project Type,نوع مشروع
+Project-to-Project,مشروع إلى مشروع
+ProjectCash,مشروع نقدي
+ProjectCollections,Project Collections
 Projects,مشاريع
 Projects & Services,المشاريع والخدمات
 Projects PM,إدارة المشاريع
+ProjectTreasury,Project Treasury
 Property,عقار
 Property Management,إدارة العقارات
 Property Sales Booking Register,سجل حجوزات البيع
 Property Sales Lead,عميل مبيعات عقارية
-"Property, plant and equipment","عقار, مصنع و معدات"
+"Property, plant and equipment","عقار, مصنع و المعدات"
 Proposal,مقترح
 Prospecting,Prospecting
-Provisions,Provisions
+Provider,المزود
+Provisions,المخصصات
+Publication & Versioning,Publication & Versioning
+Published,منشور
+Published At,منشور في
+Published By,منشور بواسطة
+Published On,منشور في
 Purchase,شراء
 Purchase Approval Rule,شراء موافقة قاعدة
 Purchase Budget,شراء ميزانية
 Purchase Budget Line,شراء ميزانية خط
-Purchase Budget requires at least one line.,يتطلب شراء ميزانية في الأقل one خط.
+Purchase Budget requires at least one line.,يتطلب شراء ميزانية في أقل واحد خط.
 Purchase Cost Analysis,شراء التكلفة التحليل
 Purchase Delivery Performance,شراء تسليم أداء
+Purchase Expense,شراء المصروف
 Purchase Invoice,فاتورة شراء
-Purchase Invoice belongs to a different company.,Purchase فاتورة belongs to a different company.
-Purchase Invoice has no items to distribute landed cost on.,Purchase فاتورة has no items to distribute landed cost on.
+Purchase Invoice belongs to a different company.,شراء الفاتورة ينتمي إلى مختلف شركة.
+Purchase Invoice has no items to distribute landed cost on.,شراء الفاتورة لديه لا الأصناف إلى distribute landed cost on.
 Purchase Invoice Item,شراء الفاتورة الصنف
-Purchase Invoice reference requires Party Type Supplier.,Purchase فاتورة reference requires Party النوع Supplier.
+Purchase Invoice must be submitted.,يجب أن فاتورة شراء يكون مُرسل.
+Purchase Invoice reference requires Party Type Supplier.,يتطلب شراء الفاتورة مرجع Party النوع المورد.
 Purchase Invoice {0} not found.,لم يُعثر على شراء الفاتورة {0}
 Purchase Order,شراء أمر
-Purchase Order company/supplier mismatch with invoice.,Purchase طلب company/supplier mismatch with invoice.
+Purchase Order company/supplier mismatch with invoice.,شراء أمر شركة/مورد mismatch مع فاتورة.
 Purchase Order Item,شراء أمر الصنف
-Purchase Order requires at least one item.,يتطلب شراء أمر في الأقل one صنف.
+Purchase Order requires at least one item.,يتطلب أمر شراء في أقل واحد صنف.
 Purchase Order submitted,شراء أمر مُرسل
 Purchase Quotation,شراء عرض سعر
 Purchase Quotation Comparison,Purchase Quotation Comparison
 Purchase Quotation Item,شراء عرض سعر الصنف
-Purchase Quotation requires at least one item row.,يتطلب شراء عرض سعر في الأقل one صنف صف.
+Purchase Quotation requires at least one item row.,يتطلب شراء عرض سعر في أقل واحد صنف صف.
 Purchase Receipt,إيصال استلام المشتريات
 Purchase Receipt branch must match Purchase Order branch.,يجب أن شراء الإيصال فرع مطابقة شراء أمر فرع.
 Purchase Receipt Item,شراء الإيصال الصنف
 Purchase Receipt must match Purchase Order company and supplier.,يجب أن إيصال استلام المشتريات مطابقة شراء أمر الشركة و مورد.
-Purchase Receipt requires at least one item.,يتطلب إيصال استلام المشتريات في الأقل one صنف.
+Purchase Receipt requires at least one item.,يتطلب إيصال استلام المشتريات في أقل واحد صنف.
 Purchase Register,سجل المشتريات
 Purchase Request,شراء طلب
 Purchase Request Item,شراء طلب الصنف
 Purchase Request must be submitted.,يجب أن شراء طلب يكون مُرسل.
-Purchase Request must belong to the same company.,يجب أن ينتمي شراء طلب لنفس الشركة.
+Purchase Request must belong to the same company.,يجب أن طلب شراء ينتمي إلى نفس شركة.
 Purpose,غرض
 Purpose / Notes,غرض / ملاحظات
 QR Code,رمز QR
 Qty,الكمية
+Qty In,الكمية في
+Qty Out,الكمية خارج
+Qualification Name,اسم التأهيل
+Qualification Type,نوع التأهيل
+Qualifications,المؤهلات
+Qualifications & Skills,المؤهلات و مهارات
 Qualified,Qualified
 Quality Check Required,الجودة فحص مطلوب
+Quality Rating (0-5),الجودة التقييم (0 5)
+Quantity & Value,الكمية و قيمة
+Quarantine,الحجر
 Quarterly,ربع سنوي
 Quotation Date,تاريخ عرض سعر
-Quotations,Quotations
+Quotations,عروض الأسعار
 Rate,السعر
 Rate %,السعر %
 Raw Material,Raw مادة
@@ -1200,56 +1887,81 @@ RE Unit Inventory,مخزون وحدات التطوير
 RE unit inventory (sales),مخزون وحدات البيع
 RE Unit Inventory Overview,نظرة عامة على مخزون الوحدات
 Real Estate,العقارات
-Real-Time VAT Position,Real-Time VAT Position
+Real-Time VAT Position,Real وقت ض.ق.م منصب
+Reason,السبب
 Reason Name,اسم السبب
-Reason Name (Arabic),Reason الاسم (Arabic)
+Reason Name (Arabic),السبب الاسم (العربية)
 Reason Name is required.,اسم السبب مطلوب
-Receipts,Receipts
+Receipt Date,تاريخ الإيصال
+Receipts,الإيصالات
 Receipts from customers (Payment Entry),Receipts from customers (سند قبض/صرف)
-Receivable,Receivable
-Receivables,Receivables
+Receivable,مستحق
+Receivable: this company is owed (Due From asset). Payable: this company owes (Due To liability).,مستحق: هذا شركة هو owed (مستحق من أصل). دائن: هذا شركة owes (مستحق إلى التزام).
+Receivables,الذمم المدينة
 Receivables Aging,أعمار الذمم المدينة
-Receivables and DSO,الذمم المدينة وDSO
+Receivables and DSO,الذمم المدينة و DSO
+Receive Location,استلام الموقع
+Received Amount,مستلم المبلغ
+Received amount cannot exceed transfer amount.,مستلم مبلغ لا يمكن exceed تحويل مبلغ.
+Received At,مستلم في
+Received By,مستلم بواسطة
 Received Qty,مستلم الكمية
-Reconciled,Reconciled
+Reconciled,مسوّى
+Reconciled At,مسوّى في
+Reconciled By,مسوّى بواسطة
 Reconciliation,تسوية
 Reconciliation Date,تاريخ تسوية
-"Refer to Fixed Assets register, depreciation schedule, and NBV by category reports.","Refer to Fixed Assets register, depreciation schedule, and NBV by category reports."
-Refer to Payables Aging report.,Refer to Payables Aging report.
-Refer to Receivables Aging and Receivables and DSO reports.,Refer to Receivables Aging and Receivables and DSO reports.
-Refer to Sales Register and Revenue Analysis reports.,Refer to Sales سجل and الإيراد Analysis reports.
+Reconciliation Frequency,تسوية التكرار
+Recovery,استرداد
+"Refer to Fixed Assets register, depreciation schedule, and NBV by category reports.","Refer إلى ثابت الأصول سجل, استهلاك جدول, و NBV بواسطة فئة التقارير."
+Refer to Payables Aging report.,Refer إلى الذمم الدائنة أعمار الذمم تقرير.
+Refer to Receivables Aging and Receivables and DSO reports.,Refer إلى الذمم المدينة أعمار الذمم و الذمم المدينة و DSO التقارير.
+Refer to Sales Register and Revenue Analysis reports.,Refer إلى المبيعات تسجيل و الإيراد التحليل التقارير.
 Reference,المرجع
 Reference DocType,نوع المرجع Doc
-Reference DocType must be Sales Invoice or Purchase Invoice.,يجب أن نوع المرجع Doc يكون مبيعات الفاتورة أو شراء الفاتورة.
+Reference DocType must be Sales Invoice or Purchase Invoice.,يجب أن نوع المرجع Doc فاتورة يكون المبيعات الفاتورة أو شراء.
 Reference Name,اسم المرجع
 Reference Type,نوع المرجع
-Referenced Goods Receipt must be submitted.,Referenced Goods Receipt must be submitted.
+Referenced Goods Receipt must be submitted.,Referenced بضائع الإيصال يجب يكون مُرسل.
 Referenced invoice company mismatch.,Referenced invoice company mismatch.
 Referenced invoice does not exist.,Referenced invoice does not exist.
-Referenced Purchase Invoice must be submitted.,Referenced Purchase فاتورة must be submitted.
-Referenced Purchase Invoice supplier does not match Party.,Referenced Purchase فاتورة supplier does not match Party.
-Referenced Purchase Order must be submitted.,Referenced Purchase طلب must be submitted.
-Referenced Sales Invoice customer does not match Party.,Referenced Sales فاتورة customer does not match Party.
-Referenced Sales Invoice must be submitted.,Referenced Sales فاتورة must be submitted.
+Referenced invoice has no outstanding amount.,Referenced invoice has no outstanding amount.
+Referenced Purchase Invoice must be submitted.,Referenced شراء الفاتورة يجب يكون مُرسل.
+Referenced Purchase Invoice supplier does not match Party.,Referenced شراء الفاتورة مورد يفعل ليس مطابقة Party.
+Referenced Purchase Order must be submitted.,Referenced شراء أمر يجب يكون مُرسل.
+Referenced Sales Invoice customer does not match Party.,Referenced المبيعات الفاتورة عميل يفعل ليس مطابقة Party.
+Referenced Sales Invoice must be submitted.,يجب أن Referenced المبيعات الفاتورة يكون مُرسل.
 References,المراجع
 Referral,التحويل
+Refinancing,Refinancing
 Reforecast,Reforecast
 Refresh,تحديث
+Registered,مسجّل
 Regular,Regular
+Regular: no ETA submission. Electronic Invoice: B2B ETA invoice. Electronic Receipt: POS-style ETA receipt.,Regular: no ETA submission. Electronic Invoice: B2 B ETA invoice. Electronic Receipt: POS-style ETA receipt.
 REJECTED,مرفوض
+Rejected,مرفوض
+Rejected At,مرفوض في
+Rejected By,مرفوض بواسطة
+Rejection,Rejection
 Rejection Reason,سبب الرفض
+Related Contract,Related Contract
 Related Parties,Related Parties
+Relation,Relation
 Reload,إعادة تحميل
+Remaining Amount,متبقٍ المبلغ
+Remaining Qty,متبقٍ الكمية
 Remarks,ملاحظات
+Remarks (ملاحظات),ملاحظات (ملاحظات)
 Remittance,Remittance
-Remittance Bank Reference,Remittance Bank المرجع
+Remittance Bank Reference,Remittance Bank Reference
 Remittance Date,تاريخ التسوية
-Remittance Date cannot be after Posting Date.,Remittance التاريخ cannot be after Posting Date.
-Remittance Date is required when remittance metadata is set.,Remittance التاريخ is required when remittance metadata is set.
+Remittance Date cannot be after Posting Date.,Remittance التاريخ لا يمكن يكون بعد ترحيل التاريخ.
+Remittance Date is required when remittance metadata is set.,Remittance التاريخ هو مطلوب عند remittance بيانات وصفية هو مجموعة.
 Remittance Metadata,Remittance Metadata
 Remittance Ref,Remittance Ref
-Remittance Reference,Remittance المرجع
-Remittance Reference is required when remittance metadata is set.,Remittance المرجع is required when remittance metadata is set.
+Remittance Reference,Remittance Reference
+Remittance Reference is required when remittance metadata is set.,Remittance المرجع هو مطلوب عند remittance بيانات وصفية هو مجموعة.
 Rent Aging,أعمار الإيجارات
 Rent billing register,سجل فوترة الإيجار
 Rent Billing Run,تشغيل فوترة الإيجار
@@ -1258,99 +1970,146 @@ Rental Agent,تأجير وكيل
 Rental Contract,عقد إيجار
 Rental contract register,سجل عقود الإيجار
 Reorder Level,Reorder Level
+Repayable Loan,Repayable Loan
+Repayment Allocation,Repayment Allocation
+Repayment amount must be greater than zero.,يجب أن Repayment amount يكون أكبر من من صفر.
+Repayment Number,Repayment Number
+Repayment Schedule,Repayment Schedule
+Repayment Schedule Line,Repayment Schedule Line
+Repayment Start,Repayment Start
+Repayment Start cannot be before Effective Date.,Repayment بدء لا يمكن يكون قبل Effective التاريخ.
 Report,تقرير
-Report {0} is not enabled for unified Excel export.,Report {0} is not enabled for unified Excel export.
+Report {0} is not enabled for unified Excel export.,تقرير {0} هو ليس مفعّل لـ unified Excel تصدير.
 Reporting entity,Reporting entity
 Request Date,تاريخ طلب
+Requested By,طُلب بواسطة
 Requester,Requester
-Require Cost Center,Require التكلفة Center
+Require Activity,Require نشاط
+Require Cost Center,Require التكلفة مركز
 Require Group Reporting Tag for Intercompany,Require Group Reporting Tag for Intercompany
 Require Project,Require Project
 Require Reference,Require المرجع
 Require Three-Way Match,Require Three-Way Match
+Required,مطلوب
 Required Approval Level,مطلوب موافقة مستوى
 Required Approver Role,مطلوب معتمد الدور
 Required By,مطلوب بواسطة
 Required Funding,Required Funding
 Required if Item is not set,مطلوب إذا الصنف هو لا تعيين
+Required Role (الدور المطلوب للاعتماد),مطلوب الدور (الدور المطلوب للاعتماد)
 Requires Cost Center,يتطلب التكلفة مركز
 Requires Dynamic Composition,Requires Dynamic Composition
 Requires Manager Approval,يتطلب مدير موافقة
 Requires Project,يتطلب مشروع
+RequiresAssessment,يتطلب تقييم
 Reservation register,سجل الحجوزات
 Reservations & unit holds,الحجوزات وحجز الوحدات
-Reset blocked: GL Entries exist.,Reset blocked: GL Entries exist.
-Reset blocked: Journal Entries exist.,Reset blocked: Journal Entries exist.
+Reset blocked: GL Entries exist.,إعادة ضبط محظور: الأستاذ العام القيود exist.
+Reset blocked: Journal Entries exist.,إعادة ضبط محظور: قيد يومية القيود exist.
 Reset COA,إعادة ضبط COA
 Reset Transactions,إعادة ضبط معاملات
 Resigned,Resigned
 Resolution,Resolution
+Resolution notes are recommended when closing a risk event.,Resolution ملاحظات هم موصى به عند إغلاق مخاطرة حدث.
+Resolved,محلول
+Resolved against the target company's CoA at apply time (preferred over GL Account).,محلول against هدف company's Co في تطبيق وقت (مفضل فوق الأستاذ العام حساب).
+Resolved dynamic segment values (JSON) — Dynamic Segment Manager.,محلول ديناميكي قطعة القيم ( JSON ) — ديناميكي قطعة مدير.
+Resolved On,محلول في
+Responsible party — Dynamic Link matching custodian_type.,Responsible party — Dynamic Link matching custodian_type.
 Restaurant,المطاعم
+Restructuring,إعادة هيكلة
 Resync COA Labels,Resync COA Labels
 Retained Earnings,Retained Earnings
+Retention,احتفاظ
 Return,ارجع
 Return Against,Return Against
-Return Against is required for a credit note.,Return Against is required for a credit note.
-Return Against is required for a debit note.,Return Against is required for a debit note.
-Return Against must be a submitted Purchase Invoice.,Return Against must be a submitted Purchase Invoice.
-Return Against must be a submitted Sales Invoice.,Return Against must be a submitted Sales Invoice.
+Return Against is required for a credit note.,ارجع Against هو مطلوب لـ ائتمان ملاحظة.
+Return Against is required for a debit note.,ارجع Against هو مطلوب لـ مدين ملاحظة.
+Return Against must be a submitted Purchase Invoice.,يجب أن Return Against فاتورة يكون مُرسل شراء.
+Return Against must be a submitted Sales Invoice.,يجب أن Return Against فاتورة يكون مُرسل المبيعات.
 "Return here for shortcuts, charts, and lists for **Accounting**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **المحاسبة**.
 "Return here for shortcuts, charts, and lists for **Audit & Compliance**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **التدقيق والامتثال**.
 "Return here for shortcuts, charts, and lists for **Core ERP**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **ERP الأساسي**.
 Returned,Returned
 Revenue,الإيراد
 Revenue (base),الإيراد (base)
-Revenue (bucket),الإيراد (bucket)
-Revenue (P&L bucket),الإيراد (P&L bucket)
+Revenue (bucket),Revenue (bucket)
+Revenue (P&L bucket),Revenue (P&L bucket)
 Revenue Analysis,الإيراد التحليل
 Revenue Mask,الإيراد Mask
+Revenue Recharge,Revenue Recharge
 Reversal,Reversal
-Reverse charge,Reverse charge
-Reverse charge (B2B services / intra-EU etc.),Reverse charge (B2B services / intra-EU etc.)
+Reverse charge,عكس رسوم
+Reverse charge (B2B services / intra-EU etc.),Reverse charge (B2 B services / intra-EU etc.)
+Reversed,معكوس
 Reviewed,Reviewed
 Reviewed by,Reviewed by
+Revolving Facility,Revolving Facility
+Rgt,Rgt
 Right,يمين
-ROU Assets,ROU أصول
-Row {0}: Account belongs to a different company.,Row {0}: Account belongs to a different company.
-Row {0}: Account {1} currency {2} mismatches company currency {3}.,Row {0}: Account {1} currency {2} mismatches company currency {3}.
-Row {0}: Account {1} is frozen and cannot accept new postings.,Row {0}: Account {1} is frozen and cannot accept new postings.
+Risk & AML,مخاطر و مكافحة غسل الأموال
+Risk & Terms,مخاطر و فترات
+Risk / AML Notes,مخاطر / مكافحة غسل الأموال ملاحظات
+Risk Classification,مخاطر تصنيف
+ROU Assets,ROU الأصول
+Row {0}: Account belongs to a different company.,صف {0}: حساب ينتمي إلى مختلف شركة.
+"Row {0}: Account {1} belongs to activity {2}, not {3}.","صف {0}: حساب {1} ينتمي إلى نشاط {2}, لا {3}."
+"Row {0}: Account {1} belongs to branch {2}, not {3}.","صف {0}: حساب {1} ينتمي إلى فرع {2}, لا {3}."
+Row {0}: Account {1} currency {2} mismatches company currency {3}.,صف {0}: حساب {1} عملة {2} mismatches شركة عملة {3}.
+Row {0}: Account {1} is frozen and cannot accept new postings.,صف {0}: حساب {1} هو frozen و لا يمكن قبول جديد postings.
 Row {0}: account {1} must belong to company {2}.,يجب أن صف {0}: حساب {1} ينتمي إلى الشركة {2}.
+Row {0}: allocation activity must match the agreement activity.,يجب أن صف {0}: تخصيص نشاط مطابقة اتفاقية نشاط.
+Row {0}: allocation project must match the agreement project.,يجب أن صف {0}: تخصيص مشروع مطابقة اتفاقية مشروع.
+Row {0}: Batch is required for item {1}.,صف {0}: دفعة مطلوب لـ صنف {1}.
+Row {0}: Batch {1} belongs to a different item.,صف {0}: دفعة {1} ينتمي إلى مختلف صنف.
+Row {0}: Batch {1} is expired.,صف { 0 } : دفعة { 1 } هو منتهي .
 Row {0}: Budget amount cannot be negative.,صف {0}: ميزانية المبلغ لا يمكن يكون سالب.
-Row {0}: Budget lines may only reference Income or Expense accounts.,صف { 0 } : ميزانية البنود قد فقط مرجع دخل أو المصروف حسابات .
-Row {0}: Cost Center belongs to a different company.,Row {0}: Cost Center belongs to a different company.
+Row {0}: Budget lines may only reference Income or Expense accounts.,صف {0}: ميزانية lines قد فقط مرجع دخل أو المصروف الحسابات.
+Row {0}: Cost Center belongs to a different company.,صف {0}: التكلفة مركز ينتمي إلى مختلف شركة.
 Row {0}: Cost Center is required for account {1}.,صف {0}: التكلفة مركز مطلوب لـ حساب {1}.
-Row {0}: Cost Center must belong to the same company.,يجب أن ينتمي صف {0}: التكلفة مركز لنفس الشركة.
-Row {0}: Direct posting is not allowed for account {1}.,Row {0}: Direct posting is not allowed for account {1}.
-Row {0}: For Month must fall between Budget From Date and To Date.,Row {0}: For Month must fall between Budget From Date and To Date.
-Row {0}: GL Account company mismatch.,Row {0}: GL Account company mismatch.
+Row {0}: Cost Center must belong to the same company.,يجب أن صف {0}: التكلفة مركز ينتمي إلى نفس شركة.
+Row {0}: Cost Center {1} belongs to a different company.,صف {0}: التكلفة مركز {1} ينتمي إلى مختلف شركة.
+Row {0}: Direct posting is not allowed for account {1}.,صف {0}: مباشر posting هو ليس مسموح لـ حساب {1}.
+Row {0}: For Month must fall between Budget From Date and To Date.,يجب أن صف {0}: لـ شهر تاريخ fall بين ميزانية من التاريخ و إلى.
+Row {0}: GL Account company mismatch.,صف {0}: الأستاذ العام حساب شركة mismatch.
 Row {0}: GL Account must be a leaf account.,يجب أن صف {0}: GL حساب يكون a ورقة حساب.
-Row {0}: GL Account must belong to the same company.,يجب أن ينتمي صف {0}: GL حساب لنفس الشركة.
+Row {0}: GL Account must belong to the same company.,يجب أن حساب صف {0}: الأستاذ العام ينتمي إلى نفس شركة.
 Row {0}: Invalid GL Account.,صف {0}: غير صالح GL حساب.
 Row {0}: Item belongs to a different company.,الصف {0}: الصنف ينتمي لشركة أخرى.
-Row {0}: Item cannot be purchased (Is Purchase Item is off).,Row {0}: Item cannot be purchased (Is Purchase Item is off).
-Row {0}: Item cannot be sold (Is Sales Item is off).,Row {0}: Item cannot be sold (Is Sales Item is off).
-Row {0}: Item Code must match the selected Item.,يجب أن رمز صف {0}: الصنف مطابقة the محدد الصنف.
+Row {0}: Item cannot be purchased (Is Purchase Item is off).,صف {0}: الصنف لا يمكن يكون purchased (هو شراء الصنف هو إيقاف).
+Row {0}: Item cannot be sold (Is Sales Item is off).,صف {0}: الصنف لا يمكن يكون sold (هو المبيعات الصنف هو إيقاف).
+Row {0}: Item Code must match the selected Item.,يجب أن رمز صف {0}: الصنف مطابقة محدد الصنف.
 Row {0}: Item is disabled.,صف {0}: الصنف هو معطّل.
 Row {0}: Item is not a stock item.,صف {0}: الصنف هو لا a سهم صنف.
 Row {0}: Item is required.,صف {0}: الصنف مطلوب
-Row {0}: missing inventory GL mapping for source warehouse/item.,Row {0}: missing inventory GL mapping for source warehouse/item.
-Row {0}: missing inventory GL mapping for target warehouse/item.,Row {0}: missing inventory GL mapping for target warehouse/item.
-Row {0}: missing stock adjustment GL mapping for receipt warehouse/company.,Row {0}: missing stock adjustment GL mapping for receipt warehouse/company.
+Row {0}: missing inventory GL mapping for source warehouse/item.,صف {0}: مفقود مخزون الأستاذ العام mapping لـ مصدر مستودع/صنف.
+Row {0}: missing inventory GL mapping for target warehouse/item.,صف {0}: مفقود مخزون الأستاذ العام mapping لـ هدف مستودع/صنف.
+Row {0}: missing stock adjustment GL mapping for receipt warehouse/company.,صف {0}: مفقود سهم adjustment الأستاذ العام mapping لـ إيصال مستودع/شركة.
+Row {0}: Party Type is required when Party is set.,صف {0}: Party النوع هو مطلوب عند Party هو مجموعة.
 Row {0}: Project is required for account {1}.,صف {0}: مشروع مطلوب لـ حساب {1}.
-Row {0}: Qty must be greater than zero.,Row {0}: Qty must be greater than zero.
+Row {0}: Project {1} belongs to a different company.,صف {0}: مشروع {1} ينتمي إلى مختلف شركة.
+"Row {0}: Project {1} belongs to activity {2}, not {3}.","صف {0}: مشروع {1} ينتمي إلى نشاط {2}, لا {3}."
+Row {0}: Project {1} does not exist.,صف {0}: مشروع {1} غير موجود
+Row {0}: Project {1} is {2} and cannot accept postings.,صف {0}: مشروع {1} هو {2} و لا يمكن قبول postings.
+Row {0}: Qty must be greater than zero.,يجب أن صف {0}: الكمية يكون أكبر من من صفر.
 Row {0}: Rate cannot be negative.,صف {0}: السعر لا يمكن يكون سالب.
-Row {0}: Receipt Qty cannot exceed Purchase Order Qty for item {1}.,Row {0}: Receipt Qty cannot exceed Purchase Order Qty for item {1}.
+Row {0}: Receipt Qty cannot exceed Purchase Order Qty for item {1}.,صف {0}: الإيصال الكمية لا يمكن exceed شراء أمر الكمية لـ صنف {1}.
+Row {0}: Serial numbers are required for item {1}.,صف {0}: مسلسل أرقام مطلوبة لـ صنف {1}.
+Row {0}: Serial {1} is not registered for item {2}.,صف {0}: تسلسلي {1} هو لا مسجّل لـ صنف {2}.
 Row {0}: Set Item or Item Code.,صف {0}: تعيين الصنف أو الصنف الرمز.
 Row {0}: Source and Target Warehouse are required for Material Transfer.,صف {0}: المصدر و هدف المستودع مطلوبة لـ مادة تحويل.
 Row {0}: Source Warehouse is required for Material Issue.,صف {0}: المصدر المستودع مطلوب لـ مادة مشكلة.
 Row {0}: Target Warehouse is required for Material Receipt.,صف {0}: هدف المستودع مطلوب لـ مادة الإيصال.
-Row {0}: Tax Rule {1} is not valid on posting date.,صف { 0 } : ضريبة قاعدة { 1 } هو لا صالح في ترحيل التاريخ .
+Row {0}: Tax Rule {1} is not valid on posting date.,صف {0}: ضريبة قاعدة {1} هو ليس صالح في posting تاريخ.
 Row {0}: Tax Rule {1} is not valid on transaction date.,صف {0}: ضريبة قاعدة {1} هو لا صالح في معاملة التاريخ.
+Row {0}: {1} serial(s) provided but qty is {2}.,صف { 0 } : { 1 } مسلسل ( s ) provided لكن كمية هو { 2 } .
+Rule Key,قاعدة مفتاح
 Rule Name,اسم القاعدة
+Rule Name (اسم القاعدة),قاعدة الاسم (اسم القاعدة)
 Rule Name is required.,اسم القاعدة مطلوب
 Safety Stock,السلامة مخزون
 Salary Bank Account No.,راتب بنك حساب لا.
-Salary IBAN,Salary IBAN
+Salary IBAN,راتب IBAN
 Sales,مبيعات
 Sales Booking,حجز بيع
 Sales booking register,سجل حجوزات البيع
@@ -1362,7 +2121,7 @@ Sales Commission Accrual,استحقاق عمولات المبيعات
 Sales Commission Schedule,جدول عمولات المبيعات
 Sales Invoice,فاتورة مبيعات
 Sales Invoice Item,مبيعات الفاتورة الصنف
-Sales Invoice reference requires Party Type Customer.,Sales فاتورة reference requires Party النوع Customer.
+Sales Invoice reference requires Party Type Customer.,يتطلب المبيعات الفاتورة مرجع Party النوع العميل.
 Sales Invoice {0} not found.,لم يُعثر على مبيعات الفاتورة {0}
 Sales Lead,عميل محتمل
 Sales Order,مبيعات أمر
@@ -1371,141 +2130,249 @@ Sales Order does not exist.,مبيعات أمر غير موجود
 Sales Order is required.,مبيعات أمر مطلوب
 Sales Order Item,مبيعات أمر الصنف
 Sales Order must be submitted.,يجب أن مبيعات أمر يكون مُرسل.
-Sales Order must exist and be submitted.,Sales طلب must exist and be submitted.
-Sales Order requires at least one item.,يتطلب مبيعات أمر في الأقل one صنف.
+Sales Order must exist and be submitted.,يجب أن أمر المبيعات exist و يكون مُرسل.
+Sales Order requires at least one item.,يتطلب أمر المبيعات في أقل واحد صنف.
 Sales Performance,مبيعات أداء
 Sales Portal,بوابة المبيعات
 Sales Quotation,مبيعات عرض سعر
-Sales Quotation belongs to a different company.,Sales Quotation belongs to a different company.
+Sales Quotation belongs to a different company.,المبيعات عرض سعر ينتمي إلى مختلف شركة.
 Sales Quotation customer/company must match this invoice.,يجب أن مبيعات عرض سعر عميل/الشركة مطابقة هذا فاتورة.
 Sales Quotation does not exist.,مبيعات عرض سعر غير موجود
 Sales Quotation Item,مبيعات عرض سعر الصنف
 Sales Quotation must be submitted before Sales Order submit.,يجب أن مبيعات عرض سعر يكون مُرسل قبل مبيعات أمر إرسال.
 Sales Quotation must be submitted.,يجب أن مبيعات عرض سعر يكون مُرسل.
-Sales Quotation requires at least one item.,يتطلب مبيعات عرض سعر في الأقل one صنف.
+Sales Quotation requires at least one item.,يتطلب المبيعات عرض سعر في أقل واحد صنف.
 Sales Register,سجل المبيعات
 Sales Revenue,مبيعات الإيراد
-Same chart per company is not validated — rows are listed per company.,Same chart per company is not validated — rows are listed per company.
+Salutation,Salutation
+Same chart per company is not validated — rows are listed per company.,نفس مخطط لكل شركة هو ليس صالح — الصفوف هم listed لكل شركة.
 Same Day,نفس يوم
 Save,حفظ
 Scenario,سيناريو
+Schedule Allocations,جدولة التخصيصات
+Schedule Due Date,تاريخ جدولة مستحق
+Schedule Line Total,جدولة خط الإجمالي
+Schedule line {0} overdue since {1} — unpaid {2},جدولة خط {0} متأخر منذ {1} — غير مدفوع {2}
 Scheduled,مجدول
+Scheduled Installment,مجدول القسط
+Schema Version,مخطط إصدار
+Scope,نطاق
+Scope & Lifecycle,Scope & Lifecycle
+Scope DocType,نوع نطاق Doc
+Scope is required.,نطاق مطلوب
+Scope Type,نوع نطاق
+Scope {0} does not exist.,نطاق {0} غير موجود
 Search or type a command,ابحث أو اكتب أمرًا
 Search or type a command ({0}),ابحث أو اكتب أمرًا ({0})
 Secondary Partner,ثانوي شريك
 Secondary Share,ثانوي مشاركة
 Section,قسم
 Section / Line,قسم / خط
-See IFRS policy pack / company accounting policies for recognition and measurement.,See IFRS policy pack / company accounting policies for recognition and measurement.
+See IFRS policy pack / company accounting policies for recognition and measurement.,يرى IFRS سياسة حزمة / شركة accounting السياسات لـ تقدير و قياس.
 Seed Demo Data,بذرة تجريبي بيانات
+Segment Code,رمز قطعة
+Segment Count,قطعة عدد
+Segment count {0} exceeds technical limit {1},Segment count {0} exceeds technical limit {1}
+Segment Key,قطعة مفتاح
+Segment Numbering (Professional),قطعة Numbering (احترافي)
+Segment Type,نوع قطعة
+Segment Values,قطعة القيم
+Segments Snapshot (JSON),Segments Snapshot (JSON)
 Select a submitted Budget.,اختيار a مُرسل ميزانية.
+Selected activity does not exist.,محدد نشاط غير موجود
+Selected cost center does not exist.,محدد التكلفة مركز غير موجود
+Selected warehouse does not exist.,محدد مخزن غير موجود
 Sell,المبيعات
-Selling Expenses,Selling Expenses
+Selling Expenses,بيع المصروفات
+Separation of Duties,Separation of Duties
+Separator,فاصل
+Seq,Seq
+Serial,تسلسلي
+Serial No,تسلسلي لا
+Serial No {0} already registered for this item ({1}).,تسلسلي لا {0} بالفعل مسجّل لـ هذا صنف ({1}).
 Serial No.,تسلسلي لا.
+Serial Number,تسلسلي الرقم
+Serial segment is not the last segment in the account code.,مسلسل قطعة هو ليس أخير قطعة في حساب رمز.
+Series,سلسلة
 Service,خدمة
+Service Charge,خدمة رسوم
 Service Contract (Optional Ref.),خدمة عقد (اختياري Ref.)
 Service Level,خدمة مستوى
 Service Revenue,خدمة الإيراد
 Services,الخدمات
-Set P&L Bucket only for Income or Expense accounts.,Set P&L Bucket only for Income or المصروف accounts.
-Set Shipment Carrier on invoice first.,Set Shipment Carrier on invoice first.
+Set P&L Bucket only for Income or Expense accounts.,Set P&L Bucket only لـ دخل أو المصروف الحسابات.
+Set Shipment Carrier on invoice first.,مجموعة شحنة ناقل في فاتورة أول.
 Set Warehouse,تعيين المستودع
 Settings,الإعدادات
+Settled,مسوّى
+Settled Amount,مسوّى المبلغ
+Settled amount cannot exceed issued amount.,مسوّى مبلغ لا يمكن exceed صادر مبلغ.
+Settled On,مسوّى في
+Settled/Returned Amount,مسوّى/Returned المبلغ
+Settlement,Settlement
+Settlement Account (counterparty),Settlement Account (counterparty)
+Settlement Account (this company),Settlement حساب (هذا الشركة)
+Settlement amount must be greater than zero.,يجب أن Settlement amount يكون أكبر من من صفر.
+Settlement cash/bank account unresolved for one or both companies.,Settlement نقدي/بنك حساب unresolved لـ واحد أو كلاهما الشركات.
+Settlement Date,Settlement Date
+Settlement Exchange Rate,Settlement Exchange Rate
+Settlement History,Settlement History
+Settlement Journal Entry,Settlement Journal Entry
+Settlement Type,Settlement Type
+Settlement {0} exceeds open balance {1}.,Settlement {0} exceeds open balance {1}.
+Settlements,Settlements
 Settlements / Payments,Settlements / Payments
 Setup Required,الإعداد مطلوب
+Setup validation failed,الإعداد التحقق فشل
+Severity,الشدة
+Share %,مشاركة %
 Share Capital,مشاركة رأس المال
 Shipment,شحنة
 Shipment can only be linked to Sales or Purchase Invoice.,شحنة يمكن فقط يكون مرتبط إلى مبيعات أو شراء الفاتورة.
-Shipment Carrier,Shipment Carrier
-Shipment Carrier belongs to a different company.,Shipment Carrier belongs to a different company.
-Shipment Carrier does not exist.,Shipment Carrier does not exist.
-Shipment Carrier not found.,Shipment Carrier not found.
+Shipment Carrier,شحنة ناقل
+Shipment Carrier belongs to a different company.,شحنة ناقل ينتمي إلى مختلف شركة.
+Shipment Carrier does not exist.,شحنة ناقل غير موجود
+Shipment Carrier not found.,لم يُعثر على شحنة ناقل
 Shipment Date,تاريخ شحنة
 Shipment not found.,لم يُعثر على شحنة
 Shipment Reference,شحنة المرجع
+Shipping,شحن
 Shipping Cost,شحن التكلفة
 Shortcut,اختصار
+Sibling,Sibling
 Significant accounting policies,Significant accounting policies
-Simplified cash activity from Payment Entry only — not a full Cash Flow Statement (operating/investing/financing).,Simplified cash activity from الدفع Entry only — not a full Cash Flow Statement (operating/investing/financing).
+Simplified cash activity from Payment Entry only — not a full Cash Flow Statement (operating/investing/financing).,Simplified cash activity from Payment Entry only — not a full Cash Flow Statement (operating/investing/financing).
+Single,مفرد
 Single company — consolidated elimination not required.,Single company — consolidated elimination not required.
+Skill Name,اسم مهارة
+Skills,مهارات
 SLA Due,SLA مستحق
 SME Microfinance,التمويل متناهي الصغر
 SME Retail Finance,تمويل المنشآت والتجزئة
 SMS,رسالة نصية
+Snapshot,لقطة
 Social,اجتماعي
+SoD policy: the user who froze period {0} cannot reopen it; a second approver is required.,لذا D سياسة: مستخدم من froze فترة {0} لا يمكن reopen هو; ثانية معتمد مطلوب
+SoD: disbursements above {0}% of the approved limit require a different approver.,So D: disbursements above {0}% of the approved limit require a different approver.
+SoD: distributions above {0}% of the approved limit require a different approver.,لذا D: التوزيعات فوق {0}% من معتمد حد require مختلف معتمد.
+SoD: repayments above {0}% of the approved limit require a different approver.,لذا D: repayments فوق {0}% من معتمد حد require مختلف معتمد.
+SoD: settlements above {0}% require a different user.,So D: settlements above {0}% require a different user.
+SoD: the requester cannot approve their own financing agreement.,لذا D: requester لا يمكن اعتماد خاصتهم own financing اتفاقية.
+Soft Skill,Soft مهارة
+Sort Order,ترتيب أمر
 Source,المصدر
+Source & Value,المصدر و قيمة
+Source Allocations,المصدر التخصيصات
+Source allocations exceed the approved limit.,المصدر التخصيصات exceed معتمد حد.
+Source and Destination must be different treasury accounts.,يجب أن المصدر و وجهة يكون مختلف treasury الحسابات.
+Source and Destination Treasury Accounts are required.,المصدر و وجهة Treasury الحسابات مطلوبة
+Source Disbursement,Source Disbursement
+Source document has no invoiceable items.,المصدر مستند لديه لا invoiceable الأصناف.
+Source document must be submitted.,يجب أن المصدر مستند يكون مُرسل.
+Source document {0} not found.,لم يُعثر على المصدر مستند {0}
+Source GL Account,المصدر GL حساب
+Source Line,المصدر خط
+Source Treasury,Source Treasury
+Source Type,نوع المصدر
 Source Warehouse,المصدر المستودع
 Spend (base),Spend (base)
+Spent Amount,Spent Amount
+Spouse,Spouse
+SRBNB,SRBNB
 Stage,المرحلة
-Stage regression is not allowed for pipeline hygiene.,Stage regression is not allowed for pipeline hygiene.
+Stage regression is not allowed for pipeline hygiene.,المرحلة انحدار هو ليس مسموح لـ pipeline hygiene.
+Stage Timestamps,Stage Timestamps
 Standard,معيار
 standard,معيار
+Standard Buying Rate,معيار شراء السعر
+Standard Selling Rate,معيار بيع السعر
 Start Date,تاريخ البدء
+Start Year,بدء السنة
+State / Province,المنطقة / المحافظة
 Statement,Statement
-Statement Closing Balance,Statement Closing Balance
+Statement Closing Balance,Statement إغلاق الرصيد
 Statement Controls,Statement Controls
 Statement Credits,Statement Credits
-Statement Date,Statement التاريخ
+Statement Date,Statement Date
 Statement Debits,Statement Debits
-Statement Lines,Statement بنود
-Statement of Changes in Equity,قائمة التغيرات في حقوق الملكية
-Statement Reference,Statement المرجع
+Statement Lines,Statement Lines
+Statement of Changes in Equity,Statement من التغييرات في إنصاف
+Statement Reference,Statement Reference
+Static/system activities have no CoA accounts.,ثابت/نظام أنشطة لديه لا Co A حسابات.
 Status,الحالة
-Status cannot be Reconciled while difference amount is not zero.,الحالة cannot be Reconciled while difference amount is not zero.
+Status cannot be Reconciled while difference amount is not zero.,الحالة لا يمكن يكون مسوّى أثناء difference مبلغ هو ليس صفر.
 Stock,المخزون
 Stock Adjustment,مخزون تسوية
 Stock Adjustment GL Account,مخزون تسوية GL حساب
 Stock Adjustment Reason,مخزون تسوية السبب
-Stock Aging Report,المخزون Aging تقرير
+Stock Aging Report,تقرير مخزون أعمار الذمم
 Stock Balance,مخزون الرصيد
 Stock Entry,مخزون قيد
 Stock Entry Item,مخزون قيد الصنف
+Stock In Hand,مخزون في Hand
 Stock Ledger,مخزون دفتر
-Stock Movement,المخزون Movement
+Stock Ledger Entry,مخزون دفتر قيد
+Stock Movement,Stock Movement
 Stock Qty,مخزون الكمية
 Stock Reconciliation,مخزون تسوية
 Stock Reconciliation Item,مخزون تسوية الصنف
 Stock Summary,ملخص مخزون
 Stock Transfer Request,مخزون تحويل طلب
 Stock Transfer Request Item,مخزون تحويل طلب الصنف
+Stock Transfer Request {0},مخزون تحويل طلب {0}
 Stock UOM,مخزون UOM
-Stock Valuation GL,المخزون Valuation GL
-Stock Valuation GL cannot be set on group accounts.,المخزون Valuation GL cannot be set on group accounts.
-Stock Valuation GL must be an Asset account.,المخزون Valuation GL must be an Asset account.
-Stock Value,مخزون القيمة
-Stock Voucher Register,المخزون Voucher سجل
+Stock Valuation GL,مخزون تقييم الأستاذ العام
+Stock Valuation GL cannot be set on group accounts.,مخزون تقييم الأستاذ العام لا يمكن يكون مجموعة في مجموعة الحسابات.
+Stock Valuation GL must be an Asset account.,يجب أن مخزون تقييم الأستاذ العام يكون أصل حساب.
+Stock Value,مخزون قيمة
+Stock Value (signed),مخزون قيمة (موقّع)
+Stock Voucher Register,مخزون Voucher تسجيل
 Stress,Stress
 Student (طالب),طالب (طالب)
-Sub,Sub
-Sub Account Type,نوع Sub حساب
+Student is required for an education company.,طالب مطلوب لـ an التعليم الشركة .
+Sub Account Type,نوع حساب Sub
+Sub Account Type Code,رمز نوع حساب Sub
+Sub account types can only nest one level under a main type.,Sub حساب الأنواع يمكن فقط nest واحد مستوى تحت رئيسي نوع.
 Sub Assembly,Sub Assembly
 Subcontract,مقاول باطن
 Subcontract Work Order (Optional Ref.),مقاول باطن عمل أمر (اختياري Ref.)
 Subject,الموضوع
 Submit,إرسال
-Submit requires role {0} based on purchase approval matrix.,Submit requires role {0} based on purchase approval matrix.
-Submitted Landed Cost Voucher already exists for this Purchase Invoice: {0},Submitted Landed Cost Voucher already exists for this Purchase Invoice: {0}
+Submit requires role {0} based on purchase approval matrix.,يتطلب إرسال دور {0} based في شراء موافقة matrix.
+Submitted,مُرسل
+Submitted At,مُرسل في
+Submitted By,مُرسل بواسطة
+Submitted Landed Cost Voucher already exists for this Purchase Invoice: {0},مُرسل Landed التكلفة Voucher بالفعل exists لـ هذا شراء الفاتورة: {0}
 Subsequent Events,Subsequent Events
 Subsequent events,Subsequent events
 Success,نجاح
 Summary JSON,ملخص JSON
+Superseded,Superseded
 Supplier,المورد
-Supplier belongs to a different company.,المورد belongs to a different company.
+Supplier Advances,Supplier Advances
+Supplier belongs to a different company.,المورد ينتمي إلى مختلف شركة.
 Supplier Category,المورد الفئة
 Supplier Code,رمز المورد
-Supplier Code must be unique per company.,المورد الرمز must be unique per company.
+Supplier Code must be unique per company.,يجب أن رمز المورد يكون فريد لكل شركة.
 Supplier Contract,المورد عقد
 Supplier Contract Item,المورد عقد الصنف
-Supplier Contract requires at least one item row.,يتطلب المورد عقد في الأقل one صنف صف.
-Supplier Ledger,كشف حساب المورد
+Supplier Contract requires at least one item row.,يتطلب عقد المورد في أقل واحد صنف صف.
+Supplier Ledger,المورد دفتر
 Supplier Name,اسم المورد
-Supplier Name (Arabic),المورد الاسم (Arabic)
-Supplier Name must be unique per company.,المورد الاسم must be unique per company.
+Supplier Name (Arabic),المورد الاسم (العربية)
+Supplier Name must be unique per company.,يجب أن اسم المورد يكون فريد لكل شركة.
 Supplier Payment,المورد السداد
+Supplier Type,نوع المورد
 Supplier {0} does not exist.,المورد {0} غير موجود
+Suppliers,موردون
 Supporting Attachment,مرفق داعم
+Supporting Documents,Supporting Documents
+Suspended,معلق
+SWIFT / BIC,SWIFT / BIC
 System Manager,مدير النظام
 System Qty,النظام الكمية
+System User,النظام مستخدم
+Target Date,تاريخ هدف
 Target Warehouse,هدف المستودع
 Target Warehouse is required.,هدف المستودع مطلوب
 Task,مهمة
@@ -1520,25 +2387,38 @@ Tax Breakdown,Tax Breakdown
 Tax Category,ضريبة الفئة
 Tax category,ضريبة فئة
 Tax Category does not exist.,ضريبة الفئة غير موجود
-Tax Configuration Summary,ملخص الإعدادات الضريبية
+Tax Configuration Summary,ملخص ضريبة إعداد
 Tax ID,ضريبة المعرّف
+Tax ID Type,نوع ضريبة المعرّف
+Tax Payable,ضريبة مستحق الدفع
 Tax Rate (%),ضريبة السعر (%)
 Tax Rate cannot be negative.,ضريبة السعر لا يمكن يكون سالب.
+Tax Receivable,ضريبة مستحق
+Tax Registrations,Tax Registrations
 Tax Rule,ضريبة قاعدة
 Tax rule,ضريبة قاعدة
-Tax Rule date range overlaps with {0},Tax Rule date range overlaps with {0}
+Tax Rule date range overlaps with {0},ضريبة قاعدة تاريخ نطاق overlaps مع {0}
 Tax Total,ضريبة الإجمالي
+Tax Treatment,ضريبة علاج
 Tax Type,نوع ضريبة
-Taxes & Zakat,Taxes & Zakat
+Taxes & Zakat,الضرائب و Zakat
+Technical,Technical
 Template and Company are required.,قالب و الشركة مطلوبة
+Template Code,رمز قالب
 Template is required,قالب مطلوب
 Template Name,اسم القالب
 Template Name is required,اسم القالب مطلوب
+Temporary,مؤقت
 Tenant (Customer),المستأجر (العميل)
+Terminated,Terminated
+Termination Conditions,إنهاء شروط
 Terms,فترات
+Text,Text
+This GL Account is already linked to another open Treasury Account.,هذا الأستاذ العام حساب هو بالفعل مرتبط إلى آخر فتح Treasury حساب.
 This Month,هذا الشهر
 This Week,هذا الأسبوع
-Three-Way Match,Three-Way Match
+Three-Way Match,Three طريقة مطابقة
+Thresholds (JSON),العتبات (JSON)
 Timesheet,Timesheet
 Timesheet Entry,Timesheet Entry
 Timezone,المنطقة الزمنية
@@ -1546,78 +2426,118 @@ Title,العنوان
 To,إلى
 To Currency,إلى العملة
 To Date,تاريخ إلى
+To Project Treasury,To Project Treasury
 To Warehouse,إلى المستودع
 Today,اليوم
 ToDo,مهمة
-Top Accounts by Closing Balance,Top Accounts by Closing Balance
+Top Accounts by Closing Balance,أعلى الحسابات بواسطة إغلاق رصيد
+TOTAL,الإجمالي
 Total,الإجمالي
-Total allocated amount cannot exceed Paid Amount.,الإجمالي allocated amount cannot exceed Paid Amount.
+Total allocated amount cannot exceed Paid Amount.,الإجمالي مخصص مبلغ لا يمكن exceed مدفوع المبلغ.
 Total Amount,المبلغ الإجمالي
+Total Approved,الإجمالي معتمد
 Total Assets,الإجمالي أصول
+Total Calculated,الإجمالي محسوب
 Total Charges,الإجمالي الرسوم
-Total Closing Equity,الإجمالي Closing Equity
-Total Debit must equal Total Credit.,الإجمالي Debit must equal الإجمالي Credit.
+Total Closing Equity,الإجمالي إغلاق إنصاف
+Total Debit must equal Total Credit.,يجب أن الإجمالي مدين متساوٍ الإجمالي ائتمان.
 Total Equity,الإجمالي حقوق ملكية
 Total expense (all GL Expense),الإجمالي مصروف (كل GL المصروف)
-Total Expenses,الإجمالي Expenses
+Total Expenses,الإجمالي المصروفات
 Total income (all GL Income),الإجمالي دخل (كل GL دخل)
 Total Items,الإجمالي أصناف
 Total Liabilities,الإجمالي التزامات
-Total Movements in Period,الإجمالي Movements in Period
-Total Opening Equity,الإجمالي Opening Equity
+Total Movements in Period,الإجمالي Movements في الفترة
+Total Opening Equity,الإجمالي Opening إنصاف
+Total Paid,الإجمالي مدفوع
 Total Qty,الإجمالي الكمية
-Totals,Totals
+Totals,الإجماليات
 Tourism,السياحة
 Tourism Booking (Optional Ref.),السياحة حجز (اختياري Ref.)
 Track Batch / Serial,مسار دفعة / تسلسلي
-Track Serial Numbers,Track Serial Numbers
 Tracking Number,تتبع الرقم
 Tracking URL,تتبع URL
 Tracking URL Template,تتبع URL قالب
-Trade Payables,Trade Payables
-Trade payables,Trade payables
-Trade Payables bucket requires Liability account type.,Trade Payables bucket requires Liability account type.
-Trade Receivables,Trade Receivables
-Trade receivables and credit risk,Trade receivables and credit risk
+Trade License,تجارة الترخيص
+Trade Name,اسم تجارة
+Trade Payables,تجارة الذمم الدائنة
+Trade payables,تجارة الذمم الدائنة
+Trade Payables bucket requires Liability account type.,يتطلب تجارة الذمم الدائنة bucket التزام حساب نوع.
+Trade Receivables,تجارة الذمم المدينة
+Trade receivables and credit risk,تجارة الذمم المدينة و ائتمان مخاطرة
 Trading,التجارة
 Trading & Manufacturing,التجارة والتصنيع
 Traditional Product,Traditional Product
+Training,تدريب
+Transaction,معاملة
+Transaction Controls,معاملة ضوابط
+Transaction in status {0} cannot be posted.,معاملة في حالة {0} لا يمكن يكون مرحّل.
+Transaction Number,معاملة الرقم
+Transaction Type,نوع معاملة
 Transfer,تحويل
+Transfer Date,تاريخ تحويل
+Transfer is {0} and cannot transition.,تحويل هو {0} و لا يمكن transition.
 Transfer Request,تحويل طلب
+Transfer Type,نوع تحويل
 Transit,Transit
-Transit Warehouse,Transit المستودع
+Transit Warehouse,Transit Warehouse
+Treasury,Treasury
+Treasury Account,Treasury Account
+Treasury Account not found.,Treasury حساب ليس وُجد.
+Treasury ID,Treasury ID
+Treasury Name,Treasury Name
+Treasury Position,المركز الخزيني
+Treasury Transfer,Treasury Transfer
+Treasury transfer {0}: {1} → {2},Treasury transfer {0}: {1} → {2}
 Treatment,علاج
 Tree Label,شجرة التسمية
 Trial Balance,ميزان المراجعة
-TRN / VAT Registration No.,TRN / VAT Registration No.
+TRN,TRN
+TRN / VAT Registration No.,TRN / ض.ق.م تسجيل لا.
 Type,النوع
-Type DELETE ALL to confirm full wipe.,النوع DELETE ALL to confirm full wipe.
-Type RESET COA to confirm.,النوع إعادة ضبط COA إلى تأكيد.
+Type Code,رمز النوع
+Type DELETE ALL to confirm full wipe.,النوع حذف الكل إلى تأكيد كامل wipe.
+Type Name,اسم النوع
+Type Name is required.,اسم النوع مطلوب
+Type RESET COA to confirm.,النوع RESET COA إلى تأكيد.
+type_name is required,النوع الاسم مطلوب
 Unbalanced,Unbalanced
-Unearned Revenue,Unearned الإيراد
+Unbilled Purchase Orders,Unbilled شراء الطلبات
+Unbilled Sales Orders,Unbilled المبيعات الطلبات
+Under Review,قيد المراجعة
+Unearned Revenue,Unearned Revenue
+Uninvoiced Goods Receipts,Uninvoiced بضائع الإيصالات
 Unit,وحدة
-Unit cost (last PI rate),الوحدة التكلفة (آخر PI السعر)
+Unit cost (last PI rate),الوحدة التكلفة (آخر PI معدل)
 Unit Inventory,مخزون الوحدات
 Unit inventory & sales readiness,مخزون الوحدات وجاهزية البيع
 Unit inventory overview,نظرة عامة على مخزون الوحدات
 Unit Reservation,حجز وحدة
 Unit Reservation Register,سجل حجز الوحدات
+Universal party registry (omnexa_customer_core).,عالمي party سجل ( omnexa عميل أساسي ) .
 Unknown,غير معروف
+Unknown Activity: {0},غير معروف النشاط : { 0 }
 Unknown company: {0},غير معروف الشركة : { 0 }
+Unknown financing structure type: {0},غير معروف financing بنية نوع: {0}
+Unknown invoice flow: {0},غير معروف فاتورة تدفق: {0}
+Unknown operation: {0},غير معروف عملية : { 0 }
+Unknown status {0}.,غير معروف الحالة { 0 } .
 Unmatched,غير مطابق
 Unnamed Account,Unnamed Account
-Unsupported document kind: {0},Unsupported document kind: {0}
+Unnamed Group,Unnamed Group
+Unsupported document kind: {0},غير مدعوم مستند نوع: {0}
 UOM,UOM
 UOM Name,اسم UOM
-UOM Name must be unique.,UOM الاسم must be unique.
+UOM Name must be unique.,يجب أن اسم وحدة قياس يكون فريد.
 Update,تحديث
 Update Stock,تحديث مخزون
-Use {tracking_number} placeholder in URL,Use {tracking_number} placeholder in URL
-Used by Cash Flow Statement (Structured): classify Journal Entry cash movements that hit Bank GL accounts. Payment Entry flows default to Operating.,Used by Cash Flow Statement (Structured): classify Journal Entry cash movements that hit Bank GL accounts. Payment Entry flows default to Operating.
-Used by Financial KPI Summary: Revenue vs COGS vs operating split. Empty defaults to Revenue (Income) or Operating Expense (Expense).,Used by Financial KPI Summary: Revenue vs COGS vs operating split. Empty defaults to Revenue (Income) or Operating Expense (Expense).
+Use {tracking_number} placeholder in URL,الاستخدام {رقم تتبع} placeholder في رابط
+Used by Cash Flow Statement (Structured): classify Journal Entry cash movements that hit Bank GL accounts. Payment Entry flows default to Operating.,مستخدم بواسطة نقدي تدفق Statement (Structured): classify قيد يومية قيد نقدي movements ذلك hit بنك الأستاذ العام الحسابات. السداد قيد flows افتراضي إلى Operating.
+Used by Financial KPI Summary: Revenue vs COGS vs operating split. Empty defaults to Revenue (Income) or Operating Expense (Expense).,مستخدم بواسطة مالي مؤشر أداء الملخص: الإيراد vs COGS vs operating تقسيم. فارغ الافتراضيات إلى الإيراد (دخل) أو Operating المصروف (المصروف).
 Used if Item link is not set,مستخدم إذا الصنف رابط هو لا تعيين
 User,مستخدم
 User Activity Summary,ملخص مستخدم النشاط
+Utilization %,استخدام %
 UTM Campaign,UTM حملة
 UTM Content,UTM محتوى
 UTM Medium,UTM متوسط
@@ -1627,45 +2547,67 @@ Valid From,صالح من
 Valid from,صالح من
 Valid From must be on or before Valid To.,يجب أن صالح من يكون في أو قبل صالح إلى.
 Valid Till,Valid Till
-Valid Till cannot be before Quotation Date.,Valid Till cannot be before Quotation Date.
+Valid Till cannot be before Quotation Date.,صالح Till لا يمكن يكون قبل عرض سعر التاريخ.
 Valid To,صالح حتى
 Valid to,صالح إلى
 Valid To cannot be before Valid From.,صالح إلى لا يمكن يكون قبل صالح من.
 Validation,التحقق
-Valuation Method,Valuation Method
-Value,القيمة
-Value Date,تاريخ القيمة
+Validation Rule,التحقق قاعدة
+Valuation Method,تقييم طريقة
+Valuation Rate,تقييم السعر
+Value,قيمة
+Value Date,تاريخ قيمة
 Variance,انحراف
 Variance Qty,انحراف الكمية
 VAT,VAT
-VAT Position,المركز الضريبي
+VAT Certificate,VAT شهادة
+VAT Position,VAT منصب
 VAT Registered,VAT مسجّل
 VAT Side,VAT Side
 Vehicle Finance,تمويل المركبات
+Verified,مُحقَّق
 Verify,تحقق
+Version,إصدار
 Version events,إصدار أحداث
+Version Lock,إصدار قفل
 Voucher,Voucher
+Voucher Detail No,Voucher Detail No
+Voucher No,Voucher No
+Voucher Type,Voucher Type
+Waived,معفى
 Warehouse,المستودع
-Warehouse belongs to a different company.,المستودع belongs to a different company.
+Warehouse belongs to a different company.,المستودع ينتمي إلى مختلف شركة.
 Warehouse Code,رمز المستودع
 Warehouse Name,اسم المستودع
+Warehouse name is required for create rows.,المستودع الاسم مطلوب لـ إنشاء صفوف.
 Warehouse Transfer Report,تقرير المستودع تحويل
 Warehouse Type,نوع المستودع
-Website,Website
+"Warehouse {0} belongs to activity {1}, not {2}.","المستودع {0} ينتمي إلى نشاط {1}, لا {2}."
+"Warehouse {0} belongs to project {1}, not {2}.","المستودع {0} ينتمي إلى مشروع {1}, لا {2}."
+Warehouse {0} is disabled.,المستودع {0} هو معطّل.
+Warning: linked GL Account is not flagged as cash/bank. Verify the mapping.,تحذير: مرتبط الأستاذ العام حساب هو ليس flagged كـ نقدي/بنك. تحقق mapping.
+Website,موقع إلكتروني
 Weekly,أسبوعي
-Weighted Amount,Weighted المبلغ
+Weight (kg),وزن (kg)
+Weighted Amount,Weighted Amount
 Weighted Average,Weighted Average
-Weighted avg days (open invoices),Weighted avg days (open invoices)
+Weighted avg days (open invoices),Weighted avg الأيام (فتح الفواتير)
 Weighted days (posting → as of),Weighted days (posting → as of)
-WhatsApp,WhatsApp
-"When enabled, stock voucher lines should carry batch / serial identifiers (see Stock Entry, Receipt, Delivery).","When enabled, stock voucher lines should carry batch / serial identifiers (see Stock Entry, Receipt, Delivery)."
-"When greater than zero, new purchase invoices default Due Date = Posting Date + this many days (overrides Net N in Payment Terms)","When greater than zero, new purchase invoices default Due Date = Posting Date + this many days (overrides Net N in Payment Terms)"
-"When greater than zero, new sales invoices default Due Date = Posting Date + this many days (overrides Net N in Payment Terms)","When greater than zero, new sales invoices default Due Date = Posting Date + this many days (overrides Net N in Payment Terms)"
-Wipe Company Data,Wipe الشركة Data
+WhatsApp,Whats App
+"When enabled, stock voucher lines should carry batch / serial identifiers (see Stock Entry, Receipt, Delivery).","عند مفعّل, سهم voucher lines يجب carry دفعة / مسلسل identifiers (يرى مخزون قيد, الإيصال, تسليم)."
+"When greater than zero, new sales invoices default Due Date = Posting Date + this many days","عند أكبر من من صفر, جديد المبيعات الفواتير افتراضي مستحق التاريخ = ترحيل التاريخ + هذا كثير الأيام"
+Widowed,Widowed
+Width (cm),عرض (cm)
+Wipe Company Data,Wipe الشركة بيانات
 Wire,Wire
-Won,Won
+Withdrawal,انسحاب
+Won,فائز
+Work Email,عمل البريد الإلكتروني
+Work in Progress,عمل في التقدم
+Work Location,عمل الموقع
 Work Order (Optional Ref.),عمل أمر (اختياري Ref.)
-Workflow cannot move to Closed while bank difference is not zero.,Workflow cannot move to مغلق while bank difference is not zero.
+Work Phone,عمل الهاتف
+Workflow cannot move to Closed while bank difference is not zero.,سير عمل لا يمكن نقل إلى مغلق أثناء بنك difference هو ليس صفر.
 Workflow Execution Summary,ملخص سير عمل التنفيذ
 Workflow State,حالة سير العمل
 Working Capital,Working Capital
@@ -1676,24 +2618,46 @@ Workspaces,مساحات العمل
 Year,السنة
 Year End Date,تاريخ السنة النهاية
 Year Start Date,تاريخ السنة بدء
-Year start must be on or before year end.,يجب أن السنة بدء يكون في أو قبل سنة النهاية.
+Year start must be on or before year end.,يجب أن السنة بدء يكون في أو قبل سنة نهاية.
 Year Total,السنة الإجمالي
+Years of Experience,سنوات من خبرة
 Yes,نعم
 Yesterday,أمس
 You are ready to work in Core ERP.,أنت جاهز للعمل في ERP الأساسي.
-zero,zero
-{0} bucket requires Asset account type.,{0} bucket requires Asset account type.
-{0} Debt,{0} Debt
-{0} Debt (year),{0} Debt (year)
-{0} must be unique. Existing record: {1},{0} must be unique. Existing record: {1}
+zero,صفر
+{0} bucket requires Asset account type.,يتطلب {0} bucket أصل حساب نوع.
+{0} Debt,{0} دين
+{0} Debt (year),{0} دين (سنة)
+{0} is required.,{0} مطلوب
+{0} must be unique. Existing record: {1},{0} يجب يكون فريد. Existing سجل: {1}
 {0} must match format {1}{2} (example: {1}{3}).,يجب أن {0} مطابقة تنسيق {1}{2} (مثال: {1}{3}).
+{0} of the repayment exceeds scheduled lines — recorded as unscheduled settlement.,{0} of the repayment exceeds scheduled lines — recorded as unscheduled settlement.
 {0} Paid,{0} مدفوع
 {0} Share,{0} مشاركة
-{0} Share After Debt,{0} Share After Debt
-{0} Share Before Debt,{0} Share Before Debt
-{0} share of cumulative losses.,{0} share of cumulative losses.
-{0} unpaid expense share across funded expenses.,{0} unpaid expense share across funded expenses.
+{0} Share After Debt,{0} مشاركة بعد دين
+{0} Share Before Debt,{0} مشاركة قبل دين
+{0} share of cumulative losses.,{0} سهم من تراكمي الخسائر.
+{0} treasury account is Closed.,{0} treasury حساب هو مغلق.
+{0} unpaid expense share across funded expenses.,{0} غير مدفوع مصروف سهم across funded المصروفات.
 {0} unpaid ownership share of funding.,{0} unpaid ownership share of funding.
+{0} — الطرف: {1} — المبلغ: {2} — الفاتورة: {3},{0} — الطرف: {1} — المبلغ: الفاتورة: {3} — الفاتورة: {3}
+{0}: Project {1} belongs to a different company.,{0}: مشروع {1} ينتمي إلى مختلف شركة.
+"{0}: Project {1} belongs to activity {2}, not {3}.","{0}: مشروع {1} ينتمي إلى نشاط {2}, لا {3}."
+{0}: Project {1} does not exist.,{0}: مشروع {1} غير موجود
+{0}: Project {1} is {2} and cannot be used.,{0}: مشروع {1} هو {2} و لا يمكن يكون مستخدم.
+اتركه فارغاً لتطبيق الحد على كل الشركات,اتركه فارغاً لتطبيق الحد على كل الشركات
+المستندات التي يبلغ مبلغها هذا الحد أو أكثر تتطلب الدور المحدد للترحيل,المستندات التي يبلغ مبلغها هذا الحد أو أكثر تتطلب الدور المحدد للترحيل
+حسابات الأنشطة,حسابات الأنشطة
+دليل حسابات,دليل حسابات
+لوحة المشروع,لوحة المشروع
+مركز طباعة المستندات القانونية,مركز طباعة المستندات القانونية
+مساحة العمل المحاسبية,مساحة العمل المحاسبية
+معالج إضافة مشروع,معالج إضافة مشروع
+معالج إعداد النشاط,معالج إعداد النشاط
+معالج المعاملات المالية,معالج المعاملات المالية
+معالج فواتير المبيعات والمشتريات,معالج فواتير المبيعات والمشتريات
+وصف مختصر لهذا الحد، مثال: اعتمادات-manager على مبالغ فواتير المبيعات,وصف مختصر لهذا الحد، مثال: اعتمادات مدير على مبالغ فواتير المبيعات
+يجب أن يمتلك المستخدم هذا الدور ليُرحّل المستندات التي تبلغ الحد,يجب أن يمتلك المستخدم هذا الدور ليُرحّل المستندات التي تبلغ الحد
 ✅ Handover,✅ التسليم
 🎯 CRM,🎯 إدارة العملاء
 🏗️ Projects,🏗️ المشاريع
@@ -1718,49 +2682,3 @@ zero,zero
 🔗 Integration,🔗 التكامل
 🚚 Field operations,🚚 العمليات الميدانية
 🛡️ Compliance,🛡️ الامتثال
-🧭 Workspaces,🧭 مساحات العمل
-⚖️ Legal Partners,⚖️ الشركاء القانونيون
-📒 Chart of Accounts,📒 دليل الحسابات
-📒 Journals & Reconciliation,📒 القيود والتسويات
-🏦 Banking & Treasury,🏦 البنوك والخزينة
-⚙️ Settings & Controls,⚙️ الإعدادات والرقابة
-📈 Financial Reports,📈 التقارير المالية
-Accounting Workspace,مساحة العمل المحاسبية
-Activity Accounts,حسابات الأنشطة
-Activity Setup Wizard,معالج إعداد النشاط
-Finance Control Center,مركز الرقابة المالية
-Close Dashboard,لوحة إقفال الفترة
-Legal Partner Setup,إعداد الشركاء القانوني
-Legal Documents Print Center,طباعة المستندات القانونية
-Partner Contribution,تقرير مساهمات الشركاء
-Partner Loss Allocation,توزيع خسائر الشركاء
-Partner Recovery,تقرير تحصيل الشركاء
-Liquidation Historical,التصفية التاريخية
-GL Accounts,الحسابات العامة
-CoA Tree,شجرة الدليل
-Account Types,أنواع الحسابات
-Numbering Settings,إعدادات الترقيم
-CoA Templates,قوالب الدليل
-Cost Centers,مراكز التكلفة
-Currency Rates,أسعار الصرف
-Journal Entries,قيود اليومية
-Payment Entries,سندات الدفع والتحصيل
-Intercompany Transactions,معاملات بين الشركات
-Bank Accounts,الحسابات البنكية
-Treasury Accounts,حسابات الخزينة
-Treasury Transfers,تحويلات الخزينة
-Modes of Payment,طرق الدفع
-Budgets,الموازنات
-Approval Limits,حدود الاعتماد
-Finance Posting Rules,قواعد الترحيل المالي
-Account Mapping Profiles,ملفات ربط الحسابات
-Account Mapping Templates,قوالب ربط الحسابات
-Tax Rules,القواعد الضريبية
-Tax Categories,الفئات الضريبية
-Companies,الشركات
-Branches,الفروع
-Intercompany Reconciliation,تسوية بين الشركات
-Treasury Position,المركز الخزيني
-Cash Flow Statement,قائمة التدفقات النقدية
-Overdue Receivables,الذمم المتأخرة
-Project Financial Statement,القائمة المالية للمشروع

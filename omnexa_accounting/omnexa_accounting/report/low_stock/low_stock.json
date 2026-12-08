@@ -6,9 +6,44 @@
  "docstatus": 0,
  "doctype": "Report",
  "filters": [
-  {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "reqd": 1, "width": "200px"},
-  {"default": "0", "fieldname": "below_qty", "fieldtype": "Float", "label": "At or below qty", "width": "140px"},
-  {"fieldname": "item", "fieldtype": "Link", "label": "Item", "options": "Item", "width": "200px"}
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "width": "200px"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity",
+   "reqd": 0,
+   "width": "180px"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "reqd": 0,
+   "width": "180px"
+  },
+  {
+   "default": "0",
+   "fieldname": "below_qty",
+   "fieldtype": "Float",
+   "label": "At or below qty",
+   "width": "140px"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "width": "200px"
+  }
  ],
  "is_standard": "Yes",
  "module": "Omnexa Accounting",
@@ -17,8 +52,16 @@
  "report_name": "Low Stock",
  "report_type": "Script Report",
  "roles": [
-  {"role": "System Manager"},
-  {"role": "Accounts Manager"},
-  {"role": "Accounts User"}
- ]
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Accounts User"
+  }
+ ],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator"
 }

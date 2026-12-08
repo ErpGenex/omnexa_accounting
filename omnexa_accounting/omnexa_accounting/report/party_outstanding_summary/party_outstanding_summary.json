@@ -38,6 +38,14 @@
    "width": "180px"
   },
   {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "reqd": 0,
+   "width": "180px"
+  },
+  {
    "fieldname": "party",
    "fieldtype": "Link",
    "label": "Party",
