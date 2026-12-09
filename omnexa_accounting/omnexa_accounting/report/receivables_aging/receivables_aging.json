@@ -15,22 +15,6 @@
    "width": "180px"
   },
   {
-   "fieldname": "activity",
-   "fieldtype": "Link",
-   "label": "Activity",
-   "options": "Activity",
-   "reqd": 0,
-   "width": "180px"
-  },
-  {
-   "fieldname": "branch",
-   "fieldtype": "Link",
-   "label": "Branch",
-   "options": "Branch",
-   "reqd": 0,
-   "width": "180px"
-  },
-  {
    "fieldname": "as_of_date",
    "fieldtype": "Date",
    "label": "As Of Date",

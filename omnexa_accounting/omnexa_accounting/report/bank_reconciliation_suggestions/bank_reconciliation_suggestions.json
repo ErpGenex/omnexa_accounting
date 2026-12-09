@@ -15,22 +15,6 @@
    "width": "180px"
   },
   {
-   "fieldname": "activity",
-   "fieldtype": "Link",
-   "label": "Activity",
-   "options": "Activity",
-   "reqd": 0,
-   "width": "180px"
-  },
-  {
-   "fieldname": "branch",
-   "fieldtype": "Link",
-   "label": "Branch",
-   "options": "Branch",
-   "reqd": 0,
-   "width": "180px"
-  },
-  {
    "fieldname": "bank_account",
    "fieldtype": "Link",
    "label": "Bank Account",

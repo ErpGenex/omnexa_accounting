@@ -5,9 +5,13 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class ProjectTemplate(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="PTPL-", digits=5)
 	def validate(self):
 		if self.default_billing_rate and flt(self.default_billing_rate) < 0:
 			frappe.throw(_("Default Billing Rate cannot be negative."), title=_("Project Template"))

@@ -7,22 +7,6 @@
  "doctype": "Report",
  "filters": [
   {
-   "fieldname": "company",
-   "fieldtype": "Link",
-   "label": "Company",
-   "options": "Company",
-   "reqd": 0,
-   "width": "180px"
-  },
-  {
-   "fieldname": "activity",
-   "fieldtype": "Link",
-   "label": "Activity",
-   "options": "Activity",
-   "reqd": 0,
-   "width": "180px"
-  },
-  {
    "fieldname": "budget",
    "fieldtype": "Link",
    "label": "Budget",

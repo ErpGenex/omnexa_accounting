@@ -7,9 +7,13 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from omnexa_accounting.utils.coa_template_service import _clean_main_account_type, _clean_sub_account_type
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class COATemplate(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="COA-", digits=5)
 	def validate(self):
 		seen = set()
 		for row in self.accounts or []:

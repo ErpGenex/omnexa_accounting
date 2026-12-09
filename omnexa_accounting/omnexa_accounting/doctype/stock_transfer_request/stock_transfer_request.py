@@ -9,9 +9,13 @@ from frappe.model.document import Document
 from frappe.utils import flt
 
 from omnexa_accounting.utils.branch import validate_branch_company
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class StockTransferRequest(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="STR-", digits=5)
 	def validate(self):
 		validate_branch_company(self)
 		if self.from_warehouse and self.to_warehouse and self.from_warehouse == self.to_warehouse:

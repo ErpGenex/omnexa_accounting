@@ -5,9 +5,13 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import getdate
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class TaxRule(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="TAXR-", digits=5)
 	def validate(self):
 		if getdate(self.valid_from) > getdate(self.valid_to):
 			frappe.throw(_("Valid From must be on or before Valid To."), title=_("Validation"))

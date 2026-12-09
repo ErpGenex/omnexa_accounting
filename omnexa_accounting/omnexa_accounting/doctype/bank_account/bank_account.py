@@ -4,9 +4,13 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class BankAccount(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="BAC-", digits=5)
 	def validate(self):
 		gl_co = frappe.db.get_value("GL Account", self.gl_account, "company")
 		if gl_co != self.company:
