@@ -40,7 +40,7 @@ def execute(filters=None):
 		[
 		{"label": _("Posting Date"), "fieldname": "posting_date", "fieldtype": "Date", "width": 100
 	},
-		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "GL Account", "width": 170
+		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "Chart of Account", "width": 170
 	},
 		],
 		after="account",
@@ -79,7 +79,7 @@ def execute(filters=None):
 			je.reference
 		FROM `tabJournal Entry` je
 		INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-		LEFT JOIN `tabGL Account` ga ON ga.name = jea.account
+		LEFT JOIN `tabChart of Account` ga ON ga.name = jea.account
 		WHERE {' AND '.join(conditions)}
 		ORDER BY jea.account, je.posting_date, je.name, jea.idx
 		""",

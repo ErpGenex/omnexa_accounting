@@ -47,7 +47,7 @@ class JournalEntry(Document):
 			if not row.account:
 				continue
 			acc = frappe.db.get_value(
-				"GL Account",
+				"Chart of Account",
 				row.account,
 				["is_group", "company", "branch", "activity", "allow_direct_posting", "requires_cost_center", "requires_project", "is_frozen"],
 				as_dict=True,
@@ -148,7 +148,7 @@ class JournalEntry(Document):
 					title=_("Posting Control"),
 				)
 			if int(settings.enforce_account_currency_match or 0):
-				acc_currency = (frappe.db.get_value("GL Account", row.account, "account_currency") or "").strip()
+				acc_currency = (frappe.db.get_value("Chart of Account", row.account, "account_currency") or "").strip()
 				if acc_currency and company_currency and acc_currency != company_currency:
 					frappe.throw(
 						_(

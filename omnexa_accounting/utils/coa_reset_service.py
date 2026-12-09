@@ -31,7 +31,7 @@ def _make_backup_file(company: str, branch: str | None, gl_rows: list[dict]) -> 
 	payload = {
 		"company": company,
 		"branch": branch,
-		"doctype": "GL Account",
+		"doctype": "Chart of Account",
 		"rows": gl_rows,
 		"created_at": now_datetime().isoformat()
 	}
@@ -156,7 +156,7 @@ def reset_coa(
 			)
 			frappe.throw(_("Reset blocked: GL Entries exist."), title=_("Reset COA"))
 
-	if not frappe.db.exists("DocType", "GL Account"):
+	if not frappe.db.exists("DocType", "Chart of Account"):
 		_write_audit_log(
 			company=company,
 			branch=branch,
@@ -172,7 +172,7 @@ def reset_coa(
 		filters["branch"] = branch
 
 	gl_rows = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		filters=filters,
 		fields=[
 			"name",
@@ -218,7 +218,7 @@ def reset_coa(
 
 		# Delete leaf GL accounts and COA group nodes scoped to company
 		# (and branch if provided).
-		frappe.db.delete("GL Account", filters)
+		frappe.db.delete("Chart of Account", filters)
 		if coa_rows:
 			frappe.db.delete("Chart of Account", filters)
 		frappe.db.commit()
@@ -236,7 +236,7 @@ def reset_coa(
 		raise
 
 	# Count remaining after delete.
-	remaining = frappe.db.count("GL Account", filters)
+	remaining = frappe.db.count("Chart of Account", filters)
 	if coa_rows:
 		remaining += frappe.db.count("Chart of Account", filters)
 	gl_deleted = max(gl_before - int(remaining or 0), 0)

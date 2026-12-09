@@ -777,7 +777,7 @@ def ensure_gl_account_balance_field_and_list_layout():
 
 		create_custom_fields(
 			{
-				"GL Account": [
+				"Chart of Account": [
 					{
 						"fieldname": "balance_snapshot",
 						"label": "Balance",
@@ -794,7 +794,7 @@ def ensure_gl_account_balance_field_and_list_layout():
 		)
 
 		save_listview_settings(
-			"GL Account",
+			"Chart of Account",
 			{
 				"total_fields": "8",
 				"fields": frappe.as_json(
@@ -829,14 +829,14 @@ def ensure_inventory_accounting_fields():
 						"fieldname": "inventory_gl_account",
 						"label": "Inventory GL Account",
 						"fieldtype": "Link",
-						"options": "GL Account",
+						"options": "Chart of Account",
 						"insert_after": "company"
 	},
 					{
 						"fieldname": "stock_adjustment_gl_account",
 						"label": "Stock Adjustment GL Account",
 						"fieldtype": "Link",
-						"options": "GL Account",
+						"options": "Chart of Account",
 						"insert_after": "inventory_gl_account"
 	},
 				]

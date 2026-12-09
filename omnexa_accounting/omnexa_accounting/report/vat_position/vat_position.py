@@ -23,7 +23,7 @@ def execute(filters=None):
 	columns = [
 		{"label": _("VAT Side"), "fieldname": "vat_side", "fieldtype": "Data", "width": 160
 	},
-		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "GL Account", "width": 180
+		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "Chart of Account", "width": 180
 	},
 		{"label": _("Account Name"), "fieldname": "account_name", "fieldtype": "Data", "width": 220
 	},

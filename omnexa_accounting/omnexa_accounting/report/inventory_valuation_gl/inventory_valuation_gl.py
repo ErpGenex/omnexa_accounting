@@ -85,7 +85,7 @@ def execute(filters=None):
 	return columns, data, msg, chart, None, False
 def _cols():
 	return [
-		{"label": _("Control GL"), "fieldname": "gl_account", "fieldtype": "Link", "options": "GL Account", "width": 160
+		{"label": _("Control GL"), "fieldname": "gl_account", "fieldtype": "Link", "options": "Chart of Account", "width": 160
 	},
 		{"label": _("Item"), "fieldname": "item", "fieldtype": "Link", "options": "Item", "width": 160
 	},

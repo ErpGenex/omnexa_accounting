@@ -129,7 +129,7 @@
    "fieldname": "source_account",
    "fieldtype": "Link",
    "label": "Source GL Account",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "fieldname": "payee",

@@ -17,13 +17,13 @@ INDEX_NAME = "unique_company_account_number"
 def execute():
 	indexes = frappe.db.sql(
 		"""SELECT DISTINCT INDEX_NAME FROM information_schema.STATISTICS
-		   WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'tabGL Account'"""
+		   WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'tabChart of Account'"""
 	)
 	if any(r[0] == INDEX_NAME for r in indexes):
 		return
 
 	dupes = frappe.db.sql(
-		"""SELECT company, account_number, COUNT(*) c FROM `tabGL Account`
+		"""SELECT company, account_number, COUNT(*) c FROM `tabChart of Account`
 		   GROUP BY company, account_number HAVING c > 1 LIMIT 20"""
 	)
 	if dupes:
@@ -35,6 +35,6 @@ def execute():
 		return
 
 	frappe.db.sql(
-		f"ALTER TABLE `tabGL Account` ADD UNIQUE KEY `{INDEX_NAME}` (`company`, `account_number`)"
+		f"ALTER TABLE `tabChart of Account` ADD UNIQUE KEY `{INDEX_NAME}` (`company`, `account_number`)"
 	)
 	frappe.db.commit()

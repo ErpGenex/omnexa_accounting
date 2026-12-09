@@ -268,7 +268,7 @@ def _account(company: str, branch: str | None, code: str) -> str:
 	}
 	if branch:
 		filters["branch"] = branch
-	name = frappe.db.get_value("GL Account", filters, "name")
+	name = frappe.db.get_value("Chart of Account", filters, "name")
 	if not name:
 		frappe.throw(_("GL Account {0} not found for company {1}").format(code, company))
 	return name
@@ -276,14 +276,14 @@ def _account(company: str, branch: str | None, code: str) -> str:
 
 def _account_label_ar(company: str, branch: str | None, code: str) -> str:
 	acc = _account(company, branch, code)
-	if frappe.db.has_column("GL Account", "account_name_ar"):
-		ar = frappe.db.get_value("GL Account", acc, "account_name_ar")
+	if frappe.db.has_column("Chart of Account", "account_name_ar"):
+		ar = frappe.db.get_value("Chart of Account", acc, "account_name_ar")
 		if ar:
 			return ar
 	for spec in ACCOUNT_SPECS:
 		if spec["code"] == code:
 			return spec.get("name_ar") or spec.get("name_en") or code
-	return frappe.db.get_value("GL Account", acc, "account_name") or code
+	return frappe.db.get_value("Chart of Account", acc, "account_name") or code
 
 
 def _default_cost_center(company: str) -> str | None:
@@ -500,7 +500,7 @@ def _ensure_minimal_coa(company: str, branch: str) -> dict[str, str]:
 	try:
 		parent_map: dict[str, str] = {}
 		for row in frappe.get_all(
-			"GL Account",
+			"Chart of Account",
 			filters={"company": company, "branch": branch
 	},
 			fields=["name", "account_number"],
@@ -520,11 +520,11 @@ def _ensure_minimal_coa(company: str, branch: str) -> dict[str, str]:
 
 def _disable_legacy_microlab_accounts(company: str, branch: str) -> int:
 	"""Freeze asset/inventory/software/extra expense accounts not in the minimal chart."""
-	if not frappe.db.has_column("GL Account", "is_frozen"):
+	if not frappe.db.has_column("Chart of Account", "is_frozen"):
 		return 0
 	frozen = 0
 	rows = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		filters={"company": company, "branch": branch, "is_group": 0
 	},
 		fields=["name", "account_number", "is_frozen"],
@@ -535,7 +535,7 @@ def _disable_legacy_microlab_accounts(company: str, branch: str) -> int:
 			continue
 		if code in LEGACY_CODES_TO_DISABLE or code.startswith(("11", "12", "14", "15", "16", "17", "18", "19")):
 			if not row.is_frozen:
-				frappe.db.set_value("GL Account", row.name, "is_frozen", 1, update_modified=False)
+				frappe.db.set_value("Chart of Account", row.name, "is_frozen", 1, update_modified=False)
 				frozen += 1
 	return frozen
 
@@ -723,11 +723,11 @@ def get_microlab_report_links(company: str | None = None, branch: str | None = N
 		branch = frappe.db.get_value("Branch", {"company": company
 	}, "name")
 	sayed_acc = frappe.db.get_value(
-		"GL Account", {"company": company, "account_number": "3111", "branch": branch
+		"Chart of Account", {"company": company, "account_number": "3111", "branch": branch
 	}, "name"
 	)
 	elham_due = frappe.db.get_value(
-		"GL Account", {"company": company, "account_number": "1332", "branch": branch
+		"Chart of Account", {"company": company, "account_number": "1332", "branch": branch
 	}, "name"
 	)
 	common = {
@@ -887,9 +887,9 @@ def delete_microlab_company() -> dict:
 
 
 def _ensure_partner_legal_setup(company: str, branch: str) -> None:
-	sayed_current = frappe.db.get_value("GL Account", {"company": company, "account_number": "3111"
+	sayed_current = frappe.db.get_value("Chart of Account", {"company": company, "account_number": "3111"
 	}, "name")
-	elham_due = frappe.db.get_value("GL Account", {"company": company, "account_number": "1332"
+	elham_due = frappe.db.get_value("Chart of Account", {"company": company, "account_number": "1332"
 	}, "name")
 	if not sayed_current or not elham_due:
 		return

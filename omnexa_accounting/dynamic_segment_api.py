@@ -104,6 +104,6 @@ def preview_account_number(company: str, dims=None) -> dict:
 def resolve_account(name: str) -> dict:
 	"""Resolve stored/parsed segment values for a GL Account."""
 	_check_read()
-	if not frappe.db.exists("GL Account", name):
+	if not frappe.db.exists("Chart of Account", name):
 		frappe.throw(_("GL Account {0} not found").format(name))
 	return ds.resolve_account_segments(name)

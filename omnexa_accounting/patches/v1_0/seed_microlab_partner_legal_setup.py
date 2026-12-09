@@ -21,9 +21,9 @@ def execute():
 	company = COMPANY_ABBR
 	branch = frappe.db.get_value("Branch", {"company": company
 	}, "name")
-	sayed_current = frappe.db.get_value("GL Account", {"company": company, "account_number": "3111"
+	sayed_current = frappe.db.get_value("Chart of Account", {"company": company, "account_number": "3111"
 	}, "name")
-	elham_due = frappe.db.get_value("GL Account", {"company": company, "account_number": "1332"
+	elham_due = frappe.db.get_value("Chart of Account", {"company": company, "account_number": "1332"
 	}, "name")
 
 	if frappe.db.exists("Company Partner Legal Setup", company):

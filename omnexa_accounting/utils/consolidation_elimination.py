@@ -48,7 +48,7 @@ def intercompany_net_by_group(
 			SUM(jea.debit - jea.credit) AS net
 		FROM `tabJournal Entry` je
 		INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-		INNER JOIN `tabGL Account` ga ON ga.name = jea.account
+		INNER JOIN `tabChart of Account` ga ON ga.name = jea.account
 		WHERE je.company IN %(companies)s
 			AND je.docstatus = 1
 			AND IFNULL(ga.intercompany_account, 0) = 1
@@ -107,7 +107,7 @@ def intercompany_matrix_by_pair(
 			SUM(jea.debit - jea.credit) AS net
 		FROM `tabJournal Entry` je
 		INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-		INNER JOIN `tabGL Account` ga ON ga.name = jea.account
+		INNER JOIN `tabChart of Account` ga ON ga.name = jea.account
 		WHERE je.company IN %(companies)s
 			AND je.docstatus = 1
 			AND IFNULL(ga.intercompany_account, 0) = 1

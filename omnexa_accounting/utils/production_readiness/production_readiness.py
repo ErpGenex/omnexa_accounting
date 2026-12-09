@@ -150,7 +150,7 @@ def _ensure_account(entry: dict, company: str, branch: str | None, parent_map: d
 	}
 	if branch:
 		filters["branch"] = branch
-	name = frappe.db.get_value("GL Account", filters, "name")
+	name = frappe.db.get_value("Chart of Account", filters, "name")
 	values = {
 		"account_number": entry["code"],
 		"account_name": _localized_account_label(entry),
@@ -177,12 +177,12 @@ def _ensure_account(entry: dict, company: str, branch: str | None, parent_map: d
 	if "is_stock_valuation" in entry:
 		values["is_stock_valuation"] = int(entry.get("is_stock_valuation") or 0)
 	if name:
-		doc = frappe.get_doc("GL Account", name)
+		doc = frappe.get_doc("Chart of Account", name)
 		doc.update(values)
 		doc.flags.ignore_branch_access = True
 		doc.save(ignore_permissions=True)
 		return doc.name
-	doc = frappe.get_doc({"doctype": "GL Account", **values})
+	doc = frappe.get_doc({"doctype": "Chart of Account", **values})
 	doc.flags.ignore_branch_access = True
 	doc.insert(ignore_permissions=True)
 	return doc.name
@@ -472,7 +472,7 @@ def _leaf_gl_by_number(company: str, branch: str | None, account_number: str) ->
 	}
 	if branch:
 		filters["branch"] = branch
-	return frappe.db.get_value("GL Account", filters, "name")
+	return frappe.db.get_value("Chart of Account", filters, "name")
 
 
 def _doctype_has_field(doctype: str, fieldname: str) -> bool:
@@ -888,12 +888,12 @@ def _delete_company_fixed_assets(company: str) -> dict[str, int]:
 
 
 def _delete_company_gl_accounts(company: str) -> int:
-	if not frappe.db.exists("DocType", "GL Account") or not frappe.db.has_column("GL Account", "company"):
+	if not frappe.db.exists("DocType", "Chart of Account") or not frappe.db.has_column("Chart of Account", "company"):
 		return 0
 	deleted = 0
 	while True:
 		names = frappe.get_all(
-			"GL Account",
+			"Chart of Account",
 			filters={"company": company
 	},
 			pluck="name",
@@ -904,11 +904,11 @@ def _delete_company_gl_accounts(company: str) -> int:
 			break
 		for name in names:
 			try:
-				frappe.delete_doc("GL Account", name, ignore_permissions=True, force=1)
+				frappe.delete_doc("Chart of Account", name, ignore_permissions=True, force=1)
 				deleted += 1
 			except Exception:
 				try:
-					frappe.db.delete("GL Account", {"name": name
+					frappe.db.delete("Chart of Account", {"name": name
 	})
 					deleted += 1
 				except Exception:

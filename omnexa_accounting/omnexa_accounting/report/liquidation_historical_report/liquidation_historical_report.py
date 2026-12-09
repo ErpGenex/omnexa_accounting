@@ -89,7 +89,7 @@ def _sum_account_type(company: str, branch: str | None, as_of_date: str, account
 		SELECT COALESCE(SUM(jea.debit),0) AS dr, COALESCE(SUM(jea.credit),0) AS cr
 		FROM `tabJournal Entry` je
 		INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-		INNER JOIN `tabGL Account` ga ON ga.name = jea.account
+		INNER JOIN `tabChart of Account` ga ON ga.name = jea.account
 		WHERE {' AND '.join(conds)}
 		""",
 		params,

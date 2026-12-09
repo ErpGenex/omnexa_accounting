@@ -30,7 +30,7 @@ def _find_flagged_ic_account(company, direction):
 	"""Fallback: GL Account flagged intercompany_account matching Due To/Due From."""
 	needle = "%%Due From%%" if direction == "from" else "%%Due To%%"
 	rows = frappe.db.sql(
-		"""SELECT name FROM `tabGL Account`
+		"""SELECT name FROM `tabChart of Account`
 		   WHERE company=%s AND intercompany_account=1
 		     AND (account_name LIKE %s OR name LIKE %s)
 		   ORDER BY is_group LIMIT 1""",

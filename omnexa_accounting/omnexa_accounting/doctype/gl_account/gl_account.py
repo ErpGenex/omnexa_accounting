@@ -41,7 +41,7 @@ def _next_number_from_mask(mask: str, company: str) -> str:
 	prefix = mask.split("x", 1)[0]
 	length = len(mask)
 	rows = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		filters={"company": company
 	},
 		fields=["account_number"],
@@ -72,7 +72,7 @@ class GLAccount(Document):
 			candidate = (build_segmented_account_number(self, self.company) or "").strip()
 			if candidate:
 				self.account_number = candidate
-		if candidate and not frappe.db.exists("GL Account", candidate):
+		if candidate and not frappe.db.exists("Chart of Account", candidate):
 			self.name = candidate
 
 	def validate(self):
@@ -98,7 +98,7 @@ class GLAccount(Document):
 	}
 		if self.name:
 			filters["name"] = ["!=", self.name]
-		if frappe.get_all("GL Account", filters=filters, limit=1):
+		if frappe.get_all("Chart of Account", filters=filters, limit=1):
 			frappe.throw(
 				_("Account Number {0} already exists for company {1}").format(
 					self.account_number, self.company
@@ -324,9 +324,9 @@ class GLAccount(Document):
 		if not self.is_stock_valuation:
 			return
 		if self.is_group:
-			frappe.throw(_("Stock Valuation GL cannot be set on group accounts."), title=_("GL Account"))
+			frappe.throw(_("Stock Valuation GL cannot be set on group accounts."), title=_("Chart of Account"))
 		if (self.account_type or "").strip() != "Asset":
-			frappe.throw(_("Stock Valuation GL must be an Asset account."), title=_("GL Account"))
+			frappe.throw(_("Stock Valuation GL must be an Asset account."), title=_("Chart of Account"))
 
 	def _validate_account_type_links(self):
 		"""main_account_type must point to a main-level Account Type; sub type must exist (Link enforces)."""
@@ -369,7 +369,7 @@ def create_gl_account(payload: dict):
 	"""API endpoint for controlled GL account creation (permission-checked)."""
 	if not isinstance(payload, dict):
 		frappe.throw(_("payload must be a JSON object"))
-	doc = frappe.get_doc({"doctype": "GL Account", **payload})
+	doc = frappe.get_doc({"doctype": "Chart of Account", **payload})
 	doc.insert()
 	return {"ok": True, "name": doc.name, "account_number": doc.account_number
 	}

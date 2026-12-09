@@ -88,7 +88,7 @@
    "fieldname": "account_head",
    "fieldtype": "Link",
    "label": "Account Head",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "reqd": 1
   },
   {

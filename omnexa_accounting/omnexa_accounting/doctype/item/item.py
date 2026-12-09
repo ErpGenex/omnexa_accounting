@@ -85,8 +85,8 @@ class Item(Document):
 	def _validate_inventory_control_gl(self):
 		if not self.inventory_control_account:
 			return
-		gl_co = frappe.db.get_value("GL Account", self.inventory_control_account, "company")
+		gl_co = frappe.db.get_value("Chart of Account", self.inventory_control_account, "company")
 		if self.company and gl_co and gl_co != self.company:
 			frappe.throw(_("Inventory Control GL must belong to the same company."), title=_("Item"))
-		if frappe.db.get_value("GL Account", self.inventory_control_account, "is_group"):
+		if frappe.db.get_value("Chart of Account", self.inventory_control_account, "is_group"):
 			frappe.throw(_("Inventory Control GL must be a leaf account."), title=_("Item"))

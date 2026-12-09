@@ -15,7 +15,7 @@ def execute(filters=None):
 	columns = [
 		{"label": _("Section"), "fieldname": "section", "fieldtype": "Data", "width": 220
 	},
-		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "GL Account", "width": 180
+		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "Chart of Account", "width": 180
 	},
 		{"label": _("Account Name"), "fieldname": "account_name", "fieldtype": "Data", "width": 220
 	},
@@ -52,7 +52,7 @@ def _build_rows(filters):
 			SUM(CASE WHEN je.posting_date BETWEEN %(from_date)s AND %(to_date)s THEN jea.credit - jea.debit ELSE 0 END) AS period_movement
 		FROM `tabJournal Entry` je
 		INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-		INNER JOIN `tabGL Account` ga ON ga.name = jea.account
+		INNER JOIN `tabChart of Account` ga ON ga.name = jea.account
 		WHERE {" AND ".join(conditions)}
 		GROUP BY jea.account, ga.account_name
 		ORDER BY ga.account_number, ga.account_name

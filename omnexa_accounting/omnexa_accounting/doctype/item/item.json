@@ -208,7 +208,7 @@
    "fieldname": "inventory_control_account",
    "fieldtype": "Link",
    "label": "Inventory Control GL",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "fieldname": "tab_break_manufacturing",
@@ -342,7 +342,7 @@
    "fieldname": "default_sales_account",
    "fieldtype": "Link",
    "label": "Default Sales Account",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "reqd": 0,
    "read_only": 0,
    "hidden": 0,
@@ -360,7 +360,7 @@
    "fieldname": "default_purchase_account",
    "fieldtype": "Link",
    "label": "Default Purchase Account",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "reqd": 0,
    "read_only": 0,
    "hidden": 0,

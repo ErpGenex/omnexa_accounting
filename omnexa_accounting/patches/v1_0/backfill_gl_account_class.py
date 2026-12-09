@@ -55,7 +55,7 @@ def _resolve(doc: dict, parent_class: str) -> str:
 
 def execute():
 	rows = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		filters={"account_class": ["in", ("", None)]},
 		fields=["name", "account_name", "account_type", "is_group",
 				"parent_account", "activity"],
@@ -67,7 +67,7 @@ def execute():
 			return ""
 		if parent not in parent_cache:
 			parent_cache[parent] = frappe.db.get_value(
-				"GL Account", parent, "account_class") or ""
+				"Chart of Account", parent, "account_class") or ""
 		return parent_cache[parent]
 
 	updated = skipped = 0
@@ -82,7 +82,7 @@ def execute():
 			unresolved.append(row.name)
 			continue
 		frappe.db.set_value(
-			"GL Account", row.name,
+			"Chart of Account", row.name,
 			{"account_class": cls, "account_type": cls},
 			update_modified=False,
 		)

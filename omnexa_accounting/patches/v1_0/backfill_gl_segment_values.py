@@ -35,7 +35,7 @@ def execute() -> None:
 		settings = get_settings(company)
 		schema_version = settings.get("schema_version") or 0
 		rows = frappe.get_all(
-			"GL Account",
+			"Chart of Account",
 			filters={
 				"company": company,
 				"segment_values": ["in", ("", None)],
@@ -43,11 +43,11 @@ def execute() -> None:
 			pluck="name",
 		)
 		for name in rows:
-			doc = frappe.get_doc("GL Account", name)
+			doc = frappe.get_doc("Chart of Account", name)
 			values = resolve_doc_segments(doc, company)
 			payload = json.dumps(values, default=str, ensure_ascii=False) if values else None
 			frappe.db.set_value(
-				"GL Account",
+				"Chart of Account",
 				name,
 				{
 					"segment_values": payload,

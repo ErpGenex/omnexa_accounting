@@ -8,16 +8,16 @@ import frappe
 
 def execute():
 	"""Backfill account_label/tree_label using current display policy."""
-	if not frappe.db.exists("DocType", "GL Account"):
+	if not frappe.db.exists("DocType", "Chart of Account"):
 		return
 
-	has_account_label = frappe.db.has_column("GL Account", "account_label")
-	has_tree_label = frappe.db.has_column("GL Account", "tree_label")
+	has_account_label = frappe.db.has_column("Chart of Account", "account_label")
+	has_tree_label = frappe.db.has_column("Chart of Account", "tree_label")
 	if not has_account_label and not has_tree_label:
 		return
 
 	rows = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		fields=["name", "account_name", "account_number", "account_label", "tree_label"],
 		limit_page_length=100000,
 	)
@@ -33,5 +33,5 @@ def execute():
 		if has_tree_label and (row.tree_label or "") != target_tree_label:
 			values["tree_label"] = target_tree_label
 		if values:
-			frappe.db.set_value("GL Account", row.name, values, update_modified=False)
+			frappe.db.set_value("Chart of Account", row.name, values, update_modified=False)
 

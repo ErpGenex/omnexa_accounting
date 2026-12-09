@@ -13,7 +13,7 @@
  "modified_by": "Administrator",
  "name": "ERPGENEX-WS-accounting-01-gl_account",
  "owner": "Administrator",
- "reference_document": "GL Account",
+ "reference_document": "Chart of Account",
  "show_form_tour": 0,
  "show_full_form": 0,
  "title": "Get started with GL Account",

@@ -20,10 +20,10 @@ def get_account_by_number(company: str, account_number: str, branch: str | None 
 	}
 	if branch:
 		filters["branch"] = branch
-	name = frappe.db.get_value("GL Account", filters, "name")
+	name = frappe.db.get_value("Chart of Account", filters, "name")
 	if name:
 		return name
-	return frappe.db.get_value("GL Account", {"company": company, "account_number": account_number
+	return frappe.db.get_value("Chart of Account", {"company": company, "account_number": account_number
 	}, "name")
 
 
@@ -91,7 +91,7 @@ def yearly_expenses_funded_by_primary(
 			SELECT COALESCE(SUM(jea.debit),0) AS total_expense
 			FROM `tabJournal Entry` je
 			INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-			INNER JOIN `tabGL Account` ga ON ga.name = jea.account
+			INNER JOIN `tabChart of Account` ga ON ga.name = jea.account
 			WHERE {' AND '.join(conds)}
 			  AND ga.account_type='Expense'
 			  AND EXISTS (
@@ -157,7 +157,7 @@ def yearly_net_results(company: str, branch: str | None, years: list[int]) -> di
 			SELECT ga.account_type, COALESCE(SUM(jea.debit),0) AS dr, COALESCE(SUM(jea.credit),0) AS cr
 			FROM `tabJournal Entry` je
 			INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-			INNER JOIN `tabGL Account` ga ON ga.name = jea.account
+			INNER JOIN `tabChart of Account` ga ON ga.name = jea.account
 			WHERE {' AND '.join(conds)}
 			GROUP BY ga.account_type
 			""",

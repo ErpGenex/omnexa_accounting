@@ -47,13 +47,13 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Partner Current Account",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "fieldname": "due_from_partner_account",
    "fieldtype": "Link",
    "label": "Due From Partner Account",
-   "options": "GL Account"
+   "options": "Chart of Account"
   }
  ],
  "index_web_pages_for_search": 1,

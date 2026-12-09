@@ -18,7 +18,7 @@ REFERENCE_PREFIX = "Timesheet Entry:"
 
 def _find_gl(company: str, name_like: str) -> str | None:
 	return frappe.db.get_value(
-		"GL Account",
+		"Chart of Account",
 		{"company": company, "is_group": 0, "account_name": ["like", f"%{name_like}%"]},
 		"name",
 	)

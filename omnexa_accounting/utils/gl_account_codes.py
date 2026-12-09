@@ -21,7 +21,7 @@ def _max_assigned_suffix(company: str | None) -> int:
 	rows = frappe.db.sql(
 		"""
 		SELECT account_number
-		FROM `tabGL Account`
+		FROM `tabChart of Account`
 		WHERE company <=> %s
 		  AND account_number IS NOT NULL
 		  AND account_number != ''
@@ -53,7 +53,7 @@ def assign_fallback_gl_account_number(doc) -> None:
 		candidate = f"{CODE_PREFIX}{n:06d}"
 		filters = {"company": company, "account_number": candidate
 	}
-		existing = frappe.db.get_value("GL Account", filters, "name")
+		existing = frappe.db.get_value("Chart of Account", filters, "name")
 		if not existing or existing == doc.get("name"):
 			doc.account_number = candidate
 			return
@@ -74,7 +74,7 @@ def _sync_label_fields(account_name: str | None, account_number: str) -> tuple[s
 
 def backfill_missing_gl_account_fallback_numbers(limit: int = 10000) -> dict:
 	"""Fill empty ``account_number`` for GL rows that have a company (uses ``ACCT-`` series)."""
-	if not frappe.db.exists("DocType", "GL Account"):
+	if not frappe.db.exists("DocType", "Chart of Account"):
 		return {"ok": False, "skipped": True
 	}
 	updated = 0
@@ -82,7 +82,7 @@ def backfill_missing_gl_account_fallback_numbers(limit: int = 10000) -> dict:
 		rows = frappe.db.sql(
 			"""
 			SELECT name, company, account_name
-			FROM `tabGL Account`
+			FROM `tabChart of Account`
 			WHERE company IS NOT NULL AND company != ''
 			  AND (account_number IS NULL OR account_number = '')
 			ORDER BY creation ASC
@@ -100,7 +100,7 @@ def backfill_missing_gl_account_fallback_numbers(limit: int = 10000) -> dict:
 			for _ in range(200):
 				candidate = f"{CODE_PREFIX}{n:06d}"
 				existing = frappe.db.get_value(
-					"GL Account",
+					"Chart of Account",
 					{"company": company, "account_number": candidate
 	},
 					"name",
@@ -110,7 +110,7 @@ def backfill_missing_gl_account_fallback_numbers(limit: int = 10000) -> dict:
 				n += 1
 			account_label, tree_label = _sync_label_fields(row.account_name, candidate)
 			frappe.db.set_value(
-				"GL Account",
+				"Chart of Account",
 				name,
 				{
 					"account_number": candidate,
@@ -126,7 +126,7 @@ def backfill_missing_gl_account_fallback_numbers(limit: int = 10000) -> dict:
 
 	remaining = frappe.db.sql(
 		"""
-		SELECT COUNT(*) FROM `tabGL Account`
+		SELECT COUNT(*) FROM `tabChart of Account`
 		WHERE company IS NOT NULL AND company != ''
 		  AND (account_number IS NULL OR account_number = '')
 		"""

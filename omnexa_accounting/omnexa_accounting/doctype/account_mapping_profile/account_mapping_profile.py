@@ -36,7 +36,7 @@ class AccountMappingProfile(Document):
 				{"Branch": "Branch", "Branch Activity": "Branch Activity", "Project": "Project"}[self.scope_type],
 				self.scope_link, "company")
 			if company and self.gl_account:
-				gl_company = frappe.db.get_value("GL Account", self.gl_account, "company")
+				gl_company = frappe.db.get_value("Chart of Account", self.gl_account, "company")
 				if gl_company and gl_company != company:
 					frappe.throw(_("GL Account company must match the Branch company."), title=_("Validation"))
 
@@ -44,7 +44,7 @@ class AccountMappingProfile(Document):
 		if not self.gl_account:
 			return
 		gl = frappe.db.get_value(
-			"GL Account", self.gl_account, ["company", "is_group", "is_frozen"], as_dict=True
+			"Chart of Account", self.gl_account, ["company", "is_group", "is_frozen"], as_dict=True
 		)
 		if not gl:
 			frappe.throw(_("GL Account {0} does not exist.").format(self.gl_account))

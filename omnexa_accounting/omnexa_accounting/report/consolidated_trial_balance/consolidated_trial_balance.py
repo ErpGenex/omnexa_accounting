@@ -31,7 +31,7 @@ def execute(filters=None):
 		[
 		{"label": _("Company"), "fieldname": "company", "fieldtype": "Link", "options": "Company", "width": 140
 	},
-		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "GL Account", "width": 170
+		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "Chart of Account", "width": 170
 	},
 		{"label": _("Account Name"), "fieldname": "account_name", "fieldtype": "Data", "width": 180
 	},

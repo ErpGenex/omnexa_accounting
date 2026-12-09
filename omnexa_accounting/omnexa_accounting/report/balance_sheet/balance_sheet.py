@@ -135,7 +135,7 @@ def _rows_for_type(filters, account_type, section_label, consolidation_view=Fals
 			SUM(jea.credit) AS total_credit
 		FROM `tabJournal Entry` je
 		INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-		INNER JOIN `tabGL Account` ga ON ga.name = jea.account
+		INNER JOIN `tabChart of Account` ga ON ga.name = jea.account
 		WHERE {' AND '.join(conditions)}
 		GROUP BY jea.account, ga.account_name{", ga.account_name_ar" if has_gl_account_name_ar() else ""}, ga.consolidation_account_code
 		ORDER BY ga.account_number, ga.account_name

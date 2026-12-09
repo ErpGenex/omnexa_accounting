@@ -33,7 +33,7 @@ def validate_sales_line_items(doc, company: str, items_attr: str = "items") -> N
 				_("Row {0}: Item Code must match the selected Item.").format(row.idx),
 				title=_("Item"),
 			)
-		if row.income_account and frappe.db.get_value("GL Account", row.income_account, "company") != company:
+		if row.income_account and frappe.db.get_value("Chart of Account", row.income_account, "company") != company:
 			frappe.throw(_("Row {0}: GL Account company mismatch.").format(row.idx), title=_("GL"))
 		if row.cost_center:
 			cc_co = frappe.db.get_value("Cost Center", row.cost_center, "company")

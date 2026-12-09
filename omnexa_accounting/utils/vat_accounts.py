@@ -52,7 +52,7 @@ def _resolve_side(
 		doc = frappe.get_doc("Company", company)
 		if doc.meta.has_field(company_field):
 			val = (doc.get(company_field) or "").strip()
-			if val and frappe.db.exists("GL Account", val):
+			if val and frappe.db.exists("Chart of Account", val):
 				return val, f"company.{company_field}"
 
 	code = COMPANY_GL_CODE_BY_FIELD.get(company_field)
@@ -79,7 +79,7 @@ def _find_by_name_hints(company: str, branch: str | None, hints: tuple[str, ...]
 	if branch:
 		filters["branch"] = branch
 	rows = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		filters=filters,
 		fields=["name", "account_name", "account_number"],
 		limit=200,

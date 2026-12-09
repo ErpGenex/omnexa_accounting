@@ -52,7 +52,7 @@ doctype_js = {
 	"Customer": "public/js/customer_form.js",
 	"Warehouse": "public/js/warehouse_form.js",
 	"Item": "public/js/item_card.js",
-	"GL Account": "public/js/gl_account_form.js",
+	"Chart of Account": "public/js/gl_account_form.js",
 	"Sales Order": "public/js/sales_order.js",
 	"Sales Invoice": "public/js/sales_invoice.js",
 	"Sales Quotation": "public/js/sales_quotation.js",
@@ -70,13 +70,13 @@ doctype_js = {
 	"CoA Settings": "public/js/coa_settings.js"
 	}
 doctype_list_js = {
-	"GL Account": "public/js/gl_account_list.js",
+	"Chart of Account": "public/js/gl_account_list.js",
 	"Customer": "public/js/customer_list.js",
 	"Warehouse": "public/js/warehouse_list.js",
 	"Sales Invoice": "public/js/sales_invoice_list.js"
 	}
 doctype_tree_js = {
-	"GL Account": "public/js/gl_account_tree.js"
+	"Chart of Account": "public/js/gl_account_tree.js"
 	}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 
@@ -171,7 +171,7 @@ permission_query_conditions = {
 # Override standard doctype classes
 
 override_doctype_class = {
-	"GL Account": "omnexa_accounting.omnexa_accounting.doctype.gl_account.gl_account.GLAccount"
+	"Chart of Account": "omnexa_accounting.omnexa_accounting.doctype.gl_account.gl_account.GLAccount"
 	}
 
 # Document Events

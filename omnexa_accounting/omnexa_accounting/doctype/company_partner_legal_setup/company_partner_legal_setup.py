@@ -25,7 +25,7 @@ class CompanyPartnerLegalSetup(Document):
 				acc = row.get(field)
 				if not acc:
 					continue
-				acc_company = frappe.db.get_value("GL Account", acc, "company")
+				acc_company = frappe.db.get_value("Chart of Account", acc, "company")
 				if acc_company and acc_company != self.company:
 					frappe.throw(
 						_("Row {0}: account {1} must belong to company {2}.").format(

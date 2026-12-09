@@ -26,9 +26,9 @@ class TestActivitySetupAPI(FrappeTestCase):
 		# GL leaves first, then COA group nodes (ACT roots), then dependents.
 		if self.created["activity"]:
 			for r in frappe.get_all(
-				"GL Account", filters={"activity": self.activity_code}, pluck="name"
+				"Chart of Account", filters={"activity": self.activity_code}, pluck="name"
 			):
-				frappe.delete_doc("GL Account", r, force=True, ignore_permissions=True)
+				frappe.delete_doc("Chart of Account", r, force=True, ignore_permissions=True)
 			for r in frappe.get_all(
 				"Chart of Account", filters={"activity": self.activity_code}, pluck="name"
 			):

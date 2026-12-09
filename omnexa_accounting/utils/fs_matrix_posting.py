@@ -50,7 +50,7 @@ def resolve_role_account(company: str, account_role: str) -> str | None:
 def _fallback_gl_for_role(company: str, role: str) -> str | None:
 	if role in ("bank", "cash_account_role"):
 		return frappe.db.get_value(
-			"GL Account",
+			"Chart of Account",
 			{"company": company, "account_type": "Bank", "is_group": 0
 	},
 			"name",
@@ -58,7 +58,7 @@ def _fallback_gl_for_role(company: str, role: str) -> str | None:
 		)
 	if role in ("rou_asset", "loan_receivable"):
 		return frappe.db.get_value(
-			"GL Account",
+			"Chart of Account",
 			{"company": company, "account_type": "Asset", "is_group": 0
 	},
 			"name",
@@ -66,7 +66,7 @@ def _fallback_gl_for_role(company: str, role: str) -> str | None:
 		)
 	if role == "lease_liability":
 		return frappe.db.get_value(
-			"GL Account",
+			"Chart of Account",
 			{"company": company, "account_type": "Liability", "is_group": 0
 	},
 			"name",
@@ -74,7 +74,7 @@ def _fallback_gl_for_role(company: str, role: str) -> str | None:
 		)
 	if role == "termination_pl":
 		return frappe.db.get_value(
-			"GL Account",
+			"Chart of Account",
 			{"company": company, "account_type": "Expense", "is_group": 0
 	},
 			"name",

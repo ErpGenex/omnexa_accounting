@@ -70,7 +70,7 @@ OPERATIONS = [
 		"key": "petty_cash_expense", "label": "مصروف من العهدة/النقدية", "category": "treasury",
 		"kind": "journal_entry",
 		"fields": [
-			_f("expense_account", "حساب المصروف", doctype="GL Account", reqd=True),
+			_f("expense_account", "حساب المصروف", doctype="Chart of Account", reqd=True),
 			_f("amount", "المبلغ", "currency", reqd=True),
 		],
 		"debit": (V, {"field": "expense_account"}),
@@ -121,7 +121,7 @@ OPERATIONS = [
 		"kind": "journal_entry",
 		"fields": [
 			_f("bank_account", "حساب الإيداع", doctype="Bank Account", reqd=True),
-			_f("loan_account", "حساب القرض/التمويل الدائن", doctype="GL Account", reqd=True),
+			_f("loan_account", "حساب القرض/التمويل الدائن", doctype="Chart of Account", reqd=True),
 			_f("amount", "المبلغ", "currency", reqd=True),
 		],
 		"debit": (B, {"bank_field": "bank_account"}),
@@ -131,7 +131,7 @@ OPERATIONS = [
 		"key": "loan_repayment", "label": "سداد قرض/تمويل", "category": "financing",
 		"kind": "journal_entry",
 		"fields": [
-			_f("loan_account", "حساب القرض/التمويل", doctype="GL Account", reqd=True),
+			_f("loan_account", "حساب القرض/التمويل", doctype="Chart of Account", reqd=True),
 			_f("bank_account", "حساب الصرف", doctype="Bank Account", reqd=True),
 			_f("amount", "المبلغ", "currency", reqd=True),
 		],
@@ -142,8 +142,8 @@ OPERATIONS = [
 		"key": "loan_interest", "label": "مصروف فوائد قرض", "category": "financing",
 		"kind": "journal_entry",
 		"fields": [
-			_f("interest_account", "حساب الفوائد", doctype="GL Account"),
-			_f("credit_account", "حساب الدائن (بنك/مستحقات)", doctype="GL Account", reqd=True),
+			_f("interest_account", "حساب الفوائد", doctype="Chart of Account"),
+			_f("credit_account", "حساب الدائن (بنك/مستحقات)", doctype="Chart of Account", reqd=True),
 			_f("amount", "المبلغ", "currency", reqd=True),
 		],
 		"debit": (V, {"field": "interest_account", "default_field": "default_finance_cost_gl"}),
@@ -154,8 +154,8 @@ OPERATIONS = [
 		"key": "manual_expense", "label": "مصروفات/تسويات مدينة", "category": "adjustments",
 		"kind": "journal_entry",
 		"fields": [
-			_f("expense_account", "حساب المصروف", doctype="GL Account", reqd=True),
-			_f("credit_account", "حساب الدائن", doctype="GL Account", reqd=True),
+			_f("expense_account", "حساب المصروف", doctype="Chart of Account", reqd=True),
+			_f("credit_account", "حساب الدائن", doctype="Chart of Account", reqd=True),
 			_f("amount", "المبلغ", "currency", reqd=True),
 		],
 		"debit": (V, {"field": "expense_account", "default_field": "default_opex_gl"}),
@@ -165,8 +165,8 @@ OPERATIONS = [
 		"key": "manual_revenue", "label": "إيرادات/تسويات دائنة", "category": "adjustments",
 		"kind": "journal_entry",
 		"fields": [
-			_f("debit_account", "حساب المدين", doctype="GL Account", reqd=True),
-			_f("income_account", "حساب الإيراد", doctype="GL Account", reqd=True),
+			_f("debit_account", "حساب المدين", doctype="Chart of Account", reqd=True),
+			_f("income_account", "حساب الإيراد", doctype="Chart of Account", reqd=True),
 			_f("amount", "المبلغ", "currency", reqd=True),
 		],
 		"debit": (V, {"field": "debit_account", "default_field": "default_receivable_gl"}),
@@ -176,8 +176,8 @@ OPERATIONS = [
 		"key": "accrual", "label": "استحقاق (Accrual)", "category": "adjustments",
 		"kind": "journal_entry",
 		"fields": [
-			_f("expense_account", "حساب المصروف", doctype="GL Account", reqd=True),
-			_f("accrued_account", "حساب المستحقات", doctype="GL Account", reqd=True),
+			_f("expense_account", "حساب المصروف", doctype="Chart of Account", reqd=True),
+			_f("accrued_account", "حساب المستحقات", doctype="Chart of Account", reqd=True),
 			_f("amount", "المبلغ", "currency", reqd=True),
 		],
 		"debit": (V, {"field": "expense_account", "default_field": "default_opex_gl"}),
@@ -187,7 +187,7 @@ OPERATIONS = [
 		"key": "prepayment", "label": "دفعة مقدمة/مصروف مدفوع مسبقاً", "category": "adjustments",
 		"kind": "journal_entry",
 		"fields": [
-			_f("prepaid_account", "حساب الدفعات المقدمة", doctype="GL Account", reqd=True),
+			_f("prepaid_account", "حساب الدفعات المقدمة", doctype="Chart of Account", reqd=True),
 			_f("bank_account", "حساب الصرف", doctype="Bank Account"),
 			_f("amount", "المبلغ", "currency", reqd=True),
 		],
@@ -199,7 +199,7 @@ OPERATIONS = [
 		"kind": "journal_entry",
 		"fields": [
 			_f("party", "العميل", doctype="Customer", reqd=True),
-			_f("loss_account", "حساب الخسارة/الديون المعدومة", doctype="GL Account", reqd=True),
+			_f("loss_account", "حساب الخسارة/الديون المعدومة", doctype="Chart of Account", reqd=True),
 			_f("amount", "المبلغ", "currency", reqd=True),
 		],
 		"debit": (V, {"field": "loss_account"}),
@@ -218,7 +218,7 @@ OPERATIONS = [
 		"key": "custody_issue", "label": "صرف عهدة", "category": "custody",
 		"kind": "journal_entry",
 		"fields": [
-			_f("custody_account", "حساب العهدة/السلف", doctype="GL Account", reqd=True),
+			_f("custody_account", "حساب العهدة/السلف", doctype="Chart of Account", reqd=True),
 			_f("bank_account", "حساب الصرف", doctype="Bank Account"),
 			_f("amount", "المبلغ", "currency", reqd=True),
 		],
@@ -229,8 +229,8 @@ OPERATIONS = [
 		"key": "custody_settlement", "label": "تسوية عهدة", "category": "custody",
 		"kind": "journal_entry",
 		"fields": [
-			_f("expense_account", "حساب المصروف", doctype="GL Account", reqd=True),
-			_f("custody_account", "حساب العهدة", doctype="GL Account", reqd=True),
+			_f("expense_account", "حساب المصروف", doctype="Chart of Account", reqd=True),
+			_f("custody_account", "حساب العهدة", doctype="Chart of Account", reqd=True),
 			_f("amount", "المبلغ", "currency", reqd=True),
 		],
 		"debit": (V, {"field": "expense_account", "default_field": "default_opex_gl"}),
@@ -262,14 +262,14 @@ def _op(key: str) -> dict:
 def _validate_account(account: str, company: str, label: str) -> str:
 	if not account:
 		frappe.throw(_("{0} is required.").format(label), title=_("Finance Wizard"))
-	if not frappe.db.exists("GL Account", account):
+	if not frappe.db.exists("Chart of Account", account):
 		frappe.throw(_("GL Account {0} does not exist.").format(account), title=_("Finance Wizard"))
-	meta = frappe.get_meta("GL Account")
-	if frappe.db.get_value("GL Account", account, "company") != company:
+	meta = frappe.get_meta("Chart of Account")
+	if frappe.db.get_value("Chart of Account", account, "company") != company:
 		frappe.throw(_("Account {0} belongs to a different company.").format(account), title=_("Finance Wizard"))
-	if meta.has_field("is_group") and frappe.db.get_value("GL Account", account, "is_group"):
+	if meta.has_field("is_group") and frappe.db.get_value("Chart of Account", account, "is_group"):
 		frappe.throw(_("Account {0} is a group account.").format(account), title=_("Finance Wizard"))
-	if meta.has_field("is_frozen") and frappe.db.get_value("GL Account", account, "is_frozen"):
+	if meta.has_field("is_frozen") and frappe.db.get_value("Chart of Account", account, "is_frozen"):
 		frappe.throw(_("Account {0} is frozen.").format(account), title=_("Finance Wizard"))
 	return account
 
@@ -377,7 +377,7 @@ def get_operation_schema(operation: str, company: str | None = None) -> dict:
 	fields = [dict(f) for f in COMMON_FIELDS] + [dict(f) for f in op["fields"]]
 	if company:
 		for f in fields:
-			if f["type"] == "link" and f.get("doctype") == "GL Account":
+			if f["type"] == "link" and f.get("doctype") == "Chart of Account":
 				f["company"] = company
 			default = _field_default(op, f["key"], company)
 			if default:

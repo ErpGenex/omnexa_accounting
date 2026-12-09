@@ -56,7 +56,7 @@
    "fieldname": "default_income_account",
    "fieldtype": "Link",
    "label": "Default Income Account",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "default": "0",

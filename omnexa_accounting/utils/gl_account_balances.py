@@ -9,9 +9,9 @@ def recompute_gl_account_balance_snapshot(accounts: list[str] | None = None) -> 
 
 	Balance = SUM(debit - credit) from Journal Entry Account lines where parent JE is submitted.
 	"""
-	if not frappe.db.exists("DocType", "GL Account"):
+	if not frappe.db.exists("DocType", "Chart of Account"):
 		return 0
-	if not frappe.get_meta("GL Account").has_field("balance_snapshot"):
+	if not frappe.get_meta("Chart of Account").has_field("balance_snapshot"):
 		return 0
 
 	params = {}
@@ -36,11 +36,11 @@ def recompute_gl_account_balance_snapshot(accounts: list[str] | None = None) -> 
 	)
 	balance_map = {r.account: flt(r.balance) for r in rows}
 
-	target_accounts = accounts or frappe.get_all("GL Account", pluck="name")
+	target_accounts = accounts or frappe.get_all("Chart of Account", pluck="name")
 	updated = 0
 	for acc in target_accounts:
 		new_bal = flt(balance_map.get(acc))
-		frappe.db.set_value("GL Account", acc, "balance_snapshot", new_bal, update_modified=False)
+		frappe.db.set_value("Chart of Account", acc, "balance_snapshot", new_bal, update_modified=False)
 		updated += 1
 	frappe.db.commit()
 	return updated

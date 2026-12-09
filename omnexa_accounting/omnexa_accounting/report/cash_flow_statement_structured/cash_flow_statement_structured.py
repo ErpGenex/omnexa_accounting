@@ -84,7 +84,7 @@ def execute(filters=None):
 	section_by_account = {
 		r.name: (r.cash_flow_section or "").strip() or "Exclude"
 		for r in frappe.db.get_all(
-			"GL Account",
+			"Chart of Account",
 			filters={"company": filters.company
 	},
 			fields=["name", "cash_flow_section"],
@@ -94,7 +94,7 @@ def execute(filters=None):
 	if consolidation_view:
 		intercompany_accounts = set(
 			frappe.db.get_all(
-				"GL Account",
+				"Chart of Account",
 				filters={"company": filters.company, "intercompany_account": 1
 	},
 				pluck="name",

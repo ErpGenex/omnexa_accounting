@@ -38,7 +38,7 @@
  "is_standard": "Yes",
  "module": "Omnexa Accounting",
  "name": "Consolidated Trial Balance",
- "ref_doctype": "GL Account",
+ "ref_doctype": "Chart of Account",
  "report_name": "Consolidated Trial Balance",
  "report_type": "Script Report",
  "roles": [

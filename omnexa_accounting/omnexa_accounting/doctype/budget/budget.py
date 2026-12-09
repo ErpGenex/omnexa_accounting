@@ -29,13 +29,13 @@ class Budget(Document):
 			if key in seen:
 				frappe.throw(_("Duplicate budget line for the same GL / Cost Center / Month."), title=_("Budget"))
 			seen.add(key)
-			gl_co = frappe.db.get_value("GL Account", row.gl_account, "company")
+			gl_co = frappe.db.get_value("Chart of Account", row.gl_account, "company")
 			if gl_co and self.company and gl_co != self.company:
 				frappe.throw(
 					_("Row {0}: GL Account must belong to the same company.").format(row.idx),
 					title=_("Budget"),
 				)
-			at = frappe.db.get_value("GL Account", row.gl_account, "account_type")
+			at = frappe.db.get_value("Chart of Account", row.gl_account, "account_type")
 			if at not in ("Income", "Expense"):
 				frappe.throw(
 					_("Row {0}: Budget lines may only reference Income or Expense accounts.").format(row.idx),

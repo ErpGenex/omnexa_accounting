@@ -161,54 +161,54 @@
    "fieldname": "primary_account",
    "fieldtype": "Link",
    "label": "Primary Account (this company)",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "description": "P&L / expense / revenue account in this company's books."
   },
   {
    "fieldname": "counterparty_account",
    "fieldtype": "Link",
    "label": "Counterparty Account",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "description": "P&L / expense / revenue account in the counterparty company's books."
   },
   {
    "fieldname": "due_from_account",
    "fieldtype": "Link",
    "label": "Due From Account (override)",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "description": "Intercompany receivable account in this company. Auto-resolved via account mapping if empty."
   },
   {
    "fieldname": "due_to_account",
    "fieldtype": "Link",
    "label": "Due To Account (override)",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "description": "Intercompany payable account in this company. Auto-resolved via account mapping if empty."
   },
   {
    "fieldname": "fx_gain_account",
    "fieldtype": "Link",
    "label": "FX Gain Account (override)",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "fieldname": "fx_loss_account",
    "fieldtype": "Link",
    "label": "FX Loss Account (override)",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "fieldname": "settlement_account_primary",
    "fieldtype": "Link",
    "label": "Settlement Account (this company)",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "description": "Cash/Bank account receiving or paying settlement in this company."
   },
   {
    "fieldname": "settlement_account_counterparty",
    "fieldtype": "Link",
    "label": "Settlement Account (counterparty)",
-   "options": "GL Account"
+   "options": "Chart of Account"
   },
   {
    "fieldname": "journal_entry_primary",

@@ -211,9 +211,9 @@ def _account_maps(company: str) -> tuple[dict[str, str], dict[str, str]]:
 	by_id: dict[str, str] = {}
 	by_number: dict[str, str] = {}
 	fields = ["name", "account_number", "account_name"]
-	if frappe.db.has_column("GL Account", "account_name_ar"):
+	if frappe.db.has_column("Chart of Account", "account_name_ar"):
 		fields.append("account_name_ar")
-	for row in frappe.get_all("GL Account", filters={"company": company
+	for row in frappe.get_all("Chart of Account", filters={"company": company
 	}, fields=fields, limit_page_length=0):
 		label = _pick_account_label(row)
 		by_id[row["name"]] = label
@@ -231,7 +231,7 @@ def resolve_account_label(company: str, account_ref: Any) -> str:
 		return by_id[ref]
 	if ref in by_number:
 		return by_number[ref]
-	if frappe.db.exists("GL Account", ref):
+	if frappe.db.exists("Chart of Account", ref):
 		return by_id.get(ref) or ref
 	return arabize_text(ref)
 

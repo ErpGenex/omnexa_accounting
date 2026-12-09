@@ -30,7 +30,7 @@
 			"fieldname": "gl_account",
 			"fieldtype": "Link",
 			"label": "GL Account",
-			"options": "GL Account",
+			"options": "Chart of Account",
 			"description": "Direct account link — use when the template targets one company only."
 		},
 		{

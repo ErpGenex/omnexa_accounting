@@ -20,7 +20,7 @@ class TestGLAccountPLBucket(FrappeTestCase):
 	def test_pl_bucket_invalid_for_asset(self):
 		doc = frappe.get_doc(
 			{
-				"doctype": "GL Account",
+				"doctype": "Chart of Account",
 				"company": self.company,
 				"account_number": f"T{random_string(6)
 	}",
@@ -35,7 +35,7 @@ class TestGLAccountPLBucket(FrappeTestCase):
 			doc.insert(ignore_permissions=True)
 
 	def test_income_bucket_accepts_revenue(self):
-		doc = frappe.new_doc("GL Account")
+		doc = frappe.new_doc("Chart of Account")
 		doc.company = self.company
 		doc.account_number = f"T{random_string(6)}"
 		doc.account_name = "Test Rev PL"
@@ -43,4 +43,4 @@ class TestGLAccountPLBucket(FrappeTestCase):
 		doc.account_type = "Income"
 		doc.pl_bucket = "Revenue"
 		doc.insert(ignore_permissions=True)
-		self.addCleanup(lambda: frappe.delete_doc("GL Account", doc.name, force=1, ignore_permissions=True))
+		self.addCleanup(lambda: frappe.delete_doc("Chart of Account", doc.name, force=1, ignore_permissions=True))

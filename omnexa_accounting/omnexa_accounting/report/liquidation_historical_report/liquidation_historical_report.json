@@ -52,7 +52,7 @@
    "fieldname": "secondary_due_account",
    "fieldtype": "Link",
    "label": "Secondary Due Account",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "width": "220px"
   },
   {

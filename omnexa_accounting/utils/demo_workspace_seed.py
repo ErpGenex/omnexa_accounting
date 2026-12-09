@@ -64,12 +64,12 @@ def _get_branch(company: str) -> str | None:
 
 def _get_or_create_demo_revenue_gl(company: str) -> str:
 	row = frappe.db.get_value(
-		"GL Account", {"company": company, "account_number": DEMO_GL_ACCOUNT_NO
+		"Chart of Account", {"company": company, "account_number": DEMO_GL_ACCOUNT_NO
 	}, "name"
 	)
 	if row:
 		return row
-	doc = frappe.new_doc("GL Account")
+	doc = frappe.new_doc("Chart of Account")
 	doc.company = company
 	doc.account_number = DEMO_GL_ACCOUNT_NO
 	doc.account_name = "Omnexa Demo Revenue"
@@ -81,12 +81,12 @@ def _get_or_create_demo_revenue_gl(company: str) -> str:
 
 
 def _get_or_create_demo_bank_gl(company: str) -> str | None:
-	row = frappe.db.get_value("GL Account", {"company": company, "account_number": DEMO_BANK_GL_NO
+	row = frappe.db.get_value("Chart of Account", {"company": company, "account_number": DEMO_BANK_GL_NO
 	}, "name")
 	if row:
 		return row
 	try:
-		doc = frappe.new_doc("GL Account")
+		doc = frappe.new_doc("Chart of Account")
 		doc.company = company
 		doc.account_number = DEMO_BANK_GL_NO
 		doc.account_name = "Omnexa Demo Bank"
@@ -200,19 +200,19 @@ def _find_leaf_gl(company: str, account_type: str | None = None) -> str | None:
 	}
 	if account_type:
 		filters["account_type"] = account_type
-	return frappe.db.get_value("GL Account", filters, "name")
+	return frappe.db.get_value("Chart of Account", filters, "name")
 
 
 def _get_tax_gl(company: str) -> str | None:
 	return (
 		_find_leaf_gl(company, account_type="Tax")
 		or frappe.db.get_value(
-			"GL Account",
+			"Chart of Account",
 			{"company": company, "is_group": 0, "account_name": ("like", "%Tax%")},
 			"name",
 		)
 		or frappe.db.get_value(
-			"GL Account",
+			"Chart of Account",
 			{"company": company, "is_group": 0, "account_name": ("like", "%VAT%")},
 			"name",
 		)
@@ -226,7 +226,7 @@ def _get_or_create_demo_tax_gl(company: str) -> str | None:
 
 	# Create a dedicated tax GL account for demo seeding (best-effort).
 	try:
-		doc = frappe.new_doc("GL Account")
+		doc = frappe.new_doc("Chart of Account")
 		doc.company = company
 		doc.account_number = DEMO_TAX_GL_NO
 		doc.account_name = "Omnexa Demo VAT Payable"
@@ -264,12 +264,12 @@ def _get_cash_gl(company: str) -> str | None:
 	return (
 		_find_leaf_gl(company, account_type="Cash")
 		or frappe.db.get_value(
-			"GL Account",
+			"Chart of Account",
 			{"company": company, "is_group": 0, "account_name": ("like", "%Cash%")},
 			"name",
 		)
 		or frappe.db.get_value(
-			"GL Account",
+			"Chart of Account",
 			{"company": company, "is_group": 0, "account_name": ("like", "%Bank%")},
 			"name",
 		)
@@ -280,12 +280,12 @@ def _get_expense_gl(company: str) -> str | None:
 	return (
 		_find_leaf_gl(company, account_type="Expense")
 		or frappe.db.get_value(
-			"GL Account",
+			"Chart of Account",
 			{"company": company, "is_group": 0, "account_name": ("like", "%Expense%")},
 			"name",
 		)
 		or frappe.db.get_value(
-			"GL Account",
+			"Chart of Account",
 			{"company": company, "is_group": 0, "account_name": ("like", "%Cost%")},
 			"name",
 		)

@@ -16,7 +16,7 @@ class TreasuryAccount(Document):
 		if not self.linked_gl_account:
 			frappe.throw(_("Linked GL Account is required."), title=_("Validation"))
 		gl = frappe.db.get_value(
-			"GL Account", self.linked_gl_account,
+			"Chart of Account", self.linked_gl_account,
 			["company", "is_group", "is_frozen", "is_cash_account", "is_bank_account"],
 			as_dict=True,
 		)

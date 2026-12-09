@@ -33,7 +33,7 @@ class TestBudgetPurchaseRequest(FrappeTestCase):
 
 	def _expense_gl(self):
 		num = f"8{random_string(6)}"
-		g = frappe.new_doc("GL Account")
+		g = frappe.new_doc("Chart of Account")
 		g.company = self.company
 		g.account_number = num
 		g.account_name = f"Test Expense {num}"
@@ -41,7 +41,7 @@ class TestBudgetPurchaseRequest(FrappeTestCase):
 		g.account_type = "Expense"
 		g.pl_bucket = "Operating Expense"
 		g.insert(ignore_permissions=True)
-		self.addCleanup(lambda n=g.name: frappe.delete_doc("GL Account", n, force=1, ignore_permissions=True))
+		self.addCleanup(lambda n=g.name: frappe.delete_doc("Chart of Account", n, force=1, ignore_permissions=True))
 		return g.name
 
 	def _supplier(self):

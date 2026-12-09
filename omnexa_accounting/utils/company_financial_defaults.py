@@ -34,7 +34,7 @@ COMPANY_GL_CODE_BY_FIELD: dict[str, str] = {
 
 
 def _gl_exists() -> bool:
-	return bool(frappe.db.exists("DocType", "GL Account"))
+	return bool(frappe.db.exists("DocType", "Chart of Account"))
 
 
 def get_company_gl_by_account_number(company: str, account_number: str, branch: str | None = None) -> str | None:
@@ -42,7 +42,7 @@ def get_company_gl_by_account_number(company: str, account_number: str, branch: 
 		return None
 	if branch:
 		match = frappe.db.get_value(
-			"GL Account",
+			"Chart of Account",
 			{"company": company, "account_number": account_number, "branch": branch
 	},
 			"name",
@@ -50,7 +50,7 @@ def get_company_gl_by_account_number(company: str, account_number: str, branch: 
 		if match:
 			return match
 	rows = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		filters={"company": company, "account_number": account_number, "branch": branch
 	},
 		pluck="name",
@@ -59,7 +59,7 @@ def get_company_gl_by_account_number(company: str, account_number: str, branch: 
 	if rows:
 		return rows[0]
 	rows = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		filters={"company": company, "account_number": account_number
 	},
 		fields=["name", "branch"],
@@ -120,7 +120,7 @@ def validate_gl_for_company(gl_name: str | None, company: str) -> None:
 		return
 	if not _gl_exists():
 		return
-	row = frappe.db.get_value("GL Account", gl_name, ["company", "branch"], as_dict=True)
+	row = frappe.db.get_value("Chart of Account", gl_name, ["company", "branch"], as_dict=True)
 	if not row:
 		frappe.throw(_("GL Account {0} does not exist.").format(gl_name))
 	if row.company != company:
@@ -132,7 +132,7 @@ def validate_gl_for_branch(gl_name: str | None, company: str, branch: str) -> No
 		return
 	if not _gl_exists():
 		return
-	row = frappe.db.get_value("GL Account", gl_name, ["company", "branch"], as_dict=True)
+	row = frappe.db.get_value("Chart of Account", gl_name, ["company", "branch"], as_dict=True)
 	if not row:
 		frappe.throw(_("GL Account {0} does not exist.").format(gl_name))
 	if row.company != company:

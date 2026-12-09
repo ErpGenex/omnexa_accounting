@@ -102,7 +102,7 @@
    "report_hide": 0,
    "length": 0,
    "non_negative": 0,
-   "options": "GL Account",
+   "options": "Chart of Account",
    "depends_on": null,
    "mandatory_depends_on": null
   },

@@ -14,7 +14,7 @@ _gl_name_ar_column: bool | None = None
 def has_gl_account_name_ar() -> bool:
 	global _gl_name_ar_column
 	if _gl_name_ar_column is None:
-		_gl_name_ar_column = bool(frappe.db.has_column("GL Account", "account_name_ar"))
+		_gl_name_ar_column = bool(frappe.db.has_column("Chart of Account", "account_name_ar"))
 	return _gl_name_ar_column
 
 

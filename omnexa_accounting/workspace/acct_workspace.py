@@ -54,7 +54,7 @@ WORKSPACE_SECTIONS: list[tuple[str, list[WorkspaceLink]]] = [
 		"📒 Chart of Accounts",
 		[
 			("Page", "chart-of-accounts", "Chart of Accounts"),
-			("DocType", "GL Account", "GL Accounts"),
+			("DocType", "Chart of Account", "GL Accounts"),
 			("DocType", "Chart of Account", "CoA Tree"),
 			("DocType", "Account Type", "Account Types"),
 			("DocType", "CoA Settings", "Numbering Settings"),

@@ -8,7 +8,7 @@ Phase COA-2 of the Chart-of-Account split (see Docs/coa-split):
      ``Chart of Account`` document (group node).
   2. Leaf ``GL Account`` rows keep their identity; ``parent_account`` /
      ``old_parent`` are repointed to the new COA names via an explicit map.
-  3. Group rows are deleted from ``tabGL Account`` once every reference
+  3. Group rows are deleted from ``tabChart of Account`` once every reference
      resolves.
 
 Idempotent: skips groups already present in COA (matched by company +
@@ -60,7 +60,7 @@ def _create_coa_node(group: dict, parent_coa_name: str | None) -> str:
 
 def migrate_company(company: str, dry_run: bool = False) -> dict:
 	groups = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		filters={"company": company, "is_group": 1},
 		fields=["name", *_GROUP_FIELDS, "parent_account", "old_parent", "lft"],
 		order_by="lft asc",
@@ -97,7 +97,7 @@ def migrate_company(company: str, dry_run: bool = False) -> dict:
 	if not dry_run:
 		# repoint leaf parent links
 		leaves = frappe.get_all(
-			"GL Account",
+			"Chart of Account",
 			filters={"company": company, "is_group": 0,
 				"parent_account": ["in", list(name_map.keys())]},
 			fields=["name", "parent_account", "old_parent"],
@@ -108,21 +108,21 @@ def migrate_company(company: str, dry_run: bool = False) -> dict:
 			newo = name_map.get(leaf.old_parent)
 			if newp or newo:
 				frappe.db.set_value(
-					"GL Account", leaf.name,
+					"Chart of Account", leaf.name,
 					"parent_account", newp or leaf.parent_account,
 					update_modified=False,
 				)
 				if newo:
 					frappe.db.set_value(
-						"GL Account", leaf.name, "old_parent", newo,
+						"Chart of Account", leaf.name, "old_parent", newo,
 						update_modified=False,
 					)
 				repointed += 1
 		# delete migrated group rows
 		for g in groups:
-			if frappe.db.exists("GL Account", g["name"]):
+			if frappe.db.exists("Chart of Account", g["name"]):
 				try:
-					frappe.delete_doc("GL Account", g["name"], force=True,
+					frappe.delete_doc("Chart of Account", g["name"], force=True,
 						ignore_permissions=True)
 					deleted += 1
 				except Exception:
@@ -135,6 +135,6 @@ def migrate_company(company: str, dry_run: bool = False) -> dict:
 
 def migrate_all(dry_run: bool = False) -> list[dict]:
 	companies = [r.company for r in frappe.get_all(
-		"GL Account", filters={"is_group": 1}, fields=["company"],
+		"Chart of Account", filters={"is_group": 1}, fields=["company"],
 		group_by="company")]
 	return [migrate_company(c, dry_run=dry_run) for c in companies]

@@ -40,7 +40,7 @@ class TestSalesChain(FrappeTestCase):
 
 	def _leaf_gl(self, label: str):
 		num = f"61{random_string(5)}"
-		g = frappe.new_doc("GL Account")
+		g = frappe.new_doc("Chart of Account")
 		g.company = self.company
 		g.account_number = num
 		g.account_name = label

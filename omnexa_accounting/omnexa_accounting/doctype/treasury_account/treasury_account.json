@@ -111,7 +111,7 @@
    "fieldname": "linked_gl_account",
    "fieldtype": "Link",
    "label": "Linked GL Account",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "reqd": 1,
    "in_list_view": 1
   },

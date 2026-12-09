@@ -44,7 +44,7 @@ def execute(filters=None):
 			COALESCE(tstat.in_transit_amount, 0) AS in_transit_amount,
 			COALESCE(tstat.pending_transfers, 0) AS pending_transfers
 		FROM `tabTreasury Account` ta
-		LEFT JOIN `tabGL Account` ga ON ga.name = ta.linked_gl_account
+		LEFT JOIN `tabChart of Account` ga ON ga.name = ta.linked_gl_account
 		LEFT JOIN (
 			SELECT
 				destination_treasury AS ta_name,
@@ -77,7 +77,7 @@ def execute(filters=None):
 		{"label": _("Company"), "fieldname": "company", "width": 110},
 		{"label": _("Branch"), "fieldname": "branch", "width": 110},
 		{"label": _("Activity"), "fieldname": "activity", "width": 110},
-		{"label": _("GL Account"), "fieldname": "gl_account", "width": 160},
+		{"label": _("Chart of Account"), "fieldname": "gl_account", "width": 160},
 		{"label": _("Acct #"), "fieldname": "account_number", "width": 90},
 		{"label": _("Currency"), "fieldname": "currency", "width": 80},
 		{"label": _("Opening"), "fieldname": "opening_balance", "fieldtype": "Currency", "width": 110},

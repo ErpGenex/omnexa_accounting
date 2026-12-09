@@ -59,7 +59,7 @@
    "fieldname": "primary_current_account",
    "fieldtype": "Link",
    "label": "Primary Current Account",
-   "options": "GL Account",
+   "options": "Chart of Account",
    "width": "220px"
   },
   {

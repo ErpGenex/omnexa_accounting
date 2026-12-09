@@ -50,7 +50,7 @@ def execute(filters=None):
 			), 0)
 			FROM `tabJournal Entry` je
 			INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-			INNER JOIN `tabGL Account` ga ON ga.name = jea.account
+			INNER JOIN `tabChart of Account` ga ON ga.name = jea.account
 			WHERE {where_sql}
 				AND je.posting_date BETWEEN %(fd)s AND %(td)s
 				AND ga.account_type IN ('Income', 'Expense')
@@ -68,7 +68,7 @@ def execute(filters=None):
 			SUM(CASE WHEN je.posting_date <= %(td)s THEN jea.debit - jea.credit ELSE 0 END) AS close_dr_net
 		FROM `tabJournal Entry` je
 		INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-		INNER JOIN `tabGL Account` ga ON ga.name = jea.account
+		INNER JOIN `tabChart of Account` ga ON ga.name = jea.account
 		WHERE {where_sql}
 			AND IFNULL(ga.working_capital_bucket, '') NOT IN ('', 'Exclude')
 		GROUP BY ga.name, ga.working_capital_bucket
@@ -172,7 +172,7 @@ def _bank_section_totals(filters, params, je_where):
 	section_by_account = {
 		r.name: (r.cash_flow_section or "").strip() or "Exclude"
 		for r in frappe.db.get_all(
-			"GL Account",
+			"Chart of Account",
 			filters={"company": filters.company
 	},
 			fields=["name", "cash_flow_section"],

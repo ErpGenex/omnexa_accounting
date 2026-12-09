@@ -5,12 +5,12 @@
 def execute():
 	import frappe
 
-	if not frappe.db.has_column("GL Account", "account_name_ar"):
+	if not frappe.db.has_column("Chart of Account", "account_name_ar"):
 		return
 
 	frappe.db.sql(
 		"""
-		UPDATE `tabGL Account`
+		UPDATE `tabChart of Account`
 		SET account_name_ar = account_name
 		WHERE IFNULL(account_name_ar, '') = '' AND IFNULL(account_name, '') != ''
 		"""

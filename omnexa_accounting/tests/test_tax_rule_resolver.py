@@ -14,7 +14,7 @@ class TestTaxRuleResolver(FrappeTestCase):
 		if not co or not frappe.db.exists("DocType", "Tax Rule"):
 			return
 		tax_gl = frappe.db.get_value(
-			"GL Account", {"company": co, "is_group": 0
+			"Chart of Account", {"company": co, "is_group": 0
 	}, "name", order_by="creation asc"
 		)
 		if not tax_gl:

@@ -46,7 +46,7 @@ def execute(filters=None):
 			jea.debit AS amount_paid_by_primary
 		FROM `tabJournal Entry` je
 		INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-		INNER JOIN `tabGL Account` ga ON ga.name = jea.account
+		INNER JOIN `tabChart of Account` ga ON ga.name = jea.account
 		WHERE {' AND '.join(conds)}
 		  AND ga.account_type='Expense'
 		  AND EXISTS (

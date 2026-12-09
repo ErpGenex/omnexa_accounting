@@ -304,7 +304,7 @@ def _next_serial(prefix: str, company: str, serial_seg: dict) -> str:
 	if prefix:
 		rows = frappe.db.sql(
 			"""
-			SELECT account_number FROM `tabGL Account`
+			SELECT account_number FROM `tabChart of Account`
 			WHERE company <=> %s AND account_number LIKE %s
 			""",
 			(company, _escape_like(prefix) + "%"),
@@ -312,7 +312,7 @@ def _next_serial(prefix: str, company: str, serial_seg: dict) -> str:
 	else:
 		rows = frappe.db.sql(
 			"""
-			SELECT account_number FROM `tabGL Account`
+			SELECT account_number FROM `tabChart of Account`
 			WHERE company <=> %s AND account_number IS NOT NULL AND account_number != ''
 			""",
 			(company,),
@@ -455,7 +455,7 @@ def parse_account_number(company: str | None, account_number: str,
 def resolve_account_segments(gl_account_name: str) -> dict:
 	"""Return stored segment values for a GL Account (falls back to parse)."""
 	row = frappe.db.get_value(
-		"GL Account", gl_account_name,
+		"Chart of Account", gl_account_name,
 		["company", "account_number", "segment_values", "account_schema_version"],
 		as_dict=True,
 	)
@@ -560,7 +560,7 @@ def validate_segment_config(segments: list[dict], company: str | None = None) ->
 	# impact counts
 	impact = {}
 	if company:
-		impact["accounts"] = frappe.db.count("GL Account", {"company": company})
+		impact["accounts"] = frappe.db.count("Chart of Account", {"company": company})
 		impact["journal_entries"] = frappe.db.count(
 			"Journal Entry", {"company": company, "docstatus": 1})
 		impact["journal_entry_accounts"] = frappe.db.sql(

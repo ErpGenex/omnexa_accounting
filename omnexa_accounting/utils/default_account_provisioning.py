@@ -62,7 +62,7 @@ def _default_company(companies: list[str]) -> str | None:
 
 def _find_activity_account(company: str, activity: str, parent: str, name: str) -> str | None:
 	return frappe.db.get_value(
-		"GL Account",
+		"Chart of Account",
 		{
 			"company": company,
 			"activity": activity,
@@ -83,7 +83,7 @@ def _ensure_activity_default_account(
 		return existing
 	doc = frappe.get_doc(
 		{
-			"doctype": "GL Account",
+			"doctype": "Chart of Account",
 			"company": company,
 			"branch": None,
 			"activity": activity,
@@ -147,7 +147,7 @@ def provision_activity_accounts(doc, method: str | None = None) -> None:
 def _account_belongs_to_company(account: str | None, company: str) -> bool:
 	if not account:
 		return False
-	acc_company = frappe.db.get_value("GL Account", account, "company")
+	acc_company = frappe.db.get_value("Chart of Account", account, "company")
 	return acc_company == company
 
 

@@ -50,8 +50,8 @@ class AccountType(Document):
 			)
 
 	def on_trash(self):
-		used_main = frappe.db.count("GL Account", {"main_account_type": self.name})
-		used_sub = frappe.db.count("GL Account", {"sub_account_type": self.name})
+		used_main = frappe.db.count("Chart of Account", {"main_account_type": self.name})
+		used_sub = frappe.db.count("Chart of Account", {"sub_account_type": self.name})
 		if used_main or used_sub:
 			frappe.throw(
 				_("Cannot delete: {0} GL account(s) use this type.").format(used_main + used_sub),

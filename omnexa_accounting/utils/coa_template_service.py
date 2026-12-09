@@ -471,7 +471,7 @@ def apply_coa_template_to_company(
 	lines.sort(key=lambda r: (len(r["account_number"]), r["account_number"]))
 
 	# COA split: group/header rows materialize as "Chart of Account" nodes;
-	# posting rows materialize as leaf "GL Account" whose parent_account
+	# posting rows materialize as leaf "Chart of Account" whose parent_account
 	# points at the COA node. mapping[code] holds the *COA* name for groups
 	# and the *GL* name for leaves — parents are always resolved through COA.
 	mapping: dict[str, str] = {}
@@ -524,21 +524,21 @@ def apply_coa_template_to_company(
 			return None
 		if branch:
 			match = frappe.db.get_value(
-				"GL Account",
+				"Chart of Account",
 				{"company": company, "branch": branch, "account_number": code},
 				"name",
 			)
 			if match:
 				return match
 		match = frappe.db.get_value(
-			"GL Account",
+			"Chart of Account",
 			{"company": company, "branch": ["in", ("", None)], "account_number": code},
 			"name",
 		)
 		if match:
 			return match
 		return frappe.db.get_value(
-			"GL Account", {"company": company, "account_number": code}, "name"
+			"Chart of Account", {"company": company, "account_number": code}, "name"
 		)
 
 	overwrite_names = int(overwrite_names or 0)
@@ -594,7 +594,7 @@ def apply_coa_template_to_company(
 		# ---- leaf GL Account ----
 		existing = find_existing_gl(code)
 		if existing:
-			gl = frappe.get_doc("GL Account", existing)
+			gl = frappe.get_doc("Chart of Account", existing)
 			name_value = _row_account_name(r, lang=lang)
 			if name_value and (overwrite_names or not (gl.account_name or "").strip() or gl.account_name == gl.name):
 				gl.account_name = name_value
@@ -620,7 +620,7 @@ def apply_coa_template_to_company(
 			updated += 1
 			continue
 
-		gl = frappe.new_doc("GL Account")
+		gl = frappe.new_doc("Chart of Account")
 		gl.company = company
 		if branch:
 			gl.branch = branch

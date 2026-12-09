@@ -85,7 +85,7 @@ def get_setup_context(company: str | None = None) -> dict:
 		order_by="warehouse_name asc",
 	)
 	accounts = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		filters={"company": company, "is_group": 0} if company else {"is_group": 0},
 		fields=["name", "account_number", "account_name", "account_name_ar",
 				"account_label", "activity", "account_class"],
@@ -273,7 +273,7 @@ def validate_setup(payload: dict) -> tuple[dict, list[str], list[str]]:
 		if not acc:
 			continue
 		row = frappe.db.get_value(
-			"GL Account", acc, ["company", "is_group", "allow_direct_posting"], as_dict=True)
+			"Chart of Account", acc, ["company", "is_group", "allow_direct_posting"], as_dict=True)
 		if not row:
 			errors.append(_("Account {0} not found.").format(acc))
 			continue
@@ -381,7 +381,7 @@ def submit_setup(payload) -> dict:
 		frappe.throw(_("No write permission on Branch Activity"), frappe.PermissionError)
 	if norm["cost_center"]["mode"] == "create" and not _perm_any("Cost Center"):
 		frappe.throw(_("No write permission on Cost Center"), frappe.PermissionError)
-	if any(norm["defaults"].values()) and not _perm_any("GL Account") \
+	if any(norm["defaults"].values()) and not _perm_any("Chart of Account") \
 			and not frappe.has_permission("Activity", "write"):
 		frappe.throw(_("No permission to set default accounts"), frappe.PermissionError)
 	if any(w["mode"] == "create" for w in norm["warehouses"]) \

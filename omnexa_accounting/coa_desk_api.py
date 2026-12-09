@@ -39,12 +39,12 @@ _GL_FIELDS = [
 
 
 def _check_read():
-	if not frappe.has_permission("GL Account", "read"):
+	if not frappe.has_permission("Chart of Account", "read"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 
 
 def _check_write():
-	if not (frappe.has_permission("GL Account", "write") or frappe.has_permission("GL Account", "create")):
+	if not (frappe.has_permission("Chart of Account", "write") or frappe.has_permission("Chart of Account", "create")):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 
 
@@ -124,7 +124,7 @@ def get_coa_stats(company: str | None = None, branch: str | None = None, activit
 	if activity:
 		filters["activity"] = activity
 	rows = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		filters=filters,
 		fields=["account_class", "is_group", "posting_type", "is_frozen"],
 	)
@@ -168,7 +168,7 @@ def get_coa_tree(company: str | None = None, branch: str | None = None, activity
 		filters["activity"] = activity
 	fields = _GL_FIELDS + ["lft", "rgt"]
 	rows = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		filters=filters,
 		fields=fields,
 		order_by="lft asc",
@@ -297,9 +297,9 @@ def get_parent_candidates(company: str | None = None,
 @frappe.whitelist()
 def get_account(name: str) -> dict:
 	_check_read()
-	if not frappe.db.exists("GL Account", name):
+	if not frappe.db.exists("Chart of Account", name):
 		frappe.throw(_("Account not found"), frappe.DoesNotExistError)
-	doc = frappe.get_doc("GL Account", name)
+	doc = frappe.get_doc("Chart of Account", name)
 	return doc.as_dict()
 
 
@@ -314,11 +314,11 @@ def save_account(payload: dict | str) -> dict:
 	payload = {k: v for k, v in (payload or {}).items() if k in _ALLOWED_ACCOUNT_FIELDS or k == "name"}
 	name = payload.pop("name", None)
 	if name:
-		doc = frappe.get_doc("GL Account", name)
+		doc = frappe.get_doc("Chart of Account", name)
 		for k, v in payload.items():
 			doc.set(k, v)
 	else:
-		doc = frappe.new_doc("GL Account")
+		doc = frappe.new_doc("Chart of Account")
 		for k, v in payload.items():
 			doc.set(k, v)
 	doc.save()
@@ -430,8 +430,8 @@ def save_account_type(payload: dict | str) -> dict:
 def get_type_usage(name: str) -> dict:
 	_check_read()
 	return {
-		"main_usage": frappe.db.count("GL Account", {"main_account_type": name}),
-		"sub_usage": frappe.db.count("GL Account", {"sub_account_type": name}),
+		"main_usage": frappe.db.count("Chart of Account", {"main_account_type": name}),
+		"sub_usage": frappe.db.count("Chart of Account", {"sub_account_type": name}),
 	}
 
 
@@ -475,7 +475,7 @@ def get_activity_overview(company: str | None = None, activity: str | None = Non
 	gl_counts = dict(
 		frappe.db.sql(
 			"""SELECT COALESCE(NULLIF(activity,''),'') k, COUNT(*) c
-			   FROM `tabGL Account` WHERE company=%s GROUP BY k""",
+			   FROM `tabChart of Account` WHERE company=%s GROUP BY k""",
 			(company,),
 		)
 	)
@@ -526,7 +526,7 @@ def get_posting_accounts(company: str | None = None, activity: str | None = None
 		return []
 	filters = {"company": company, "is_group": 0}
 	rows = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		filters=filters,
 		fields=["name", "account_number", "account_name", "account_name_ar", "account_label", "activity"],
 		order_by="account_number asc",
@@ -558,7 +558,7 @@ def save_activity_defaults(activity: str, default_income_account: str | None = N
 	for field, acc in updates.items():
 		if acc:
 			ok = frappe.db.get_value(
-				"GL Account", acc, ["is_group", "allow_direct_posting"], as_dict=True
+				"Chart of Account", acc, ["is_group", "allow_direct_posting"], as_dict=True
 			)
 			if not ok:
 				frappe.throw(_("Invalid account for {0}: {1}").format(field, acc))
@@ -596,12 +596,12 @@ def delete_account(name: str) -> dict:
 	Activity default accounts.
 	"""
 	_check_write()
-	if not frappe.db.exists("GL Account", name):
+	if not frappe.db.exists("Chart of Account", name):
 		frappe.throw(_("Account not found"), frappe.DoesNotExistError)
-	doc = frappe.get_doc("GL Account", name)
+	doc = frappe.get_doc("Chart of Account", name)
 	if cint0(doc.is_group):
 		frappe.throw(_("Group accounts cannot be deleted."))
-	if frappe.db.exists("GL Account", {"parent_account": name}) or \
+	if frappe.db.exists("Chart of Account", {"parent_account": name}) or \
 			frappe.db.exists("Chart of Account", {"parent_account": name}):
 		frappe.throw(_("Account has child accounts and cannot be deleted."))
 	usage = []

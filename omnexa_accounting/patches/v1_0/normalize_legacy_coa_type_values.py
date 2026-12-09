@@ -31,7 +31,7 @@ def _normalize_doctype(doctype: str) -> int:
 
 def execute():
 	total = 0
-	total += _normalize_doctype("GL Account")
+	total += _normalize_doctype("Chart of Account")
 	total += _normalize_doctype("COA Template Line")
 	if total:
 		frappe.db.commit()

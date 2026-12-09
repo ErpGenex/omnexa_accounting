@@ -53,7 +53,7 @@ def execute(filters=None):
 			SELECT COALESCE(SUM(jea.debit), 0) AS td, COALESCE(SUM(jea.credit), 0) AS tc
 			FROM `tabJournal Entry` je
 			INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-			INNER JOIN `tabGL Account` ga ON ga.name = jea.account
+			INNER JOIN `tabChart of Account` ga ON ga.name = jea.account
 			WHERE {base_where}
 			  AND ga.account_type = %(account_type)s
 			  AND ({bucket_clause})

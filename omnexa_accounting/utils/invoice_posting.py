@@ -26,7 +26,7 @@ def _party_gl_account(party: str | None, party_doctype: str) -> str | None:
 	if not frappe.get_meta(party_doctype).has_field("gl_account"):
 		return None
 	acc = frappe.db.get_value(party_doctype, party, "gl_account")
-	return acc if acc and frappe.db.exists("GL Account", acc) else None
+	return acc if acc and frappe.db.exists("Chart of Account", acc) else None
 
 
 def _get_sales_income_account(company: str) -> str | None:
@@ -43,9 +43,9 @@ def _activity_default(company: str, activity: str | None, fieldname: str) -> str
 	if not company or not activity:
 		return None
 	account = frappe.db.get_value("Activity", activity, fieldname)
-	if not account or not frappe.db.exists("GL Account", account):
+	if not account or not frappe.db.exists("Chart of Account", account):
 		return None
-	if frappe.db.get_value("GL Account", account, "company") != company:
+	if frappe.db.get_value("Chart of Account", account, "company") != company:
 		return None
 	return account
 

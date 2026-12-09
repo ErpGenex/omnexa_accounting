@@ -27,7 +27,7 @@ def _make_party_gl_account_number(kind: str, party_code: str, party_name: str) -
 
 def _find_existing_party_gl(company: str, account_number: str) -> str | None:
 	return frappe.db.get_value(
-		"GL Account",
+		"Chart of Account",
 		{"company": company, "account_number": account_number
 	},
 		"name",
@@ -44,7 +44,7 @@ def _create_party_gl_leaf(
 	account_type: str,
 	working_capital_bucket: str,
 ) -> str:
-	doc = frappe.new_doc("GL Account")
+	doc = frappe.new_doc("Chart of Account")
 	doc.company = company
 	if branch:
 		doc.branch = branch
@@ -71,7 +71,7 @@ def ensure_customer_receivable_account(doc, method=None):
 		return
 	if not doc.company:
 		return
-	if not frappe.db.exists("DocType", "GL Account"):
+	if not frappe.db.exists("DocType", "Chart of Account"):
 		return
 
 	parent_gl = frappe.db.get_value("Company", doc.company, "default_receivable_gl")
@@ -104,7 +104,7 @@ def ensure_supplier_payable_account(doc, method=None):
 		return
 	if not doc.company:
 		return
-	if not frappe.db.exists("DocType", "GL Account"):
+	if not frappe.db.exists("DocType", "Chart of Account"):
 		return
 
 	parent_gl = frappe.db.get_value("Company", doc.company, "default_trade_payable_gl")

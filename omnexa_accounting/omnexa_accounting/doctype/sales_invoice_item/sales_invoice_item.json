@@ -64,7 +64,7 @@
 			"fieldname": "income_account",
 			"fieldtype": "Link",
 			"label": "Income Account",
-			"options": "GL Account"
+			"options": "Chart of Account"
 		},
 		{
 			"fieldname": "cost_center",

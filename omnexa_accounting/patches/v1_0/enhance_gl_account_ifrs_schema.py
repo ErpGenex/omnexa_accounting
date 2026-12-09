@@ -13,11 +13,11 @@ def _normalize_class(value: str | None) -> str:
 
 def execute():
 	"""Backfill new enterprise CoA fields without breaking existing data."""
-	if not frappe.db.exists("DocType", "GL Account"):
+	if not frappe.db.exists("DocType", "Chart of Account"):
 		return
 
 	rows = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		fields=[
 			"name",
 			"is_group",
@@ -61,7 +61,7 @@ def execute():
 			"cash_flow_section": cash_flow_section,
 			"working_capital_bucket": wc
 	}
-		frappe.db.set_value("GL Account", row.name, values, update_modified=False)
+		frappe.db.set_value("Chart of Account", row.name, values, update_modified=False)
 		updated += 1
 
 	frappe.get_doc(

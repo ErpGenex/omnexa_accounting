@@ -172,7 +172,7 @@ class TestOmnexaAccounting(FrappeTestCase):
 			frappe.db.set_value("Purchase Approval Rule", name, "is_active", 0, update_modified=False)
 
 	def _gl(self, number, name, is_group=0, parent=None, company=None):
-		d = frappe.new_doc("GL Account")
+		d = frappe.new_doc("Chart of Account")
 		d.company = company or self.company
 		d.account_number = number
 		d.account_name = name
@@ -187,7 +187,7 @@ class TestOmnexaAccounting(FrappeTestCase):
 	def test_gl_duplicate_account_number(self):
 		num = f"D{frappe.generate_hash(length=4)}"
 		self._gl(num, "Cash", 0)
-		d2 = frappe.new_doc("GL Account")
+		d2 = frappe.new_doc("Chart of Account")
 		d2.company = self.company
 		d2.account_number = num
 		d2.account_name = "Dup"

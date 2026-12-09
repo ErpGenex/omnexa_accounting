@@ -21,7 +21,7 @@ def execute(filters=None):
 
 	columns = insert_account_name_ar_column(
 		[
-			{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "GL Account", "width": 190
+			{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "Chart of Account", "width": 190
 	},
 			{"label": _("Account Name"), "fieldname": "account_name", "fieldtype": "Data", "width": 200
 	},
@@ -86,7 +86,7 @@ def _build_rows(filters):
 			SUM(CASE WHEN {period_condition} THEN jea.credit ELSE 0 END) AS period_credit
 		FROM `tabJournal Entry` je
 		INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-		INNER JOIN `tabGL Account` ga ON ga.name = jea.account
+		INNER JOIN `tabChart of Account` ga ON ga.name = jea.account
 		WHERE {' AND '.join(conditions)}
 		GROUP BY jea.account, ga.account_name{", ga.account_name_ar" if has_gl_account_name_ar() else ""}, ga.account_type
 		ORDER BY ga.account_type, ga.account_number, ga.account_name

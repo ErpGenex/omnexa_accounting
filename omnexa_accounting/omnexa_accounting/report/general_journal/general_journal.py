@@ -120,7 +120,7 @@ def columns():
 	},
 		{"label": _("Branch"), "fieldname": "branch", "fieldtype": "Link", "options": "Branch", "width": 120
 	},
-		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "GL Account", "width": 170
+		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "Chart of Account", "width": 170
 	},
 		{"label": _("Party Type"), "fieldname": "party_type", "fieldtype": "Data", "width": 100
 	},

@@ -15,7 +15,7 @@ class TestGLAccountEnterprise(FrappeTestCase):
 			self.skipTest("No company")
 
 	def _new_account(self, **kwargs):
-		doc = frappe.new_doc("GL Account")
+		doc = frappe.new_doc("Chart of Account")
 		doc.company = self.company
 		doc.account_name = kwargs.pop("account_name", f"Test {random_string(6)}")
 		doc.account_class = kwargs.pop("account_class", "Asset")
@@ -24,7 +24,7 @@ class TestGLAccountEnterprise(FrappeTestCase):
 		for k, v in kwargs.items():
 			setattr(doc, k, v)
 		doc.insert(ignore_permissions=True)
-		self.addCleanup(lambda: frappe.delete_doc("GL Account", doc.name, force=1, ignore_permissions=True))
+		self.addCleanup(lambda: frappe.delete_doc("Chart of Account", doc.name, force=1, ignore_permissions=True))
 		return doc
 
 	def test_auto_number_generation(self):

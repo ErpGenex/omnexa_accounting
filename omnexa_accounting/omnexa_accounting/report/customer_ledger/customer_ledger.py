@@ -37,7 +37,7 @@ def _party_ledger(party_type, filters=None):
 	},
 		{"label": _("Party"), "fieldname": "party", "fieldtype": "Data", "width": 150
 	},
-		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "GL Account", "width": 170
+		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "Chart of Account", "width": 170
 	},
 		{"label": _("Voucher"), "fieldname": "voucher", "fieldtype": "Link", "options": "Journal Entry", "width": 130
 	},

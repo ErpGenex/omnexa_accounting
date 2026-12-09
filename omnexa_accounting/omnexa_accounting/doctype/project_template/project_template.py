@@ -20,6 +20,6 @@ class ProjectTemplate(Document):
 			if customer_company != self.company:
 				frappe.throw(_("Customer belongs to a different company."), title=_("Project Template"))
 		if self.default_income_account:
-			account_company = frappe.db.get_value("GL Account", self.default_income_account, "company")
+			account_company = frappe.db.get_value("Chart of Account", self.default_income_account, "company")
 			if account_company != self.company:
 				frappe.throw(_("Default Income Account belongs to a different company."), title=_("Project Template"))

@@ -25,11 +25,11 @@ class TestWave0DoDAccounting(FrappeTestCase):
 			self.skipTest("No company")
 
 	def _gl(self, number: str, name: str):
-		if frappe.db.exists("GL Account", {"company": self.company, "account_number": number
+		if frappe.db.exists("Chart of Account", {"company": self.company, "account_number": number
 	}):
-			return frappe.db.get_value("GL Account", {"company": self.company, "account_number": number
+			return frappe.db.get_value("Chart of Account", {"company": self.company, "account_number": number
 	}, "name")
-		d = frappe.new_doc("GL Account")
+		d = frappe.new_doc("Chart of Account")
 		d.company = self.company
 		d.account_number = number
 		d.account_name = name
@@ -60,8 +60,8 @@ class TestWave0DoDAccounting(FrappeTestCase):
 		cust.customer_name = f"W0 Cust {frappe.generate_hash(length=4)}"
 		cust.insert(ignore_permissions=True)
 		rev = self._gl(f"R{frappe.generate_hash(length=4)}", "W0 Revenue")
-		frappe.db.set_value("GL Account", rev, "account_class", "Revenue")
-		frappe.db.set_value("GL Account", rev, "account_type", "Revenue")
+		frappe.db.set_value("Chart of Account", rev, "account_class", "Revenue")
+		frappe.db.set_value("Chart of Account", rev, "account_type", "Revenue")
 		si = frappe.new_doc("Sales Invoice")
 		si.company = self.company
 		si.customer = cust.name

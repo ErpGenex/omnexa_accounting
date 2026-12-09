@@ -8,14 +8,14 @@ import frappe
 
 def execute():
 	"""Backfill Account Label/Tree Label for existing GL Account rows."""
-	if not frappe.db.exists("DocType", "GL Account"):
+	if not frappe.db.exists("DocType", "Chart of Account"):
 		return
-	if not frappe.db.has_column("GL Account", "account_label"):
+	if not frappe.db.has_column("Chart of Account", "account_label"):
 		return
 
-	has_tree_label = frappe.db.has_column("GL Account", "tree_label")
+	has_tree_label = frappe.db.has_column("Chart of Account", "tree_label")
 	rows = frappe.get_all(
-		"GL Account",
+		"Chart of Account",
 		fields=["name", "account_name", "account_number", "account_label", "tree_label"] if has_tree_label else ["name", "account_name", "account_number", "account_label"],
 		limit_page_length=100000,
 	)
@@ -34,5 +34,5 @@ def execute():
 			values["tree_label"] = target_tree
 			needs_update = True
 		if needs_update:
-			frappe.db.set_value("GL Account", row.name, values, update_modified=False)
+			frappe.db.set_value("Chart of Account", row.name, values, update_modified=False)
 

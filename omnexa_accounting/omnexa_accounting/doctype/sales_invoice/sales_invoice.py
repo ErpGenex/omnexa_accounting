@@ -371,7 +371,7 @@ class SalesInvoice(Document):
 		if flt(getattr(self, "tax_rate", 0)) < 0:
 			frappe.throw(_("Tax Rate cannot be negative."), title=_("Tax"))
 		for row in self.items or []:
-			if row.income_account and frappe.db.get_value("GL Account", row.income_account, "company") != self.company:
+			if row.income_account and frappe.db.get_value("Chart of Account", row.income_account, "company") != self.company:
 				frappe.throw(_("Row {0}: GL Account company mismatch.").format(row.idx), title=_("GL"))
 
 	def _validate_item_cost_centers(self):

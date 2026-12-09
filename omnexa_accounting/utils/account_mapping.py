@@ -128,7 +128,7 @@ def apply_template(template: str, scope_type: str, scope_link: str,
 		gl = line.gl_account
 		if not gl and line.account_number and company:
 			gl = frappe.db.get_value(
-				"GL Account", {"company": company, "account_number": line.account_number}, "name"
+				"Chart of Account", {"company": company, "account_number": line.account_number}, "name"
 			)
 		if not gl:
 			skipped.append({"category": line.category, "reason": "unresolved account"})

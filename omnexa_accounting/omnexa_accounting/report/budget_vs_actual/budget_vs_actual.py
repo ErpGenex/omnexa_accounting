@@ -39,8 +39,8 @@ def execute(filters=None):
 	for row in bdoc.budget_lines:
 		if not row.gl_account:
 			continue
-		types[row.gl_account] = frappe.db.get_value("GL Account", row.gl_account, "account_type")
-		names[row.gl_account] = frappe.db.get_value("GL Account", row.gl_account, "account_name")
+		types[row.gl_account] = frappe.db.get_value("Chart of Account", row.gl_account, "account_type")
+		names[row.gl_account] = frappe.db.get_value("Chart of Account", row.gl_account, "account_name")
 
 	data = []
 	for row in bdoc.budget_lines:
@@ -161,7 +161,7 @@ def _line_actual(
 	)
 	r = row[0] if row else {}
 	dr, cr = flt(r.get("debit")), flt(r.get("credit"))
-	at = frappe.db.get_value("GL Account", gl_account, "account_type")
+	at = frappe.db.get_value("Chart of Account", gl_account, "account_type")
 	if at == "Expense":
 		return flt(dr - cr)
 	if at == "Income":
@@ -171,7 +171,7 @@ def _line_actual(
 
 def _cols():
 	return [
-		{"label": _("GL Account"), "fieldname": "gl_account", "fieldtype": "Link", "options": "GL Account", "width": 150
+		{"label": _("Chart of Account"), "fieldname": "gl_account", "fieldtype": "Link", "options": "Chart of Account", "width": 150
 	},
 		{"label": _("Account Name"), "fieldname": "account_name", "fieldtype": "Data", "width": 180
 	},

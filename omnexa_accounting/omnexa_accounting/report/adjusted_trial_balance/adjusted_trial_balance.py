@@ -27,7 +27,7 @@ def execute(filters=None):
 
 	columns = insert_account_name_ar_column(
 		[
-			{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "GL Account", "width": 180
+			{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "Chart of Account", "width": 180
 	},
 			{"label": _("Account Name"), "fieldname": "account_name", "fieldtype": "Data", "width": 180
 	},
@@ -91,7 +91,7 @@ def _build_rows(filters):
 			SUM(CASE WHEN {adjustment_condition} THEN jea.credit ELSE 0 END) AS adjustment_credit
 		FROM `tabJournal Entry` je
 		INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-		INNER JOIN `tabGL Account` ga ON ga.name = jea.account
+		INNER JOIN `tabChart of Account` ga ON ga.name = jea.account
 		WHERE {' AND '.join(conditions)}
 		GROUP BY jea.account, ga.account_name{", ga.account_name_ar" if has_gl_account_name_ar() else ""}, ga.account_type
 		HAVING opening_debit <> 0 OR opening_credit <> 0

@@ -37,7 +37,7 @@ def execute(filters=None):
 			SUM(jea.debit) AS debit, SUM(jea.credit) AS credit
 		FROM `tabJournal Entry` je
 		INNER JOIN `tabJournal Entry Account` jea ON jea.parent = je.name
-		LEFT JOIN `tabGL Account` ga ON ga.name = jea.account
+		LEFT JOIN `tabChart of Account` ga ON ga.name = jea.account
 		WHERE {' AND '.join(conditions)}
 		GROUP BY jea.account, ga.account_name, ga.account_class
 		ORDER BY ga.account_class, ga.account_name
@@ -76,7 +76,7 @@ def execute(filters=None):
 			sections["Other"].append((r, flt(r.debit) - flt(r.credit)))
 
 	columns = [
-		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "GL Account", "width": 200},
+		{"label": _("Account"), "fieldname": "account", "fieldtype": "Link", "options": "Chart of Account", "width": 200},
 		{"label": _("Account Name"), "fieldname": "account_name", "fieldtype": "Data", "width": 220},
 		{"label": _("Class"), "fieldname": "account_class", "fieldtype": "Data", "width": 110},
 		{"label": _("Debit"), "fieldname": "debit", "fieldtype": "Currency", "width": 120},
