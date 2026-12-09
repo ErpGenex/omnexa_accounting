@@ -15,6 +15,20 @@ def _company_default(company: str, fieldname: str) -> str | None:
 	return frappe.db.get_value("Company", company, fieldname)
 
 
+def _party_gl_account(party: str | None, party_doctype: str) -> str | None:
+	"""Per-party GL account override (Customer.gl_account / Supplier.gl_account).
+
+	When set, the party posts to its own sub-account instead of the
+	company-level aggregated receivable/payable default.
+	"""
+	if not party or not frappe.db.exists(party_doctype, party):
+		return None
+	if not frappe.get_meta(party_doctype).has_field("gl_account"):
+		return None
+	acc = frappe.db.get_value(party_doctype, party, "gl_account")
+	return acc if acc and frappe.db.exists("GL Account", acc) else None
+
+
 def _get_sales_income_account(company: str) -> str | None:
 	return _company_default(company, "default_sales_revenue_gl") or _company_default(company, "default_service_revenue_gl")
 
@@ -92,7 +106,8 @@ def post_sales_invoice_gl(sales_invoice) -> str | None:
 	if existing:
 		return existing
 
-	ar = _company_default(company, "default_receivable_gl")
+	ar = _party_gl_account(getattr(sales_invoice, "customer", None), "Customer") \
+		or _company_default(company, "default_receivable_gl")
 	activity = getattr(sales_invoice, "activity", None)
 	income = (
 		_activity_default(company, activity, "default_income_account")
@@ -112,7 +127,8 @@ def post_sales_invoice_gl(sales_invoice) -> str | None:
 
 	dims = _dimensions(sales_invoice)
 	lines: list[dict] = [
-		{"account": ar, "debit": grand, "credit": 0, **dims
+		{"account": ar, "debit": grand, "credit": 0,
+		 "party_type": "Customer", "party": sales_invoice.customer, **dims
 	},
 		{"account": income, "debit": 0, "credit": net, **dims
 	},
@@ -121,7 +137,7 @@ def post_sales_invoice_gl(sales_invoice) -> str | None:
 		lines.append({"account": vat, "debit": 0, "credit": tax, **dims
 	})
 	if getattr(sales_invoice, "is_return", 0):
-		lines = [{"account": ln["account"], "debit": ln["credit"], "credit": ln["debit"], **dims} for ln in lines]
+		lines = [{**{k: v for k, v in ln.items() if k not in ("debit", "credit")}, "debit": ln["credit"], "credit": ln["debit"]} for ln in lines]
 
 	je_name = _make_je(
 		company=company,
@@ -147,7 +163,8 @@ def post_purchase_invoice_gl(purchase_invoice) -> str | None:
 	if existing:
 		return existing
 
-	ap = _company_default(company, "default_trade_payable_gl")
+	ap = _party_gl_account(getattr(purchase_invoice, "supplier", None), "Supplier") \
+		or _company_default(company, "default_trade_payable_gl")
 	activity = getattr(purchase_invoice, "activity", None)
 	expense = (
 		_activity_default(company, activity, "default_expense_account")
@@ -173,10 +190,11 @@ def post_purchase_invoice_gl(purchase_invoice) -> str | None:
 	if tax and vat:
 		lines.append({"account": vat, "debit": tax, "credit": 0, **dims
 	})
-	lines.append({"account": ap, "debit": 0, "credit": grand, **dims
+	lines.append({"account": ap, "debit": 0, "credit": grand,
+				  "party_type": "Supplier", "party": purchase_invoice.supplier, **dims
 	})
 	if getattr(purchase_invoice, "is_return", 0):
-		lines = [{"account": ln["account"], "debit": ln["credit"], "credit": ln["debit"], **dims} for ln in lines]
+		lines = [{**{k: v for k, v in ln.items() if k not in ("debit", "credit")}, "debit": ln["credit"], "credit": ln["debit"]} for ln in lines]
 
 	je_name = _make_je(
 		company=company,
