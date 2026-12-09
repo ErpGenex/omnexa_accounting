@@ -6,9 +6,16 @@ from frappe import _
 from frappe.model.document import Document
 
 from omnexa_accounting.utils.item_codes import assign_item_code_if_missing
+from omnexa_accounting.utils.master_naming import set_name_from_business_code
 
 
 class Item(Document):
+	def autoname(self):
+		if self.name or frappe.flags.in_import:
+			return
+		assign_item_code_if_missing(self)
+		set_name_from_business_code(self, doctype="Item", code_field="item_code")
+
 	def before_validate(self):
 		assign_item_code_if_missing(self)
 

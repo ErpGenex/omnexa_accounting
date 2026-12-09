@@ -6,10 +6,17 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import cint
 
+from omnexa_accounting.utils.master_naming import set_name_from_business_code
 from omnexa_accounting.utils.supplier_codes import assign_supplier_code_if_missing
 
 
 class Supplier(Document):
+	def autoname(self):
+		if self.name or frappe.flags.in_import:
+			return
+		assign_supplier_code_if_missing(self)
+		set_name_from_business_code(self, doctype="Supplier", code_field="supplier_code")
+
 	def before_validate(self):
 		assign_supplier_code_if_missing(self)
 

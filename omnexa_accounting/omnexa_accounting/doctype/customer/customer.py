@@ -7,9 +7,16 @@ from frappe.model.document import Document
 from frappe.utils import cint, flt
 
 from omnexa_accounting.utils.customer_codes import assign_customer_code_if_missing
+from omnexa_accounting.utils.master_naming import set_name_from_business_code
 
 
 class Customer(Document):
+	def autoname(self):
+		if self.name or frappe.flags.in_import:
+			return
+		assign_customer_code_if_missing(self)
+		set_name_from_business_code(self, doctype="Customer", code_field="customer_code")
+
 	def before_validate(self):
 		assign_customer_code_if_missing(self)
 

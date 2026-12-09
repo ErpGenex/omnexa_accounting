@@ -7,9 +7,16 @@ from frappe.model.document import Document
 from frappe.utils import add_days, getdate
 
 from omnexa_accounting.utils.employee_codes import assign_employee_code_if_missing
+from omnexa_accounting.utils.master_naming import set_name_from_business_code
 
 
 class Employee(Document):
+	def autoname(self):
+		if self.name or frappe.flags.in_import:
+			return
+		assign_employee_code_if_missing(self)
+		set_name_from_business_code(self, doctype="Employee", code_field="employee_code")
+
 	def before_validate(self):
 		assign_employee_code_if_missing(self)
 
