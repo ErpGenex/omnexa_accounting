@@ -24,3 +24,4 @@ omnexa_accounting.patches.v1_0.seed_segment_codes
 omnexa_accounting.patches.v1_0.configure_segmented_numbering
 omnexa_accounting.patches.v1_0.rename_cost_centers_readable
 omnexa_accounting.patches.v1_0.seed_audit_rules
+omnexa_accounting.patches.v1_0.add_master_business_code_unique_indexes

@@ -24,6 +24,18 @@ def set_name_from_business_code(doc, *, doctype: str, code_field: str) -> None:
 			company = frappe.defaults.get_user_default("company")
 		except Exception:
 			company = None
+	if not company:
+		try:
+			company = frappe.db.get_single_value("Global Defaults", "default_company")
+		except Exception:
+			company = None
+	if not company:
+		try:
+			companies = frappe.get_all("Company", pluck="name", limit=2)
+			if len(companies) == 1:
+				company = companies[0]
+		except Exception:
+			company = None
 	abbr = frappe.db.get_value("Company", company, "abbr") if company else None
 	code = (doc.get(code_field) or "").strip()
 	if not (abbr and code):
