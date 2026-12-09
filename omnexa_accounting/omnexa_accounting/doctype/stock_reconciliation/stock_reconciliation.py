@@ -5,9 +5,13 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import add_days, add_months, flt, getdate
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class StockReconciliation(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="STOCK-", digits=5)
 	def validate(self):
 		if self.is_new() and self.amended_from and self.meta.has_field("workflow_state"):
 			self.workflow_state = None

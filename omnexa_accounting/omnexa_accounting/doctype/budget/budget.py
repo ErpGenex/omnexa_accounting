@@ -5,9 +5,13 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt, getdate
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class Budget(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="BUDGE-", digits=5)
 	def validate(self):
 		if self.from_date and self.to_date and getdate(self.from_date) > getdate(self.to_date):
 			frappe.throw(_("From Date cannot be after To Date."), title=_("Budget"))

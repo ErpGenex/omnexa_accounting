@@ -5,9 +5,13 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import getdate, now_datetime
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class FiscalYear(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="FISCA-", digits=5)
 	def validate(self):
 		if self.year_start_date and self.year_end_date and getdate(self.year_start_date) > getdate(
 			self.year_end_date

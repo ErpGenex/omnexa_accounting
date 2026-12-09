@@ -5,9 +5,13 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class LandedCostVoucher(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="LCV-", digits=5)
 	def validate(self):
 		self._validate_reference_invoice()
 		self._validate_charges()

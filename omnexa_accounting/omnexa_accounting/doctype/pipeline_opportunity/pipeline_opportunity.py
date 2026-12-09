@@ -10,9 +10,13 @@ from omnexa_core.omnexa_core.constants import (
 	OPEN_PIPELINE_STAGES,
 	PIPELINE_STAGE_ORDER,
 )
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class PipelineOpportunity(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="PIPE2-", digits=5)
 	def validate(self):
 		if self.customer and frappe.db.get_value("Customer", self.customer, "company") != self.company:
 			frappe.throw(_("Customer belongs to a different company."), title=_("Opportunity"))

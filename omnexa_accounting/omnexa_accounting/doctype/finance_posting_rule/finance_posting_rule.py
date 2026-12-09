@@ -7,9 +7,13 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 
 class FinancePostingRule(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="POSTI-", digits=5)
 	def validate(self):
 		if not (self.rule_name or "").strip():
 			frappe.throw(_("Rule Name is required."), title=_("Finance Posting Rule"))
