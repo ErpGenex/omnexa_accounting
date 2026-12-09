@@ -46,7 +46,11 @@ def _create_party_gl_leaf(
 ) -> str:
 	doc = frappe.new_doc("Chart of Account")
 	doc.company = company
+	if not branch:
+		branch = frappe.db.get_value("Branch", {"company": company}, "name")
 	if branch:
+		# Explicit company-valid branch prevents navbar defaults (which may
+		# belong to another company) from being applied during insert.
 		doc.branch = branch
 	doc.parent_account = parent_account
 	doc.account_number = account_number
@@ -58,9 +62,20 @@ def _create_party_gl_leaf(
 	return doc.name
 
 
-def _link_party_account_if_field_exists(doc, fieldname: str, gl_name: str) -> None:
-	if doc.meta.has_field(fieldname):
-		doc.set(fieldname, gl_name)
+def _link_party_account(doc, gl_name: str) -> None:
+	"""Link the party's dedicated GL to the field invoice posting resolves.
+
+	``gl_account`` is the canonical per-party account read by
+	``invoice_posting._party_gl_account``; legacy ``receivable_account`` /
+	``payable_account`` fields are honoured as a fallback when present.
+	"""
+	linked = False
+	for fieldname in ("gl_account", "receivable_account", "payable_account"):
+		if doc.meta.has_field(fieldname):
+			doc.set(fieldname, gl_name)
+			linked = True
+	if not linked:
+		return
 
 
 def ensure_customer_receivable_account(doc, method=None):
@@ -81,19 +96,19 @@ def ensure_customer_receivable_account(doc, method=None):
 	acc_no = _make_party_gl_account_number("AR", doc.get("customer_code") or "", doc.get("customer_name") or "")
 	existing = _find_existing_party_gl(doc.company, acc_no)
 	if existing:
-		_link_party_account_if_field_exists(doc, "receivable_account", existing)
+		_link_party_account(doc, existing)
 		return
 
 	leaf_name = _create_party_gl_leaf(
 		company=doc.company,
-		branch=None,
+		branch=doc.get("branch"),
 		parent_account=parent_gl,
 		account_number=acc_no,
 		account_name=f"AR - {doc.get('customer_name') or doc.name}",
 		account_type="Asset",
 		working_capital_bucket="Trade Receivables",
 	)
-	_link_party_account_if_field_exists(doc, "receivable_account", leaf_name)
+	_link_party_account(doc, leaf_name)
 
 
 def ensure_supplier_payable_account(doc, method=None):
@@ -114,17 +129,17 @@ def ensure_supplier_payable_account(doc, method=None):
 	acc_no = _make_party_gl_account_number("AP", doc.get("supplier_code") or "", doc.get("supplier_name") or "")
 	existing = _find_existing_party_gl(doc.company, acc_no)
 	if existing:
-		_link_party_account_if_field_exists(doc, "payable_account", existing)
+		_link_party_account(doc, existing)
 		return
 
 	leaf_name = _create_party_gl_leaf(
 		company=doc.company,
-		branch=None,
+		branch=doc.get("branch"),
 		parent_account=parent_gl,
 		account_number=acc_no,
 		account_name=f"AP - {doc.get('supplier_name') or doc.name}",
 		account_type="Liability",
 		working_capital_bucket="Trade Payables",
 	)
-	_link_party_account_if_field_exists(doc, "payable_account", leaf_name)
+	_link_party_account(doc, leaf_name)
 
