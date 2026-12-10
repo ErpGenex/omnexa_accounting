@@ -313,9 +313,6 @@ doc_events = {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context",
 		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc"
 	},
-	"CRM Campaign": {
-		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context"
-	},
 }
 
 # Scheduled Tasks
