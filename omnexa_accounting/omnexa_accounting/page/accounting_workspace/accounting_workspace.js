@@ -151,8 +151,92 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		gl: {
 			title: "دليل الحسابات",
 			kind: "doctype",
-			doctype: "GL Account",
-			fields: ["account_name", "account_type", "root_type", "company"],
+			doctype: "Chart of Account",
+			fields: ["account_name", "account_type", "company", "is_group"],
+		},
+		accttype: {
+			title: "أنواع الحسابات",
+			kind: "doctype",
+			doctype: "Account Type",
+			fields: ["type_name", "label_ar", "account_class", "is_main", "is_active"],
+		},
+		bank: {
+			title: "الحسابات البنكية",
+			kind: "doctype",
+			doctype: "Bank Account",
+			fields: ["account_title", "bank_name", "account_number", "gl_account", "currency"],
+		},
+		treasury: {
+			title: "حسابات الخزينة",
+			kind: "doctype",
+			doctype: "Treasury Account",
+			fields: ["treasury_name", "type", "company", "currency", "status"],
+		},
+		mop: {
+			title: "طرق الدفع",
+			kind: "doctype",
+			doctype: "Mode of Payment",
+			fields: ["mode_name", "company", "type"],
+		},
+		bankrec: {
+			title: "التسويات البنكية",
+			kind: "doctype",
+			doctype: "Bank Reconciliation",
+			fields: ["bank_account", "statement_date", "closing_balance_statement", "closing_balance_book", "difference_amount", "status"],
+		},
+		bankimp: {
+			title: "استيراد كشوف بنكية",
+			kind: "doctype",
+			doctype: "Bank Statement Import",
+			fields: ["bank_account", "statement_date", "import_source", "status"],
+		},
+		taxcat: {
+			title: "فئات الضرائب",
+			kind: "doctype",
+			doctype: "Tax Category",
+			fields: ["title", "default_tax_treatment"],
+		},
+		taxrule: {
+			title: "قواعد الضرائب",
+			kind: "doctype",
+			doctype: "Tax Rule",
+			fields: ["title", "company", "tax_type", "rate", "valid_from", "valid_to"],
+		},
+		fiscal: {
+			title: "السنوات المالية",
+			kind: "doctype",
+			doctype: "Fiscal Year",
+			fields: ["title", "company", "year_start_date", "year_end_date"],
+		},
+		purchbudget: {
+			title: "ميزانيات المشتريات",
+			kind: "doctype",
+			doctype: "Purchase Budget",
+			fields: ["company", "branch", "fiscal_year", "is_active"],
+		},
+		landed: {
+			title: "تكاليف الوصول",
+			kind: "doctype",
+			doctype: "Landed Cost Voucher",
+			fields: ["company", "purchase_invoice", "posting_date", "total_charges"],
+		},
+		financing: {
+			title: "أقساط التمويل",
+			kind: "doctype",
+			doctype: "Financing Repayment",
+			fields: ["repayment_number", "settlement_type", "status", "total_amount", "posting_date"],
+		},
+		stockledger: {
+			title: "حركة المخزون",
+			kind: "doctype",
+			doctype: "Stock Ledger Entry",
+			fields: ["item", "warehouse", "qty_in", "qty_out", "posting_date", "voucher_type"],
+		},
+		einvoice: {
+			title: "الفوترة الإلكترونية",
+			kind: "doctype",
+			doctype: "E Invoice Submission",
+			fields: ["reference_doctype", "document_type", "operation", "status", "eta_uuid"],
 		},
 
 		auditfindings: {
@@ -201,6 +285,21 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		{ label: "سندات الدفع والقبض", key: "pe" },
 		{ label: "معالج المعاملات المالية", key: "finwizard" },
 		{ label: "معالج الفواتير", key: "invwizard" },
+		{ header: "البنوك والخزينة" },
+		{ label: "الحسابات البنكية", key: "bank" },
+		{ label: "حسابات الخزينة", key: "treasury" },
+		{ label: "طرق الدفع", key: "mop" },
+		{ label: "التسويات البنكية", key: "bankrec" },
+		{ label: "استيراد كشوف بنكية", key: "bankimp" },
+		{ header: "الضرائب والماليات" },
+		{ label: "فئات الضرائب", key: "taxcat" },
+		{ label: "قواعد الضرائب", key: "taxrule" },
+		{ label: "السنوات المالية", key: "fiscal" },
+		{ label: "ميزانيات المشتريات", key: "purchbudget" },
+		{ label: "تكاليف الوصول", key: "landed" },
+		{ label: "أقساط التمويل", key: "financing" },
+		{ label: "حركة المخزون", key: "stockledger" },
+		{ label: "الفوترة الإلكترونية", key: "einvoice" },
 		{ header: "المخزون والأجور" },
 		{ label: "الأصناف", key: "item" },
 		{ label: "المستودعات", key: "warehouse" },
@@ -219,6 +318,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		{ label: "مراكز التكلفة", key: "costcenter" },
 		{ label: "الميزانيات", key: "budget" },
 		{ label: "دليل الحسابات", key: "gl" },
+		{ label: "أنواع الحسابات", key: "accttype" },
 		{ header: "الرقابة والتدقيق" },
 		{ label: "حالات الرقابة", key: "auditfindings" },
 		{ label: "قواعد الرقابة", key: "auditrules" },
@@ -286,6 +386,47 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		} catch (e) {
 			return true;
 		}
+	}
+
+	function canWrite(doctype) {
+		try {
+			return !!frappe.perm.has_perm(doctype, 0, "write");
+		} catch (e) {
+			return true;
+		}
+	}
+
+	// Delete is manager-only: DocType delete permission AND an accounting
+	// manager role. Accountants add/monitor everything; destructive actions
+	// stay with Accounts Manager / Company Admin / System Manager.
+	var MANAGER_ROLES = ["Accounts Manager", "Company Admin", "System Manager"];
+	function isManager() {
+		var roles = frappe.user_roles || (frappe.boot && frappe.boot.user && frappe.boot.user.roles) || [];
+		return MANAGER_ROLES.some(function (r) { return roles.indexOf(r) !== -1; });
+	}
+	function canDelete(doctype) {
+		if (!isManager()) return false;
+		try {
+			return !!frappe.perm.has_perm(doctype, 0, "delete");
+		} catch (e) {
+			return false;
+		}
+	}
+
+	function deleteDoc(doctype, name, done) {
+		frappe.confirm(
+			"هل أنت متأكد من حذف " + name + "؟ لا يمكن التراجع عن هذا الإجراء.",
+			function () {
+				frappe.call({
+					method: "frappe.client.delete",
+					args: { doctype: doctype, name: name },
+					callback: function () { if (done) done(); },
+					error: function (r) {
+						frappe.msgprint({ message: (r._server_messages || "تعذر الحذف"), indicator: "red" });
+					},
+				});
+			}
+		);
 	}
 
 	function openDoc(doctype, name) {
@@ -411,19 +552,27 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 	}
 
 	function renderDoctype(cfg) {
-		var header =
-			'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">' +
-			'<h4 style="margin:0">' + esc(cfg.title) + "</h4>" +
-			'<div>' +
-			(canCreate(cfg.doctype) ? '<button class="btn btn-primary btn-sm aws-new" style="margin-left:8px">+ جديد</button>' : "") +
-			'<button class="btn btn-default btn-sm aws-all">عرض الكل</button>' +
-			"</div></div>";
-		content.html(header + '<div class="aws-table-wrap"><div style="color:#64748b;padding:20px">جارٍ التحميل…</div></div>');
-
-		content.find(".aws-new").on("click", function () { newDoc(cfg.doctype); });
-		content.find(".aws-all").on("click", function () { listAll(cfg.doctype); });
+		content.html('<div class="aws-table-wrap"><div style="color:#64748b;padding:20px">جارٍ التحميل…</div></div>');
 
 		frappe.model.with_doctype(cfg.doctype).then(function () {
+			// Permissions must be evaluated after the DocType meta is synced —
+			// a stale cache entry would hide the create/delete affordances.
+			delete frappe.perm.doctype_perm[cfg.doctype];
+			var canNew = canCreate(cfg.doctype);
+			var deletable = canDelete(cfg.doctype);
+
+			var header =
+				'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">' +
+				'<h4 style="margin:0">' + esc(cfg.title) + "</h4>" +
+				'<div>' +
+				(canNew ? '<button class="btn btn-primary btn-sm aws-new" style="margin-left:8px">+ جديد</button>' : "") +
+				'<button class="btn btn-default btn-sm aws-all">عرض الكل</button>' +
+				"</div></div>";
+			content.html(header + '<div class="aws-table-wrap"><div style="color:#64748b;padding:20px">جارٍ التحميل…</div></div>');
+
+			content.find(".aws-new").on("click", function () { newDoc(cfg.doctype); });
+			content.find(".aws-all").on("click", function () { listAll(cfg.doctype); });
+
 			var meta = frappe.get_meta(cfg.doctype) || {};
 			var fmap = {};
 			(meta.fields || []).forEach(function (d) { fmap[d.fieldname] = d; });
@@ -447,18 +596,28 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 					var label = fmap[f] && fmap[f].label ? fmap[f].label : f;
 					html += "<th>" + esc(label) + "</th>";
 				});
-				html += "<th>آخر تعديل</th></tr></thead><tbody>";
+				html += "<th>آخر تعديل</th>" + (deletable ? "<th></th>" : "") + "</tr></thead><tbody>";
 				rows.forEach(function (r) {
 					html += '<tr class="aws-row" data-name="' + esc(r.name) + '" style="cursor:pointer">';
 					html += "<td><b>" + esc(r.name) + "</b></td>";
 					cols.forEach(function (f) { html += "<td>" + fmt(r[f]) + "</td>"; });
 					html += "<td style='color:#94a3b8;font-size:12px'>" + esc((r.modified || "").slice(0, 10)) + "</td>";
+					if (deletable) {
+						html += '<td class="aws-del-cell" data-name="' + esc(r.name) + '" style="text-align:center;width:40px">' +
+							'<button class="btn btn-xs btn-danger aws-del" title="حذف (للمدير فقط)"><i class="fa fa-trash"></i></button></td>';
+					}
 					html += "</tr>";
 				});
 				html += "</tbody></table>";
 				wrap.html(html);
-				wrap.find(".aws-row").on("click", function () {
+				wrap.find(".aws-row").on("click", function (e) {
+					if ($(e.target).closest(".aws-del-cell").length) return;
 					openDoc(cfg.doctype, $(this).attr("data-name"));
+				});
+				wrap.find(".aws-del").on("click", function (e) {
+					e.stopPropagation();
+					var name = $(this).closest(".aws-del-cell").attr("data-name");
+					deleteDoc(cfg.doctype, name, function () { renderDoctype(cfg); });
 				});
 			}).catch(function (e) {
 				content.find(".aws-table-wrap").html(
