@@ -28,8 +28,6 @@
   "project_contract",
   "pm_wbs_task",
   "column_break_context_1",
-  "healthcare_patient",
-  "education_student",
   "tourism_booking",
   "column_break_context_2",
   "work_order",
@@ -209,22 +207,6 @@
    "fieldname": "tourism_booking",
    "fieldtype": "Data",
    "label": "Tourism Booking (Optional Ref.)"
-  },
-  {
-   "depends_on": "eval:doc.party_kind == 'hospital'",
-   "fieldname": "healthcare_patient",
-   "fieldtype": "Link",
-   "label": "Customer (عميل)",
-   "mandatory_depends_on": "eval:doc.party_kind == 'hospital'",
-   "options": "Healthcare Patient"
-  },
-  {
-   "depends_on": "eval:doc.party_kind == 'education'",
-   "fieldname": "education_student",
-   "fieldtype": "Link",
-   "label": "Student (طالب)",
-   "mandatory_depends_on": "eval:doc.party_kind == 'education'",
-   "options": "Education Student"
   },
   {
    "fieldname": "party_activity",

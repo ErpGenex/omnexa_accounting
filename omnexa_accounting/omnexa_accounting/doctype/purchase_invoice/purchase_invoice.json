@@ -228,20 +228,6 @@
    "label": "Tourism Booking (Optional Ref.)"
   },
   {
-   "depends_on": "eval:doc.party_kind == 'hospital'",
-   "fieldname": "healthcare_patient",
-   "fieldtype": "Link",
-   "label": "Customer (عميل)",
-   "options": "Healthcare Patient"
-  },
-  {
-   "depends_on": "eval:doc.party_kind == 'education'",
-   "fieldname": "education_student",
-   "fieldtype": "Link",
-   "label": "Student (طالب)",
-   "options": "Education Student"
-  },
-  {
    "fieldname": "party_activity",
    "fieldtype": "Data",
    "hidden": 1,

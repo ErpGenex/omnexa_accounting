@@ -29,10 +29,6 @@ class PurchaseInvoice(Document):
 			activity_for_context, party_kind_for_context)
 		self.party_activity = activity_for_context(self)
 		self.party_kind = party_kind_for_context(self)
-		if self.party_kind != "hospital":
-			self.healthcare_patient = None
-		if self.party_kind != "education":
-			self.education_student = None
 		# Amend copies may carry cancelled workflow state; reset so Frappe workflow can start from draft.
 		if self.is_new() and self.amended_from and self.meta.has_field("workflow_state"):
 			self.workflow_state = None

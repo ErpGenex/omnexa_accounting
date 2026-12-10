@@ -60,25 +60,13 @@ class SalesInvoice(Document):
 		self._set_outstanding_amount()
 
 	def _apply_activity_party(self):
-		"""Party master follows company activity: Hospital→Patient, Education→Student, else Customer."""
-		kind = self.party_kind
-		if kind == "hospital":
-			if not self.get("healthcare_patient"):
-				frappe.throw(_("Customer is required for a hospital company."), title=_("Party"))
-			if not self.customer:
-				self.customer = frappe.db.get_value(
-					"Healthcare Patient", self.healthcare_patient, "billing_customer"
-				)
-		elif kind == "education":
-			if not self.get("education_student"):
-				frappe.throw(_("Student is required for an education company."), title=_("Party"))
-			if not self.customer:
-				self.customer = frappe.db.get_value(
-					"Education Student", self.education_student, "customer"
-				)
-		else:
-			self.healthcare_patient = None
-			self.education_student = None
+		"""Sales invoices always bill a Customer — the commercial party master.
+
+		Vertical masters (Healthcare Patient / Education Student) are not used
+		on sales invoices; patient records remain inside the Healthcare module.
+		"""
+		if not self.customer:
+			frappe.throw(_("Customer is required."), title=_("Party"))
 
 	def _validate_sales_chain_refs(self):
 		"""Optional links to quotation / order / delivery must match party and company."""
