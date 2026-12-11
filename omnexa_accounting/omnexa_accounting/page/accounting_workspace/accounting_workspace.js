@@ -132,9 +132,8 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		},
 		project: {
 			title: "المشروعات",
-			kind: "doctype",
-			doctype: "Project",
-			fields: ["project_name", "status", "company"],
+			kind: "page",
+			route: "project-control-center",
 		},
 		costcenter: {
 			title: "مراكز التكلفة",
@@ -377,6 +376,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		"أوامر بيع غير مفوترة": "Unbilled Sales Orders", "أوامر شراء غير مفوترة": "Unbilled Purchase Orders",
 		"استلامات غير مفوترة": "Uninvoiced Receipts",
 		"معالج مشروع": "Project Wizard", "لوحة المشروع": "Project Dashboard",
+		"مركز تحكم المشروع": "Project Control Center",
 		"إعداد النشاط": "Activity Setup", "معالج إعداد النشاط": "Activity Setup Wizard",
 		// command center
 		"مركز القيادة المحاسبي": "Accounting Command Center",
@@ -868,7 +868,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			rp_ap: function () { frappe.set_route("query-report", "Payables Aging"); },
 			bank: function () { showSection("bank"); },
 			inv: function () { frappe.set_route("query-report", "Inventory Valuation Summary"); },
-			project: function () { showSection("project"); },
+			project: function () { frappe.set_route("project-control-center"); },
 		};
 		return map[t] || function () {};
 	}
@@ -1051,8 +1051,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		]},
 		{ title: "عمليات المشروعات", icon: "briefcase", items: [
 			["fa-rocket", "فتح مشروع", "Project", "new"],
-			["fa-folder-open", "المشروعات", "Project", "list"],
-			["fa-pie-chart", "لوحة المشروع", "page:project-dashboard", "route"],
+			["fa-folder-open", "مركز تحكم المشروع", "page:project-control-center", "route"],
 			["fa-magic", "معالج مشروع", "page:pm-project-wizard", "route"],
 			["fa-line-chart", "تكلفة المشروع", "report:Project Cost Ledger", "route"],
 			["fa-money", "ربحية المشروع", "report:Project Profitability Report", "route"],
