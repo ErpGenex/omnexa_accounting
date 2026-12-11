@@ -5,7 +5,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		single_column: true,
 	});
 
-	var state = { section: "dashboard", company: null, ctx: null };
+	var state = { section: "dashboard", company: null, ctx: null, branch: null, activity: null, period: "month", opsFilter: "" };
 
 	var SECTIONS = {
 		dashboard: { title: "لوحة التحكم", kind: "dashboard" },
@@ -514,187 +514,526 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 
 	// ---------- section renderers ----------
 
-	// ---------- dashboard (role-aware, live context) ----------
+	// ---------- dashboard : Accounting Command Center ----------
 
-	function dashHeader(ctx) {
-		var badgeStyle = "display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;";
-		var roleBadge = ctx.is_manager
-			? '<span style="' + badgeStyle + 'background:#ecfdf5;color:#047857">مدير حسابات</span>'
-			: '<span style="' + badgeStyle + 'background:#eff6ff;color:#1d4ed8">محاسب</span>';
+	var CC_CSS = `
+	.aws-cc{font-family:inherit;color:#1e293b}
+	.aws-cc *{box-sizing:border-box}
+	.aws-cc-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:16px}
+	.aws-cc-title{font-size:20px;font-weight:800;color:#0f172a;margin:0}
+	.aws-cc-sub{font-size:12px;color:#64748b;margin-top:4px}
+	.aws-cc-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+	.aws-cc-filters select{min-width:130px}
+	.aws-cc-card{background:#fff;border:1px solid #e6eaf0;border-radius:12px;box-shadow:0 1px 3px rgba(15,23,42,.05);padding:16px}
+	.aws-cc-label{font-size:11px;font-weight:700;color:#64748b;letter-spacing:.02em;display:flex;align-items:center;gap:5px}
+	.aws-cc-label .fa-info-circle{color:#94a3b8;cursor:help;font-size:11px}
+	.aws-cc-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin-bottom:16px}
+	.aws-kpi{display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:transform .12s,box-shadow .12s}
+	.aws-kpi:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,23,42,.08)}
+	.aws-kpi-ic{width:44px;height:44px;min-width:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;background:var(--kc,#1d4ed8)}
+	.aws-kpi-val{font-size:19px;font-weight:800;color:#0f172a;line-height:1.25;font-variant-numeric:tabular-nums}
+	.aws-kpi-val small{font-size:11px;font-weight:600;color:#94a3b8;margin-inline-start:4px}
+	.aws-kpi-delta{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px;margin-inline-start:6px;vertical-align:middle}
+	.aws-kpi-delta.up{background:#ecfdf5;color:#047857}
+	.aws-kpi-delta.down{background:#fef2f2;color:#b91c1c}
+	.aws-kpi-delta.flat{background:#f1f5f9;color:#64748b}
+	.aws-kpi-sub{font-size:11px;color:#94a3b8;margin-top:3px}
+	.aws-cc-section{margin-top:20px}
+	.aws-cc-secttl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#0f172a;margin:0 0 12px}
+	.aws-cc-secttl .fa{color:#2563eb}
+	.aws-cc-grid2{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+	@media(max-width:1100px){.aws-cc-grid2{grid-template-columns:1fr}}
+	.aws-alerts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+	.aws-alert{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:12px;border:1px solid #e6eaf0;background:#fff}
+	.aws-alert .fa{font-size:16px;margin-top:2px}
+	.aws-alert.danger{border-color:#fecaca}.aws-alert.danger .fa{color:#dc2626}
+	.aws-alert.warn{border-color:#fde68a}.aws-alert.warn .fa{color:#d97706}
+	.aws-alert.info{border-color:#bfdbfe}.aws-alert.info .fa{color:#2563eb}
+	.aws-alert b{font-size:12.5px;display:block;color:#0f172a}
+	.aws-alert span{font-size:11px;color:#64748b;display:block;margin-top:2px;line-height:1.5}
+	.aws-alert button{margin-top:8px}
+	.aws-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+	.aws-tbl th{background:#f8fafc;color:#475569;font-size:11px;font-weight:700;padding:9px 10px;border-bottom:1px solid #e6eaf0;text-align:start;white-space:nowrap}
+	.aws-tbl td{padding:8px 10px;border-bottom:1px solid #f1f5f9;color:#334155;vertical-align:middle}
+	.aws-tbl tbody tr{cursor:pointer;transition:background .1s}
+	.aws-tbl tbody tr:hover{background:#f8fafc}
+	.aws-tbl-wrap{overflow-x:auto}
+	.aws-chip{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+	.aws-chip.ok{background:#ecfdf5;color:#047857}.aws-chip.warn{background:#fffbeb;color:#b45309}
+	.aws-chip.bad{background:#fef2f2;color:#b91c1c}.aws-chip.info{background:#eff6ff;color:#1d4ed8}.aws-chip.muted{background:#f1f5f9;color:#64748b}
+	.aws-stat{display:flex;flex-direction:column;gap:2px;background:#f8fafc;border:1px solid #eef1f5;border-radius:10px;padding:10px 14px;min-width:120px}
+	.aws-stat b{font-size:17px;color:#0f172a;font-variant-numeric:tabular-nums}
+	.aws-stat span{font-size:11px;color:#64748b}
+	.aws-qa-group{margin-bottom:14px}
+	.aws-qa-group h5{font-size:12px;color:#64748b;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+	.aws-qa-group h5 .fa{color:#2563eb}
+	.aws-qa-row{display:flex;gap:8px;flex-wrap:wrap}
+	.aws-rep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+	.aws-rep{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#fff;border:1px solid #e6eaf0;border-radius:9px;cursor:pointer;font-size:12px;color:#334155;transition:all .12s}
+	.aws-rep:hover{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8}
+	.aws-rep .fa{color:#2563eb;font-size:13px}
+	.aws-cat{font-size:11px;font-weight:800;color:#94a3b8;letter-spacing:.04em;margin:14px 0 8px}
+	.aws-cat:first-child{margin-top:0}
+	.aws-prog{height:6px;border-radius:4px;background:#eef1f5;overflow:hidden;min-width:70px}
+	.aws-prog i{display:block;height:100%;background:#2563eb;border-radius:4px}
+	.aws-prog.over i{background:#dc2626}
+	.aws-empty{padding:26px;text-align:center;color:#94a3b8;font-size:12.5px;background:#fff;border:1px dashed #e2e8f0;border-radius:10px}
+	.aws-ops-search{margin-bottom:10px;max-width:340px}
+	.aws-cc-chart{min-height:260px}
+	`;
+
+	function injectCCStyles() {
+		if (!$("#aws-cc-css").length) {
+			page.main.append("<style id='aws-cc-css'>" + CC_CSS + "</style>");
+		}
+	}
+
+	function fmtMoney(v) {
+		if (v === null || v === undefined || isNaN(v)) return "—";
+		return Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 });
+	}
+
+	function periodLabel(win) {
+		if (!win || !win.from_date) return win ? win.label : "";
+		var f = String(win.from_date).slice(0, 10), t = String(win.to_date).slice(0, 10);
+		return win.label + " (" + f + " ← " + t + ")";
+	}
+
+	function monthLabel(ym) {
+		var AR = ["ينا","فبر","مار","أبر","ماي","يون","يول","أغس","سبت","أكت","نوف","ديس"];
+		var p = ym.split("-");
+		return AR[parseInt(p[1], 10) - 1] + " " + p[0].slice(2);
+	}
+
+	function kpiTarget(t) {
+		var map = {
+			rp_pl: function () { frappe.set_route("query-report", "Profit and Loss Statement"); },
+			rp_ar: function () { frappe.set_route("query-report", "Receivables Aging"); },
+			rp_ap: function () { frappe.set_route("query-report", "Payables Aging"); },
+			bank: function () { showSection("bank"); },
+			inv: function () { frappe.set_route("query-report", "Inventory Valuation Summary"); },
+			project: function () { showSection("project"); },
+		};
+		return map[t] || function () {};
+	}
+
+	function kpiToneColor(tone) {
+		return { ok: "#059669", warn: "#d97706", bad: "#dc2626", info: "#2563eb" }[tone] || "#2563eb";
+	}
+
+	function renderKpiCard(k) {
+		var delta = "";
+		if (k.delta !== null && k.delta !== undefined) {
+			var up = k.delta > 0, flat = k.delta === 0;
+			// invert metrics: rising expenses/overdues are bad
+			var good = k.invert ? !up : up;
+			var cls = flat ? "flat" : (good ? "up" : "down");
+			var arrow = flat ? "" : (up ? "▲ " : "▼ ");
+			delta = '<span class="aws-kpi-delta ' + cls + '">' + arrow + Math.abs(k.delta).toFixed(1) + "%</span>";
+		}
+		var val = k.money ? fmtMoney(k.value) : esc(k.value);
 		return (
-			'<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px">' +
-			'<div><h3 style="margin:0">لوحة التحكم</h3>' +
-			'<div style="color:#64748b;font-size:12px;margin-top:2px">' + esc(ctx.company || "—") + "</div></div>" +
-			'<div style="display:flex;align-items:center;gap:10px">' + roleBadge + companySelect(ctx) + "</div></div>"
+			'<div class="aws-cc-card aws-kpi" data-key="' + esc(k.key || "") + '" data-target="' + esc(k.target || "") + '" title="' + esc(k.tooltip || "") + '">' +
+			'<div class="aws-kpi-ic" style="--kc:' + kpiToneColor(k.tone) + '"><i class="fa fa-' + k.icon + '"></i></div>' +
+			'<div style="min-width:0">' +
+			'<div class="aws-cc-label">' + esc(k.label) + ' <i class="fa fa-info-circle"></i></div>' +
+			'<div class="aws-kpi-val">' + val + (k.money && state.cc && state.cc.meta.currency ? "<small>" + esc(state.cc.meta.currency) + "</small>" : "") + delta + "</div>" +
+			'<div class="aws-kpi-sub">' + (k.prev !== null && k.prev !== undefined ? "السابق: " + fmtMoney(k.prev) : "رصيد حالي") + "</div>" +
+			"</div></div>"
 		);
 	}
 
-	function companySelect(ctx) {
-		var opts = (state.companies || []).map(function (c) {
-			return '<option value="' + esc(c.name) + '"' + (c.name === ctx.company ? " selected" : "") + ">" + esc(c.name) + "</option>";
-		}).join("");
-		return '<select id="aws-company" class="form-control" style="width:auto;min-width:160px">' + opts + "</select>";
-	}
-
-	function bindCompanySelect() {
-		content.find("#aws-company").on("change", function () {
-			state.company = $(this).val();
-			renderDashboard();
-		});
-	}
-
-	function kpiCard(icon, label, value, key) {
+	function renderAlert(a) {
+		var act = a.action || {};
+		var btnType = act.type === "report" ? "report" : act.type === "list" ? "list" : act.type === "section" ? "section" : "route";
 		return (
-			'<div class="aws-card" data-key="' + (key || "") + '" style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;cursor:' + (key ? "pointer" : "default") + ';box-shadow:0 1px 2px rgba(0,0,0,.04);display:flex;align-items:center;gap:12px">' +
-			'<div style="width:42px;height:42px;border-radius:10px;background:#eff6ff;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:18px"><i class="fa ' + icon + '"></i></div>' +
-			'<div><div style="font-size:22px;font-weight:700;color:#0f172a;line-height:1">' + esc(value) + '</div>' +
-			'<div style="font-size:12px;color:#64748b;margin-top:2px">' + esc(label) + "</div></div></div>"
+			'<div class="aws-alert ' + esc(a.severity || "info") + '">' +
+			'<i class="fa fa-' + esc(a.icon || "info-circle") + '"></i>' +
+			'<div style="flex:1;min-width:0"><b>' + esc(a.title) + "</b><span>" + esc(a.detail || "") + "</span>" +
+			(act.label ? '<button class="btn btn-xs btn-default aws-alert-act" data-type="' + btnType + '" data-target="' + esc(act.target || "") + '">' + esc(act.label) + "</button>" : "") +
+			"</div></div>"
 		);
 	}
 
-	function sectionTitle(icon, text) {
-		return '<div style="display:flex;align-items:center;gap:8px;margin:22px 0 10px"><i class="fa ' + icon + '" style="color:#3b82f6"></i><b style="font-size:14px">' + esc(text) + "</b></div>";
+	function renderProjectsTable(projects) {
+		if (!projects || !projects.length) return '<div class="aws-empty">لا توجد بيانات مشروعات</div>';
+		var html = '<div class="aws-tbl-wrap"><table class="aws-tbl"><thead><tr>' +
+			"<th>المشروع</th><th>الحالة</th><th>التقدم</th><th>قيمة العقد</th><th>الميزانية</th>" +
+			"<th>الإيرادات</th><th>المصروفات</th><th>صافي الربح</th><th>استهلاك الميزانية</th></tr></thead><tbody>";
+		projects.forEach(function (p) {
+			var pct = p.budget_used_pct;
+			var bar = pct === null || pct === undefined ? '<span style="color:#94a3b8">—</span>'
+				: '<div style="display:flex;align-items:center;gap:6px"><div class="aws-prog' + (pct > 100 ? " over" : "") + '"><i style="width:' + Math.min(pct, 100) + '%"></i></div><span style="font-size:11px;font-weight:700">' + pct.toFixed(0) + "%</span></div>";
+			var profitCls = p.profit >= 0 ? "color:#047857" : "color:#b91c1c";
+			html += '<tr class="aws-proj-row" data-name="' + esc(p.name) + '">' +
+				"<td><b>" + esc(p.project_name) + '</b><div style="font-size:10px;color:#94a3b8">' + esc(p.name) + "</div></td>" +
+				"<td><span class=\"aws-chip " + (p.status === "Active" ? "ok" : "muted") + "\">" + esc(p.status || "—") + "</span></td>" +
+				"<td>" + (p.progress === null ? "—" : p.progress + "%") + "</td>" +
+				"<td>" + fmtMoney(p.contract_value) + "</td><td>" + fmtMoney(p.approved_budget) + "</td>" +
+				"<td>" + fmtMoney(p.revenue) + "</td><td>" + fmtMoney(p.expense) + "</td>" +
+				'<td style="font-weight:700;' + profitCls + '">' + fmtMoney(p.profit) + "</td><td>" + bar + "</td></tr>";
+		});
+		return html + "</tbody></table></div>";
 	}
 
-	function renderDashboard() {
-		content.html('<div style="color:#64748b">جارٍ تحميل لوحة التحكم…</div>');
-
-		var api = "omnexa_accounting.accounting_workspace_api.get_workspace_context";
-		var companiesP = state.companies
-			? Promise.resolve(state.companies)
-			: callAPI("frappe.client.get_list", { doctype: "Company", fields: '["name"]', limit_page_length: 50 })
-				.then(function (r) { state.companies = r || []; return state.companies; })
-				.catch(function () { state.companies = []; return []; });
-
-		Promise.all([
-			companiesP,
-			callAPI(api, { company: state.company || null }),
-		]).then(function (res) {
-			var ctx = res[1] || {};
-			state.ctx = ctx;
-			if (!state.company && ctx.company) state.company = ctx.company;
-			if (!state.companies.length && ctx.company) state.companies = [{ name: ctx.company }];
-			renderDashboardBody(ctx);
-		}).catch(function (e) { showError(e); });
-	}
-
-	function renderDashboardBody(ctx) {
-		var k = ctx.kpis || {};
-		var html = dashHeader(ctx);
-
-		// ── KPI cards ──
-		html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px">';
-		html += kpiCard("fa-sitemap", "حسابات دليلية", k.gl_accounts, "gl");
-		html += kpiCard("fa-bullseye", "أنشطة", k.activities, "activity");
-		html += kpiCard("fa-code-fork", "فروع", k.branches, "branch");
-		html += kpiCard("fa-crosshairs", "مراكز تكلفة", k.cost_centers, "costcenter");
-		html += "</div>";
-
-		// ── JE queue (accountant) ──
-		if (ctx.je_queue) {
-			var jq = ctx.je_queue;
-			html += sectionTitle("fa-book", "طابور القيود اليومية");
-			html += '<div style="display:flex;gap:10px;flex-wrap:wrap">';
-			html += '<div style="flex:1;min-width:130px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:#0f172a">' + esc(jq.draft) + '</div><div style="font-size:12px;color:#64748b">مسودة</div></div>';
-			html += '<div style="flex:1;min-width:130px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:#059669">' + esc(jq.submitted) + '</div><div style="font-size:12px;color:#64748b">معتمد</div></div>';
-			html += '<div style="flex:1;min-width:130px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:#dc2626">' + esc(jq.cancelled) + '</div><div style="font-size:12px;color:#64748b">ملغي</div></div>';
-			html += '<button class="btn btn-primary btn-sm" id="aws-new-je" style="align-self:center">+ قيد يومية</button>';
-			html += "</div>";
-			html += jeTable(ctx.recent_jes || []);
-		}
-
-		// ── data quality ──
-		if (ctx.data_quality) {
-			var dq = ctx.data_quality;
-			html += sectionTitle("fa-exclamation-triangle", "جودة البيانات");
-			html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">';
-			html += dqCard("fa-list-ol", "حسابات بدون فئة", dq.accounts_missing_class, "gl");
-			html += dqCard("fa-tags", "حسابات بدون قيم مقاطع", dq.accounts_missing_segment_values, "gl");
-			html += dqCard("fa-bullseye", "أنشطة بدون مركز تكلفة", dq.activities_without_cost_center, "activity");
-			html += "</div>";
-		}
-
-		// ── manager oversight ──
-		if (ctx.is_manager) {
-			if (ctx.approvals) {
-				var ap = ctx.approvals;
-				html += sectionTitle("fa-check-double", "الاعتمادات والمراقبة");
-				html += '<div style="display:flex;gap:10px;flex-wrap:wrap">';
-				html += '<div style="flex:1;min-width:140px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:#d97706">' + esc(ap.pending_je) + '</div><div style="font-size:12px;color:#64748b">قيود بانتظار الاعتماد</div></div>';
-				html += '<div style="flex:1;min-width:140px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:#d97706">' + esc(ap.pending_payment) + '</div><div style="font-size:12px;color:#64748b">مدفوعات معتمدة</div></div>';
-				html += "</div>";
-			}
-			if (ctx.activity_activity && ctx.activity_activity.length) {
-				html += sectionTitle("fa-chart-bar", "نشاط القيود حسب النشاط (90 يوم)");
-				html += simpleTable(
-					["النشاط", "عدد القيود", "إجمالي المدين"],
-					ctx.activity_activity.map(function (r) {
-						return [esc(r.activity_code || "—"), esc(r.entries), fmt(r.debit)];
-					})
-				);
-			}
-			if (ctx.branch_activity && ctx.branch_activity.length) {
-				html += sectionTitle("fa-code-fork", "الفروع والأنشطة");
-				html += simpleTable(
-					["الفرع", "النشاط", "النمط المالي", "الحالة"],
-					ctx.branch_activity.map(function (r) {
-						return [esc(r.branch || "—"), esc(r.activity || "—"), esc(r.financial_mode || "—"), esc(r.status || "—")];
-					})
-				);
-			}
-		}
-
-		// ── quick actions ──
-		html += sectionTitle("fa-bolt", "إجراءات سريعة");
-		html += '<div style="display:flex;gap:8px;flex-wrap:wrap">';
-		[["fa-plus", "قيد يومية", "je"], ["fa-money", "سند دفع", "pe"], ["fa-file-text", "فاتورة مبيعات", "sinv"], ["fa-shopping-cart", "فاتورة مشتريات", "pinv"]].forEach(function (a) {
-			var dt = { je: "Journal Entry", pe: "Payment Entry", sinv: "Sales Invoice", pinv: "Purchase Invoice" }[a[2]];
-			if (canCreate(dt)) html += '<button class="btn btn-default btn-sm aws-qa" data-dt="' + dt + '"><i class="fa ' + a[0] + '"></i> ' + a[1] + "</button>";
+	function renderExpenseMix(mix) {
+		if (!mix || !mix.length) return '<div class="aws-empty">لا توجد مصروفات في الفترة</div>';
+		var total = mix.reduce(function (s, r) { return s + Math.max(r.amount, 0); }, 0) || 1;
+		var html = "";
+		mix.forEach(function (r) {
+			var pct = Math.max(r.amount, 0) / total * 100;
+			html += '<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px">' +
+				'<span style="color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(r.account) + '">' + esc(r.account) + '</span>' +
+				'<b>' + fmtMoney(r.amount) + "</b></div>" +
+				'<div style="height:6px;background:#eef1f5;border-radius:4px;overflow:hidden"><div style="height:100%;width:' + pct.toFixed(1) + '%;background:#2563eb;border-radius:4px"></div></div></div>';
 		});
-		html += '<button class="btn btn-default btn-sm" id="aws-go-report"><i class="fa fa-balance-scale"></i> ميزان المراجعة</button>';
-		html += "</div>";
-
-		content.html(html);
-		bindCompanySelect();
-		content.find(".aws-card[data-key]").on("click", function () {
-			var k = $(this).attr("data-key");
-			if (k) showSection(k);
-		});
-		content.find("#aws-new-je").on("click", function () { newDoc("Journal Entry"); });
-		content.find(".aws-qa").on("click", function () { newDoc($(this).attr("data-dt")); });
-		content.find("#aws-go-report").on("click", function () { frappe.set_route("query-report", "Trial Balance"); });
-		content.find(".aws-je-row").on("click", function () {
-			openDoc("Journal Entry", $(this).attr("data-name"));
-		});
-	}
-
-	function jeTable(rows) {
-		if (!rows.length) return '<div style="padding:16px;color:#94a3b8;background:#fff;border:1px solid #e2e8f0;border-radius:8px">لا توجد قيود</div>';
-		var html = '<div class="aws-table-wrap" style="margin-top:8px"><table class="table table-bordered table-hover" style="background:#fff">';
-		html += "<thead><tr><th>القيد</th><th>النوع</th><th>التاريخ</th><th>الحالة</th><th>الفرع</th></tr></thead><tbody>";
-		rows.forEach(function (r) {
-			var st = r.docstatus === 1 ? '<span style="color:#059669">معتمد</span>' : r.docstatus === 2 ? '<span style="color:#dc2626">ملغي</span>' : '<span style="color:#d97706">مسودة</span>';
-			html += '<tr class="aws-je-row" data-name="' + esc(r.name) + '" style="cursor:pointer"><td><b>' + esc(r.name) + "</b></td><td>" + esc(r.entry_type || "—") + "</td><td>" + esc((r.posting_date || "").slice(0, 10)) + "</td><td>" + st + "</td><td>" + esc(r.branch || "—") + "</td></tr>";
-		});
-		html += "</tbody></table></div>";
 		return html;
 	}
 
-	function dqCard(icon, label, value, key) {
-		var warn = (value || 0) > 0;
-		var color = warn ? "#d97706" : "#059669";
-		return '<div class="aws-card" data-key="' + key + '" style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;cursor:pointer;display:flex;align-items:center;gap:10px">' +
-			'<i class="fa ' + icon + '" style="color:' + color + ';font-size:18px"></i>' +
-			'<div style="flex:1"><div style="font-size:18px;font-weight:700;color:' + color + '">' + esc(value) + '</div><div style="font-size:11px;color:#64748b">' + esc(label) + "</div></div></div>";
+	function renderInventoryPanel(inv) {
+		var html = '<div class="aws-cc-card">';
+		html += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">';
+		[["قيمة المخزون", fmtMoney(inv.value)], ["أصناف برصيد", inv.items_with_stock],
+		 ["وارد الفترة", inv.qty_in], ["منصرف الفترة", inv.qty_out],
+		 ["تحويلات مخزنية", inv.transfers]].forEach(function (s) {
+			html += '<div class="aws-stat"><b>' + esc(s[1]) + '</b><span>' + esc(s[0]) + "</span></div>";
+		});
+		html += "</div>";
+
+		if (inv.by_warehouse && inv.by_warehouse.length) {
+			html += '<div class="aws-tbl-wrap" style="margin-bottom:14px"><table class="aws-tbl"><thead><tr><th>المستودع</th><th>القيمة</th><th>الأصناف</th></tr></thead><tbody>';
+			inv.by_warehouse.forEach(function (w) {
+				html += "<tr><td><b>" + esc(w.warehouse) + "</b></td><td>" + fmtMoney(w.value) + "</td><td>" + w.items + "</td></tr>";
+			});
+			html += "</tbody></table></div>";
+		}
+
+		var side = "";
+		if (inv.low_stock && inv.low_stock.length) {
+			side += '<div style="margin-bottom:12px"><b style="font-size:12px;color:#b45309"><i class="fa fa-exclamation-triangle"></i> أصناف تحت حد الطلب</b><ul style="margin:6px 0 0;padding-inline-start:18px;font-size:12px;color:#475569">';
+			inv.low_stock.forEach(function (r) {
+				side += "<li>" + esc(r.item_name || r.item_code) + " — متاح " + fmtMoney(r.qty) + " / حد " + fmtMoney(r.reorder_level) + "</li>";
+			});
+			side += "</ul></div>";
+		}
+		if (inv.dead_stock && inv.dead_stock.length) {
+			side += '<div><b style="font-size:12px;color:#64748b"><i class="fa fa-archive"></i> أصناف راكدة (90+ يوم)</b><ul style="margin:6px 0 0;padding-inline-start:18px;font-size:12px;color:#475569">';
+			inv.dead_stock.forEach(function (r) {
+				side += "<li>" + esc(r.item_name || r.item_code) + " — " + fmtMoney(r.qty) + " (آخر حركة " + esc(r.last_move) + ")</li>";
+			});
+			side += "</ul></div>";
+		}
+		if (side) html += '<div style="border-top:1px solid #f1f5f9;padding-top:12px">' + side + "</div>";
+
+		if (inv.recent && inv.recent.length) {
+			html += '<div style="margin-top:14px"><b style="font-size:12px;color:#334155">أحدث حركات المخزون</b>';
+			html += '<div class="aws-tbl-wrap" style="margin-top:6px"><table class="aws-tbl"><thead><tr><th>التاريخ</th><th>الصنف</th><th>المستودع</th><th>وارد</th><th>منصرف</th><th>المستند</th></tr></thead><tbody>';
+			inv.recent.forEach(function (r) {
+				html += "<tr><td>" + esc(r.date) + "</td><td>" + esc(r.item_name || r.item) + "</td><td>" + esc(r.warehouse) +
+					"</td><td>" + fmtMoney(r.qty_in) + "</td><td>" + fmtMoney(r.qty_out) + "</td><td style='font-size:11px;color:#64748b'>" + esc(r.voucher) + (r.project ? " · " + esc(r.project) : "") + "</td></tr>";
+			});
+			html += "</tbody></table></div></div>";
+		}
+		return html + "</div>";
 	}
 
-	function simpleTable(headers, rows) {
-		if (!rows.length) return '<div style="padding:14px;color:#94a3b8;background:#fff;border:1px solid #e2e8f0;border-radius:8px">لا توجد بيانات</div>';
-		var html = '<div class="aws-table-wrap"><table class="table table-bordered table-sm" style="background:#fff"><thead><tr>';
-		headers.forEach(function (h) { html += "<th>" + esc(h) + "</th>"; });
-		html += "</tr></thead><tbody>";
-		rows.forEach(function (r) { html += "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; });
+	var OPS_TYPES = {
+		"Journal Entry": "Journal Entry", "Sales Invoice": "Sales Invoice",
+		"Purchase Invoice": "Purchase Invoice", "Payment Entry": "Payment Entry",
+		"Stock Entry": "Stock Entry", "Delivery Note": "Delivery Note",
+		"Purchase Receipt": "Purchase Receipt",
+	};
+
+	function renderOpsTable(ops) {
+		var filtered = ops;
+		if (state.opsFilter) {
+			var q = state.opsFilter.toLowerCase();
+			filtered = ops.filter(function (o) {
+				return (o.name + " " + o.party + " " + o.project + " " + o.label + " " + o.owner).toLowerCase().indexOf(q) !== -1;
+			});
+		}
+		var html = '<input class="form-control aws-ops-search" id="aws-ops-q" placeholder="بحث في العمليات (رقم، طرف، مشروع، مستخدم)…" value="' + esc(state.opsFilter) + '">';
+		if (!filtered.length) {
+			return html + '<div class="aws-empty">لا توجد عمليات مطابقة</div>';
+		}
+		html += '<div class="aws-tbl-wrap"><table class="aws-tbl"><thead><tr>' +
+			"<th>التاريخ</th><th>النوع</th><th>المرجع</th><th>المشروع</th><th>الطرف</th><th>المبلغ</th><th>الحالة</th><th>المستخدم</th></tr></thead><tbody>";
+		filtered.forEach(function (o) {
+			html += '<tr class="aws-op-row" data-dt="' + esc(OPS_TYPES[o.doctype] || "") + '" data-name="' + esc(o.name) + '">' +
+				"<td>" + esc(o.date) + "</td>" +
+				'<td><span class="aws-chip info">' + esc(o.label) + "</span></td>" +
+				'<td><b>' + esc(o.name) + "</b>" + (o.sub ? '<div style="font-size:10px;color:#94a3b8">' + esc(o.sub) + "</div>" : "") + "</td>" +
+				"<td>" + esc(o.project || "—") + "</td>" +
+				"<td>" + esc(o.party || "—") + "</td>" +
+				"<td>" + (o.amount ? fmtMoney(o.amount) : "—") + "</td>" +
+				'<td><span class="aws-chip ' + esc(o.tone) + '">' + esc(o.status) + "</span></td>" +
+				"<td style='font-size:11px;color:#94a3b8'>" + esc(o.owner) + "</td></tr>";
+		});
 		return html + "</tbody></table></div>";
+	}
+
+	var QUICK_GROUPS = [
+		{ title: "العمليات المالية", icon: "money", items: [
+			["fa-plus", "قيد يومية", "Journal Entry", "new"],
+			["fa-sign-in", "سند قبض", "Payment Entry", "new"],
+			["fa-sign-out", "سند صرف", "Payment Entry", "new"],
+			["fa-file-text-o", "فاتورة مبيعات", "Sales Invoice", "new"],
+			["fa-shopping-cart", "فاتورة مشتريات", "Purchase Invoice", "new"],
+			["fa-bank", "التسويات البنكية", "Bank Reconciliation", "list"],
+			["fa-upload", "استيراد كشف بنكي", "Bank Statement Import", "list"],
+		]},
+		{ title: "عمليات المخازن", icon: "cube", items: [
+			["fa-download", "إذن استلام", "Purchase Receipt", "new"],
+			["fa-sign-out", "إذن صرف", "Delivery Note", "new"],
+			["fa-exchange", "تحويل مخزني", "Stock Entry", "new"],
+			["fa-shopping-cart", "طلب شراء", "Purchase Order", "new"],
+			["fa-clipboard", "جرد مخزني", "Stock Reconciliation", "new"],
+			["fa-cubes", "حركة مخزون", "Stock Entry", "list"],
+		]},
+		{ title: "عمليات المشروعات", icon: "briefcase", items: [
+			["fa-rocket", "فتح مشروع", "Project", "new"],
+			["fa-folder-open", "المشروعات", "Project", "list"],
+			["fa-pie-chart", "لوحة المشروع", "page:project-dashboard", "route"],
+			["fa-magic", "معالج مشروع", "page:pm-project-wizard", "route"],
+			["fa-line-chart", "تكلفة المشروع", "report:Project Cost Ledger", "route"],
+			["fa-money", "ربحية المشروع", "report:Project Profitability Report", "route"],
+		]},
+	];
+
+	function renderQuickActions() {
+		var perms = (state.cc && state.cc.permissions) || {};
+		var html = "";
+		QUICK_GROUPS.forEach(function (g) {
+			html += '<div class="aws-qa-group"><h5><i class="fa fa-' + g.icon + '"></i> ' + esc(g.title) + "</h5><div class=\"aws-qa-row\">";
+			g.items.forEach(function (it) {
+				var target = it[2], mode = it[3];
+				var allowed = true;
+				if (mode === "new") {
+					// prefer server-computed perms; fall back to client check
+					allowed = perms[target] ? !!perms[target].create : canCreate(target);
+				}
+				if (!allowed) return;
+				html += '<button class="btn btn-default btn-sm aws-qa" data-t="' + esc(target) + '" data-m="' + mode + '">' +
+					'<i class="fa ' + it[0] + '"></i> ' + esc(it[1]) + "</button>";
+			});
+			html += "</div></div>";
+		});
+		return html;
+	}
+
+	var REPORT_GROUPS = [
+		{ cat: "القوائم والتقارير المالية", items: [
+			["Income Statement", "قائمة الدخل"], ["Profit and Loss Statement", "الأرباح والخسائر"],
+			["Balance Sheet", "الميزانية العمومية"], ["Cash Flow Statement (Indirect)", "التدفقات النقدية"],
+			["Trial Balance", "ميزان المراجعة"], ["General Ledger", "دفتر الأستاذ العام"],
+			["Consolidated Trial Balance", "ميزان مراجعة موحد"], ["VAT Position", "المركز الضريبي"],
+		]},
+		{ cat: "الذمم والحسابات", items: [
+			["Receivables Aging", "أعمار ذمم العملاء"], ["Payables Aging", "أعمار ذمم الموردين"],
+			["Overdue Receivables", "ذمم متأخرة التحصيل"], ["Customer Ledger", "كشف حساب عميل"],
+			["Supplier Ledger", "كشف حساب مورد"], ["Receivables and DSO", "الذمم ومعدل التحصيل"],
+		]},
+		{ cat: "المخزون", items: [
+			["Inventory Valuation (GL)", "تقييم المخزون"], ["Inventory Valuation Summary", "ملخص تقييم المخزون"],
+			["Stock Balance", "أرصدة الأصناف"], ["Stock Ledger", "حركة المخزون"],
+			["Stock Summary", "ملخص المخزون"], ["Stock Aging Report", "أعمار المخزون"],
+			["Dead Stock Report", "الأصناف الراكدة"], ["Warehouse Transfer Report", "تحويلات المخازن"],
+		]},
+		{ cat: "المشروعات", items: [
+			["Project Cost Ledger", "دفتر تكلفة المشروع"], ["Project Financial Statement", "القوائم المالية للمشروع"],
+			["Project Profitability Report", "ربحية المشروعات"], ["Budget vs Actual", "الميزانية مقابل الفعلي"],
+			["Project GL Reconciliation", "مطابقة مشروع مع دفتر الأستاذ"],
+		]},
+		{ cat: "المبيعات والمشتريات", items: [
+			["Sales Register", "سجل المبيعات"], ["Purchase Register", "سجل المشتريات"],
+			["Revenue Analysis", "تحليل الإيرادات"], ["Purchase Cost Analysis", "تحليل تكاليف الشراء"],
+			["Sales by Customer", "المبيعات حسب العميل"], ["Unbilled Purchase Orders", "أوامر شراء غير مفوترة"],
+		]},
+	];
+
+	function renderReports() {
+		var html = "";
+		REPORT_GROUPS.forEach(function (g) {
+			html += '<div class="aws-cat">' + esc(g.cat) + '</div><div class="aws-rep-grid">';
+			g.items.forEach(function (it) {
+				html += '<div class="aws-rep" data-report="' + esc(it[0]) + '"><i class="fa fa-file-text-o"></i> ' + esc(it[1]) + "</div>";
+			});
+			html += "</div>";
+		});
+		return html;
+	}
+
+	function renderCC(data) {
+		state.cc = data;
+		injectCCStyles();
+		var meta = data.meta || {};
+		var win = meta.period || {};
+
+		var html = '<div class="aws-cc">';
+
+		// header: scope comes from the desk top-bar switcher; only period is local
+		var scopeLabel = meta.scope_label || meta.company || "—";
+		html += '<div class="aws-cc-head"><div>' +
+			'<h3 class="aws-cc-title"><i class="fa fa-balance-scale" style="color:#2563eb;margin-inline-end:8px"></i>مركز القيادة المحاسبي</h3>' +
+			'<div class="aws-cc-sub"><i class="fa fa-sitemap" style="color:#94a3b8"></i> ' + esc(scopeLabel) +
+			" · " + esc(periodLabel(win)) +
+			(meta.currency ? " · " + esc(meta.currency) : "") + "</div></div>" +
+			'<div class="aws-cc-filters">' +
+			filterSelect("aws-f-period", "الفترة", [
+				{ value: "month", label: "هذا الشهر" }, { value: "quarter", label: "هذا الربع" },
+				{ value: "year", label: "هذه السنة" }, { value: "all", label: "كل الفترات" },
+			], state.period, function (v) { state.period = v; renderDashboard(); }) +
+			"</div></div>";
+
+		if (data.restricted) {
+			html += '<div class="aws-cc-card" style="color:#64748b">لا تملك صلاحية المحاسبة لعرض المؤشرات المالية. تواصل مع مدير الحسابات.</div></div>';
+			content.html(html);
+			return;
+		}
+
+		// KPI strip
+		html += '<div class="aws-cc-kpis">';
+		(data.kpis || []).forEach(function (k) { html += renderKpiCard(k); });
+		html += "</div>";
+
+		// alerts
+		if (data.alerts && data.alerts.length) {
+			html += '<div class="aws-cc-section"><h4 class="aws-cc-secttl"><i class="fa fa-bell"></i> التنبيهات والإجراءات المطلوبة</h4><div class="aws-alerts">';
+			data.alerts.forEach(function (a) { html += renderAlert(a); });
+			html += "</div></div>";
+		}
+
+		// projects + analytics
+		html += '<div class="aws-cc-section"><h4 class="aws-cc-secttl"><i class="fa fa-briefcase"></i> التحليل المالي للمشروعات</h4>' +
+			'<div class="aws-cc-card"><div class="aws-tbl-wrap">' + renderProjectsTable(data.projects) + "</div></div></div>";
+
+		html += '<div class="aws-cc-section"><div class="aws-cc-grid2">' +
+			'<div class="aws-cc-card"><h5 style="margin:0 0 10px;font-size:13px;color:#0f172a"><i class="fa fa-line-chart" style="color:#2563eb"></i> الإيرادات مقابل المصروفات (6 أشهر)</h5>' +
+			'<div class="aws-cc-chart" id="aws-chart-trend"></div></div>' +
+			'<div class="aws-cc-card"><h5 style="margin:0 0 10px;font-size:13px;color:#0f172a"><i class="fa fa-pie-chart" style="color:#2563eb"></i> أعلى المصروفات</h5>' +
+			renderExpenseMix(data.expense_mix) + "</div></div></div>";
+
+		// inventory
+		html += '<div class="aws-cc-section"><h4 class="aws-cc-secttl"><i class="fa fa-cube"></i> إدارة المخزون</h4>' + renderInventoryPanel(data.inventory || {}) + "</div>";
+
+		// recent ops
+		html += '<div class="aws-cc-section"><h4 class="aws-cc-secttl"><i class="fa fa-history"></i> أحدث العمليات</h4><div class="aws-cc-card">' +
+			renderOpsTable(data.recent_ops || []) + "</div></div>";
+
+		// quick actions
+		html += '<div class="aws-cc-section"><h4 class="aws-cc-secttl"><i class="fa fa-bolt"></i> الإجراءات السريعة</h4><div class="aws-cc-card">' + renderQuickActions() + "</div></div>";
+
+		// reports
+		html += '<div class="aws-cc-section"><h4 class="aws-cc-secttl"><i class="fa fa-file-text-o"></i> التقارير والتحليلات</h4><div class="aws-cc-card">' + renderReports() + "</div></div>";
+
+		html += "</div>";
+		content.html(html);
+		bindCC(data);
+	}
+
+	function filterSelect(id, label, options, current, onChange) {
+		var opts = options.map(function (o) {
+			return '<option value="' + esc(o.value) + '"' + (String(o.value) === String(current || "") ? " selected" : "") + ">" + esc(o.label) + "</option>";
+		}).join("");
+		return '<select id="' + id + '" class="form-control input-sm" title="' + esc(label) + '">' + opts + "</select>";
+	}
+
+	function bindCC(data) {
+		// period filter (org scope is owned by the desk top-bar switcher)
+		content.find("#aws-f-period").on("change", function () { state.period = $(this).val(); renderDashboard(); });
+
+		// KPI click → target
+		content.find(".aws-kpi").on("click", function () {
+			var target = $(this).attr("data-target");
+			if (target) kpiTarget(target)();
+		});
+
+		// alerts
+		content.find(".aws-alert-act").on("click", function () {
+			var t = $(this).attr("data-type"), target = $(this).attr("data-target");
+			if (t === "report") frappe.set_route("query-report", target);
+			else if (t === "list") frappe.set_route("List", target, "List");
+			else if (t === "section") {
+				// section targets map to existing sidebar sections
+				var secMap = { projects: "project", inv: "stockledger", bank: "bank" };
+				showSection(secMap[target] || target);
+			} else if (t === "route") frappe.set_route(target);
+		});
+
+		// project rows
+		content.find(".aws-proj-row").on("click", function () {
+			openDoc("Project", $(this).attr("data-name"));
+		});
+
+		// ops rows + live search (re-renders only the ops card)
+		function bindOps(dd) {
+			content.find("#aws-ops-q").on("input", function () {
+				state.opsFilter = $(this).val();
+				var card = content.find(".aws-cc-card").has("#aws-ops-q").first();
+				card.html(renderOpsTable(dd.recent_ops || []));
+				bindOps(dd);
+			});
+			content.find(".aws-op-row").on("click", function () {
+				var dt = $(this).attr("data-dt");
+				if (dt) openDoc(dt, $(this).attr("data-name"));
+			});
+		}
+		bindOps(data);
+
+		// quick actions
+		content.find(".aws-qa").on("click", function () {
+			var t = $(this).attr("data-t"), m = $(this).attr("data-m");
+			if (t.indexOf("page:") === 0) { frappe.set_route(t.slice(5)); return; }
+			if (t.indexOf("report:") === 0) { frappe.set_route("query-report", t.slice(7)); return; }
+			if (m === "new") newDoc(t); else listAll(t);
+		});
+
+		// reports
+		content.find(".aws-rep").on("click", function () {
+			frappe.set_route("query-report", $(this).attr("data-report"));
+		});
+
+		// trend chart
+		renderTrendChart(data.trend);
+	}
+
+	function renderTrendChart(trend) {
+		var el = content.find("#aws-chart-trend")[0];
+		if (!el || !trend || !trend.labels || !trend.labels.length) return;
+		try {
+			if (!window.frappe || !frappe.Chart) return;
+			new frappe.Chart(el, {
+				data: {
+					labels: trend.labels.map(monthLabel),
+					datasets: [
+						{ name: "الإيرادات", values: trend.revenue || [] },
+						{ name: "المصروفات", values: trend.expense || [] },
+					],
+				},
+				type: "bar",
+				height: 260,
+				colors: ["#2563eb", "#dc2626"],
+				truncateLegends: 0,
+				axisOptions: {
+					shortenYAxisNumbers: 1,
+					xAxisMode: "tick",
+					numberFormatter: function (v) { return fmtMoney(v); },
+				},
+				tooltipOptions: { formatTooltipY: function (v) { return fmtMoney(v); } },
+			});
+		} catch (e) { /* chart is progressive enhancement */ }
+	}
+
+	function renderDashboard() {
+		injectCCStyles();
+		content.html('<div class="aws-cc"><div class="aws-cc-card" style="color:#64748b">جارٍ تحميل مركز القيادة المحاسبي…</div></div>');
+
+		callAPI("omnexa_accounting.accounting_workspace_api.get_command_center", {
+			period: state.period || "month",
+		}).then(function (data) {
+			data = data || {};
+			renderCC(data);
+		}).catch(function (e) { showError(e); });
 	}
 
 	function renderDoctype(cfg) {
@@ -705,7 +1044,6 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			// a stale cache entry would hide the create/delete affordances.
 			delete frappe.perm.doctype_perm[cfg.doctype];
 			var canNew = canCreate(cfg.doctype);
-			var deletable = canDelete(cfg.doctype);
 
 			var header =
 				'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">' +
@@ -742,28 +1080,18 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 					var label = fmap[f] && fmap[f].label ? fmap[f].label : f;
 					html += "<th>" + esc(label) + "</th>";
 				});
-				html += "<th>آخر تعديل</th>" + (deletable ? "<th></th>" : "") + "</tr></thead><tbody>";
+				html += "<th>آخر تعديل</th></tr></thead><tbody>";
 				rows.forEach(function (r) {
 					html += '<tr class="aws-row" data-name="' + esc(r.name) + '" style="cursor:pointer">';
 					html += "<td><b>" + esc(r.name) + "</b></td>";
 					cols.forEach(function (f) { html += "<td>" + fmt(r[f]) + "</td>"; });
 					html += "<td style='color:#94a3b8;font-size:12px'>" + esc((r.modified || "").slice(0, 10)) + "</td>";
-					if (deletable) {
-						html += '<td class="aws-del-cell" data-name="' + esc(r.name) + '" style="text-align:center;width:40px">' +
-							'<button class="btn btn-xs btn-danger aws-del" title="حذف (للمدير فقط)"><i class="fa fa-trash"></i></button></td>';
-					}
 					html += "</tr>";
 				});
 				html += "</tbody></table>";
 				wrap.html(html);
-				wrap.find(".aws-row").on("click", function (e) {
-					if ($(e.target).closest(".aws-del-cell").length) return;
+				wrap.find(".aws-row").on("click", function () {
 					openDoc(cfg.doctype, $(this).attr("data-name"));
-				});
-				wrap.find(".aws-del").on("click", function (e) {
-					e.stopPropagation();
-					var name = $(this).closest(".aws-del-cell").attr("data-name");
-					deleteDoc(cfg.doctype, name, function () { renderDoctype(cfg); });
 				});
 			}).catch(function (e) {
 				content.find(".aws-table-wrap").html(

@@ -9,6 +9,9 @@ DocTypes; no duplicated business logic.
 
 from __future__ import annotations
 
+import re
+from datetime import date, timedelta
+
 import frappe
 from frappe import _
 
@@ -131,3 +134,823 @@ def get_workspace_context(company: str | None = None) -> dict:
 		)
 
 	return ctx
+
+
+# =============================================================================
+# Accounting Command Center — live aggregations for the workspace dashboard
+# =============================================================================
+
+_PERIOD_KEYS = ("month", "quarter", "year", "all")
+
+_CASH_NAME_RE = re.compile(r"cash|petty|till|خزينة|نقد|صندوق", re.I)
+_BANK_NAME_RE = re.compile(r"bank|بنك", re.I)
+
+_DOC_LABELS = {
+	"Journal Entry": "قيد يومية",
+	"Sales Invoice": "فاتورة مبيعات",
+	"Purchase Invoice": "فاتورة مشتريات",
+	"Payment Entry": "سند دفع/قبض",
+	"Stock Entry": "حركة مخزون",
+	"Delivery Note": "إذن تسليم",
+	"Purchase Receipt": "إشعار استلام",
+}
+
+_DOC_STATUS = {0: ("مسودة", "warn"), 1: ("معتمد", "ok"), 2: ("ملغي", "bad")}
+
+
+def _period_window(key: str) -> dict:
+	"""To-date window for the selected period plus the equal-length previous window."""
+	today = date.today()
+	if key == "month":
+		start = today.replace(day=1)
+		label = "هذا الشهر"
+	elif key == "quarter":
+		q_month = ((today.month - 1) // 3) * 3 + 1
+		start = today.replace(month=q_month, day=1)
+		label = "هذا الربع"
+	elif key == "year":
+		start = today.replace(month=1, day=1)
+		label = "هذه السنة"
+	else:
+		return {"key": "all", "label": "كل الفترات", "from_date": None, "to_date": None,
+				"prev_from": None, "prev_to": None}
+
+	# previous window = same elapsed length immediately before `start`
+	elapsed = (today - start).days
+	prev_end = start - timedelta(days=1)
+	prev_start = prev_end - timedelta(days=elapsed)
+	return {
+		"key": key,
+		"label": label,
+		"from_date": start,
+		"to_date": today,
+		"prev_from": prev_start,
+		"prev_to": prev_end,
+	}
+
+
+def _je_filters(company, branch, activity, frm, to, prefix="je"):
+	"""Shared WHERE fragments for JE-line queries. Returns (sql, params)."""
+	sql, params = [], [company]
+	sql.append(f"{prefix}.docstatus = 1")
+	sql.append(f"{prefix}.company = %s")
+	if frm:
+		sql.append(f"{prefix}.posting_date >= %s")
+		params.append(frm)
+	if to:
+		sql.append(f"{prefix}.posting_date <= %s")
+		params.append(to)
+	if branch:
+		sql.append(f"{prefix}.branch = %s")
+		params.append(branch)
+	if activity:
+		sql.append(
+			"COALESCE(NULLIF(jea.activity, ''), je.activity) = %s"
+		)
+		params.append(activity)
+	return " AND ".join(sql), params
+
+
+def _je_class_totals(company, branch, activity, frm, to, account_class):
+	"""Return (debit, credit) totals for JE lines whose account has account_class."""
+	where, params = _je_filters(company, branch, activity, frm, to)
+	row = frappe.db.sql(
+		f"""SELECT COALESCE(SUM(jea.debit),0) d, COALESCE(SUM(jea.credit),0) c
+			FROM `tabJournal Entry Account` jea
+			JOIN `tabJournal Entry` je ON je.name = jea.parent
+			JOIN `tabChart of Account` coa ON coa.name = jea.account
+			WHERE {where} AND coa.account_class = %s""",
+		params + [account_class],
+		as_dict=True,
+	)[0]
+	return float(row.d or 0), float(row.c or 0)
+
+
+def _cash_bank_split(company, branch, activity, as_of=None):
+	"""Current cash vs bank balances from JE lines on cash/bank leaf accounts."""
+	accounts = frappe.db.sql(
+		"""SELECT name, account_name, account_name_ar, is_cash_account, is_bank_account
+		   FROM `tabChart of Account`
+		   WHERE company=%s AND is_group=0 AND account_class='Asset'""",
+		(company,), as_dict=True,
+	)
+	cash_names, bank_names = [], []
+	for a in accounts:
+		name = (a.account_name or "") + " " + (a.account_name_ar or "")
+		is_bank = bool(a.is_bank_account) or bool(_BANK_NAME_RE.search(name))
+		is_cash = bool(a.is_cash_account) or bool(_CASH_NAME_RE.search(name))
+		if is_bank:
+			bank_names.append(a.name)
+		elif is_cash:
+			cash_names.append(a.name)
+	if not (cash_names or bank_names):
+		return 0.0, 0.0
+
+	def _bal(names):
+		if not names:
+			return 0.0
+		where, params = _je_filters(company, branch, activity, None, as_of)
+		row = frappe.db.sql(
+			f"""SELECT COALESCE(SUM(jea.debit - jea.credit),0) bal
+				FROM `tabJournal Entry Account` jea
+				JOIN `tabJournal Entry` je ON je.name = jea.parent
+				WHERE {where} AND jea.account IN %s""",
+			params + [tuple(names)], as_dict=True,
+		)[0]
+		return float(row.bal or 0)
+
+	return _bal(cash_names), _bal(bank_names)
+
+
+def _party_outstanding(doctype, company, branch, activity, as_of=None):
+	"""Outstanding amount. as_of=None → live outstanding_amount; else reconstruct
+	grand_total minus Payment-Entry allocations posted on/before as_of."""
+	table = f"`tab{doctype}`"
+	filters, params = ["company=%s", "docstatus=1"], [company]
+	if branch:
+		filters.append("branch=%s")
+		params.append(branch)
+	if activity:
+		filters.append("activity=%s")
+		params.append(activity)
+	where = " AND ".join(filters)
+
+	if as_of is None:
+		row = frappe.db.sql(
+			f"SELECT COUNT(*) c, COALESCE(SUM(outstanding_amount),0) o FROM {table} "
+			f"WHERE {where} AND outstanding_amount > 0",
+			params, as_dict=True,
+		)[0]
+		return int(row.c or 0), float(row.o or 0)
+
+	# historical reconstruction: billed up to as_of minus allocated receipts/payments
+	row = frappe.db.sql(
+		f"""SELECT COALESCE(SUM(x.bal),0) o, COUNT(*) c FROM (
+				SELECT t.grand_total - COALESCE(p.paid,0) AS bal
+				FROM {table} t
+				LEFT JOIN (
+					SELECT r.reference_name, SUM(r.allocated_amount) paid
+					FROM `tabPayment Entry Reference` r
+					JOIN `tabPayment Entry` pe ON pe.name = r.parent
+					WHERE r.reference_doctype = %s AND pe.docstatus = 1
+					  AND pe.company = %s AND pe.posting_date <= %s
+					GROUP BY r.reference_name
+				) p ON p.reference_name = t.name
+				WHERE {where} AND t.posting_date <= %s
+			) x WHERE x.bal > 0""",
+		[doctype] + params[:1] + [as_of] + params + [as_of],
+		as_dict=True,
+	)[0]
+	return int(row.c or 0), float(row.o or 0)
+
+
+def _overdue_payables(company, branch, activity, as_of=None):
+	"""Purchase invoices past due_date with money still owed (optionally as of a date)."""
+	filters, params = ["company=%s", "docstatus=1"], [company]
+	if branch:
+		filters.append("branch=%s")
+		params.append(branch)
+	if activity:
+		filters.append("activity=%s")
+		params.append(activity)
+	where = " AND ".join(filters)
+
+	if as_of is None:
+		row = frappe.db.sql(
+			f"""SELECT COUNT(*) c, COALESCE(SUM(outstanding_amount),0) o
+				FROM `tabPurchase Invoice` WHERE {where}
+				AND outstanding_amount > 0 AND due_date < CURDATE()""",
+			params, as_dict=True,
+		)[0]
+		return int(row.c or 0), float(row.o or 0)
+
+	row = frappe.db.sql(
+		f"""SELECT COALESCE(SUM(x.bal),0) o, COUNT(*) c FROM (
+				SELECT t.grand_total - COALESCE(p.paid,0) AS bal
+				FROM `tabPurchase Invoice` t
+				LEFT JOIN (
+					SELECT r.reference_name, SUM(r.allocated_amount) paid
+					FROM `tabPayment Entry Reference` r
+					JOIN `tabPayment Entry` pe ON pe.name = r.parent
+					WHERE r.reference_doctype = 'Purchase Invoice' AND pe.docstatus = 1
+					  AND pe.company = %s AND pe.posting_date <= %s
+					GROUP BY r.reference_name
+				) p ON p.reference_name = t.name
+				WHERE {where} AND t.posting_date <= %s AND t.due_date <= %s
+			) x WHERE x.bal > 0""",
+		[company, as_of] + params + [as_of, as_of],
+		as_dict=True,
+	)[0]
+	return int(row.c or 0), float(row.o or 0)
+
+
+def _overdue_receivables(company, branch, activity):
+	filters, params = ["company=%s", "docstatus=1"], [company]
+	if branch:
+		filters.append("branch=%s")
+		params.append(branch)
+	if activity:
+		filters.append("activity=%s")
+		params.append(activity)
+	where = " AND ".join(filters)
+	row = frappe.db.sql(
+		f"""SELECT COUNT(*) c, COALESCE(SUM(outstanding_amount),0) o
+			FROM `tabSales Invoice` WHERE {where}
+			AND outstanding_amount > 0 AND due_date < CURDATE()""",
+		params, as_dict=True,
+	)[0]
+	return int(row.c or 0), float(row.o or 0)
+
+
+def _inventory_value(company, branch, activity, as_of=None):
+	"""Sum of stock_value on the latest SLE per item+warehouse (optionally as of a date)."""
+	filters, params = ["s.is_cancelled = 0", "s.company = %s"], [company]
+	if branch:
+		filters.append("s.branch = %s")
+		params.append(branch)
+	if activity:
+		filters.append("s.activity = %s")
+		params.append(activity)
+	where = " AND ".join(filters)
+	date_cond = ""
+	if as_of:
+		date_cond = " AND s.posting_date <= %s"
+		params.append(as_of)
+	row = frappe.db.sql(
+		f"""SELECT COALESCE(SUM(s.stock_value),0) v FROM `tabStock Ledger Entry` s
+			WHERE {where}{date_cond}
+			AND NOT EXISTS (
+				SELECT 1 FROM `tabStock Ledger Entry` s2
+				WHERE s2.item_code = s.item_code AND s2.warehouse = s.warehouse
+				  AND s2.is_cancelled = 0
+				  {'AND s2.posting_date <= %s' if as_of else ''}
+				  AND (s2.posting_date > s.posting_date
+				       OR (s2.posting_date = s.posting_date AND s2.creation > s.creation))
+			)""",
+		params + ([as_of] if as_of else []),
+		as_dict=True,
+	)[0]
+	return float(row.v or 0)
+
+
+def _project_costs(company, branch, activity, as_of=None):
+	"""Net expense debits tagged to projects (all-time stock of project costs)."""
+	where, params = _je_filters(company, branch, activity, None, as_of)
+	row = frappe.db.sql(
+		f"""SELECT COALESCE(SUM(jea.debit - jea.credit),0) v
+			FROM `tabJournal Entry Account` jea
+			JOIN `tabJournal Entry` je ON je.name = jea.parent
+			JOIN `tabChart of Account` coa ON coa.name = jea.account
+			WHERE {where} AND coa.account_class = 'Expense'
+			  AND jea.project IS NOT NULL AND jea.project != ''""",
+		params, as_dict=True,
+	)[0]
+	return float(row.v or 0)
+
+
+def _delta(current, previous):
+	if previous in (None, 0):
+		return None
+	return round(((current - previous) / abs(previous)) * 100, 1)
+
+
+def _kpi(key, label, value, prev, icon, tone, tooltip, target, invert=False, money=True):
+	return {
+		"key": key, "label": label, "icon": icon, "tone": tone,
+		"value": round(value, 2), "prev": round(prev, 2) if prev is not None else None,
+		"delta": _delta(value, prev), "invert": invert, "money": money,
+		"tooltip": tooltip, "target": target,
+	}
+
+
+def _session_scope() -> dict:
+	"""Top-bar org context (company/branch/activity) persisted in user defaults."""
+	try:
+		from omnexa_core.omnexa_core.session_context import get_view_context
+		return get_view_context() or {}
+	except Exception:
+		return {}
+
+
+@frappe.whitelist()
+def get_command_center(
+	company: str | None = None,
+	branch: str | None = None,
+	activity: str | None = None,
+	period: str = "month",
+) -> dict:
+	"""Full Accounting Command Center payload — every figure computed live.
+
+	Scope (company/branch/activity) defaults to the desk top-bar context;
+	explicit args override it.
+	"""
+	frappe.has_permission("Journal Entry", "read", throw=True)
+	scope = _session_scope()
+	if company is None:
+		company = scope.get("company")
+	if branch is None and not scope.get("view_all_branches"):
+		branch = scope.get("branch")
+	if activity is None:
+		activity = scope.get("selected_activity")
+	company = _company([company] if company else None)
+	if not company:
+		return {"meta": {"company": None}}
+
+	period = period if period in _PERIOD_KEYS else "month"
+	win = _period_window(period)
+	frm, to = win["from_date"], win["to_date"]
+	pfrm, pto = win["prev_from"], win["prev_to"]
+
+	scope_bits = [company]
+	if branch:
+		scope_bits.append(scope.get("branch_label") or branch)
+	elif scope.get("view_all_branches"):
+		scope_bits.append("كل الفروع")
+	if activity:
+		scope_bits.append(scope.get("selected_activity_label") or activity)
+
+	ctx = {
+		"meta": {
+			"company": company,
+			"branch": branch or None,
+			"activity": activity or None,
+			"period": win,
+			"currency": frappe.db.get_value("Company", company, "default_currency") or "",
+			"scope_label": " · ".join(b for b in scope_bits if b),
+		},
+	}
+
+	# filter dropdown data (kept for API consumers; the page uses top-bar scope)
+	ctx["branches"] = [
+		{"value": b.name, "label": b.branch_name or b.name}
+		for b in frappe.get_all("Branch", filters={"company": company},
+							fields=["name", "branch_name"], order_by="branch_name")
+	]
+	ctx["activities"] = [
+		{"value": a.activity_code,
+		 "label": a.activity_name_ar or a.activity_name_en or a.activity_code}
+		for a in frappe.get_all("Activity", filters={"status": "Active"},
+							fields=["activity_code", "activity_name_ar", "activity_name_en"],
+							order_by="sort_order", limit=100)
+	]
+
+	if not (_can_accountant() or _can_manager()):
+		ctx["restricted"] = True
+		return ctx
+
+	# ---------------- 10 KPIs ----------------
+	rev_d, rev_c = _je_class_totals(company, branch, activity, frm, to, "Revenue")
+	exp_d, exp_c = _je_class_totals(company, branch, activity, frm, to, "Expense")
+	revenue = rev_c - rev_d
+	expenses = exp_d - exp_c
+	net_profit = revenue - expenses
+
+	prev_rev_d, prev_rev_c = _je_class_totals(company, branch, activity, pfrm, pto, "Revenue") if pfrm else (0, 0)
+	prev_exp_d, prev_exp_c = _je_class_totals(company, branch, activity, pfrm, pto, "Expense") if pfrm else (0, 0)
+	prev_revenue = prev_rev_c - prev_rev_d
+	prev_expenses = prev_exp_d - prev_exp_c
+	prev_profit = prev_revenue - prev_expenses
+
+	cash, bank = _cash_bank_split(company, branch, activity)
+	prev_cash, prev_bank = _cash_bank_split(company, branch, activity, as_of=pto) if pto else (None, None)
+
+	deb_count, debtors = _party_outstanding("Sales Invoice", company, branch, activity)
+	cred_count, creditors = _party_outstanding("Purchase Invoice", company, branch, activity)
+	prev_debt_count, prev_debtors = _party_outstanding("Sales Invoice", company, branch, activity, as_of=pto) if pto else (0, None)
+	prev_cred_count, prev_creditors = _party_outstanding("Purchase Invoice", company, branch, activity, as_of=pto) if pto else (0, None)
+
+	inv_value = _inventory_value(company, branch, activity)
+	prev_inv = _inventory_value(company, branch, activity, as_of=pto) if pto else None
+
+	proj_cost = _project_costs(company, branch, activity)
+	prev_proj = _project_costs(company, branch, activity, as_of=pto) if pto else None
+
+	od_pay_count, overdue_pay = _overdue_payables(company, branch, activity)
+	prev_od_count, prev_overdue_pay = _overdue_payables(company, branch, activity, as_of=pto) if pto else (0, None)
+	od_rec_count, overdue_rec = _overdue_receivables(company, branch, activity)
+
+	ctx["kpis"] = [
+		_kpi("revenue", "إجمالي الإيرادات", revenue, prev_revenue, "line-chart",
+			 "ok", "صافي الدائن على حسابات الإيرادات (account_class=Revenue) في القيود المعتمدة خلال الفترة", "rp_pl"),
+		_kpi("expenses", "إجمالي المصروفات", expenses, prev_expenses, "bar-chart",
+			 "warn", "صافي المدين على حسابات المصروفات (account_class=Expense) في القيود المعتمدة خلال الفترة", "rp_pl", invert=True),
+		_kpi("net_profit", "صافي الأرباح", net_profit, prev_profit, "money",
+			 "ok" if net_profit >= 0 else "bad", "الإيرادات ناقص المصروفات خلال الفترة", "rp_pl"),
+		_kpi("cash", "الأرصدة النقدية", cash, prev_cash, "money",
+			 "info", "رصيد حسابات النقدية (صندوق/خزينة) حتى تاريخه — من القيود المعتمدة", "bank"),
+		_kpi("bank", "أرصدة البنوك", bank, prev_bank, "university",
+			 "info", "رصيد الحسابات البنكية حتى تاريخه — من القيود المعتمدة", "bank"),
+		_kpi("debtors", "العملاء المدينون", debtors, prev_debtors, "address-book",
+			 "info", "إجمالي المستحق على فواتير المبيعات المعتمدة غير المسددة", "rp_ar"),
+		_kpi("creditors", "الموردون الدائنون", creditors, prev_creditors, "truck",
+			 "info", "إجمالي المستحق للموردين على فواتير المشتريات المعتمدة غير المسددة", "rp_ap"),
+		_kpi("inventory", "قيمة المخزون", inv_value, prev_inv, "cube",
+			 "info", "مجموع قيمة المخزون.latest SLE لكل صنف+مستودع حتى تاريخه", "inv"),
+		_kpi("project_costs", "تكلفة المشروعات الجارية", proj_cost, prev_proj, "briefcase",
+			 "warn", "صافي المصروفات الموسومة بمشروعات في القيود المعتمدة حتى تاريخه", "project"),
+		_kpi("overdue_pay", "المستحقات المتأخرة", overdue_pay, prev_overdue_pay, "exclamation-triangle",
+			 "bad", f"فواتير مشتريات متأخرة السداد ({od_pay_count} فاتورة) — ذمم متأخرة التحصيل للعملاء: {od_rec_count} فاتورة / {overdue_rec:,.0f}", "rp_ap", invert=True),
+	]
+
+	# ---------------- alerts & actions ----------------
+	alerts = []
+
+	def _count(dt, extra=None):
+		f = {"company": company, "docstatus": 0}
+		if branch:
+			f["branch"] = branch
+		if extra:
+			f.update(extra)
+		return _counts(dt, f)
+
+	draft_je = _count("Journal Entry")
+	if draft_je:
+		alerts.append({"severity": "warn", "icon": "book", "title": f"{draft_je} قيد يومية مسودة",
+					   "detail": "قيود لم تُعتمد بعد — راجعها واعتمدها أو احذفها",
+					   "action": {"label": "مراجعة القيود", "type": "list", "target": "Journal Entry"}})
+	draft_si = _count("Sales Invoice")
+	draft_pi = _count("Purchase Invoice")
+	if draft_si or draft_pi:
+		alerts.append({"severity": "warn", "icon": "file-text-o", "title": "فواتير غير معتمدة",
+					   "detail": f"مبيعات: {draft_si} — مشتريات: {draft_pi}",
+					   "action": {"label": "عرض الفواتير", "type": "list", "target": "Sales Invoice"}})
+	if od_rec_count:
+		alerts.append({"severity": "danger", "icon": "clock-o", "title": "ذمم متأخرة التحصيل",
+					   "detail": f"{od_rec_count} فاتورة متأخرة — {overdue_rec:,.0f}",
+					   "action": {"label": "تقرير المتأخرات", "type": "report", "target": "Overdue Receivables"}})
+	if od_pay_count:
+		alerts.append({"severity": "danger", "icon": "credit-card", "title": "مستحقات متأخرة السداد",
+					   "detail": f"{od_pay_count} فاتورة مشتريات متأخرة — {overdue_pay:,.0f}",
+					   "action": {"label": "أعمار ذمم الموردين", "type": "report", "target": "Payables Aging"}})
+
+	# low / dead stock
+	stock_rows = frappe.db.sql(
+		"""SELECT s.item_code, i.item_name, i.reorder_level,
+				SUM(s.qty_in - s.qty_out) qty, MAX(s.posting_date) last_move
+			FROM `tabStock Ledger Entry` s
+			LEFT JOIN `tabItem` i ON i.item_code = s.item_code
+			WHERE s.is_cancelled = 0 AND s.company = %s
+			  {branch_f}{act_f}
+			GROUP BY s.item_code, i.item_name, i.reorder_level""".format(
+			branch_f=" AND s.branch = %s" if branch else "",
+			act_f=" AND s.activity = %s" if activity else "",
+		),
+		([company] + ([branch] if branch else []) + ([activity] if activity else [])),
+		as_dict=True,
+	)
+	low_stock = [r for r in stock_rows if (r.reorder_level or 0) > 0 and (r.qty or 0) < r.reorder_level]
+	dead_stock = [r for r in stock_rows if (r.qty or 0) > 0 and r.last_move and
+				  str(r.last_move) < str(date.today() - timedelta(days=90))]
+	if low_stock:
+		alerts.append({"severity": "warn", "icon": "cube", "title": f"{len(low_stock)} صنف تحت حد الطلب",
+					   "detail": "أصناف وصلت للحد الأدنى للمخزون — راجع أوامر الشراء",
+					   "action": {"label": "رصيد المخزون", "type": "report", "target": "Stock Balance"}})
+	if dead_stock:
+		alerts.append({"severity": "info", "icon": "archive", "title": f"{len(dead_stock)} صنف راكد",
+					   "detail": "أصناف لها رصيد دون حركة منذ أكثر من 90 يوم",
+					   "action": {"label": "تقرير الركود", "type": "report", "target": "Dead Stock Report"}})
+
+	# projects over budget (period expense vs approved budget)
+	proj_rows = _project_period_totals(company, branch, activity, frm, to)
+	over_budget = [p for p in proj_rows
+				   if p.get("approved_budget") and p["approved_budget"] > 0
+				   and p.get("expense", 0) > p["approved_budget"]]
+	if over_budget:
+		alerts.append({"severity": "danger", "icon": "exclamation-circle", "title": "مشروعات تجاوزت ميزانيتها",
+					   "detail": "، ".join(p["project_name"] or p["name"] for p in over_budget[:3]),
+					   "action": {"label": "تحليل المشروعات", "type": "section", "target": "projects"}})
+
+	# purchase orders with no submitted invoice referencing them
+	unbilled_po = frappe.db.sql(
+		"""SELECT COUNT(*) c FROM `tabPurchase Order` po
+		   WHERE po.company=%s AND po.docstatus=1
+		     AND NOT EXISTS (
+				SELECT 1 FROM `tabPurchase Invoice` pi
+				WHERE pi.po_reference = po.name AND pi.docstatus = 1)""",
+		(company,), as_dict=True)[0].c
+	if unbilled_po:
+		alerts.append({"severity": "info", "icon": "shopping-cart", "title": f"{unbilled_po} أمر شراء غير مفوتر بالكامل",
+					   "detail": "أوامر شراء لها مبالغ لم تُفوتر بعد",
+					   "action": {"label": "الأوامر غير المفوترة", "type": "report", "target": "Unbilled Purchase Orders"}})
+
+	ctx["alerts"] = alerts[:10]
+
+	# ---------------- project financial analysis ----------------
+	ctx["projects"] = _project_table(company, branch, activity, frm, to, proj_rows)
+
+	# ---------------- trend (monthly revenue vs expense) ----------------
+	ctx["trend"] = _monthly_trend(company, branch, activity)
+
+	# ---------------- expense mix ----------------
+	ctx["expense_mix"] = frappe.db.sql(
+		"""SELECT jea.account AS account,
+				COALESCE(SUM(jea.debit - jea.credit),0) AS amount
+			FROM `tabJournal Entry Account` jea
+			JOIN `tabJournal Entry` je ON je.name = jea.parent
+			JOIN `tabChart of Account` coa ON coa.name = jea.account
+			WHERE {w} AND coa.account_class = 'Expense'
+			GROUP BY jea.account ORDER BY amount DESC LIMIT 8""".format(
+			w=_je_filters(company, branch, activity, frm, to)[0]),
+		_je_filters(company, branch, activity, frm, to)[1], as_dict=True,
+	)
+
+	# ---------------- inventory ----------------
+	ctx["inventory"] = _inventory_panel(company, branch, activity, frm, to, stock_rows)
+
+	# server-side permission map for quick actions (client perm cache is unreliable here)
+	ctx["permissions"] = {
+		dt: {
+			"create": bool(frappe.has_permission(dt, "create")),
+			"write": bool(frappe.has_permission(dt, "write")),
+			"delete": bool(frappe.has_permission(dt, "delete")),
+		}
+		for dt in [
+			"Journal Entry", "Payment Entry", "Sales Invoice", "Purchase Invoice",
+			"Purchase Receipt", "Delivery Note", "Stock Entry", "Stock Reconciliation",
+			"Purchase Order", "Project", "Budget", "Bank Reconciliation",
+			"Bank Statement Import",
+		]
+	}
+
+	# ---------------- recent operations ----------------
+	ctx["recent_ops"] = _recent_operations(company, branch, activity)
+
+	return ctx
+
+
+def _project_period_totals(company, branch, activity, frm, to):
+	"""Per-project revenue/expense from JE lines in the selected window."""
+	where, params = _je_filters(company, branch, activity, frm, to)
+	where += " AND jea.project IS NOT NULL AND jea.project != ''"
+	return frappe.db.sql(
+		f"""SELECT jea.project AS name,
+				SUM(CASE WHEN coa.account_class='Revenue' THEN jea.credit - jea.debit ELSE 0 END) AS revenue,
+				SUM(CASE WHEN coa.account_class='Expense' THEN jea.debit - jea.credit ELSE 0 END) AS expense
+			FROM `tabJournal Entry Account` jea
+			JOIN `tabJournal Entry` je ON je.name = jea.parent
+			JOIN `tabChart of Account` coa ON coa.name = jea.account
+			WHERE {where}
+			GROUP BY jea.project""",
+		params, as_dict=True,
+	)
+
+
+def _project_table(company, branch, activity, frm, to, je_rows):
+	je_map = {r["name"]: r for r in je_rows}
+	projects = frappe.get_all(
+		"Project",
+		filters={"company": company},
+		fields=["name", "project_name", "status", "progress", "contract_value",
+				"approved_budget", "planned_cost", "actual_cost",
+				"start_date", "end_date"],
+		order_by="modified desc", limit=50,
+	)
+	out = []
+	for p in projects:
+		je = je_map.get(p["name"], {})
+		rev = float(je.get("revenue") or 0)
+		exp = float(je.get("expense") or 0)
+		budget = float(p.get("approved_budget") or 0) or float(p.get("planned_cost") or 0)
+		out.append({
+			"name": p["name"],
+			"project_name": p.get("project_name") or p["name"],
+			"status": p.get("status"),
+			"progress": float(p.get("progress") or 0),
+			"contract_value": float(p.get("contract_value") or 0),
+			"approved_budget": budget,
+			"planned_cost": float(p.get("planned_cost") or 0),
+			"actual_cost": float(p.get("actual_cost") or 0),
+			"revenue": rev,
+			"expense": exp,
+			"profit": rev - exp,
+			"budget_used_pct": round((exp / budget) * 100, 1) if budget > 0 else None,
+		})
+	# projects seen only in JE lines (not in Project master)
+	known = {p["name"] for p in projects}
+	for name, je in je_map.items():
+		if name not in known:
+			rev = float(je.get("revenue") or 0)
+			exp = float(je.get("expense") or 0)
+			out.append({"name": name, "project_name": name, "status": "—",
+						"progress": None, "contract_value": 0, "approved_budget": 0,
+						"planned_cost": 0, "actual_cost": 0,
+						"revenue": rev, "expense": exp, "profit": rev - exp,
+						"budget_used_pct": None})
+	out.sort(key=lambda r: r["expense"] + r["revenue"], reverse=True)
+	return out[:25]
+
+
+def _monthly_trend(company, branch, activity):
+	"""Last 6 calendar months of revenue vs expense."""
+	where, params = _je_filters(company, branch, activity, None, None)
+	rows = frappe.db.sql(
+		f"""SELECT DATE_FORMAT(je.posting_date, '%%Y-%%m') m,
+				SUM(CASE WHEN coa.account_class='Revenue' THEN jea.credit - jea.debit ELSE 0 END) rev,
+				SUM(CASE WHEN coa.account_class='Expense' THEN jea.debit - jea.credit ELSE 0 END) exp
+			FROM `tabJournal Entry Account` jea
+			JOIN `tabJournal Entry` je ON je.name = jea.parent
+			JOIN `tabChart of Account` coa ON coa.name = jea.account
+			WHERE {where} AND je.posting_date >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
+			GROUP BY m ORDER BY m""",
+		params, as_dict=True,
+	)
+	data = {r["m"]: {"revenue": float(r.rev or 0), "expense": float(r.exp or 0)} for r in rows}
+	labels, revenue, expense = [], [], []
+	today = date.today()
+	y, mth = today.year, today.month
+	seq = []
+	for i in range(5, -1, -1):
+		mm = mth - i
+		yy = y
+		while mm <= 0:
+			mm += 12
+			yy -= 1
+		seq.append(f"{yy:04d}-{mm:02d}")
+	for ym in seq:
+		d = data.get(ym, {})
+		labels.append(ym)
+		revenue.append(round(d.get("revenue", 0), 2))
+		expense.append(round(d.get("expense", 0), 2))
+	return {"labels": labels, "revenue": revenue, "expense": expense}
+
+
+def _inventory_panel(company, branch, activity, frm, to, stock_rows):
+	# period in/out
+	filters, params = ["is_cancelled = 0", "company = %s"], [company]
+	if branch:
+		filters.append("branch = %s")
+		params.append(branch)
+	if activity:
+		filters.append("activity = %s")
+		params.append(activity)
+	where = " AND ".join(filters)
+	if frm:
+		where += " AND posting_date >= %s"
+		params.append(frm)
+	if to:
+		where += " AND posting_date <= %s"
+		params.append(to)
+	mv = frappe.db.sql(
+		f"""SELECT COALESCE(SUM(qty_in),0) qi, COALESCE(SUM(qty_out),0) qo
+			FROM `tabStock Ledger Entry` WHERE {where}""",
+		params, as_dict=True)[0]
+	transfers = frappe.db.count("Stock Entry", {
+		"company": company, "docstatus": 1, "purpose": "Material Transfer",
+		**({"posting_date": ["between", [frm, to]]} if frm and to else {}),
+	})
+	# warehouse values (latest SLE per item+warehouse)
+	wh_filters, wh_params = ["s.is_cancelled = 0", "s.company = %s"], [company]
+	if branch:
+		wh_filters.append("s.branch = %s")
+		wh_params.append(branch)
+	if activity:
+		wh_filters.append("s.activity = %s")
+		wh_params.append(activity)
+	wh_where = " AND ".join(wh_filters)
+	by_wh = frappe.db.sql(
+		f"""SELECT s.warehouse AS warehouse, COALESCE(SUM(s.stock_value),0) AS value,
+				COUNT(DISTINCT s.item_code) AS items
+			FROM `tabStock Ledger Entry` s
+			WHERE {wh_where}
+			AND NOT EXISTS (
+				SELECT 1 FROM `tabStock Ledger Entry` s2
+				WHERE s2.item_code = s.item_code AND s2.warehouse = s.warehouse
+				  AND s2.is_cancelled = 0
+				  AND (s2.posting_date > s.posting_date
+				       OR (s2.posting_date = s.posting_date AND s2.creation > s.creation))
+			)
+			GROUP BY s.warehouse ORDER BY value DESC LIMIT 8""",
+		wh_params, as_dict=True,
+	)
+	recent = frappe.db.sql(
+		f"""SELECT posting_date, item_code, warehouse, qty_in, qty_out,
+				valuation_rate, voucher_type, voucher_no, project
+			FROM `tabStock Ledger Entry`
+			WHERE {where} ORDER BY posting_date DESC, creation DESC LIMIT 10""",
+		params, as_dict=True,
+	)
+	low = sorted(
+		[{"item_code": r.item_code, "item_name": r.item_name, "qty": float(r.qty or 0),
+		  "reorder_level": float(r.reorder_level or 0)} for r in stock_rows
+		 if (r.reorder_level or 0) > 0 and (r.qty or 0) < r.reorder_level],
+		key=lambda r: r["qty"])[:8]
+	dead = [{"item_code": r.item_code, "item_name": r.item_name, "qty": float(r.qty or 0),
+			 "last_move": str(r.last_move)[:10]} for r in stock_rows
+			if (r.qty or 0) > 0 and r.last_move and
+			str(r.last_move) < str(date.today() - timedelta(days=90))][:8]
+	items_with_stock = sum(1 for r in stock_rows if (r.qty or 0) > 0)
+	return {
+		"value": _inventory_value(company, branch, activity),
+		"items_with_stock": items_with_stock,
+		"qty_in": float(mv.qi or 0),
+		"qty_out": float(mv.qo or 0),
+		"transfers": int(transfers or 0),
+		"low_stock": low,
+		"dead_stock": dead,
+		"by_warehouse": [{"warehouse": w.warehouse, "value": float(w.value or 0),
+						  "items": int(w["items"] or 0)} for w in by_wh],
+		"recent": [{"date": str(r.posting_date)[:10], "item": r.item_code,
+					"item_name": r.item_code, "warehouse": r.warehouse,
+					"qty_in": float(r.qty_in or 0), "qty_out": float(r.qty_out or 0),
+					"rate": float(r.valuation_rate or 0),
+					"voucher": f"{r.voucher_type}:{r.voucher_no}",
+					"project": r.project or ""} for r in recent],
+	}
+
+
+def _recent_operations(company, branch, activity):
+	"""Unified latest-operations feed across financial + stock documents."""
+	ops = []
+
+	# Journal entries (amount from lines)
+	je_where = "je.company = %s"
+	je_params = [company]
+	if branch:
+		je_where += " AND je.branch = %s"
+		je_params.append(branch)
+	if activity:
+		je_where += " AND je.activity = %s"
+		je_params.append(activity)
+	jes = frappe.db.sql(
+		f"""SELECT je.name, je.posting_date, je.docstatus, je.owner,
+				je.workflow_state, je.reference
+			FROM `tabJournal Entry` je WHERE {je_where}
+			ORDER BY je.posting_date DESC, je.creation DESC LIMIT 8""",
+		je_params, as_dict=True,
+	)
+	if jes:
+		names = tuple(j.name for j in jes)
+		lines = frappe.db.sql(
+			"""SELECT parent, SUM(debit) amt,
+				   MAX(NULLIF(project,'')) proj,
+				   MAX(NULLIF(party,'')) pty
+			   FROM `tabJournal Entry Account`
+			   WHERE parent IN %s GROUP BY parent""",
+			(names,), as_dict=True,
+		)
+		lmap = {l.parent: l for l in lines}
+		for j in jes:
+			l = lmap.get(j.name, {})
+			ops.append(_op("Journal Entry", j.name, j.posting_date, j.docstatus,
+						   j.owner, j.workflow_state, l.get("proj"),
+						   l.get("pty") or "", float(l.get("amt") or 0),
+						   sub=j.reference or ""))
+
+	def _docs(dt, date_field, amount_field, party_field):
+		meta = frappe.get_meta(dt)
+		f, p = ["company=%s", "docstatus IN (0,1)"], [company]
+		if branch and meta.has_field("branch"):
+			f.append("branch=%s")
+			p.append(branch)
+		if activity and meta.has_field("activity"):
+			f.append("activity=%s")
+			p.append(activity)
+		where = " AND ".join(f)
+		amt = amount_field if amount_field else "0"
+		party = party_field if party_field and meta.has_field(party_field) else "NULL"
+		proj = "project" if meta.has_field("project") else "NULL"
+		return frappe.db.sql(
+			f"""SELECT name, {date_field} d, docstatus, owner, workflow_state,
+					{party} party, {amt} amt, {proj} project
+				FROM `tab{dt}` WHERE {where}
+				ORDER BY {date_field} DESC, creation DESC LIMIT 8""",
+			p, as_dict=True)
+
+	for dt, df, af, pf in [
+		("Sales Invoice", "posting_date", "grand_total", "customer"),
+		("Purchase Invoice", "posting_date", "grand_total", "supplier"),
+		("Payment Entry", "posting_date", "paid_amount", "party"),
+		("Stock Entry", "posting_date", "0", "purpose"),
+		("Delivery Note", "transaction_date", "grand_total", "customer"),
+		("Purchase Receipt", "posting_date", "grand_total", "supplier"),
+	]:
+		try:
+			for r in _docs(dt, df, af, pf):
+				ops.append(_op(dt, r.name, r.d, r.docstatus, r.owner,
+							   r.workflow_state, getattr(r, "project", None),
+							   r.party or "", float(r.amt or 0)))
+		except Exception:
+			frappe.log_error(frappe.get_traceback(), f"command_center ops {dt}")
+
+	ops.sort(key=lambda o: (o["date"] or ""), reverse=True)
+	return ops[:18]
+
+
+def _clean_status(text: str) -> str:
+	"""Drop product-brand prefixes (Omnexa/ERPGenex) from workflow state labels."""
+	if not text:
+		return ""
+	cleaned = re.sub(r"(?i)\b(omnexa|erpgenex)\b\.?\s*", "", text)
+	return re.sub(r"\s+", " ", cleaned).strip(" -–—")
+
+
+def _op(dt, name, d, docstatus, owner, workflow_state, project, party, amount, sub=""):
+	status_label, status_tone = _DOC_STATUS.get(docstatus, ("—", "muted"))
+	if docstatus == 1 and workflow_state:
+		status_label = _clean_status(workflow_state) or status_label
+	return {
+		"doctype": dt, "label": _DOC_LABELS.get(dt, dt), "name": name,
+		"date": str(d)[:10] if d else "", "status": status_label, "tone": status_tone,
+		"owner": owner or "", "project": project or "", "party": party or "",
+		"amount": round(amount, 2), "sub": sub or "",
+	}
