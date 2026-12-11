@@ -414,12 +414,12 @@ def _delta(current, previous):
 	return round(((current - previous) / abs(previous)) * 100, 1)
 
 
-def _kpi(key, label, value, prev, icon, tone, tooltip, target, invert=False, money=True):
+def _kpi(key, value, prev, target, invert=False):
 	return {
-		"key": key, "label": label, "icon": icon, "tone": tone,
+		"key": key,
 		"value": round(value, 2), "prev": round(prev, 2) if prev is not None else None,
-		"delta": _delta(value, prev), "invert": invert, "money": money,
-		"tooltip": tooltip, "target": target,
+		"delta": _delta(value, prev), "invert": invert,
+		"target": target,
 	}
 
 
@@ -477,6 +477,14 @@ def get_command_center(
 			"period": win,
 			"currency": frappe.db.get_value("Company", company, "default_currency") or "",
 			"scope_label": " · ".join(b for b in scope_bits if b),
+			"scope": {
+				"company": company,
+				"branch": branch or None,
+				"branch_label": (scope.get("branch_label") if branch else None),
+				"all_branches": bool(not branch and scope.get("view_all_branches")),
+				"activity": activity or None,
+				"activity_label": (scope.get("selected_activity_label") if activity else None),
+			},
 		},
 	}
 
@@ -488,7 +496,9 @@ def get_command_center(
 	]
 	ctx["activities"] = [
 		{"value": a.activity_code,
-		 "label": a.activity_name_ar or a.activity_name_en or a.activity_code}
+		 "label": a.activity_name_ar or a.activity_name_en or a.activity_code,
+		 "label_ar": a.activity_name_ar or a.activity_name_en or a.activity_code,
+		 "label_en": a.activity_name_en or a.activity_name_ar or a.activity_code}
 		for a in frappe.get_all("Activity", filters={"status": "Active"},
 							fields=["activity_code", "activity_name_ar", "activity_name_en"],
 							order_by="sort_order", limit=100)
@@ -530,26 +540,16 @@ def get_command_center(
 	od_rec_count, overdue_rec = _overdue_receivables(company, branch, activity)
 
 	ctx["kpis"] = [
-		_kpi("revenue", "إجمالي الإيرادات", revenue, prev_revenue, "line-chart",
-			 "ok", "صافي الدائن على حسابات الإيرادات (account_class=Revenue) في القيود المعتمدة خلال الفترة", "rp_pl"),
-		_kpi("expenses", "إجمالي المصروفات", expenses, prev_expenses, "bar-chart",
-			 "warn", "صافي المدين على حسابات المصروفات (account_class=Expense) في القيود المعتمدة خلال الفترة", "rp_pl", invert=True),
-		_kpi("net_profit", "صافي الأرباح", net_profit, prev_profit, "money",
-			 "ok" if net_profit >= 0 else "bad", "الإيرادات ناقص المصروفات خلال الفترة", "rp_pl"),
-		_kpi("cash", "الأرصدة النقدية", cash, prev_cash, "money",
-			 "info", "رصيد حسابات النقدية (صندوق/خزينة) حتى تاريخه — من القيود المعتمدة", "bank"),
-		_kpi("bank", "أرصدة البنوك", bank, prev_bank, "university",
-			 "info", "رصيد الحسابات البنكية حتى تاريخه — من القيود المعتمدة", "bank"),
-		_kpi("debtors", "العملاء المدينون", debtors, prev_debtors, "address-book",
-			 "info", "إجمالي المستحق على فواتير المبيعات المعتمدة غير المسددة", "rp_ar"),
-		_kpi("creditors", "الموردون الدائنون", creditors, prev_creditors, "truck",
-			 "info", "إجمالي المستحق للموردين على فواتير المشتريات المعتمدة غير المسددة", "rp_ap"),
-		_kpi("inventory", "قيمة المخزون", inv_value, prev_inv, "cube",
-			 "info", "مجموع قيمة المخزون.latest SLE لكل صنف+مستودع حتى تاريخه", "inv"),
-		_kpi("project_costs", "تكلفة المشروعات الجارية", proj_cost, prev_proj, "briefcase",
-			 "warn", "صافي المصروفات الموسومة بمشروعات في القيود المعتمدة حتى تاريخه", "project"),
-		_kpi("overdue_pay", "المستحقات المتأخرة", overdue_pay, prev_overdue_pay, "exclamation-triangle",
-			 "bad", f"فواتير مشتريات متأخرة السداد ({od_pay_count} فاتورة) — ذمم متأخرة التحصيل للعملاء: {od_rec_count} فاتورة / {overdue_rec:,.0f}", "rp_ap", invert=True),
+		_kpi("revenue", revenue, prev_revenue, "rp_pl"),
+		_kpi("expenses", expenses, prev_expenses, "rp_pl", invert=True),
+		_kpi("net_profit", net_profit, prev_profit, "rp_pl"),
+		_kpi("cash", cash, prev_cash, "bank"),
+		_kpi("bank", bank, prev_bank, "bank"),
+		_kpi("debtors", debtors, prev_debtors, "rp_ar"),
+		_kpi("creditors", creditors, prev_creditors, "rp_ap"),
+		_kpi("inventory", inv_value, prev_inv, "inv"),
+		_kpi("project_costs", proj_cost, prev_proj, "project"),
+		_kpi("overdue_pay", overdue_pay, prev_overdue_pay, "rp_ap", invert=True),
 	]
 
 	# ---------------- alerts & actions ----------------
@@ -565,23 +565,23 @@ def get_command_center(
 
 	draft_je = _count("Journal Entry")
 	if draft_je:
-		alerts.append({"severity": "warn", "icon": "book", "title": f"{draft_je} قيد يومية مسودة",
-					   "detail": "قيود لم تُعتمد بعد — راجعها واعتمدها أو احذفها",
-					   "action": {"label": "مراجعة القيود", "type": "list", "target": "Journal Entry"}})
+		alerts.append({"severity": "warn", "icon": "book", "key": "draft_je",
+					   "params": {"count": draft_je},
+					   "action": {"label_key": "review_je", "type": "list", "target": "Journal Entry"}})
 	draft_si = _count("Sales Invoice")
 	draft_pi = _count("Purchase Invoice")
 	if draft_si or draft_pi:
-		alerts.append({"severity": "warn", "icon": "file-text-o", "title": "فواتير غير معتمدة",
-					   "detail": f"مبيعات: {draft_si} — مشتريات: {draft_pi}",
-					   "action": {"label": "عرض الفواتير", "type": "list", "target": "Sales Invoice"}})
+		alerts.append({"severity": "warn", "icon": "file-text-o", "key": "draft_invoices",
+					   "params": {"si": draft_si, "pi": draft_pi},
+					   "action": {"label_key": "view_invoices", "type": "list", "target": "Sales Invoice"}})
 	if od_rec_count:
-		alerts.append({"severity": "danger", "icon": "clock-o", "title": "ذمم متأخرة التحصيل",
-					   "detail": f"{od_rec_count} فاتورة متأخرة — {overdue_rec:,.0f}",
-					   "action": {"label": "تقرير المتأخرات", "type": "report", "target": "Overdue Receivables"}})
+		alerts.append({"severity": "danger", "icon": "clock-o", "key": "overdue_receivables",
+					   "params": {"count": od_rec_count, "amount": overdue_rec},
+					   "action": {"label_key": "overdue_report", "type": "report", "target": "Overdue Receivables"}})
 	if od_pay_count:
-		alerts.append({"severity": "danger", "icon": "credit-card", "title": "مستحقات متأخرة السداد",
-					   "detail": f"{od_pay_count} فاتورة مشتريات متأخرة — {overdue_pay:,.0f}",
-					   "action": {"label": "أعمار ذمم الموردين", "type": "report", "target": "Payables Aging"}})
+		alerts.append({"severity": "danger", "icon": "credit-card", "key": "overdue_payables",
+					   "params": {"count": od_pay_count, "amount": overdue_pay},
+					   "action": {"label_key": "payables_aging", "type": "report", "target": "Payables Aging"}})
 
 	# low / dead stock
 	stock_rows = frappe.db.sql(
@@ -602,13 +602,13 @@ def get_command_center(
 	dead_stock = [r for r in stock_rows if (r.qty or 0) > 0 and r.last_move and
 				  str(r.last_move) < str(date.today() - timedelta(days=90))]
 	if low_stock:
-		alerts.append({"severity": "warn", "icon": "cube", "title": f"{len(low_stock)} صنف تحت حد الطلب",
-					   "detail": "أصناف وصلت للحد الأدنى للمخزون — راجع أوامر الشراء",
-					   "action": {"label": "رصيد المخزون", "type": "report", "target": "Stock Balance"}})
+		alerts.append({"severity": "warn", "icon": "cube", "key": "low_stock",
+					   "params": {"count": len(low_stock)},
+					   "action": {"label_key": "stock_balance", "type": "report", "target": "Stock Balance"}})
 	if dead_stock:
-		alerts.append({"severity": "info", "icon": "archive", "title": f"{len(dead_stock)} صنف راكد",
-					   "detail": "أصناف لها رصيد دون حركة منذ أكثر من 90 يوم",
-					   "action": {"label": "تقرير الركود", "type": "report", "target": "Dead Stock Report"}})
+		alerts.append({"severity": "info", "icon": "archive", "key": "dead_stock",
+					   "params": {"count": len(dead_stock)},
+					   "action": {"label_key": "dead_stock_report", "type": "report", "target": "Dead Stock Report"}})
 
 	# projects over budget (period expense vs approved budget)
 	proj_rows = _project_period_totals(company, branch, activity, frm, to)
@@ -616,9 +616,9 @@ def get_command_center(
 				   if p.get("approved_budget") and p["approved_budget"] > 0
 				   and p.get("expense", 0) > p["approved_budget"]]
 	if over_budget:
-		alerts.append({"severity": "danger", "icon": "exclamation-circle", "title": "مشروعات تجاوزت ميزانيتها",
-					   "detail": "، ".join(p["project_name"] or p["name"] for p in over_budget[:3]),
-					   "action": {"label": "تحليل المشروعات", "type": "section", "target": "projects"}})
+		alerts.append({"severity": "danger", "icon": "exclamation-circle", "key": "budget_overrun",
+					   "params": {"names": "، ".join(p["project_name"] or p["name"] for p in over_budget[:3])},
+					   "action": {"label_key": "projects_analysis", "type": "section", "target": "projects"}})
 
 	# purchase orders with no submitted invoice referencing them
 	unbilled_po = frappe.db.sql(
@@ -629,9 +629,9 @@ def get_command_center(
 				WHERE pi.po_reference = po.name AND pi.docstatus = 1)""",
 		(company,), as_dict=True)[0].c
 	if unbilled_po:
-		alerts.append({"severity": "info", "icon": "shopping-cart", "title": f"{unbilled_po} أمر شراء غير مفوتر بالكامل",
-					   "detail": "أوامر شراء لها مبالغ لم تُفوتر بعد",
-					   "action": {"label": "الأوامر غير المفوترة", "type": "report", "target": "Unbilled Purchase Orders"}})
+		alerts.append({"severity": "info", "icon": "shopping-cart", "key": "unbilled_po",
+					   "params": {"count": unbilled_po},
+					   "action": {"label_key": "unbilled_po_report", "type": "report", "target": "Unbilled Purchase Orders"}})
 
 	ctx["alerts"] = alerts[:10]
 
@@ -953,4 +953,5 @@ def _op(dt, name, d, docstatus, owner, workflow_state, project, party, amount, s
 		"date": str(d)[:10] if d else "", "status": status_label, "tone": status_tone,
 		"owner": owner or "", "project": project or "", "party": party or "",
 		"amount": round(amount, 2), "sub": sub or "",
+		"docstatus": docstatus, "wstate": _clean_status(workflow_state or ""),
 	}
