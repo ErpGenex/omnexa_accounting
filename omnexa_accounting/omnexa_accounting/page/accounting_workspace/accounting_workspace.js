@@ -5,7 +5,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		single_column: true,
 	});
 
-	var state = { section: "dashboard" };
+	var state = { section: "dashboard", company: null, ctx: null };
 
 	var SECTIONS = {
 		dashboard: { title: "لوحة التحكم", kind: "dashboard" },
@@ -514,41 +514,187 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 
 	// ---------- section renderers ----------
 
+	// ---------- dashboard (role-aware, live context) ----------
+
+	function dashHeader(ctx) {
+		var badgeStyle = "display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;";
+		var roleBadge = ctx.is_manager
+			? '<span style="' + badgeStyle + 'background:#ecfdf5;color:#047857">مدير حسابات</span>'
+			: '<span style="' + badgeStyle + 'background:#eff6ff;color:#1d4ed8">محاسب</span>';
+		return (
+			'<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px">' +
+			'<div><h3 style="margin:0">لوحة التحكم</h3>' +
+			'<div style="color:#64748b;font-size:12px;margin-top:2px">' + esc(ctx.company || "—") + "</div></div>" +
+			'<div style="display:flex;align-items:center;gap:10px">' + roleBadge + companySelect(ctx) + "</div></div>"
+		);
+	}
+
+	function companySelect(ctx) {
+		var opts = (state.companies || []).map(function (c) {
+			return '<option value="' + esc(c.name) + '"' + (c.name === ctx.company ? " selected" : "") + ">" + esc(c.name) + "</option>";
+		}).join("");
+		return '<select id="aws-company" class="form-control" style="width:auto;min-width:160px">' + opts + "</select>";
+	}
+
+	function bindCompanySelect() {
+		content.find("#aws-company").on("change", function () {
+			state.company = $(this).val();
+			renderDashboard();
+		});
+	}
+
+	function kpiCard(icon, label, value, key) {
+		return (
+			'<div class="aws-card" data-key="' + (key || "") + '" style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;cursor:' + (key ? "pointer" : "default") + ';box-shadow:0 1px 2px rgba(0,0,0,.04);display:flex;align-items:center;gap:12px">' +
+			'<div style="width:42px;height:42px;border-radius:10px;background:#eff6ff;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:18px"><i class="fa ' + icon + '"></i></div>' +
+			'<div><div style="font-size:22px;font-weight:700;color:#0f172a;line-height:1">' + esc(value) + '</div>' +
+			'<div style="font-size:12px;color:#64748b;margin-top:2px">' + esc(label) + "</div></div></div>"
+		);
+	}
+
+	function sectionTitle(icon, text) {
+		return '<div style="display:flex;align-items:center;gap:8px;margin:22px 0 10px"><i class="fa ' + icon + '" style="color:#3b82f6"></i><b style="font-size:14px">' + esc(text) + "</b></div>";
+	}
+
 	function renderDashboard() {
 		content.html('<div style="color:#64748b">جارٍ تحميل لوحة التحكم…</div>');
 
-		var cards = [
-			{ key: "sinv", label: "فواتير مبيعات", dt: "Sales Invoice" },
-			{ key: "pinv", label: "فواتير مشتريات", dt: "Purchase Invoice" },
-			{ key: "je", label: "قيود يومية", dt: "Journal Entry" },
-			{ key: "pe", label: "سندات دفع/قبض", dt: "Payment Entry" },
-			{ key: "customer", label: "عملاء", dt: "Customer" },
-			{ key: "supplier", label: "موردون", dt: "Supplier" },
-			{ key: "payroll", label: "مسيرات رواتب", dt: "HR Payroll Entry" },
-			{ key: "stock", label: "حركات مخزون", dt: "Stock Entry" },
-		];
+		var api = "omnexa_accounting.accounting_workspace_api.get_workspace_context";
+		var companiesP = state.companies
+			? Promise.resolve(state.companies)
+			: callAPI("frappe.client.get_list", { doctype: "Company", fields: '["name"]', limit_page_length: 50 })
+				.then(function (r) { state.companies = r || []; return state.companies; })
+				.catch(function () { state.companies = []; return []; });
 
-		Promise.all(
-			cards.map(function (c) {
-				return callAPI("frappe.client.get_count", { doctype: c.dt })
-					.then(function (n) { return { key: c.key, label: c.label, count: n }; })
-					.catch(function () { return { key: c.key, label: c.label, count: "—" }; });
-			})
-		).then(function (results) {
-			var html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">';
-			results.forEach(function (r) {
-				html +=
-					'<div class="aws-card" data-key="' + r.key + '" style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)">' +
-					'<div style="font-size:24px;font-weight:700;color:#0f172a">' + esc(r.count) + "</div>" +
-					'<div style="font-size:13px;color:#64748b;margin-top:4px">' + esc(r.label) + "</div>" +
-					"</div>";
-			});
-			html += "</div>";
-			content.html(html);
-			content.find(".aws-card").on("click", function () {
-				showSection($(this).attr("data-key"));
-			});
+		Promise.all([
+			companiesP,
+			callAPI(api, { company: state.company || null }),
+		]).then(function (res) {
+			var ctx = res[1] || {};
+			state.ctx = ctx;
+			if (!state.company && ctx.company) state.company = ctx.company;
+			if (!state.companies.length && ctx.company) state.companies = [{ name: ctx.company }];
+			renderDashboardBody(ctx);
 		}).catch(function (e) { showError(e); });
+	}
+
+	function renderDashboardBody(ctx) {
+		var k = ctx.kpis || {};
+		var html = dashHeader(ctx);
+
+		// ── KPI cards ──
+		html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px">';
+		html += kpiCard("fa-sitemap", "حسابات دليلية", k.gl_accounts, "gl");
+		html += kpiCard("fa-bullseye", "أنشطة", k.activities, "activity");
+		html += kpiCard("fa-code-fork", "فروع", k.branches, "branch");
+		html += kpiCard("fa-crosshairs", "مراكز تكلفة", k.cost_centers, "costcenter");
+		html += "</div>";
+
+		// ── JE queue (accountant) ──
+		if (ctx.je_queue) {
+			var jq = ctx.je_queue;
+			html += sectionTitle("fa-book", "طابور القيود اليومية");
+			html += '<div style="display:flex;gap:10px;flex-wrap:wrap">';
+			html += '<div style="flex:1;min-width:130px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:#0f172a">' + esc(jq.draft) + '</div><div style="font-size:12px;color:#64748b">مسودة</div></div>';
+			html += '<div style="flex:1;min-width:130px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:#059669">' + esc(jq.submitted) + '</div><div style="font-size:12px;color:#64748b">معتمد</div></div>';
+			html += '<div style="flex:1;min-width:130px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:#dc2626">' + esc(jq.cancelled) + '</div><div style="font-size:12px;color:#64748b">ملغي</div></div>';
+			html += '<button class="btn btn-primary btn-sm" id="aws-new-je" style="align-self:center">+ قيد يومية</button>';
+			html += "</div>";
+			html += jeTable(ctx.recent_jes || []);
+		}
+
+		// ── data quality ──
+		if (ctx.data_quality) {
+			var dq = ctx.data_quality;
+			html += sectionTitle("fa-exclamation-triangle", "جودة البيانات");
+			html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">';
+			html += dqCard("fa-list-ol", "حسابات بدون فئة", dq.accounts_missing_class, "gl");
+			html += dqCard("fa-tags", "حسابات بدون قيم مقاطع", dq.accounts_missing_segment_values, "gl");
+			html += dqCard("fa-bullseye", "أنشطة بدون مركز تكلفة", dq.activities_without_cost_center, "activity");
+			html += "</div>";
+		}
+
+		// ── manager oversight ──
+		if (ctx.is_manager) {
+			if (ctx.approvals) {
+				var ap = ctx.approvals;
+				html += sectionTitle("fa-check-double", "الاعتمادات والمراقبة");
+				html += '<div style="display:flex;gap:10px;flex-wrap:wrap">';
+				html += '<div style="flex:1;min-width:140px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:#d97706">' + esc(ap.pending_je) + '</div><div style="font-size:12px;color:#64748b">قيود بانتظار الاعتماد</div></div>';
+				html += '<div style="flex:1;min-width:140px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:#d97706">' + esc(ap.pending_payment) + '</div><div style="font-size:12px;color:#64748b">مدفوعات معتمدة</div></div>';
+				html += "</div>";
+			}
+			if (ctx.activity_activity && ctx.activity_activity.length) {
+				html += sectionTitle("fa-chart-bar", "نشاط القيود حسب النشاط (90 يوم)");
+				html += simpleTable(
+					["النشاط", "عدد القيود", "إجمالي المدين"],
+					ctx.activity_activity.map(function (r) {
+						return [esc(r.activity_code || "—"), esc(r.entries), fmt(r.debit)];
+					})
+				);
+			}
+			if (ctx.branch_activity && ctx.branch_activity.length) {
+				html += sectionTitle("fa-code-fork", "الفروع والأنشطة");
+				html += simpleTable(
+					["الفرع", "النشاط", "النمط المالي", "الحالة"],
+					ctx.branch_activity.map(function (r) {
+						return [esc(r.branch || "—"), esc(r.activity || "—"), esc(r.financial_mode || "—"), esc(r.status || "—")];
+					})
+				);
+			}
+		}
+
+		// ── quick actions ──
+		html += sectionTitle("fa-bolt", "إجراءات سريعة");
+		html += '<div style="display:flex;gap:8px;flex-wrap:wrap">';
+		[["fa-plus", "قيد يومية", "je"], ["fa-money", "سند دفع", "pe"], ["fa-file-text", "فاتورة مبيعات", "sinv"], ["fa-shopping-cart", "فاتورة مشتريات", "pinv"]].forEach(function (a) {
+			var dt = { je: "Journal Entry", pe: "Payment Entry", sinv: "Sales Invoice", pinv: "Purchase Invoice" }[a[2]];
+			if (canCreate(dt)) html += '<button class="btn btn-default btn-sm aws-qa" data-dt="' + dt + '"><i class="fa ' + a[0] + '"></i> ' + a[1] + "</button>";
+		});
+		html += '<button class="btn btn-default btn-sm" id="aws-go-report"><i class="fa fa-balance-scale"></i> ميزان المراجعة</button>';
+		html += "</div>";
+
+		content.html(html);
+		bindCompanySelect();
+		content.find(".aws-card[data-key]").on("click", function () {
+			var k = $(this).attr("data-key");
+			if (k) showSection(k);
+		});
+		content.find("#aws-new-je").on("click", function () { newDoc("Journal Entry"); });
+		content.find(".aws-qa").on("click", function () { newDoc($(this).attr("data-dt")); });
+		content.find("#aws-go-report").on("click", function () { frappe.set_route("query-report", "Trial Balance"); });
+		content.find(".aws-je-row").on("click", function () {
+			openDoc("Journal Entry", $(this).attr("data-name"));
+		});
+	}
+
+	function jeTable(rows) {
+		if (!rows.length) return '<div style="padding:16px;color:#94a3b8;background:#fff;border:1px solid #e2e8f0;border-radius:8px">لا توجد قيود</div>';
+		var html = '<div class="aws-table-wrap" style="margin-top:8px"><table class="table table-bordered table-hover" style="background:#fff">';
+		html += "<thead><tr><th>القيد</th><th>النوع</th><th>التاريخ</th><th>الحالة</th><th>الفرع</th></tr></thead><tbody>";
+		rows.forEach(function (r) {
+			var st = r.docstatus === 1 ? '<span style="color:#059669">معتمد</span>' : r.docstatus === 2 ? '<span style="color:#dc2626">ملغي</span>' : '<span style="color:#d97706">مسودة</span>';
+			html += '<tr class="aws-je-row" data-name="' + esc(r.name) + '" style="cursor:pointer"><td><b>' + esc(r.name) + "</b></td><td>" + esc(r.entry_type || "—") + "</td><td>" + esc((r.posting_date || "").slice(0, 10)) + "</td><td>" + st + "</td><td>" + esc(r.branch || "—") + "</td></tr>";
+		});
+		html += "</tbody></table></div>";
+		return html;
+	}
+
+	function dqCard(icon, label, value, key) {
+		var warn = (value || 0) > 0;
+		var color = warn ? "#d97706" : "#059669";
+		return '<div class="aws-card" data-key="' + key + '" style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;cursor:pointer;display:flex;align-items:center;gap:10px">' +
+			'<i class="fa ' + icon + '" style="color:' + color + ';font-size:18px"></i>' +
+			'<div style="flex:1"><div style="font-size:18px;font-weight:700;color:' + color + '">' + esc(value) + '</div><div style="font-size:11px;color:#64748b">' + esc(label) + "</div></div></div>";
+	}
+
+	function simpleTable(headers, rows) {
+		if (!rows.length) return '<div style="padding:14px;color:#94a3b8;background:#fff;border:1px solid #e2e8f0;border-radius:8px">لا توجد بيانات</div>';
+		var html = '<div class="aws-table-wrap"><table class="table table-bordered table-sm" style="background:#fff"><thead><tr>';
+		headers.forEach(function (h) { html += "<th>" + esc(h) + "</th>"; });
+		html += "</tr></thead><tbody>";
+		rows.forEach(function (r) { html += "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; });
+		return html + "</tbody></table></div>";
 	}
 
 	function renderDoctype(cfg) {
