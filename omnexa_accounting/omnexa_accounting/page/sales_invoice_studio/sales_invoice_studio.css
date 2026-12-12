@@ -25,7 +25,7 @@
 .sis-field .lbl{display:block;font-size:13px;color:#596575;margin-bottom:4px;font-weight:600}
 .sis-field .lbl .req{color:#D93636}
 .sis-field .frappe-control{width:100%}
-.sis-grid-wrap{background:#fff;border:1px solid #D8E0E8;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.sis-grid-wrap{background:#fff;border:1px solid #D8E0E8;border-radius:10px;margin-bottom:14px}
 .sis-grid{width:100%;border-collapse:collapse;font-size:14px}
 .sis-grid thead th{background:#E5F2FC;color:#172333;font-weight:700;height:48px;padding:0 10px;border:1px solid #D8E0E8;text-align:right;white-space:nowrap}
 .sis-grid tbody td{height:48px;padding:4px 8px;border:1px solid #D8E0E8;vertical-align:middle}
@@ -87,10 +87,16 @@
 .sis-field .clearfix { display: none; }
 
 /* grid horizontal scroll + dense columns */
-.sis-grid-scroll { overflow-x: auto; }
+.sis-grid-scroll { overflow: visible; }
 .sis-grid { min-width: 1150px; }
 .sis-grid td .control-input input,
 .sis-grid td .control-input select { height: 36px; border: 1px solid #D8E0E8; border-radius: 6px; }
 .sis-grid .num { text-align: left; font-variant-numeric: tabular-nums; direction: ltr; }
 .sis-serial-toggle { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #596575; margin-bottom: 4px; }
 .sis-serial-toggle input { width: 15px; height: 15px; accent-color: #0876D9; }
+
+/* dropdowns must escape row clipping */
+.sis-grid td{position:relative;z-index:1}
+.sis-grid .awesomplete > ul,
+.sis-field .awesomplete > ul{z-index:10000;position:absolute}
+.sis-grid-wrap .awesomplete{position:relative;z-index:60}

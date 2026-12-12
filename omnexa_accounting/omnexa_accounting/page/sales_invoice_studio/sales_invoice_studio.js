@@ -26,7 +26,8 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 	};
 	var money = function (v) {
 		if (v === null || v === undefined || v === "") return "—";
-		return esc(frappe.format(v, { fieldtype: "Currency" }));
+		var t = frappe.format(v, { fieldtype: "Currency" });
+		return esc(frappe.utils.strip_html ? frappe.utils.strip_html(t) : String(t).replace(/<[^>]*>/g, ""));
 	};
 
 	function toast(msg, isErr) {
@@ -98,8 +99,6 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 		if (!df) { parent.append('<div class="sis-field"><span class="lbl">' + esc(fieldname) + "</span><div>—</div></div>"); return null; }
 		var wrap = $('<div class="sis-field"></div>');
 		var label = df.label || fieldname;
-		var reqd = df.reqd ? ' <span class="req">*</span>' : "";
-		wrap.append('<span class="lbl">' + esc(label) + reqd + "</span>");
 		var holder = $('<div class="control"></div>');
 		wrap.append(holder);
 		parent.append(wrap);
@@ -113,6 +112,9 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 		});
 		ctrl.frm = { doc: state.doc || {}, doctype: "Sales Invoice" };
 		ctrl.df.label = label;
+		if (ctrl.$input) ctrl.$input.attr("placeholder", label + (df.reqd ? " *" : ""));
+		if (ctrl.awesomplete && ctrl.awesomplete.input) ctrl.awesomplete.input.setAttribute("placeholder", label + (df.reqd ? " *" : ""));
+		if (opts.query) ctrl.get_query = opts.query;
 		if (opts.onchange) {
 			ctrl.$input && ctrl.$input.on("change blur", function () { opts.onchange(ctrl.get_value()); });
 		}
@@ -219,8 +221,7 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 
 	function bindSelect(parent, fieldname, label, doctype, onChange) {
 		var wrap = $('<div class="sis-field"></div>');
-		wrap.append('<span class="lbl">' + esc(label) + ' *</span>');
-		var sel = $('<select class="sis-sel"><option value="">—</option></select>');
+		var sel = $('<select class="sis-sel"><option value="">' + esc(label) + '</option></select>');
 		wrap.append(sel); parent.append(wrap);
 		state.controls[fieldname] = { get_value: function(){ return sel.val() || null; } };
 		frappe.db.get_list(doctype, { fields: ["name"], limit_page_length: 500, order_by: "name" })
@@ -266,7 +267,7 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 			// col2: branch, activity, project, warehouse
 			var $g2 = $('<div class="sis-group"><h4>' + esc(__("Party & Context")) + "</h4></div>");
 			bindSelect($g2, "branch", __("Branch"), "Branch", onFieldChange("branch"));
-			bindCtrl("activity", $g2, { editable: true, onchange: onFieldChange("activity") });
+			bindCtrl("activity", $g2, { editable: true, query: function(){ return { filters: { is_system: 0 } }; }, onchange: onFieldChange("activity") });
 			bindCtrl("project", $g2, { editable: true, onchange: onFieldChange("project") });
 			bindCtrl("set_warehouse", $g2, { onchange: onFieldChange("set_warehouse") });
 			// col3: payment method, terms, notes
@@ -395,14 +396,16 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 		var hasSer = !!row.has_serial;
 		var serLabel = '<label class="sis-serial-toggle" style="display:flex;align-items:center;gap:4px;font-size:12px"><input type="checkbox" class="sis-has-serial"' + (hasSer ? " checked" : "") + "> " + esc(__("Serial")) + "</label>";
 		$serCell.find(".control-input").before(serLabel);
+		function toggleSerialExtra() {
+			$serCell.find(".control-input").toggle(!!row.has_serial);
+			cells.eq(10).find(".control-input").toggle(!!row.has_serial);
+		}
 		$serCell.find(".sis-has-serial").on("change", function () {
 			row.has_serial = $(this).is(":checked") ? 1 : 0;
-			$tr.find(".sis-serial-extra").toggle(!!row.has_serial);
+			toggleSerialExtra();
 			state.dirty = true; scheduleSave();
 		});
-		// wrap serial_no + warranty inputs: show only when has_serial (warranty stays always visible per spec? keep warranty tied too)
-		$serCell.find(".control-input").wrap('<span class="sis-serial-extra" style="display:' + (hasSer ? "inline-block" : "none") + ';width:100%"></span>');
-		cells.eq(10).find(".control-input").wrap('<span class="sis-serial-extra" style="display:' + (hasSer ? "inline-block" : "none") + ';width:100%"></span>');
+		toggleSerialExtra();
 
 		cellText(2, row.item_name || "");
 		loadItemMeta(row, $tr);
@@ -445,7 +448,7 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 		var $bot = $('<div class="sis-bottom"></div>');
 		var $tot = $('<div class="sis-totals"></div>');
 		$tot.append('<div class="t-row"><span>' + esc(__("Discount Total")) + '</span><span class="v">' + money(disc) + "</span></div>");
-		$tot.append('<div class="t-row"><span>' + esc(__("Subtotal Before Tax")) + '</span><span class="v">' + money(d.net_total) + "</span></div>");
+		$tot.append('<div class="t-row"><span>' + esc(__("Net Total")) + '</span><span class="v">' + money(d.net_total) + "</span></div>");
 		$tot.append('<div class="t-row"><span>' + esc(__("Tax Amount")) + '</span><span class="v">' + money(d.tax_total) + "</span></div>");
 		$tot.append('<div class="t-row t-grand"><span class="lbl">' + esc(__("Grand Total")) + '</span><span class="v">' + money(d.grand_total) + "</span></div>");
 		$bot.append($tot);
