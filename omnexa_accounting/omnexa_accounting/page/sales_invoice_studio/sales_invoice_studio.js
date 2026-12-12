@@ -103,11 +103,15 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 		var holder = $('<div class="control"></div>');
 		wrap.append(holder);
 		parent.append(wrap);
+		var ro = opts.editable ? false : (opts.read_only || docRO(df));
+		var cdf = $.extend({}, df, { hidden: 0, read_only: ro, label: "" });
 		var ctrl = frappe.ui.form.make_control({
-			df: $.extend({}, df, { hidden: 0, read_only: opts.read_only || docRO(df) }),
+			df: cdf,
 			parent: holder,
 			render_input: true,
+			only_input: true,
 		});
+		ctrl.frm = { doc: state.doc || {}, doctype: "Sales Invoice" };
 		ctrl.df.label = label;
 		if (opts.onchange) {
 			ctrl.$input && ctrl.$input.on("change blur", function () { opts.onchange(ctrl.get_value()); });
@@ -201,6 +205,8 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 		});
 		$tabs.on("click", ".sis-tab", function () {
 			state.activeTab = $(this).data("tab");
+			$tabs.find(".sis-tab").removeClass("active");
+			$(this).addClass("active");
 			renderBodyOnly();
 		});
 		$page.append($tabs);
@@ -245,9 +251,9 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 			bindCtrl("currency", $g1, { onchange: onFieldChange("currency") });
 			// col2: branch, activity, project, warehouse
 			var $g2 = $('<div class="sis-group"><h4>' + esc(__("Party & Context")) + "</h4></div>");
-			bindCtrl("branch", $g2, { onchange: onFieldChange("branch") });
-			bindCtrl("activity", $g2, { onchange: onFieldChange("activity") });
-			bindCtrl("project", $g2, { onchange: onFieldChange("project") });
+			bindCtrl("branch", $g2, { editable: true, onchange: onFieldChange("branch") });
+			bindCtrl("activity", $g2, { editable: true, onchange: onFieldChange("activity") });
+			bindCtrl("project", $g2, { editable: true, onchange: onFieldChange("project") });
 			bindCtrl("set_warehouse", $g2, { onchange: onFieldChange("set_warehouse") });
 			// col3: payment method, terms, notes
 			var $g3 = $('<div class="sis-group"><h4>' + esc(__("Payment & Notes")) + "</h4></div>");
@@ -338,7 +344,6 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 			+ '<td class="cell-item"></td><td class="cell-desc ro"></td>'
 			+ '<td class="cell-qty"></td><td class="cell-rate"></td><td class="cell-amt ro num"></td>'
 			+ '<td class="del"><i class="fa fa-trash"></i></td></tr>');
-		var $tr = $tr;
 
 		// item Link control
 		var itemDf = frappe.meta.get_docfield("Sales Invoice Item", "item");
@@ -350,17 +355,25 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 
 		function mkCtrl(df, holder, val, onch) {
 			var c = frappe.ui.form.make_control({
-				df: $.extend({}, df, { hidden: 0, read_only: readOnly }),
-				parent: holder, render_input: true,
+				df: $.extend({}, df, { hidden: 0, read_only: readOnly, label: "" }),
+				parent: holder, render_input: true, only_input: true,
 			});
+			c.frm = { doc: state.doc || {}, doctype: "Sales Invoice", child_doctype: "Sales Invoice Item" };
 			try { c.set_value(val); } catch (e) {}
 			if (onch && c.$input) c.$input.on("change blur", function () { onch(c.get_value()); });
 			return c;
 		}
 
-		var itemCtrl = mkCtrl(itemDf, $itemHolder, row.item_code || row.item, function (v) {
-			row.item = v; state.dirty = true; scheduleSave();
+		function refreshDesc() {
+			if (!row.item) { $tr.find(".cell-desc").text(""); return; }
+			frappe.db.get_value("Item", row.item, "item_name").then(function (r) {
+				if (r && r.message) $tr.find(".cell-desc").text(r.message.item_name || "");
+			});
+		}
+		var itemCtrl = mkCtrl(itemDf, $itemHolder, row.item || row.item_code, function (v) {
+			row.item = v; state.dirty = true; refreshDesc(); scheduleSave();
 		});
+		refreshDesc();
 		var qtyCtrl = mkCtrl(qtyDf, $qtyHolder, row.qty, function (v) {
 			row.qty = v; state.dirty = true; scheduleSave();
 		});
