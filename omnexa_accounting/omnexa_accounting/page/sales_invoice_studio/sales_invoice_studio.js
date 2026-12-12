@@ -394,7 +394,7 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 		// serial toggle: has_serial checkbox in col 8 header area — put checkbox inside serial cell prefix
 		var $serCell = cells.eq(9);
 		var hasSer = !!row.has_serial;
-		var serLabel = '<label class="sis-serial-toggle" style="display:flex;align-items:center;gap:4px;font-size:12px"><input type="checkbox" class="sis-has-serial"' + (hasSer ? " checked" : "") + "> " + esc(__("Serial")) + "</label>";
+		var serLabel = '<label class="sis-serial-toggle" style="display:flex;align-items:center;gap:4px;font-size:12px"><input type="checkbox" class="sis-has-serial"' + (hasSer ? " checked" : "") + "> " + esc(__("Serialized Item")) + "</label>";
 		$serCell.find(".control-input").before(serLabel);
 		function toggleSerialExtra() {
 			$serCell.find(".control-input").toggle(!!row.has_serial);
@@ -424,7 +424,7 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 
 	function loadItemMeta(row, $tr) {
 		if (!row.item) return;
-		frappe.db.get_value("Item", row.item, ["item_name", "item_code", "stock_uom"])
+		frappe.db.get_value("Item", row.item, ["item_name", "item_code", "stock_uom", "has_serial_no", "has_batch_no"])
 			.then(function (r) {
 				if (!r || !r.message) return;
 				var m = r.message;
@@ -432,6 +432,15 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 				if (!row.item_code && m.item_code) { row.item_code = m.item_code; }
 				if (!row.uom && m.stock_uom) { row.uom = m.stock_uom; }
 				$tr.find("td").eq(3).find(".ro, .control-input").first().text(m.item_name || "");
+				// auto-enable serial & warranty when the item is serialized/batched
+				var isSerialized = !!(m.has_serial_no || m.has_batch_no);
+				if (isSerialized && !row.has_serial) {
+					row.has_serial = 1;
+					$tr.find(".sis-has-serial").prop("checked", true);
+					$tr.find("td").eq(9).find(".control-input").show();
+					$tr.find("td").eq(10).find(".control-input").show();
+					state.dirty = true;
+				}
 			});
 	}
 
