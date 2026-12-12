@@ -111,6 +111,14 @@ def after_migrate():
 	_run_post_install_auto_bootstrap()
 
 
+def _make_property_setter(args, ignore_validate=True):
+	"""Idempotent property-setter ensure: existing identical setters are kept."""
+	try:
+		return frappe.make_property_setter(args, ignore_validate=ignore_validate)
+	except frappe.DuplicateEntryError:
+		return None
+
+
 def ensure_customer_codes_backfilled():
 	"""Fill missing Customer.customer_code for legacy rows (auto series per company)."""
 	try:
@@ -643,7 +651,7 @@ def ensure_invoice_shipping_and_totals_layout():
 	try:
 		for dt in ("Sales Invoice", "Purchase Invoice"):
 			# Shipment Reference must be a dropdown-like Link, not free text.
-			frappe.make_property_setter(
+			_make_property_setter(
 				{
 					"doctype": dt,
 					"doctype_or_field": "DocField",
@@ -654,7 +662,7 @@ def ensure_invoice_shipping_and_totals_layout():
 	},
 				ignore_validate=True,
 			)
-			frappe.make_property_setter(
+			_make_property_setter(
 				{
 					"doctype": dt,
 					"doctype_or_field": "DocField",
@@ -672,7 +680,7 @@ def ensure_invoice_shipping_and_totals_layout():
 				("shipping_cost", "items_subtotal"),
 				("tax_breakdown_summary", "tax_total"),
 			):
-				frappe.make_property_setter(
+				_make_property_setter(
 					{
 						"doctype": dt,
 						"doctype_or_field": "DocField",
@@ -693,7 +701,7 @@ def ensure_invoice_collapsible_sections():
 	try:
 		for dt in ("Sales Invoice", "Purchase Invoice"):
 			for section in ("payment_section", "items_section", "totals_section", "base_totals_section"):
-				frappe.make_property_setter(
+				_make_property_setter(
 					{
 						"doctype": dt,
 						"doctype_or_field": "DocField",
@@ -719,7 +727,7 @@ def ensure_invoice_project_link_field_types():
 
 		for dt in ("Sales Invoice", "Purchase Invoice"):
 			if project_dt:
-				frappe.make_property_setter(
+				_make_property_setter(
 					{
 						"doctype": dt,
 						"doctype_or_field": "DocField",
@@ -730,7 +738,7 @@ def ensure_invoice_project_link_field_types():
 	},
 					ignore_validate=True,
 				)
-				frappe.make_property_setter(
+				_make_property_setter(
 					{
 						"doctype": dt,
 						"doctype_or_field": "DocField",
@@ -742,7 +750,7 @@ def ensure_invoice_project_link_field_types():
 					ignore_validate=True,
 				)
 			if task_dt:
-				frappe.make_property_setter(
+				_make_property_setter(
 					{
 						"doctype": dt,
 						"doctype_or_field": "DocField",
@@ -753,7 +761,7 @@ def ensure_invoice_project_link_field_types():
 	},
 					ignore_validate=True,
 				)
-				frappe.make_property_setter(
+				_make_property_setter(
 					{
 						"doctype": dt,
 						"doctype_or_field": "DocField",
