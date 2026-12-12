@@ -56,6 +56,7 @@ def _create_party_gl_leaf(
 	doc.account_number = account_number
 	doc.account_name = account_name
 	doc.account_type = account_type
+	doc.account_class = account_type
 	doc.is_group = 0
 	doc.working_capital_bucket = working_capital_bucket
 	doc.insert(ignore_permissions=True)
