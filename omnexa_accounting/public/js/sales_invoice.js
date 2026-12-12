@@ -251,24 +251,3 @@ async function set_company_branch_defaults(frm) {
 		}
 	}
 }
-
-/* ---- Reference-layout extras: bottom status bar ---- */
-frappe.ui.form.on("Sales Invoice", {
-	refresh(frm) {
-		if (frm._erp_status_bar) return;
-		const bar = document.createElement("div");
-		bar.className = "erp-status-bar";
-		bar.innerHTML = `
-			<div class="erp-status-right">
-				<span class="erp-status-item"><b>${__("Branch")}:</b> ${frappe.utils.escape_html(frm.doc.branch || "—")}</span>
-				<span class="erp-status-item"><b>${__("Activity")}:</b> ${frappe.utils.escape_html(frm.doc.activity || "—")}</span>
-				<span class="erp-status-item"><b>${__("Currency")}:</b> ${frappe.utils.escape_html(frm.doc.currency || "—")}</span>
-			</div>
-			<div class="erp-status-left">
-				<span class="erp-dot"></span>
-				<span class="erp-save-state">${frm.is_dirty() ? __("Modified") : __("Saved")}</span>
-			</div>`;
-		frm.fields_dict && frm.page && frm.page.page_form && frm.page.page_form.append(bar);
-		frm._erp_status_bar = bar;
-	}
-});
