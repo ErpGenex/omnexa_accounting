@@ -217,6 +217,20 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 		renderBody();
 	}
 
+	function bindSelect(parent, fieldname, label, doctype, onChange) {
+		var wrap = $('<div class="sis-field"></div>');
+		wrap.append('<span class="lbl">' + esc(label) + ' *</span>');
+		var sel = $('<select class="sis-sel"><option value="">—</option></select>');
+		wrap.append(sel); parent.append(wrap);
+		state.controls[fieldname] = { get_value: function(){ return sel.val() || null; } };
+		frappe.db.get_list(doctype, { fields: ["name"], limit_page_length: 500, order_by: "name" })
+			.then(function (r) {
+				(r || []).forEach(function (x) { sel.append('<option value="' + esc(x.name) + '">' + esc(x.name) + "</option>"); });
+				if (state.doc && state.doc[fieldname]) sel.val(state.doc[fieldname]);
+			});
+		sel.on("change", function () { onChange(sel.val() || null); });
+	}
+
 	function bindCtrl(fieldname, parent, opts) {
 		var c = makeControl(parent, fieldname, opts);
 		if (c) {
@@ -251,7 +265,7 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 			bindCtrl("currency", $g1, { onchange: onFieldChange("currency") });
 			// col2: branch, activity, project, warehouse
 			var $g2 = $('<div class="sis-group"><h4>' + esc(__("Party & Context")) + "</h4></div>");
-			bindCtrl("branch", $g2, { editable: true, onchange: onFieldChange("branch") });
+			bindSelect($g2, "branch", __("Branch"), "Branch", onFieldChange("branch"));
 			bindCtrl("activity", $g2, { editable: true, onchange: onFieldChange("activity") });
 			bindCtrl("project", $g2, { editable: true, onchange: onFieldChange("project") });
 			bindCtrl("set_warehouse", $g2, { onchange: onFieldChange("set_warehouse") });
@@ -315,22 +329,24 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 	}
 
 	// ---------- items grid ----------
+	var ITEM_COLS = [
+		["item", __("Item")], ["item_code", __("Item Code")], ["item_name", __("Description")],
+		["uom", __("UOM")], ["rate", __("Unit Price")], ["discount_percentage", __("Disc %")],
+		["qty", __("Qty")], ["amount", __("Amount")], ["serial", __("Serial")], ["warranty", __("Warranty")],
+	];
+
 	function renderItemsGrid($b) {
 		var d = state.doc || {};
 		var items = d.items || [];
-		var $wrap = $('<div class="sis-grid-wrap"><table class="sis-grid"><thead><tr>'
-			+ "<th style='width:40px'>#</th><th>" + esc(__("Item")) + "</th><th>" + esc(__("Description")) + "</th>"
-			+ "<th>" + esc(__("Qty")) + "</th><th>" + esc(__("Unit Price")) + "</th><th>" + esc(__("Amount")) + "</th>"
-			+ "<th style='width:60px'>" + esc(__("Delete")) + "</th></tr></thead><tbody></tbody></table>"
+		var $wrap = $('<div class="sis-grid-wrap"><div class="sis-grid-scroll"><table class="sis-grid"><thead><tr>'
+			+ "<th style='width:36px'>#</th>"
+			+ ITEM_COLS.map(function(c){ return "<th>" + esc(c[1]) + "</th>"; }).join("")
+			+ "<th style='width:56px'>" + esc(__("Delete")) + "</th></tr></thead><tbody></tbody></table></div>"
 			+ '<div class="sis-grid-add"><button type="button"><i class="fa fa-plus"></i> ' + esc(__("Add Item")) + "</button></div></div>");
 		$b.append($wrap);
 		var $tb = $wrap.find("tbody");
 		state.itemControls = [];
-
-		items.forEach(function (row, i) {
-			$tb.append(buildItemRow(row, i));
-		});
-
+		items.forEach(function (row, i) { $tb.append(buildItemRow(row, i)); });
 		$wrap.find(".sis-grid-add button").on("click", function () {
 			if (!state.doc) return;
 			var row = frappe.model.add_child(state.doc, "items");
@@ -341,49 +357,55 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 	function buildItemRow(row, idx) {
 		var readOnly = state.doc && state.doc.docstatus !== 0;
 		var $tr = $('<tr data-idx="' + idx + '"><td class="num">' + (idx + 1) + "</td>"
-			+ '<td class="cell-item"></td><td class="cell-desc ro"></td>'
-			+ '<td class="cell-qty"></td><td class="cell-rate"></td><td class="cell-amt ro num"></td>'
+			+ ITEM_COLS.map(function(){ return "<td></td>"; }).join("")
 			+ '<td class="del"><i class="fa fa-trash"></i></td></tr>');
+		var cells = $tr.children("td");
 
-		// item Link control
-		var itemDf = frappe.meta.get_docfield("Sales Invoice Item", "item");
-		var qtyDf = frappe.meta.get_docfield("Sales Invoice Item", "qty");
-		var rateDf = frappe.meta.get_docfield("Sales Invoice Item", "rate");
-		var $itemHolder = $tr.find(".cell-item");
-		var $qtyHolder = $tr.find(".cell-qty");
-		var $rateHolder = $tr.find(".cell-rate");
-
-		function mkCtrl(df, holder, val, onch) {
+		function cellCtrl(dfname, i, val, onch, extra) {
+			var df = frappe.meta.get_docfield("Sales Invoice Item", dfname);
 			var c = frappe.ui.form.make_control({
-				df: $.extend({}, df, { hidden: 0, read_only: readOnly, label: "" }),
-				parent: holder, render_input: true, only_input: true,
+				df: $.extend({}, df, { hidden: 0, read_only: readOnly || (extra && extra.ro), label: "" }),
+				parent: cells.eq(i + 1), render_input: true, only_input: true,
 			});
 			c.frm = { doc: state.doc || {}, doctype: "Sales Invoice", child_doctype: "Sales Invoice Item" };
 			try { c.set_value(val); } catch (e) {}
 			if (onch && c.$input) c.$input.on("change blur", function () { onch(c.get_value()); });
 			return c;
 		}
-
-		function refreshDesc() {
-			if (!row.item) { $tr.find(".cell-desc").text(""); return; }
-			frappe.db.get_value("Item", row.item, "item_name").then(function (r) {
-				if (r && r.message) $tr.find(".cell-desc").text(r.message.item_name || "");
-			});
+		function cellText(i, txt, cls) {
+			cells.eq(i + 1).html('<span class="' + (cls || "ro") + '">' + esc(txt || "") + "</span>");
 		}
-		var itemCtrl = mkCtrl(itemDf, $itemHolder, row.item || row.item_code, function (v) {
-			row.item = v; state.dirty = true; refreshDesc(); scheduleSave();
-		});
-		refreshDesc();
-		var qtyCtrl = mkCtrl(qtyDf, $qtyHolder, row.qty, function (v) {
-			row.qty = v; state.dirty = true; scheduleSave();
-		});
-		var rateCtrl = mkCtrl(rateDf, $rateHolder, row.rate, function (v) {
-			row.rate = v; state.dirty = true; scheduleSave();
-		});
-		state.itemControls.push({ row: row, item: itemCtrl, qty: qtyCtrl, rate: rateCtrl });
 
-		$tr.find(".cell-desc").text(row.item_name || row.item_code || "");
-		$tr.find(".cell-amt").text(frappe.format(row.amount || 0, { fieldtype: "Currency" }));
+		// 0 item (Link), 1 item_code, 2 desc, 3 uom, 4 rate, 5 disc, 6 qty, 7 amount, 8 serial, 9 warranty
+		var itemCtrl = cellCtrl("item", 0, row.item, function (v) {
+			row.item = v; state.dirty = true; loadItemMeta(row, $tr); scheduleSave();
+		});
+		var codeCtrl = cellCtrl("item_code", 1, row.item_code, function (v) { row.item_code = v; state.dirty = true; scheduleSave(); });
+		var uomCtrl  = cellCtrl("uom", 3, row.uom, function (v) { row.uom = v; state.dirty = true; scheduleSave(); });
+		var rateCtrl = cellCtrl("rate", 4, row.rate, function (v) { row.rate = v; state.dirty = true; scheduleSave(); });
+		var discCtrl = cellCtrl("discount_percentage", 5, row.discount_percentage, function (v) { row.discount_percentage = v; state.dirty = true; scheduleSave(); });
+		var qtyCtrl  = cellCtrl("qty", 6, row.qty, function (v) { row.qty = v; state.dirty = true; scheduleSave(); });
+		var amtCtrl  = cellCtrl("amount", 7, row.amount, null, { ro: true });
+		var serCtrl  = cellCtrl("serial_no", 8, row.serial_no, function (v) { row.serial_no = v; state.dirty = true; scheduleSave(); });
+		var warCtrl  = cellCtrl("warranty", 9, row.warranty, function (v) { row.warranty = v; state.dirty = true; scheduleSave(); });
+		state.itemControls.push({ row: row });
+
+		// serial toggle: has_serial checkbox in col 8 header area — put checkbox inside serial cell prefix
+		var $serCell = cells.eq(9);
+		var hasSer = !!row.has_serial;
+		var serLabel = '<label class="sis-serial-toggle" style="display:flex;align-items:center;gap:4px;font-size:12px"><input type="checkbox" class="sis-has-serial"' + (hasSer ? " checked" : "") + "> " + esc(__("Serial")) + "</label>";
+		$serCell.find(".control-input").before(serLabel);
+		$serCell.find(".sis-has-serial").on("change", function () {
+			row.has_serial = $(this).is(":checked") ? 1 : 0;
+			$tr.find(".sis-serial-extra").toggle(!!row.has_serial);
+			state.dirty = true; scheduleSave();
+		});
+		// wrap serial_no + warranty inputs: show only when has_serial (warranty stays always visible per spec? keep warranty tied too)
+		$serCell.find(".control-input").wrap('<span class="sis-serial-extra" style="display:' + (hasSer ? "inline-block" : "none") + ';width:100%"></span>');
+		cells.eq(10).find(".control-input").wrap('<span class="sis-serial-extra" style="display:' + (hasSer ? "inline-block" : "none") + ';width:100%"></span>');
+
+		cellText(2, row.item_name || "");
+		loadItemMeta(row, $tr);
 
 		$tr.find(".del").on("click", function () {
 			if (readOnly) return;
@@ -391,11 +413,23 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 				var arr = state.doc.items || [];
 				var i = arr.indexOf(row);
 				if (i > -1) arr.splice(i, 1);
-				$tr.remove();
-				scheduleSave();
+				$tr.remove(); scheduleSave();
 			});
 		});
 		return $tr;
+	}
+
+	function loadItemMeta(row, $tr) {
+		if (!row.item) return;
+		frappe.db.get_value("Item", row.item, ["item_name", "item_code", "stock_uom"])
+			.then(function (r) {
+				if (!r || !r.message) return;
+				var m = r.message;
+				if (!row.item_name && m.item_name) { row.item_name = m.item_name; }
+				if (!row.item_code && m.item_code) { row.item_code = m.item_code; }
+				if (!row.uom && m.stock_uom) { row.uom = m.stock_uom; }
+				$tr.find("td").eq(3).find(".ro, .control-input").first().text(m.item_name || "");
+			});
 	}
 
 	var _saveT = null;
