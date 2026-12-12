@@ -11,14 +11,6 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 	var $page = $(page.body);
 	var state = { doc: null, controls: {}, itemControls: [], activeTab: "details", dirty: false };
 
-	// inject stylesheet once
-	if (!document.getElementById("sis-css")) {
-		var l = document.createElement("link");
-		l.id = "sis-css"; l.rel = "stylesheet";
-		l.href = "/assets/omnexa_accounting/css/sales_invoice_studio.css";
-		document.head.appendChild(l);
-	}
-
 	var TABS = [
 		["details", "تفاصيل الفاتورة", "fa-file-text-o"],
 		["financial", "المالية", "fa-money"],
