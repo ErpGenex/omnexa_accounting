@@ -5,6 +5,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from omnexa_accounting.uom_engine import validation as uom_validation
 from omnexa_accounting.utils.item_codes import assign_item_code_if_missing
 from omnexa_accounting.utils.master_naming import set_name_from_business_code
 
@@ -22,6 +23,7 @@ class Item(Document):
 	def validate(self):
 		self._sync_product_type_logic()
 		self._sync_uoms()
+		self._sync_item_units()
 		self._validate_operations()
 		self._validate_inventory_control_gl()
 		existing = frappe.db.get_value(
@@ -74,6 +76,34 @@ class Item(Document):
 			self.sales_uom = self.stock_uom
 		if not self.purchase_uom:
 			self.purchase_uom = self.stock_uom
+
+	def _sync_item_units(self):
+		"""Seed the base unit row and validate the Units table.
+
+		Items without configured units get a single base-unit row built from
+		``stock_uom`` (factor 1) so every item is convertible out of the box.
+		"""
+		if not self.meta.get_field("item_units"):
+			return
+		if not self.item_units and self.stock_uom:
+			self.append(
+				"item_units",
+				{
+					"unit": self.stock_uom,
+					"conversion_factor": 1,
+					"is_base_unit": 1,
+					"allow_purchase": 1,
+					"allow_sales": 1,
+					"is_default_purchase": 1,
+					"is_default_sales": 1,
+					"allow_fraction": 0,
+					"decimal_precision": 0,
+					"rounding_method": "Half Up",
+					"enabled": 1,
+				},
+			)
+		uom_validation.sync_default_uom_links(self)
+		uom_validation.validate_item_units(self)
 
 	def _validate_operations(self):
 		"""Composition/operations coherence for Kit and Process items."""
