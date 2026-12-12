@@ -68,6 +68,7 @@ def after_install():
 	ensure_item_codes_backfilled()
 	ensure_gl_account_fallback_numbers_backfilled()
 	ensure_employee_codes_backfilled()
+	ensure_sales_invoice_no_duplicate_custom_fields()
 	_run_post_install_auto_bootstrap()
 
 
@@ -267,6 +268,30 @@ def ensure_coa_settings_defaults():
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Omnexa Accounting: ensure CoA Settings defaults")
 
+
+
+def ensure_sales_invoice_no_duplicate_custom_fields():
+	"""Remove Custom Fields that shadow fields now defined in Sales Invoice DocType JSON.
+
+	Legacy installers created these as Custom Fields; the fields were later added
+	to the DocType itself, so the duplicates break DocType validation.
+	"""
+	import json
+	import os
+
+	dt_path = os.path.join(
+		os.path.dirname(__file__),
+		"omnexa_accounting", "doctype", "sales_invoice", "sales_invoice.json",
+	)
+	if not os.path.exists(dt_path):
+		return
+	with open(dt_path) as f:
+		dt_fields = {fld["fieldname"] for fld in json.load(f).get("fields", [])}
+	for cf in frappe.get_all(
+		"Custom Field", filters={"dt": "Sales Invoice"}, fields=["name", "fieldname"]
+	):
+		if cf["fieldname"] in dt_fields:
+			frappe.delete_doc("Custom Field", cf["name"], force=True)
 
 def ensure_posting_link_fields():
 	"""Add link fields used by UI to open posting entries."""

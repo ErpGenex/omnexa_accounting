@@ -1,0 +1,12 @@
+{
+ "doctype": "Page",
+ "name": "sales-invoice-studio",
+ "module": "Omnexa Accounting",
+ "title": "Sales Invoice Studio",
+ "system_page": 0,
+ "roles": [
+  {"role": "Accounts User"},
+  {"role": "Accounts Manager"},
+  {"role": "System Manager"}
+ ]
+}
