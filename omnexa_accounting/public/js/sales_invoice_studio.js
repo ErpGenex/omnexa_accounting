@@ -5,6 +5,9 @@ frappe.pages["sales-invoice-studio"].on_page_load = function (wrapper) {
 		title: __("Sales Invoice Studio"),
 		single_column: true,
 	});
+	// hide default desk page-head/breadcrumb — the studio renders its own header
+	$(wrapper).find(".page-head, .breadcrumb, .page-title").hide();
+	$(page.main).closest(".layout-main-section, .page-container").find(".page-head").hide();
 	var $page = $(page.body);
 	var state = { doc: null, controls: {}, itemControls: [], activeTab: "details", dirty: false };
 
