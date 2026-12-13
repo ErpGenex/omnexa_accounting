@@ -15,10 +15,7 @@ class ProjectTemplate(Document):
 	def validate(self):
 		if self.default_billing_rate and flt(self.default_billing_rate) < 0:
 			frappe.throw(_("Default Billing Rate cannot be negative."), title=_("Project Template"))
-		if self.customer:
-			customer_company = frappe.db.get_value("Customer", self.customer, "company")
-			if customer_company != self.company:
-				frappe.throw(_("Customer belongs to a different company."), title=_("Project Template"))
+		# Customers are shared masters — no company-equality check.
 		if self.default_income_account:
 			account_company = frappe.db.get_value("Chart of Account", self.default_income_account, "company")
 			if account_company != self.company:

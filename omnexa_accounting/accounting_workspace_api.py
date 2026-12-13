@@ -499,7 +499,7 @@ def get_command_center(
 		 "label": a.activity_name_ar or a.activity_name_en or a.activity_code,
 		 "label_ar": a.activity_name_ar or a.activity_name_en or a.activity_code,
 		 "label_en": a.activity_name_en or a.activity_name_ar or a.activity_code}
-		for a in frappe.get_all("Activity", filters={"status": "Active"},
+		for a in frappe.get_all("Activity", filters={"status": "Active", "is_system": 0},
 							fields=["activity_code", "activity_name_ar", "activity_name_en"],
 							order_by="sort_order", limit=100)
 	]

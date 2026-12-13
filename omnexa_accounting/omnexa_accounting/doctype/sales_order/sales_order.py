@@ -20,7 +20,6 @@ class SalesOrder(Document):
 		if not self.items:
 			frappe.throw(_("Sales Order requires at least one item."), title=_("Items"))
 		validate_branch_company(self)
-		self._validate_customer_company()
 		self._validate_sales_quotation_link()
 		if self.expected_delivery_date and getdate(self.expected_delivery_date) < getdate(self.transaction_date):
 			frappe.throw(_("Expected Delivery Date cannot be before Order Date."), title=_("Dates"))
@@ -42,12 +41,6 @@ class SalesOrder(Document):
 				update_modified=False,
 			)
 
-	def _validate_customer_company(self):
-		if not self.customer:
-			return
-		c_company = frappe.db.get_value("Customer", self.customer, "company")
-		if c_company != self.company:
-			frappe.throw(_("Customer belongs to a different company."), title=_("Company"))
 
 	def _validate_sales_quotation_link(self, strict: bool = False):
 		if not self.sales_quotation:

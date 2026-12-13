@@ -50,10 +50,42 @@ def _activity_default(company: str, activity: str | None, fieldname: str) -> str
 	return account
 
 
+_ACCOUNT_ACTIVITY_CACHE: dict[str, str | None] = {}
+_ACTIVITY_IS_SYSTEM_CACHE: dict[str, bool] = {}
+
+
+def _gl_row_activity(account: str | None) -> str | None:
+	"""Activity to stamp on an auto-posted JE row for ``account``.
+
+	GL accounts carry their own activity tag; stamping that tag keeps the
+	row consistent with Journal Entry account-activity validation and
+	activity coherence. System/static activities and untagged accounts
+	yield None (the document-level default then applies).
+	"""
+	if not account:
+		return None
+	if account not in _ACCOUNT_ACTIVITY_CACHE:
+		act = frappe.db.get_value("Chart of Account", account, "activity")
+		if act:
+			if act not in _ACTIVITY_IS_SYSTEM_CACHE:
+				_ACTIVITY_IS_SYSTEM_CACHE[act] = bool(
+					frappe.db.get_value("Activity", act, "is_system")
+				)
+			if _ACTIVITY_IS_SYSTEM_CACHE[act]:
+				act = None
+		_ACCOUNT_ACTIVITY_CACHE[account] = act or None
+	return _ACCOUNT_ACTIVITY_CACHE[account]
+
+
 def _dimensions(doc) -> dict:
-	"""Dimension keys to stamp on every Journal Entry Account row."""
+	"""Dimension keys to stamp on every Journal Entry Account row.
+
+	Activity is intentionally excluded: GL accounts are shared masters that
+	may carry their own activity tag (or none), and invoices can bill any
+	dynamic activity regardless of the account's tag.
+	"""
 	dims: dict = {}
-	for field in ("activity", "project", "cost_center"):
+	for field in ("project", "cost_center"):
 		value = getattr(doc, field, None)
 		if value:
 			dims[field] = value
@@ -79,10 +111,19 @@ def _make_je(*, company: str, branch: str | None, posting_date, reference: str, 
 	je.company = company
 	if branch and je.meta.has_field("branch"):
 		je.branch = branch
+	# Auto-posted JEs are system postings — they must not be blocked by the
+	# submitting user's desk branch/activity scope (e.g. intercompany legs
+	# legitimately post to the counterparty company's branch).
+	je.flags.ignore_branch_access = True
+	je.flags.ignore_org_scope = True
 	je.posting_date = posting_date
 	je.reference = reference
 	je.remarks = remarks
 	for line in lines:
+		if not line.get("activity"):
+			act = _gl_row_activity(line.get("account"))
+			if act:
+				line["activity"] = act
 		je.append("accounts", line)
 	je.insert(ignore_permissions=True)
 	# Auto-posted JEs are system postings, not manual submissions — they must

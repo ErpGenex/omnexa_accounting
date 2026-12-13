@@ -27,7 +27,6 @@ class DeliveryNote(Document):
 		if not self.items:
 			frappe.throw(_("Delivery Note requires at least one item."), title=_("Items"))
 		validate_branch_company(self)
-		self._validate_customer_company()
 		self._validate_sales_order_and_warehouse()
 		total_qty = 0.0
 		total_amt = 0.0
@@ -41,8 +40,7 @@ class DeliveryNote(Document):
 			total_amt += flt(row.amount)
 			if row.item:
 				it = frappe.get_cached_doc("Item", row.item)
-				if it.company != self.company:
-					frappe.throw(_("Row {0}: Item belongs to a different company.").format(row.idx), title=_("Item"))
+				# Items are shared masters — no company-equality check.
 				if not row.item_code:
 					row.item_code = it.item_code
 				elif row.item_code != it.item_code:
@@ -68,12 +66,14 @@ class DeliveryNote(Document):
 		if self.branch and so.get("branch") and so.branch != self.branch:
 			frappe.throw(_("Branch must match the Sales Order."), title=_("Branch"))
 
-	def _validate_customer_company(self):
-		if not self.customer:
-			return
-		c_company = frappe.db.get_value("Customer", self.customer, "company")
-		if c_company != self.company:
-			frappe.throw(_("Customer belongs to a different company."), title=_("Company"))
+
+	def on_submit(self):
+		from omnexa_accounting.utils.invoice_stock_sync import post_delivery_note_stock
+		post_delivery_note_stock(self)
+
+	def on_cancel(self):
+		from omnexa_accounting.utils.invoice_stock_sync import cancel_delivery_note_stock
+		cancel_delivery_note_stock(self)
 
 	def _validate_sales_order_and_warehouse(self):
 		if not self.sales_order:

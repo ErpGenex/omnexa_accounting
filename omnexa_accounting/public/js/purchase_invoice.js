@@ -107,14 +107,12 @@ frappe.ui.form.on("Purchase Invoice", {
 		});
 
 		frm.set_query("supplier", () => {
-			const filters = { status: "Active" };
-			if (frm.doc.company) filters.company = frm.doc.company;
-			return { filters };
+			// Suppliers are shared masters — no company/branch/activity binding.
+			return { filters: { status: "Active" } };
 		});
 		frm.set_query("item", "items", () => {
-			const filters = { disabled: 0, is_purchase_item: 1 };
-			if (frm.doc.company) filters.company = frm.doc.company;
-			return { filters };
+			// Items are shared masters — no company/branch/activity binding.
+			return { filters: { disabled: 0, is_purchase_item: 1 } };
 		});
 	},
 	update_stock(frm) {
@@ -175,3 +173,14 @@ async function set_company_branch_defaults(frm) {
 		if (r?.message?.branch && !frm.doc.branch) await frm.set_value("branch", r.message.branch);
 	}
 }
+
+// Open in Document Studio (same studio design as Sales Invoice Studio)
+frappe.ui.form.on("Purchase Invoice", {
+	refresh(frm) {
+		frm.add_custom_button(__("Studio"), function () {
+			var args = { doctype: frm.doctype };
+			if (frm.is_new()) args.new = 1; else args.name = frm.doc.name;
+			frappe.set_route("doc-studio", args);
+		});
+	},
+});

@@ -95,8 +95,85 @@
 .sis-serial-toggle { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #596575; margin-bottom: 4px; }
 .sis-serial-toggle input { width: 15px; height: 15px; accent-color: #0876D9; }
 
-/* dropdowns must escape row clipping */
-.sis-grid td{position:relative;z-index:1}
+/* dropdowns must escape row clipping — no stacking contexts on cells */
+.sis-grid td{position:relative}
 .sis-grid .awesomplete > ul,
-.sis-field .awesomplete > ul{z-index:10000;position:absolute}
-.sis-grid-wrap .awesomplete{position:relative;z-index:60}
+.sis-field .awesomplete > ul{z-index:100000;position:absolute}
+
+/* attachments panel */
+.sis-attach{margin-top:12px;border-top:1px solid #D8E0E8;padding-top:10px}
+.sis-attach-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13px;font-weight:700;color:#172333}
+.sis-attach-list{display:flex;flex-direction:column;gap:4px;max-height:140px;overflow:auto}
+.sis-attach-item{display:flex;align-items:center;gap:8px;font-size:13px;color:#0876D9;text-decoration:none;padding:4px 6px;border-radius:6px}
+.sis-attach-item:hover{background:#E5F2FC}
+
+/* item code search + plain grid inputs */
+.sis-code-input,.sis-desc-input{width:100%;height:36px;border:1px solid #D8E0E8;border-radius:6px;padding:0 8px;font-size:14px;background:#fff}
+.sis-code-input:focus,.sis-desc-input:focus{border-color:#0876D9;outline:none;box-shadow:0 0 0 2px rgba(8,118,217,.12)}
+.sis-item-dd{position:fixed;background:#fff;border:1px solid #D8E0E8;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.10);z-index:100001;max-height:260px;overflow:auto}
+.sis-item-opt{padding:8px 12px;font-size:13px;cursor:pointer;color:#172333;border-bottom:1px solid #EEF2F6}
+.sis-item-opt:hover,.sis-item-opt.sel{background:#E5F2FC}
+.sis-item-none{padding:10px 12px;font-size:13px;color:#596575}
+.sis-item-new{padding:9px 12px;font-size:13px;font-weight:700;color:#0876D9;cursor:pointer;border-top:1px solid #EEF2F6;display:flex;align-items:center;gap:6px}
+.sis-item-new:hover{background:#E5F2FC}
+
+/* clear (×) button inside grid cells */
+.sis-grid td.has-clear{position:relative}
+.sis-grid td.has-clear .awesomplete > input,
+.sis-grid td.has-clear input.input-with-feedback{padding-inline-end:24px}
+.sis-clear-x{position:absolute;top:50%;inset-inline-end:6px;transform:translateY(-50%);color:#B8C2CE;cursor:pointer;font-size:15px;line-height:1;z-index:5;user-select:none}
+.sis-clear-x:hover{color:#D93636}
+
+/* side panel — mirrors the standard invoice form sidebar */
+.sis-work{display:flex;gap:16px;padding:16px 20px 0;align-items:flex-start}
+.sis-work .sis-body{flex:1;min-width:0;padding:0}
+.sis-aside{width:300px;flex-shrink:0;display:flex;flex-direction:column;gap:14px}
+.sis-aside-sec{background:#fff;border:1px solid #D8E0E8;border-radius:10px;padding:12px 14px}
+.sis-aside-sec h5{margin:0 0 8px;font-size:13px;font-weight:700;color:#596575}
+.sis-link-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:4px 0}
+.sis-link-row>span:first-child{color:#596575;flex-shrink:0}
+.sis-link-row a{color:#0876D9;text-decoration:none}
+.sis-link-row a:hover{text-decoration:underline}
+.sis-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:6px}
+.sis-badge-draft{background:#FFF4E0;color:#B26A00}
+.sis-badge-sub{background:#E5F2FC;color:#0876D9}
+.sis-badge-cxl{background:#FDECEC;color:#D93636}
+
+/* serial & warranty — row icon + popup */
+.sis-serial-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;border:1px solid #D8E0E8;background:#F8FAFC;color:#596575;cursor:pointer;transition:all .15s}
+.sis-serial-btn:hover{border-color:#0876D9;color:#0876D9;background:#E5F2FC}
+.sis-serial-btn.has{border-color:#0876D9;color:#0876D9;background:#E5F2FC}
+.sis-serial-count{position:absolute;top:-7px;inset-inline-end:-7px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#0876D9;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sis-modal-ov{position:fixed;inset:0;background:rgba(23,35,51,.35);z-index:100000;display:flex;align-items:center;justify-content:center}
+.sis-modal{width:520px;max-width:92vw;max-height:85vh;background:#fff;border-radius:12px;border:1px solid #D8E0E8;box-shadow:0 12px 40px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden}
+.sis-modal-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #D8E0E8}
+.sis-modal-ico{width:38px;height:38px;border-radius:9px;background:#E5F2FC;color:#0876D9;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.sis-modal-title{flex:1;min-width:0}
+.sis-modal-title b{display:block;font-size:15px;color:#172333}
+.sis-modal-title small{font-size:12px;color:#596575}
+.sis-modal-x{background:none;border:none;color:#596575;font-size:16px;cursor:pointer;padding:6px;border-radius:6px}
+.sis-modal-x:hover{background:#F1F5F9;color:#172333}
+.sis-modal-body{padding:16px 20px;overflow:auto}
+.sis-modal-qty{font-size:13px;color:#596575;margin-bottom:12px}
+.sis-modal-qty b{color:#172333}
+.sis-serial-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;max-height:280px;overflow:auto}
+.sis-serial-row{display:flex;align-items:center;gap:10px}
+.sis-serial-num{width:26px;height:26px;border-radius:50%;background:#EFF4FA;color:#0876D9;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sis-serial-in,.sis-warranty-in{flex:1;height:40px;border:1px solid #D8E0E8;border-radius:8px;padding:0 12px;font-size:14px;font-family:inherit}
+.sis-serial-in:focus,.sis-warranty-in:focus{border-color:#0876D9;outline:none;box-shadow:0 0 0 2px rgba(8,118,217,.12)}
+.sis-modal-field label{display:block;font-size:13px;font-weight:600;color:#596575;margin-bottom:6px}
+.sis-modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid #D8E0E8;background:#F8FAFC}
+@media(max-width:700px){.sis-modal{width:96vw}}
+
+/* customer company-wide picker + per-row tax badge + charges grid */
+.sis-cust-input{width:100%;height:36px;border:1px solid #D8E0E8;border-radius:6px;padding:0 8px;font-size:14px;background:#fff}
+.sis-cust-input:focus{border-color:#0876D9;outline:none;box-shadow:0 0 0 2px rgba(8,118,217,.12)}
+.sis-cust-dd .sis-item-opt{padding:9px 12px;cursor:pointer;font-size:14px;border-bottom:1px solid #EEF2F6}
+.sis-cust-dd .sis-item-opt.sel,.sis-cust-dd .sis-item-opt:hover{background:#EAF3FE}
+.sis-row-tax{font-size:11px;color:#0876D9;margin-top:2px;font-weight:600;white-space:nowrap}
+.sis-charges-wrap{margin-top:4px}
+.sis-charges-wrap .sis-grid-add{border-top:1px dashed #D8E0E8}
+.sis-ds{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:15px;font-size:12px;font-weight:700;letter-spacing:.3px}
+.sis-ds-draft{background:#FFF4E0;color:#9A6700;border:1px solid #F0D48A}
+.sis-ds-submitted{background:#E4F6EA;color:#1E7B34;border:1px solid #B7E4C7}
+.sis-ds-cancelled{background:#FDECEA;color:#B3261E;border:1px solid #F5C6C2}

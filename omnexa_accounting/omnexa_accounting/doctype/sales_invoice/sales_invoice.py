@@ -45,7 +45,8 @@ class SalesInvoice(Document):
 
 		self._validate_sales_chain_refs()
 		self._apply_due_date_from_party()
-		self._validate_customer_company()
+		# Customers are shared masters — no company-equality check (see
+		# ORG_UNSCOPED_MASTERS in omnexa_core.org_scope).
 		validate_branch_company(self)
 		self._validate_due_date()
 		self._validate_return()
@@ -57,7 +58,65 @@ class SalesInvoice(Document):
 		self._validate_tax_rules()
 		self._validate_project_links()
 		self._validate_item_cost_centers()
+		self._validate_stock_flow()
+		self._validate_serials()
 		self._set_outstanding_amount()
+
+	def _validate_serials(self):
+		try:
+			from omnexa_accounting.utils.serial_warranty import validate_sales_invoice_serials
+			validate_sales_invoice_serials(self)
+		except ImportError:
+			return
+
+	def _validate_stock_flow(self):
+		"""Stock-flow coherence + automatic stock posting defaults.
+
+		New invoices containing stock items automatically get the company
+		default warehouse and Update Stock enabled, unless a Delivery Note
+		already covers the movement (DN posts its own Stock Entry on submit)
+		or the invoice is POS / a return.
+		"""
+		has_stock_items = any(
+			frappe.db.get_value("Item", r.item, "is_stock_item")
+			for r in self.items or [] if r.item
+		)
+		if not has_stock_items:
+			return
+		is_pos = int(getattr(self, "is_pos", 0) or 0)
+		is_return = int(getattr(self, "is_return", 0) or 0)
+		has_dn = bool(getattr(self, "delivery_note", None))
+		auto_flow = (
+			self.is_new()
+			and not is_pos
+			and not is_return
+			and not has_dn
+		)
+		if not getattr(self, "set_warehouse", None) and (
+			int(getattr(self, "update_stock", 0) or 0) or auto_flow
+		):
+			from omnexa_accounting.inventory import default_warehouse
+			self.set_warehouse = default_warehouse(self.company)
+		if (
+			auto_flow
+			and self.set_warehouse
+			and not int(getattr(self, "update_stock", 0) or 0)
+		):
+			self.update_stock = 1
+		if int(getattr(self, "update_stock", 0) or 0):
+			if not getattr(self, "set_warehouse", None):
+				frappe.throw(
+					_("Set Warehouse is required when Update Stock is enabled for stock items."),
+					title=_("Warehouse"),
+				)
+			return
+		if not is_pos and not is_return and not has_dn:
+			frappe.msgprint(
+				_("Invoice contains stock items but Update Stock is off — no stock movement will be posted. "
+				  "Link a submitted Delivery Note (it moves stock itself) or enable Update Stock with a warehouse."),
+				indicator="orange",
+				title=_("Stock Movement"),
+			)
 
 	def _apply_activity_party(self):
 		"""Sales invoices always bill a Customer — the commercial party master.
@@ -135,13 +194,6 @@ class SalesInvoice(Document):
 		if days > 0:
 			self.due_date = add_days(getdate(self.posting_date), days)
 
-	def _validate_customer_company(self):
-		if not self.customer:
-			return
-		c_company = frappe.db.get_value("Customer", self.customer, "company")
-		if c_company != self.company:
-			frappe.throw(_("Customer belongs to a different company."), title=_("Company"))
-
 	def _validate_due_date(self):
 		if not self.due_date:
 			return
@@ -177,11 +229,8 @@ class SalesInvoice(Document):
 			if not row.item:
 				continue
 			it = frappe.get_cached_doc("Item", row.item)
-			if it.company != self.company:
-				frappe.throw(
-					_("Row {0}: Item belongs to a different company.").format(row.idx),
-					title=_("Item"),
-				)
+			# Items are shared masters — company tag on Item does not restrict
+			# invoice lines (see ORG_UNSCOPED_MASTERS in omnexa_core.org_scope).
 			if it.disabled:
 				frappe.throw(_("Row {0}: Item is disabled.").format(row.idx), title=_("Item"))
 			if not it.is_sales_item:
@@ -196,6 +245,19 @@ class SalesInvoice(Document):
 					_("Row {0}: Item Code must match the selected Item.").format(row.idx),
 					title=_("Item"),
 				)
+			if getattr(self, "price_list", None) and not flt(row.rate):
+				from omnexa_accounting.api import get_item_price
+
+				price = get_item_price(
+					item=row.item,
+					price_list=self.price_list,
+					uom=row.uom,
+					qty=row.qty,
+					customer=self.customer,
+					for_="selling",
+				)
+				if flt(price.get("price_rate")):
+					row.rate = flt(price["price_rate"])
 
 	def on_submit(self):
 		assert_posting_date_open(self.company, self.posting_date)
@@ -212,8 +274,18 @@ class SalesInvoice(Document):
 			stock_entry = post_sales_invoice_stock(self)
 			if stock_entry and self.meta.has_field("posting_stock_entry"):
 				self.db_set("posting_stock_entry", stock_entry, update_modified=False)
-		except Exception:
+		except Exception as exc:
 			frappe.log_error(frappe.get_traceback(), "Omnexa Stock: Sales Invoice auto stock-update")
+			frappe.msgprint(
+				_("Invoice submitted but stock entry was NOT posted: {0}").format(exc),
+				indicator="orange",
+				title=_("Stock Posting Failed"),
+			)
+		try:
+			from omnexa_accounting.utils.serial_warranty import process_sales_invoice_serials
+			process_sales_invoice_serials(self)
+		except Exception:
+			frappe.log_error(frappe.get_traceback(), "Serial Warranty: sales invoice submit")
 		self._enqueue_eta_submission()
 
 	def on_cancel(self):
@@ -229,6 +301,11 @@ class SalesInvoice(Document):
 			cancel_invoice_stock("Sales Invoice", self.name, self.company, getattr(self, "branch", None))
 		except Exception:
 			frappe.log_error(frappe.get_traceback(), "Omnexa Stock: Sales Invoice cancel auto stock-update")
+		try:
+			from omnexa_accounting.utils.serial_warranty import process_sales_invoice_serials
+			process_sales_invoice_serials(self, cancel=True)
+		except Exception:
+			frappe.log_error(frappe.get_traceback(), "Serial Warranty: sales invoice cancel")
 
 	def _set_amounts(self):
 		net = 0
@@ -238,6 +315,9 @@ class SalesInvoice(Document):
 		total_qty = 0
 		for row in self.items or []:
 			line_net = flt(row.qty) * flt(row.rate)
+			discount_pct = flt(getattr(row, "discount_percentage", 0))
+			if discount_pct:
+				line_net = line_net * (1 - discount_pct / 100.0)
 			row.amount = line_net
 			net += line_net
 			total_items += 1
@@ -266,6 +346,33 @@ class SalesInvoice(Document):
 			tax_breakdown[key] = flt(tax_breakdown.get(key, 0)) + manual_tax
 		shipping_cost = flt(getattr(self, "shipping_cost", 0))
 		net += shipping_cost
+		charges_total = 0
+		for crow in self.get("charges") or []:
+			charge_amt = flt(getattr(crow, "amount", 0))
+			charges_total += charge_amt
+			charge_rule_name = getattr(crow, "tax_rule", None)
+			if charge_amt and charge_rule_name:
+				rule = frappe.get_doc("Tax Rule", charge_rule_name)
+				if getdate(self.posting_date) < getdate(rule.valid_from) or getdate(
+					self.posting_date
+				) > getdate(rule.valid_to):
+					frappe.throw(
+						_("Charge row {0}: Tax Rule {1} is not valid on posting date.").format(crow.idx, charge_rule_name),
+						title=_("Tax"),
+					)
+				if rule.tax_type == "standard" and flt(rule.rate):
+					charge_tax = charge_amt * flt(rule.rate) / 100.0
+					tax += charge_tax
+					key = (_("Charge") + ": " + (crow.description or ""), flt(rule.rate))
+					tax_breakdown[key] = flt(tax_breakdown.get(key, 0)) + charge_tax
+		net += charges_total
+		if self.meta.has_field("charges_total"):
+			self.charges_total = charges_total
+		invoice_tax = flt(getattr(self, "invoice_tax_amount", 0))
+		if invoice_tax:
+			tax += invoice_tax
+			key = (_("Invoice Level Tax"), None)
+			tax_breakdown[key] = flt(tax_breakdown.get(key, 0)) + invoice_tax
 		self.net_total = net
 		self.tax_total = tax
 		self.grand_total = net + tax
@@ -275,8 +382,13 @@ class SalesInvoice(Document):
 			self.tax_amount_manual = tax
 		if self.meta.has_field("tax_breakdown_summary"):
 			lines = []
-			for (cat, rate), amount in sorted(tax_breakdown.items(), key=lambda x: (str(x[0][0]), x[0][1])):
-				lines.append(f"{cat} ({rate:g}%): {flt(amount):.2f}")
+			for (cat, rate), amount in sorted(
+				tax_breakdown.items(), key=lambda x: (str(x[0][0]), str(x[0][1]))
+			):
+				if rate is None:
+					lines.append(f"{cat}: {flt(amount):.2f}")
+				else:
+					lines.append(f"{cat} ({rate:g}%): {flt(amount):.2f}")
 			self.tax_breakdown_summary = "\n".join(lines) if lines else _("No tax applied")
 		if self.meta.has_field("total_items"):
 			self.total_items = total_items

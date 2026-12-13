@@ -43,6 +43,7 @@ class JournalEntry(Document):
 			or ""
 		).strip()
 		project_cache = {}
+		system_activity_cache = {}
 		for row in self.accounts or []:
 			if not row.account:
 				continue
@@ -74,6 +75,15 @@ class JournalEntry(Document):
 					title=_("Branch"),
 				)
 			acc_activity = (acc.activity or "").strip()
+			# System/static activities (e.g. "general") can never be assigned to
+			# transactional documents, so they cannot constrain row activity.
+			if acc_activity:
+				if acc_activity not in system_activity_cache:
+					system_activity_cache[acc_activity] = bool(
+						frappe.db.get_value("Activity", acc_activity, "is_system")
+					)
+				if system_activity_cache[acc_activity]:
+					acc_activity = ""
 			row_activity = (row.activity or "").strip()
 			if acc_activity and row_activity and acc_activity != row_activity:
 				frappe.throw(

@@ -36,13 +36,14 @@ def apply_multi_currency_to_invoice(doc):
 	if doc.currency == comp_curr:
 		doc.conversion_rate = 1.0
 	else:
-		if flt(doc.conversion_rate) <= 0:
-			frappe.throw(_("Conversion rate must be positive."), title=_("Currency"))
-		is_default_one = abs(flt(doc.conversion_rate) - 1.0) < 1e-9
-		if is_default_one:
+		rate = flt(doc.conversion_rate)
+		is_default_one = abs(rate - 1.0) < 1e-9
+		if rate <= 0 or is_default_one:
 			er = get_exchange_rate(doc.company, doc.currency, comp_curr, doc.posting_date)
 			if er is not None:
 				doc.conversion_rate = er
+			elif rate < 0:
+				frappe.throw(_("Conversion rate must be positive."), title=_("Currency"))
 			else:
 				frappe.throw(
 					format_msg(

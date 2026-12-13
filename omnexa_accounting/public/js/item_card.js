@@ -1,6 +1,32 @@
+// Mirrors ManufacturingBOM._validate_item_profile: any non-Service item that
+// is manufacturable or a product/kit type can carry a BOM.
+function is_bom_eligible(doc) {
+	if (!doc || !doc.name || doc.__islocal) return false;
+	if (doc.product_type === "Service") return false;
+	return Boolean(doc.can_be_manufactured) ||
+		["Traditional Product", "Kit"].includes(doc.product_type);
+}
+
 frappe.ui.form.on("Item", {
 	refresh(frm) {
 		if (frm.is_new()) return;
+
+		if (is_bom_eligible(frm.doc)) {
+			frm.add_custom_button(__("Bills of Materials"), () => {
+				frappe.route_options = { item: frm.doc.name };
+				frappe.set_route("List", "Manufacturing BOM");
+			});
+
+			frm.add_custom_button(__("New BOM"), () => {
+				const defaults = {
+					item: frm.doc.name,
+					output_qty: 1,
+				};
+				if (frm.doc.company) defaults.company = frm.doc.company;
+				if (frm.doc.branch) defaults.branch = frm.doc.branch;
+				frappe.new_doc("Manufacturing BOM", defaults);
+			});
+		}
 
 		frm.add_custom_button(__("Item Movements"), () => {
 			if (!frm.doc.company) {
@@ -37,6 +63,12 @@ frappe.ui.form.on("Item", {
 			}
 			frappe.msgprint(__(r?.message?.skipped || "No Purchase Request created."));
 		});
+	},
+	product_type(frm) {
+		frm.refresh();
+	},
+	can_be_manufactured(frm) {
+		frm.refresh();
 	},
 });
 

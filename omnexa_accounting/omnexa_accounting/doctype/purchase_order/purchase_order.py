@@ -25,11 +25,7 @@ class PurchaseOrder(Document):
 			if not row.item:
 				continue
 			it = frappe.get_cached_doc("Item", row.item)
-			if it.company != self.company:
-				frappe.throw(
-					_("Row {0}: Item belongs to a different company.").format(row.idx),
-					title=_("Item"),
-				)
+			# Items are shared masters — no company-equality check.
 			if it.disabled:
 				frappe.throw(_("Row {0}: Item is disabled.").format(row.idx), title=_("Item"))
 			if not it.is_purchase_item:

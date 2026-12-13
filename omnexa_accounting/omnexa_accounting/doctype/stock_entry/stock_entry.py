@@ -38,17 +38,28 @@ class StockEntry(Document):
 		self._set_totals()
 
 	def on_submit(self):
+		self._validate_qc()
 		validate_stock_entry_accounting_ready(self)
 		self._apply_qty_effect(multiplier=1)
 		post_stock_entry_ledger(self)
 		post_stock_entry_gl(self)
 		recompute_warehouse_snapshot_for_stock_entry(self)
+		try:
+			from omnexa_accounting.utils.serial_warranty import process_stock_entry_serials
+			process_stock_entry_serials(self)
+		except Exception:
+			frappe.log_error(frappe.get_traceback(), "Serial Warranty: stock entry submit")
 
 	def on_cancel(self):
 		cancel_stock_entry_posting(self)
 		cancel_stock_entry_ledger(self)
 		self._apply_qty_effect(multiplier=-1)
 		recompute_warehouse_snapshot_for_stock_entry(self)
+		try:
+			from omnexa_accounting.utils.serial_warranty import process_stock_entry_serials
+			process_stock_entry_serials(self, cancel=True)
+		except Exception:
+			frappe.log_error(frappe.get_traceback(), "Serial Warranty: stock entry cancel")
 
 	def _validate_warehouses_company(self):
 		for wh in [self.from_warehouse, self.to_warehouse]:
@@ -58,6 +69,11 @@ class StockEntry(Document):
 			if wh_company and wh_company != self.company:
 				frappe.throw(_("Warehouse belongs to a different company."), title=_("Company"))
 			wh_activity = frappe.db.get_value("Warehouse", wh, "activity")
+			# System/static activities (e.g. "general") can never be assigned to
+			# transactional documents, so they cannot constrain the doc activity —
+			# treat such warehouses as activity-agnostic.
+			if wh_activity and frappe.db.get_value("Activity", wh_activity, "is_system"):
+				wh_activity = None
 			if (
 				wh_activity
 				and getattr(self, "activity", None)
@@ -124,8 +140,7 @@ class StockEntry(Document):
 			)
 			if not row.item_code:
 				row.item_code = item_meta.item_code if item_meta else None
-			if item_meta and item_meta.company and item_meta.company != self.company:
-				frappe.throw(_("Row {0}: Item belongs to a different company.").format(row.idx), title=_("Items"))
+			# Items are shared masters — no company-equality check.
 			if not row.uom:
 				row.uom = item_meta.stock_uom if item_meta else None
 			self._validate_batch_serial(row, item_meta)
@@ -156,17 +171,43 @@ class StockEntry(Document):
 					frappe.msgprint(_("Row {0}: Batch {1} is expired.").format(row.idx, row.batch_no), indicator="orange", title=_("Batch"))
 		if row.serial_no:
 			serials = [s.strip() for s in str(row.serial_no).split(",") if s.strip()]
-			for s in serials:
-				ser_item = frappe.db.get_value("Serial Number", {"serial_no": s, "item": row.item}, "name")
-				if not ser_item:
-					frappe.throw(_("Row {0}: Serial {1} is not registered for item {2}.").format(row.idx, s, row.item), title=_("Serial"))
+			# Material Receipt is where NEW serials enter the system — they are
+			# created on submit, so existence is only enforced for outbound legs.
+			if self.purpose != "Material Receipt":
+				for s in serials:
+					ser_item = frappe.db.get_value("Serial Number", {"serial_no": s, "item": row.item}, "name")
+					if not ser_item:
+						frappe.throw(_("Row {0}: Serial {1} is not registered for item {2}.").format(row.idx, s, row.item), title=_("Serial"))
 			if has_serial and len(serials) != int(flt(row.qty)):
 				frappe.throw(
 					_("Row {0}: {1} serial(s) provided but qty is {2}.").format(row.idx, len(serials), row.qty),
 					title=_("Serial"),
 				)
-		elif has_serial:
+		elif has_serial and self.purpose != "Material Receipt":
 			frappe.throw(_("Row {0}: Serial numbers are required for item {1}.").format(row.idx, row.item), title=_("Serial"))
+
+	def _validate_qc(self):
+		"""QC gate: a Failed check blocks any stock movement; receipts that
+		require QC (header flag or any item.requires_qc) must reach Passed."""
+		qc_status = getattr(self, "qc_status", None)
+		if qc_status == "Failed":
+			frappe.throw(
+				_("Quality check failed — this stock entry cannot be posted."),
+				title=_("Quality Check"),
+			)
+		if self.purpose != "Material Receipt":
+			return
+		needs_qc = bool(getattr(self, "quality_check_required", 0))
+		if not needs_qc:
+			needs_qc = any(
+				frappe.db.get_value("Item", row.item, "requires_qc")
+				for row in self.items if row.item
+			)
+		if needs_qc and qc_status != "Passed":
+			frappe.throw(
+				_("Quality check required — set QC Status to 'Passed' (with inspector/date) before posting this receipt."),
+				title=_("Quality Check"),
+			)
 
 	def _set_totals(self):
 		self.total_qty = sum(flt(r.qty) for r in self.items)
@@ -184,4 +225,8 @@ class StockEntry(Document):
 			elif self.purpose == "Material Transfer":
 				change = 0
 			item_doc.current_stock_qty = flt(item_doc.current_stock_qty) + (change * multiplier)
+			# Qty sync is a system side-effect of an already-validated stock
+			# posting — the viewer's desk branch/activity scope must not block it.
+			item_doc.flags.ignore_branch_access = True
+			item_doc.flags.ignore_org_scope = True
 			item_doc.save(ignore_permissions=True)

@@ -88,6 +88,95 @@
    "options": "Active\nDelivered\nConsumed\nReturned"
   },
   {
+   "fieldname": "sales_section",
+   "fieldtype": "Section Break",
+   "label": "Sales & Warranty"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_invoice_item",
+   "fieldtype": "Data",
+   "label": "Invoice Item Row",
+   "read_only": 1,
+   "description": "Sales Invoice Item row name (child doc)."
+  },
+  {
+   "fieldname": "return_invoice",
+   "fieldtype": "Link",
+   "label": "Return Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "description": "Credit note that returned this unit."
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sold_date",
+   "fieldtype": "Date",
+   "label": "Sold Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_sw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "warranty_status",
+   "fieldtype": "Select",
+   "label": "Warranty Status",
+   "options": "\nNot Activated\nActive\nExpired\nOn Hold\nCancelled\nUnder Maintenance",
+   "default": "",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warranty_start_date",
+   "fieldtype": "Date",
+   "label": "Warranty Start",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warranty_end_date",
+   "fieldtype": "Date",
+   "label": "Warranty End",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warranty_duration",
+   "fieldtype": "Int",
+   "label": "Warranty Duration",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warranty_period_unit",
+   "fieldtype": "Select",
+   "label": "Warranty Unit",
+   "options": "Months\nYears",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warranty_policy",
+   "fieldtype": "Small Text",
+   "label": "Warranty Policy",
+   "read_only": 0
+  },
+  {
+   "fieldname": "warranty_notes",
+   "fieldtype": "Small Text",
+   "label": "Warranty Notes",
+   "read_only": 0
+  },
+  {
    "fieldname": "remarks",
    "fieldtype": "Small Text",
    "label": "Remarks"

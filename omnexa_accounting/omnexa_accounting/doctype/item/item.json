@@ -17,6 +17,7 @@
   "sales_uom",
   "purchase_uom",
   "classification_code",
+  "item_group",
   "disabled",
   "item_image",
   "description",
@@ -57,6 +58,7 @@
   "tab_pricing",
   "standard_selling_rate",
   "standard_buying_rate",
+  "default_tax_rule",
   "preferred_supplier",
   "min_order_qty",
   "reorder_level",
@@ -146,6 +148,12 @@
    "label": "Disabled"
   },
   {
+   "fieldname": "item_group",
+   "fieldtype": "Link",
+   "label": "Item Group",
+   "options": "Item Group"
+  },
+  {
    "fieldname": "tab_break_sales",
    "fieldtype": "Tab Break",
    "label": "Sales"
@@ -205,6 +213,57 @@
    "fieldname": "has_serial_no",
    "fieldtype": "Check",
    "label": "Has Serial No"
+  },
+  {
+   "fieldname": "requires_qc",
+   "fieldtype": "Check",
+   "label": "Requires QC",
+   "default": "0",
+   "reqd": 0,
+   "columns": 0
+  },
+  {
+   "fieldname": "warranty_section",
+   "fieldtype": "Section Break",
+   "label": "Warranty"
+  },
+  {
+   "fieldname": "warranty_enabled",
+   "fieldtype": "Check",
+   "label": "Warranty Applicable",
+   "default": "0",
+   "description": "Enable warranty tracking per serial/ sold unit."
+  },
+  {
+   "fieldname": "warranty_period",
+   "fieldtype": "Int",
+   "label": "Warranty Period",
+   "default": "0",
+   "description": "Duration value for the warranty."
+  },
+  {
+   "fieldname": "warranty_period_unit",
+   "fieldtype": "Select",
+   "label": "Warranty Period Unit",
+   "options": "Months\nYears",
+   "default": "Years"
+  },
+  {
+   "fieldname": "warranty_start_event",
+   "fieldtype": "Select",
+   "label": "Warranty Starts On",
+   "options": "Sales Invoice\nDelivery Note\nManual",
+   "default": "Sales Invoice",
+   "description": "Which event starts the warranty clock."
+  },
+  {
+   "fieldname": "warranty_policy",
+   "fieldtype": "Small Text",
+   "label": "Warranty Policy / Terms"
+  },
+  {
+   "fieldname": "column_break_warranty",
+   "fieldtype": "Column Break"
   },
   {
    "description": "Optional leaf Asset GL used to allocate consolidated inventory value across items in Inventory Valuation (GL).",
@@ -320,6 +379,25 @@
    "label": "Standard Buying Rate"
   },
   {
+   "fieldname": "default_tax_rule",
+   "fieldtype": "Link",
+   "label": "Default Tax Rule",
+   "options": "Tax Rule",
+   "description": "Applied to sales invoice rows for this item when no row-level tax rule is set.",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
    "fieldname": "preferred_supplier",
    "fieldtype": "Link",
    "label": "Preferred Supplier",
@@ -381,7 +459,7 @@
    "fieldname": "valuation_method",
    "fieldtype": "Select",
    "label": "Valuation Method",
-   "options": "FIFO\nWeighted Average",
+   "options": "FIFO\nWeighted Average\nStandard Cost",
    "reqd": 0,
    "default": "FIFO",
    "read_only": 0,
@@ -394,7 +472,8 @@
    "non_negative": 0,
    "unique": 0,
    "bold": 0,
-   "fetch_if_empty": 0
+   "fetch_if_empty": 0,
+   "description": "IAS 2 costing method for this item. Falls back to Omnexa Stock Settings default when empty."
   },
   {
    "fieldname": "safety_stock",

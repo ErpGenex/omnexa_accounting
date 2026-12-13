@@ -17,25 +17,16 @@ frappe.ui.form.on("Sales Order", {
 
 	setup(frm) {
 		frm.set_query("customer", () => {
-			const filters = { status: "Active" };
-			if (frm.doc.company) {
-				filters.company = frm.doc.company;
-			}
-			return { filters };
+			// Customers are shared masters — no company/branch/activity binding.
+			return { filters: { status: "Active" } };
 		});
 		frm.set_query("delivery_terms", () => ({
 			query: "omnexa_accounting.permissions.delivery_terms_query",
 		}));
 
 		frm.set_query("item", "items", () => {
-			const filters = {
-				disabled: 0,
-				is_sales_item: 1,
-			};
-			if (frm.doc.company) {
-				filters.company = frm.doc.company;
-			}
-			return { filters };
+			// Items are shared masters — no company/branch/activity binding.
+			return { filters: { disabled: 0, is_sales_item: 1 } };
 		});
 	},
 });
@@ -112,5 +103,16 @@ frappe.ui.form.on("Sales Order Item", {
 			await frappe.model.set_value(cdt, cdn, "item_name", matches[0].item_name || "");
 			await frappe.model.set_value(cdt, cdn, "item_code", matches[0].item_code || "");
 		}
+	},
+});
+
+// Open in Document Studio (same studio design as Sales Invoice Studio)
+frappe.ui.form.on("Sales Order", {
+	refresh(frm) {
+		frm.add_custom_button(__("Studio"), function () {
+			var args = { doctype: frm.doctype };
+			if (frm.is_new()) args.new = 1; else args.name = frm.doc.name;
+			frappe.set_route("doc-studio", args);
+		});
 	},
 });

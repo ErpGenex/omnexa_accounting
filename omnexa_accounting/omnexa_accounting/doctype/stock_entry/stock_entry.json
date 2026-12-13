@@ -345,6 +345,36 @@
    "permlevel": 0
   },
   {
+   "fieldname": "qc_status",
+   "fieldtype": "Select",
+   "label": "QC Status",
+   "options": "Pending\nPassed\nFailed\nNot Required",
+   "default": "Pending",
+   "reqd": 0,
+   "columns": 0
+  },
+  {
+   "fieldname": "qc_date",
+   "fieldtype": "Date",
+   "label": "QC Date",
+   "reqd": 0,
+   "columns": 0
+  },
+  {
+   "fieldname": "qc_inspector",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "QC Inspector",
+   "reqd": 0,
+   "columns": 0
+  },
+  {
+   "fieldname": "qc_remarks",
+   "fieldtype": "Small Text",
+   "label": "QC Remarks",
+   "reqd": 0
+  },
+  {
    "fieldname": "transfer_request",
    "fieldtype": "Link",
    "label": "Transfer Request",

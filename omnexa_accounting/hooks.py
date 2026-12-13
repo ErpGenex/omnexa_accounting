@@ -219,7 +219,9 @@ doc_events = {
 	"Sales Order": {
 		"before_validate": "omnexa_accounting.permissions.populate_company_branch_from_user_context",
 		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc",
-		"before_submit": "omnexa_accounting.utils.posting_permissions.enforce_posting_permission"
+		"before_submit": "omnexa_accounting.utils.posting_permissions.enforce_posting_permission",
+		"on_submit": "omnexa_accounting.inventory.reservation.auto_reserve_on_submit",
+		"on_cancel": "omnexa_accounting.inventory.reservation.auto_release_on_cancel"
 	},
 	"Purchase Order": {
 		"before_submit": "omnexa_accounting.utils.posting_permissions.enforce_posting_permission",
@@ -314,6 +316,12 @@ doc_events = {
 		"validate": "omnexa_accounting.permissions.enforce_branch_access_for_doc"
 	},
 }
+
+# Inventory Core — availability provider consumed by omnexa_core
+# compliance_guard via frappe.get_hooks (no cross-app import needed).
+inventory_availability_handlers = [
+	"omnexa_accounting.inventory.availability.available_for_voucher",
+]
 
 # Scheduled Tasks
 # ---------------

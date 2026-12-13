@@ -18,8 +18,7 @@ class PipelineOpportunity(Document):
 	def autoname(self):
 		ensure_invoice_name(self, prefix="PIPE2-", digits=5)
 	def validate(self):
-		if self.customer and frappe.db.get_value("Customer", self.customer, "company") != self.company:
-			frappe.throw(_("Customer belongs to a different company."), title=_("Opportunity"))
+		# Customers are shared masters — no company-equality check.
 		if self.pipeline_lead and frappe.db.get_value("Pipeline Lead", self.pipeline_lead, "company") != self.company:
 			frappe.throw(_("Lead belongs to a different company."), title=_("Opportunity"))
 		if flt(self.amount) < 0:

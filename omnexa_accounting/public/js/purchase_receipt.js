@@ -11,9 +11,8 @@ frappe.ui.form.on("Purchase Receipt", {
 	},
 	setup(frm) {
 		frm.set_query("supplier", () => {
-			const filters = { status: "Active" };
-			if (frm.doc.company) filters.company = frm.doc.company;
-			return { filters };
+			// Suppliers are shared masters — no company/branch/activity binding.
+			return { filters: { status: "Active" } };
 		});
 		frm.set_query("purchase_order", () => {
 			const filters = {};
@@ -37,3 +36,14 @@ async function set_company_branch_defaults(frm) {
 		if (r?.message?.branch && !frm.doc.branch) await frm.set_value("branch", r.message.branch);
 	}
 }
+
+// Open in Document Studio (same studio design as Sales Invoice Studio)
+frappe.ui.form.on("Purchase Receipt", {
+	refresh(frm) {
+		frm.add_custom_button(__("Studio"), function () {
+			var args = { doctype: frm.doctype };
+			if (frm.is_new()) args.new = 1; else args.name = frm.doc.name;
+			frappe.set_route("doc-studio", args);
+		});
+	},
+});

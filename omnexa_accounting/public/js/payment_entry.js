@@ -17,11 +17,8 @@ frappe.ui.form.on("Payment Entry", {
 
 	setup(frm) {
 		frm.set_query("party", () => {
-			const filters = {};
-			if (frm.doc.company) {
-				filters.company = frm.doc.company;
-			}
-			return { filters };
+			// Parties are shared masters — no company/branch/activity binding.
+			return { filters: {} };
 		});
 	},
 });
@@ -51,3 +48,14 @@ async function set_company_branch_defaults(frm) {
 		}
 	}
 }
+
+// Open in Document Studio (same studio design as Sales Invoice Studio)
+frappe.ui.form.on("Payment Entry", {
+	refresh(frm) {
+		frm.add_custom_button(__("Studio"), function () {
+			var args = { doctype: frm.doctype };
+			if (frm.is_new()) args.new = 1; else args.name = frm.doc.name;
+			frappe.set_route("doc-studio", args);
+		});
+	},
+});

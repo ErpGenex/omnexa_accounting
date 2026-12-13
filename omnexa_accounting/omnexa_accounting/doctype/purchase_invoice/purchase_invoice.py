@@ -34,7 +34,7 @@ class PurchaseInvoice(Document):
 			self.workflow_state = None
 
 		self._apply_due_date_from_party()
-		self._validate_supplier_company()
+		# Suppliers/Items are shared masters — no company-equality checks.
 		validate_branch_company(self)
 		self._validate_due_date()
 		self._validate_return()
@@ -45,7 +45,32 @@ class PurchaseInvoice(Document):
 		self._validate_payment_schedule()
 		self._validate_accounts_and_dimensions()
 		self._validate_project_links()
+		self._validate_stock_flow()
 		self._set_outstanding_amount()
+
+	def _validate_stock_flow(self):
+		"""Automatic stock receipt: new invoices with stock items get the
+		company default warehouse and Update Stock enabled (unless return)."""
+		has_stock_items = any(
+			frappe.db.get_value("Item", r.item, "is_stock_item")
+			for r in self.items or [] if r.item
+		)
+		if not has_stock_items or int(getattr(self, "is_return", 0) or 0):
+			return
+		if not getattr(self, "set_warehouse", None):
+			from omnexa_accounting.inventory import default_warehouse
+			self.set_warehouse = default_warehouse(self.company)
+		if (
+			self.is_new()
+			and self.set_warehouse
+			and not int(getattr(self, "update_stock", 0) or 0)
+		):
+			self.update_stock = 1
+		if int(getattr(self, "update_stock", 0) or 0) and not getattr(self, "set_warehouse", None):
+			frappe.throw(
+				_("Set Warehouse is required when Update Stock is enabled for stock items."),
+				title=_("Warehouse"),
+			)
 
 	def _apply_due_date_from_party(self):
 		if self.due_date or self.is_return or not self.supplier:
@@ -53,13 +78,6 @@ class PurchaseInvoice(Document):
 		days = get_effective_credit_days("Supplier", self.supplier)
 		if days > 0:
 			self.due_date = add_days(getdate(self.posting_date), days)
-
-	def _validate_supplier_company(self):
-		if not self.supplier:
-			return
-		s_company = frappe.db.get_value("Supplier", self.supplier, "company")
-		if s_company != self.company:
-			frappe.throw(_("Supplier belongs to a different company."), title=_("Company"))
 
 	def _validate_due_date(self):
 		if not self.due_date:
@@ -96,11 +114,7 @@ class PurchaseInvoice(Document):
 			if not row.item:
 				continue
 			it = frappe.get_cached_doc("Item", row.item)
-			if it.company != self.company:
-				frappe.throw(
-					_("Row {0}: Item belongs to a different company.").format(row.idx),
-					title=_("Item"),
-				)
+			# Items are shared masters — company tag does not restrict lines.
 			if it.disabled:
 				frappe.throw(_("Row {0}: Item is disabled.").format(row.idx), title=_("Item"))
 			if not it.is_purchase_item:
@@ -133,8 +147,13 @@ class PurchaseInvoice(Document):
 			stock_entry = post_purchase_invoice_stock(self)
 			if stock_entry and self.meta.has_field("posting_stock_entry"):
 				self.db_set("posting_stock_entry", stock_entry, update_modified=False)
-		except Exception:
+		except Exception as exc:
 			frappe.log_error(frappe.get_traceback(), "Omnexa Stock: Purchase Invoice auto stock-update")
+			frappe.msgprint(
+				_("Invoice submitted but stock entry was NOT posted: {0}").format(exc),
+				indicator="orange",
+				title=_("Stock Posting Failed"),
+			)
 
 	def on_cancel(self):
 		try:

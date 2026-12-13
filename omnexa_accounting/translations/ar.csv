@@ -982,7 +982,7 @@ Governance Overview,نظرة عامة على الحوكمة
 Government,حكومي
 Grace Period (days),Grace الفترة (الأيام)
 Grade / GPA,درجة / GPA
-Grand Total,الكلي الإجمالي
+Grand Total,الإجمالي الكلي
 Gross margin %,إجمالي هامش %
 Gross margin % (÷ Revenue bucket),إجمالي هامش % (÷ الإيراد bucket)
 Gross profit,إجمالي ربح
@@ -1388,7 +1388,7 @@ Net profit must be greater than zero.,يجب أن صافي ربح يكون أك�
 Net Qty,Net الكمية
 Net Result,Net النتيجة
 Net sales (base),صافي المبيعات (base)
-Net Total,Net الإجمالي
+Net Total,الإجمالي الصافي
 Net VAT,صافي ض.ق.م
 Net VAT (Payable + / Recoverable -),Net VAT (Payable + / Recoverable -)
 NetProfit,صافي ربح
@@ -1465,7 +1465,7 @@ Only Sales/Purchase invoices can create shipments.,فقط المبيعات/شر�
 Only submitted journal entries can be reversed.,فقط مُرسل قيد يومية القيود يمكن يكون معكوس.
 Only Suspended agreements can be reactivated.,فقط معلق الاتفاقيات يمكن يكون reactivated.
 Only System Manager can run full company wipe.,فقط النظام مدير يمكن تشغيل كامل شركة wipe.
-Open,مفتوح
+Open,فتح
 Open Accounting Workspace,فتح المحاسبة مساحة العمل
 Open Activity Accounts,فتح النشاط حسابات
 Open Activity Setup Wizard,فتح النشاط الإعداد معالج
@@ -1536,7 +1536,7 @@ Out Qty,خارج الكمية
 out_of_scope,خارج من نطاق
 Output VAT,مخرجات VAT
 Output VAT Payable,مخرجات VAT مستحق الدفع
-Outstanding,Outstanding
+Outstanding,المبلغ المستحق
 Outstanding Amount,Outstanding Amount
 Outstanding by Aging Bucket,Outstanding by Aging Bucket
 Outstanding Principal,Outstanding Principal
@@ -1630,7 +1630,7 @@ Payment Amount,السداد المبلغ
 Payment Currency,السداد العملة
 Payment Entry,سند قبض/صرف
 Payment Entry Reference,السداد قيد المرجع
-Payment Mode,السداد وضع
+Payment Mode,طريقة الدفع
 Payment Plan Item,بند خطة السداد
 Payment Purpose,السداد غرض
 Payment Reference,السداد المرجع
@@ -1639,7 +1639,7 @@ Payment Schedule Line,السداد جدولة خط
 Payment Schedule row {0}: Due Date cannot be before Posting Date.,السداد جدولة صف {0}: مستحق التاريخ لا يمكن يكون قبل ترحيل التاريخ.
 Payment Schedule row {0}: Payment Amount must be greater than zero.,يجب أن السداد جدولة صف {0}: السداد المبلغ يكون أكبر من من صفر.
 Payment Schedule total must equal Grand Total.,يجب أن السداد جدولة الإجمالي متساوٍ الكلي الإجمالي.
-Payment Terms,السداد فترات
+Payment Terms,شروط الدفع
 Payments,المدفوعات
 Payments to suppliers (Payment Entry),Payments to suppliers (سند قبض/صرف)
 Payroll,رواتب
@@ -2381,7 +2381,7 @@ Task Templates,مهمة قوالب
 Task Title,مهمة العنوان
 Tax,ضريبة
 Tax / Statutory,Tax / Statutory
-Tax Amount,ضريبة المبلغ
+Tax Amount,قيمة الضريبة
 Tax and Shipping,ضريبة و شحن
 Tax Breakdown,Tax Breakdown
 Tax Category,ضريبة الفئة
@@ -2526,7 +2526,7 @@ Unmatched,غير مطابق
 Unnamed Account,Unnamed Account
 Unnamed Group,Unnamed Group
 Unsupported document kind: {0},غير مدعوم مستند نوع: {0}
-UOM,UOM
+UOM,وحدة القياس
 UOM Name,اسم UOM
 UOM Name must be unique.,يجب أن اسم وحدة قياس يكون فريد.
 Update,تحديث
@@ -2682,3 +2682,58 @@ zero,صفر
 🔗 Integration,🔗 التكامل
 🚚 Field operations,🚚 العمليات الميدانية
 🛡️ Compliance,🛡️ الامتثال
+Sales Invoice Studio,استوديو فاتورة المبيعات
+New Sales Invoice,فاتورة مبيعات جديدة
+Invoice Details,تفاصيل الفاتورة
+Financial,المالية
+Shipping & Delivery,الشحن والتسليم
+Notes & Attachments,الملاحظات والمرفقات
+Review & Approval,المراجعة والاعتماد
+Party & Context,الفرع والسياق
+Payment & Notes,الدفع والملاحظات
+Serialized Item,صنف مسلسل
+Add Item,إضافة صنف
+Remove this item?,حذف هذا الصنف؟
+Delete this draft?,حذف هذه المسودة؟
+Open Standard Form,فتح النموذج القياسي
+Modified,معدّل
+Saved,محفوظ
+Save first,احفظ المستند أولاً
+Failed to load document,فشل تحميل المستند
+Save failed,فشل الحفظ
+No document,لا يوجد مستند
+Discount Total,إجمالي الخصم
+Unit Price,سعر الوحدة
+Disc %,خصم %
+Payment Schedule,جدول السداد
+Tax & Shipping,الضريبة والشحن
+Shipping & POS,الشحن ونقطة البيع
+Notes & Details,الملاحظات والتفاصيل
+Notes...,ملاحظات...
+Selling,المبيعات
+Preview,معاينة
+Print,طباعة
+Send,إرسال
+Attachments,المرفقات
+Upload,رفع
+Uploaded,تم الرفع بنجاح
+Upload failed,فشل رفع الملف
+No attachments,لا توجد مرفقات
+Activity is not assigned to the selected Branch,النشاط غير مخصص للفرع المحدد
+Project does not belong to the selected Customer/Company,المشروع لا يتبع العميل أو الشركة المحددة
+Warehouse is not valid for the selected Company/Branch,المستودع غير صالح للشركة أو الفرع المحدد
+Project & Warehouse,المشروع والمستودع
+Item not found,الصنف غير موجود
+Links,الروابط
+Created By,أنشئ بواسطة
+Created On,تاريخ الإنشاء
+Modified By,عُدّل بواسطة
+Modified On,تاريخ آخر تعديل
+New Item,صنف جديد
+No matching items,لا توجد أصناف مطابقة
+Serial & Warranty,السيريال والضمان
+Quantity,الكمية
+enter one serial per unit,أدخل سيريال لكل وحدة
+Warranty,الضمان
+Warranty period / terms,مدة أو شروط الضمان
+Clear,مسح

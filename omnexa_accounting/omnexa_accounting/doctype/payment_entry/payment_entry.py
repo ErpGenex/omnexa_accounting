@@ -33,13 +33,9 @@ class PaymentEntry(Document):
 		if self.party_type == "Customer":
 			if not frappe.db.exists("Customer", self.party):
 				frappe.throw(_("Customer {0} does not exist.").format(self.party), title=_("Party"))
-			if frappe.db.get_value("Customer", self.party, "company") != self.company:
-				frappe.throw(_("Customer belongs to a different company."), title=_("Party"))
 		elif self.party_type == "Supplier":
 			if not frappe.db.exists("Supplier", self.party):
 				frappe.throw(_("Supplier {0} does not exist.").format(self.party), title=_("Party"))
-			if frappe.db.get_value("Supplier", self.party, "company") != self.company:
-				frappe.throw(_("Supplier belongs to a different company."), title=_("Party"))
 
 	def on_submit(self):
 		assert_posting_date_open(self.company, self.posting_date)

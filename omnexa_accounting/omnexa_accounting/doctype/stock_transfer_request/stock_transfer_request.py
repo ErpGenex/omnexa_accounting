@@ -72,7 +72,7 @@ class StockTransferRequest(Document):
 		if self.project:
 			se.project = self.project
 		for row in self.items or []:
-			rate = _transfer_valuation_rate(row.item, self.from_warehouse, self.company)
+			rate = _transfer_valuation_rate(row.item, self.from_warehouse, self.company, flt(row.qty))
 			se.append(
 				"items",
 				{
@@ -89,8 +89,16 @@ class StockTransferRequest(Document):
 		self.db_set("executed_stock_entry", se.name, update_modified=False)
 
 
-def _transfer_valuation_rate(item: str, warehouse: str, company: str | None) -> float:
-	"""Average valuation rate for item+warehouse from active SLE rows."""
+def _transfer_valuation_rate(item: str, warehouse: str, company: str | None, qty: float = 0) -> float:
+	"""Outbound valuation rate via the inventory engine (single source).
+
+	Falls back to the legacy average-rate computation when the engine has
+	no history for the item.
+	"""
+	from omnexa_accounting.inventory import valuation
+	rate = valuation.issue_rate(item, warehouse, company, qty or 1)
+	if rate:
+		return rate
 	conditions = [
 		"item = %s",
 		"warehouse = %s",
@@ -106,8 +114,8 @@ def _transfer_valuation_rate(item: str, warehouse: str, company: str | None) -> 
 		f"FROM `tabStock Ledger Entry` WHERE {' AND '.join(conditions)}",
 		params,
 	)
-	value, qty = flt(row[0][0]), flt(row[0][1])
-	if qty:
-		return flt(value / qty, 6)
+	value, qty_sum = flt(row[0][0]), flt(row[0][1])
+	if qty_sum:
+		return flt(value / qty_sum, 6)
 	return flt(frappe.db.get_value("Item", item, "valuation_rate") or 0)
 
