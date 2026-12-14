@@ -10,9 +10,56 @@ class TestIntercompanyTransaction(FrappeTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
-		cls.companies = frappe.get_all("Company", pluck="name", limit=2)
+		cls.companies = frappe.get_all("Company", pluck="name", order_by="creation", limit=2)
 		assert len(cls.companies) >= 2, "need at least 2 companies"
 		cls.co_a, cls.co_b = cls.companies[0], cls.companies[1]
+		for company in cls.companies:
+			cls._ensure_account_mappings(company)
+
+	@classmethod
+	def _find_leaf(cls, company, account_name_like):
+		return frappe.db.get_value(
+			"Chart of Account",
+			{"company": company, "is_group": 0, "account_name": ["like", f"%{account_name_like}%"]
+	},
+			"name",
+		)
+
+	@classmethod
+	def _ensure_mapping(cls, company, category, account_name_like):
+		if frappe.db.exists(
+			"Account Mapping Profile",
+			{"category": category, "scope_type": "Company", "scope_link": company, "status": "Active"
+	},
+		):
+			return
+		account = cls._find_leaf(company, account_name_like)
+		if not account:
+			return
+		code = f"ICT-TEST-{category[:12]}-{company}"[:80]
+		if frappe.db.exists("Account Mapping Profile", code):
+			code = f"{code}-{frappe.generate_hash(length=4)}"
+		frappe.get_doc(
+			{
+				"doctype": "Account Mapping Profile",
+				"profile_code": code,
+				"title": f"Test {category} — {company}",
+				"scope_type": "Company",
+				"scope_doctype": "Company",
+				"scope_link": company,
+				"category": category,
+				"gl_account": account,
+				"inheritance_mode": "OVERRIDE",
+				"status": "Active",
+			}
+		).insert(ignore_permissions=True)
+
+	@classmethod
+	def _ensure_account_mappings(cls, company):
+		"""Guarantee the categories intercompany posting resolves."""
+		cls._ensure_mapping(company, "Other Income", "Income")
+		cls._ensure_mapping(company, "Other Expense", "Expense")
+		cls._ensure_mapping(company, "Cash", "Petty Cash")
 
 	def _mk(self, **kw):
 		args = dict(

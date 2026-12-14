@@ -60,6 +60,17 @@ class TestSalesChain(FrappeTestCase):
 		w.insert(ignore_permissions=True)
 		return w.name
 
+	def _stock_in(self, item, warehouse, qty, rate=1):
+		"""Receipt stock so delivery/invoice chains pass negative-stock controls."""
+		se = frappe.new_doc("Stock Entry")
+		se.company = self.company
+		se.purpose = "Material Receipt"
+		se.posting_date = today()
+		se.append("items", {"item": item, "t_warehouse": warehouse, "qty": qty, "rate": rate
+	})
+		se.insert(ignore_permissions=True)
+		se.submit()
+
 	def test_quotation_order_delivery_invoice_chain(self):
 		cust = self._customer("Chain")
 		it = self._item("CHAIN")
@@ -87,6 +98,7 @@ class TestSalesChain(FrappeTestCase):
 		sq.reload()
 		self.assertEqual(sq.order_status, "Ordered")
 		wh = self._warehouse("CH")
+		self._stock_in(it.name, wh, 2)
 		dn = frappe.new_doc("Delivery Note")
 		dn.company = self.company
 		dn.customer = cust.name
@@ -125,6 +137,7 @@ class TestSalesChain(FrappeTestCase):
 		so.insert(ignore_permissions=True)
 		so.submit()
 		wh = self._warehouse("AU")
+		self._stock_in(it.name, wh, 1)
 		dn = frappe.new_doc("Delivery Note")
 		dn.company = self.company
 		dn.customer = cust.name
@@ -161,6 +174,7 @@ class TestSalesChain(FrappeTestCase):
 		so.insert(ignore_permissions=True)
 		so.submit()
 		wh = self._warehouse("OV")
+		self._stock_in(it.name, wh, 3)
 		dn1 = frappe.new_doc("Delivery Note")
 		dn1.company = self.company
 		dn1.customer = cust.name

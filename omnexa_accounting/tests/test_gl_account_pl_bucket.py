@@ -40,7 +40,8 @@ class TestGLAccountPLBucket(FrappeTestCase):
 		doc.account_number = f"T{random_string(6)}"
 		doc.account_name = "Test Rev PL"
 		doc.is_group = 0
-		doc.account_type = "Income"
+		doc.account_class = "Revenue"
+		doc.account_type = "Revenue"
 		doc.pl_bucket = "Revenue"
 		doc.insert(ignore_permissions=True)
 		self.addCleanup(lambda: frappe.delete_doc("Chart of Account", doc.name, force=1, ignore_permissions=True))

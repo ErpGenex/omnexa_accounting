@@ -986,18 +986,22 @@ class TestOmnexaAccounting(FrappeTestCase):
 
 	def test_stock_reconciliation_submit_updates_item_stock_qty(self):
 		self._ensure_uom()
+		wh = frappe.new_doc("Warehouse")
+		wh.company = self.company
+		wh.warehouse_name = f"WH-SR{frappe.generate_hash(length=4)}"
+		wh.warehouse_code = frappe.generate_hash(length=6)
+		wh.insert(ignore_permissions=True)
 		it = frappe.new_doc("Item")
 		it.item_code = "STK-2"
 		it.item_name = "Stock Two"
 		it.company = self.company
 		it.stock_uom = "Nos"
-		it.current_stock_qty = 3
 		it.insert(ignore_permissions=True)
 		sr = frappe.new_doc("Stock Reconciliation")
 		sr.company = self.company
 		sr.reconciliation_date = today()
 		sr.cadence = "Monthly"
-		sr.append("items", {"item": it.name, "counted_qty": 12
+		sr.append("items", {"item": it.name, "warehouse": wh.name, "counted_qty": 12
 	})
 		sr.insert(ignore_permissions=True)
 		sr.submit()
@@ -1186,7 +1190,9 @@ class TestOmnexaAccounting(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			c2.insert(ignore_permissions=True)
 
-	def test_sales_invoice_customer_must_match_company(self):
+	def test_sales_invoice_allows_shared_master_customer_across_companies(self):
+		# Customer is an org-unscoped shared master (ORG_UNSCOPED_MASTERS) —
+		# the company tag on the master must not block invoice lines.
 		other = self._create_company("OMNX-OTH")
 		c = frappe.new_doc("Customer")
 		c.company = other
@@ -1199,8 +1205,8 @@ class TestOmnexaAccounting(FrappeTestCase):
 		si.posting_date = today()
 		si.append("items", {"item_code": "line", "qty": 1, "rate": 1, "income_account": leaf
 	})
-		with self.assertRaises(frappe.ValidationError):
-			si.insert(ignore_permissions=True)
+		si.insert(ignore_permissions=True)
+		self.assertTrue(si.name)
 
 	def test_sales_invoice_branch_must_match_company(self):
 		other = self._create_company("OMNX-BRSI")
@@ -1515,7 +1521,10 @@ class TestOmnexaAccounting(FrappeTestCase):
 			si.insert(ignore_permissions=True)
 
 	def test_bank_account_rejects_group_gl(self):
-		grp = self._gl("6000", "Bank Parent", 1)
+		# Group/header nodes cannot be created post-COA-split — simulate one
+		# by flipping is_group directly, then verify Bank Account rejects it.
+		grp = self._gl("6000", "Bank Parent", 0)
+		frappe.db.set_value("Chart of Account", grp, "is_group", 1, update_modified=False)
 		ba = frappe.new_doc("Bank Account")
 		ba.company = self.company
 		ba.account_title = "Main"
@@ -1677,7 +1686,9 @@ class TestOmnexaAccounting(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			s2.insert(ignore_permissions=True)
 
-	def test_sales_invoice_line_item_company_mismatch(self):
+	def test_sales_invoice_line_allows_shared_master_item_across_companies(self):
+		# Item is an org-unscoped shared master — the company tag on the item
+		# must not block invoice lines.
 		self._ensure_uom()
 		other = self._create_company("OMNX-ITM")
 		it = frappe.new_doc("Item")
@@ -1685,6 +1696,7 @@ class TestOmnexaAccounting(FrappeTestCase):
 		it.item_name = "OtherCo Item"
 		it.company = other
 		it.stock_uom = "Nos"
+		it.is_sales_item = 1
 		it.insert(ignore_permissions=True)
 		cust = frappe.new_doc("Customer")
 		cust.company = self.company
@@ -1705,8 +1717,8 @@ class TestOmnexaAccounting(FrappeTestCase):
 				"income_account": leaf
 	},
 		)
-		with self.assertRaises(frappe.ValidationError):
-			si.insert(ignore_permissions=True)
+		si.insert(ignore_permissions=True)
+		self.assertTrue(si.name)
 
 	def test_sales_invoice_syncs_item_code_from_item_link(self):
 		self._ensure_uom()

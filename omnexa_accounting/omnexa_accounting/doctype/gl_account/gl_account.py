@@ -209,8 +209,8 @@ class GLAccount(Document):
 		if not parent:
 			return
 		# ACT-{code} activity roots are dimension containers spanning multiple
-		# account classes — exempt from class matching.
-		if (parent.account_name or "").startswith("ACT-"):
+		# account classes — exempt both as parents and as children.
+		if (parent.account_name or "").startswith("ACT-") or (self.account_name or "").startswith("ACT-"):
 			return
 		parent_class = _normalize_account_class((parent.account_class or parent.account_type or "").strip())
 		if parent_class and self.account_class and parent_class != self.account_class:

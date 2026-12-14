@@ -4,6 +4,7 @@
 """Frappe Workflow for Bank Reconciliation (non-submittable doc — all states stay docstatus 0)."""
 
 import frappe
+from frappe.utils import cint
 
 STATE_DRAFT = "Omnexa Bank Rec Draft"
 STATE_REVIEW = "Omnexa Bank Rec In Review"
@@ -83,6 +84,49 @@ def _build_bank_reconciliation_workflow(locked_role: str):
 	return wf
 
 
+def _expected_states() -> list[tuple[str, str, str]]:
+	locked_role = "System Manager" if frappe.db.exists("Role", "System Manager") else "All"
+	return [
+		(STATE_DRAFT, "0", "All"),
+		(STATE_REVIEW, "0", "All"),
+		(STATE_CLOSED, "0", locked_role),
+	]
+
+
+def _repair_existing_workflow(wf_name: str, locked_role: str) -> None:
+	"""Rewrite states/transitions when the stored workflow drifted from code."""
+	wf = frappe.get_doc("Workflow", wf_name)
+	expected = {s for s, _, _ in _expected_states()}
+	actual = {row.state for row in wf.states}
+	if actual == expected and wf.workflow_state_field == "workflow_state" and cint(wf.is_active):
+		return
+	fresh = _build_bank_reconciliation_workflow(locked_role)
+	wf.states = []
+	wf.transitions = []
+	for row in fresh.states:
+		wf.append("states", row.as_dict())
+	for row in fresh.transitions:
+		wf.append("transitions", row.as_dict())
+	wf.workflow_state_field = "workflow_state"
+	wf.is_active = 1
+	wf.send_email_alert = 0
+	wf.save(ignore_permissions=True)
+	# Remap legacy state names on existing documents.
+	frappe.db.sql(
+		"""
+		UPDATE `tabBank Reconciliation`
+		SET workflow_state = CASE workflow_state
+			WHEN 'Draft' THEN %s
+			WHEN 'In Review' THEN %s
+			WHEN 'Closed' THEN %s
+			ELSE workflow_state
+		END
+		WHERE workflow_state IN ('Draft', 'In Review', 'Closed', '')
+		""",
+		(STATE_DRAFT, STATE_REVIEW, STATE_CLOSED),
+	)
+
+
 def ensure_bank_reconciliation_workflow() -> None:
 	if frappe.flags.in_install:
 		return
@@ -96,8 +140,12 @@ def ensure_bank_reconciliation_workflow() -> None:
 
 	locked_role = "System Manager" if frappe.db.exists("Role", "System Manager") else "All"
 
-	if frappe.db.exists("Workflow", {"workflow_name": WORKFLOW_NAME
-	}):
+	existing = frappe.db.get_value(
+		"Workflow", {"workflow_name": WORKFLOW_NAME, "document_type": "Bank Reconciliation"}, "name"
+	)
+	if existing:
+		_repair_existing_workflow(existing, locked_role)
+		frappe.clear_cache(doctype="Bank Reconciliation")
 		return
 
 	wf = _build_bank_reconciliation_workflow(locked_role)

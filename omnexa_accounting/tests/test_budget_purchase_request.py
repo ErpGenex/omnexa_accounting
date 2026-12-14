@@ -38,6 +38,7 @@ class TestBudgetPurchaseRequest(FrappeTestCase):
 		g.account_number = num
 		g.account_name = f"Test Expense {num}"
 		g.is_group = 0
+		g.account_class = "Expense"
 		g.account_type = "Expense"
 		g.pl_bucket = "Operating Expense"
 		g.insert(ignore_permissions=True)

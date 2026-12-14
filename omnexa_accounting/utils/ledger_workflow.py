@@ -149,3 +149,8 @@ def ensure_ledger_workflows() -> None:
 		wf = _build_workflow_doc(doctype, workflow_name, locked_role)
 		wf.insert(ignore_permissions=True)
 		frappe.clear_cache(doctype=doctype)
+
+	# Bank Reconciliation has its own state machine — ensure/repair it too.
+	from omnexa_accounting.utils.bank_reconciliation_workflow import ensure_bank_reconciliation_workflow
+
+	ensure_bank_reconciliation_workflow()
