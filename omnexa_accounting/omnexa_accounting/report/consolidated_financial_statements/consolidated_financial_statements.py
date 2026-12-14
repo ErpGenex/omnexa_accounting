@@ -51,8 +51,11 @@ def execute(filters=None):
 
 	data = []
 	for co in companies:
-		bs_filters = frappe._dict(company=co, to_date=filters.to_date)
-		_bs_cols, bs_rows = balance_sheet_execute(bs_filters)
+		bs_filters = frappe._dict(
+			company=co, from_date=filters.from_date, to_date=filters.to_date
+		)
+		_bs_result = balance_sheet_execute(bs_filters)
+		bs_rows = _bs_result[1] if isinstance(_bs_result, (list, tuple)) else []
 		for row in bs_rows or []:
 			data.append(
 				{
@@ -67,7 +70,8 @@ def execute(filters=None):
 			)
 
 		is_filters = frappe._dict(company=co, from_date=filters.from_date, to_date=filters.to_date)
-		_is_cols, is_rows = income_statement_execute(is_filters)
+		_is_result = income_statement_execute(is_filters)
+		is_rows = _is_result[1] if isinstance(_is_result, (list, tuple)) else []
 		for row in is_rows or []:
 			data.append(
 				{

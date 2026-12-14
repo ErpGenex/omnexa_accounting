@@ -83,6 +83,36 @@ def _posting_reference(doc) -> str:
 	return f"Stock Entry:{doc.name}"
 
 
+def _gl_posted_by_source_doc(doc) -> bool:
+	"""True when the Stock Entry's source document already posts the inventory
+	GL itself, so posting here would double-count.
+
+	- ``Purchase Invoice`` receipts: the invoice JE debits inventory directly.
+	- ``Work Order Material Entry`` issues/returns: the WOM JE moves value
+	  between inventory and WIP.
+	- ``Production Log`` receipts: the Work Order variance JE capitalizes the
+	  finished goods cost on completion.
+	"""
+	ref = (getattr(doc, "reference", None) or "").strip()
+	if not ref:
+		return False
+	if ":" in ref:
+		ref_doctype = ref.split(":", 1)[0]
+	else:
+		# bare document name (e.g. WOM-..., PLOG-...)
+		for dt in ("Work Order Material Entry", "Production Log"):
+			if frappe.db.exists(dt, ref):
+				ref_doctype = dt
+				break
+		else:
+			return False
+	return ref_doctype in (
+		"Purchase Invoice",
+		"Work Order Material Entry",
+		"Production Log",
+	)
+
+
 def _je_amount(doc, row) -> float:
 	"""GL amount for a stock line.
 
@@ -174,6 +204,8 @@ def post_stock_entry_gl(doc) -> str | None:
 	if not doc or int(doc.docstatus or 0) != 1:
 		return None
 	if doc.purpose not in ("Material Receipt", "Material Issue"):
+		return None
+	if _gl_posted_by_source_doc(doc):
 		return None
 	existing = _find_posting_je(doc)
 	if existing:

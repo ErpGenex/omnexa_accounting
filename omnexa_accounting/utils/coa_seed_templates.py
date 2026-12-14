@@ -90,7 +90,7 @@ BASE_COA_TEMPLATE: list[dict] = [
 		"main": "Assets",
 		"sub": "Prepayments",
 		"cash_flow_section": "Operating Activities",
-		"working_capital_bucket": "Other Working Capital"
+		"working_capital_bucket": "Other"
 	},
 	{
 		"code": "1106",
@@ -102,7 +102,7 @@ BASE_COA_TEMPLATE: list[dict] = [
 		"main": "Assets",
 		"sub": "Tax",
 		"cash_flow_section": "Operating Activities",
-		"working_capital_bucket": "Other Working Capital"
+		"working_capital_bucket": "Other"
 	},
 	{
 		"code": "1107",
@@ -114,7 +114,7 @@ BASE_COA_TEMPLATE: list[dict] = [
 		"main": "Assets",
 		"sub": "Receivables",
 		"cash_flow_section": "Operating Activities",
-		"working_capital_bucket": "Other Working Capital"
+		"working_capital_bucket": "Other"
 	},
 	{
 		"code": "1110",
@@ -162,7 +162,7 @@ BASE_COA_TEMPLATE: list[dict] = [
 		"main": "Assets",
 		"sub": "Prepayments",
 		"cash_flow_section": "Operating Activities",
-		"working_capital_bucket": "Other Working Capital"
+		"working_capital_bucket": "Other"
 	},
 	{
 		"code": "1114",
@@ -174,7 +174,7 @@ BASE_COA_TEMPLATE: list[dict] = [
 		"main": "Assets",
 		"sub": "Prepayments",
 		"cash_flow_section": "Operating Activities",
-		"working_capital_bucket": "Other Working Capital"
+		"working_capital_bucket": "Other"
 	},
 	{
 		"code": "12",
@@ -276,7 +276,7 @@ BASE_COA_TEMPLATE: list[dict] = [
 		"main": "Liabilities",
 		"sub": "Accruals",
 		"cash_flow_section": "Operating Activities",
-		"working_capital_bucket": "Other Working Capital"
+		"working_capital_bucket": "Other"
 	},
 	{
 		"code": "2103",
@@ -288,7 +288,7 @@ BASE_COA_TEMPLATE: list[dict] = [
 		"main": "Liabilities",
 		"sub": "Tax",
 		"cash_flow_section": "Operating Activities",
-		"working_capital_bucket": "Other Working Capital"
+		"working_capital_bucket": "Other"
 	},
 	{
 		"code": "2104",
@@ -300,7 +300,7 @@ BASE_COA_TEMPLATE: list[dict] = [
 		"main": "Liabilities",
 		"sub": "Payroll",
 		"cash_flow_section": "Operating Activities",
-		"working_capital_bucket": "Other Working Capital"
+		"working_capital_bucket": "Other"
 	},
 	{
 		"code": "2105",
@@ -312,7 +312,7 @@ BASE_COA_TEMPLATE: list[dict] = [
 		"main": "Liabilities",
 		"sub": "Deferred Revenue",
 		"cash_flow_section": "Operating Activities",
-		"working_capital_bucket": "Other Working Capital"
+		"working_capital_bucket": "Other"
 	},
 	{
 		"code": "2106",
@@ -348,7 +348,7 @@ BASE_COA_TEMPLATE: list[dict] = [
 		"main": "Liabilities",
 		"sub": "Deferred Revenue",
 		"cash_flow_section": "Operating Activities",
-		"working_capital_bucket": "Other Working Capital"
+		"working_capital_bucket": "Other"
 	},
 	{
 		"code": "2109",
@@ -760,7 +760,7 @@ ACTIVITY_EXTENSIONS: dict[str, list[dict]] = {
 				"parent": "11",
 				"main": "Assets",
 				"sub": "Contract Assets",
-				"working_capital_bucket": "Other Working Capital"
+				"working_capital_bucket": "Other"
 	},
 			{
 				"code": "2106",

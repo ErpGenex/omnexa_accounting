@@ -193,6 +193,33 @@ def post_sales_invoice_gl(sales_invoice) -> str | None:
 	return je_name
 
 
+def _purchase_debit_account(purchase_invoice, company: str, expense_fallback: str | None) -> str | None:
+	"""Debit account for a Purchase Invoice.
+
+	When every line is a stock item, the purchase capitalizes into inventory
+	(warehouse inventory GL -> item control account -> company default) instead
+	of being expensed — the linked Stock Entry receipt no longer posts its own
+	GL for invoice-referenced receipts.
+	"""
+	items = purchase_invoice.get("items") or []
+	if not items:
+		return expense_fallback
+	stock_rows = []
+	for row in items:
+		item_name = getattr(row, "item", None)
+		if not item_name or not frappe.db.get_value("Item", item_name, "is_stock_item"):
+			return expense_fallback
+		stock_rows.append(item_name)
+	warehouse = getattr(purchase_invoice, "set_warehouse", None)
+	wh_acc = None
+	if warehouse and frappe.get_meta("Warehouse").has_field("inventory_gl_account"):
+		wh_acc = frappe.db.get_value("Warehouse", warehouse, "inventory_gl_account")
+	item_acc = None
+	if frappe.get_meta("Item").has_field("inventory_control_account"):
+		item_acc = frappe.db.get_value("Item", stock_rows[0], "inventory_control_account")
+	return wh_acc or item_acc or _company_default(company, "default_inventory_gl") or expense_fallback
+
+
 def post_purchase_invoice_gl(purchase_invoice) -> str | None:
 	"""Create a Journal Entry for Purchase Invoice (Expense/Inventory / Input VAT / AP)."""
 	if not purchase_invoice or purchase_invoice.docstatus != 1:
@@ -211,10 +238,11 @@ def post_purchase_invoice_gl(purchase_invoice) -> str | None:
 		_activity_default(company, activity, "default_expense_account")
 		or _get_purchase_expense_account(company)
 	)
+	debit_account = _purchase_debit_account(purchase_invoice, company, expense)
 	vat = _company_default(company, "default_input_vat_gl")
-	if not (ap and expense):
+	if not (ap and debit_account):
 		frappe.log_error(
-			f"Missing default GLs for Purchase Invoice posting. company={company} ap={ap} expense={expense} vat={vat}",
+			f"Missing default GLs for Purchase Invoice posting. company={company} ap={ap} expense={debit_account} vat={vat}",
 			"Omnexa Posting: Purchase Invoice defaults missing",
 		)
 		return None
@@ -225,7 +253,7 @@ def post_purchase_invoice_gl(purchase_invoice) -> str | None:
 
 	dims = _dimensions(purchase_invoice)
 	lines: list[dict] = [
-		{"account": expense, "debit": net, "credit": 0, **dims
+		{"account": debit_account, "debit": net, "credit": 0, **dims
 	},
 	]
 	if tax and vat:

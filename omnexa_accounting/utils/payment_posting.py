@@ -26,6 +26,7 @@ from omnexa_accounting.utils.invoice_posting import (
 	_company_default,
 	_find_existing_posting_je,
 	_make_je,
+	_party_gl_account,
 	_reference_for_invoice,
 )
 
@@ -52,9 +53,11 @@ def _allocated_total(payment_entry) -> float:
 def _party_account(payment_entry) -> str | None:
 	company = payment_entry.company
 	if payment_entry.party_type == "Customer":
-		return _company_default(company, "default_receivable_gl")
+		return _party_gl_account(payment_entry.party, "Customer") \
+			or _company_default(company, "default_receivable_gl")
 	if payment_entry.party_type == "Supplier":
-		return _company_default(company, "default_trade_payable_gl")
+		return _party_gl_account(payment_entry.party, "Supplier") \
+			or _company_default(company, "default_trade_payable_gl")
 	return None
 
 
