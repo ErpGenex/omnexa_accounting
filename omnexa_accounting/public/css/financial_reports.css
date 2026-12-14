@@ -1,7 +1,7 @@
 /* Omnexa Accounting — financial & inventory report print (desk + PDF preview) */
 .erpg-fin-print, .erpg-inv-print {
 	direction: rtl;
-	font-family: "Cairo", "Inter", "Noto Sans Arabic", Arial, sans-serif;
+	font-family: "Cairo", "Amiri", "Inter", "Noto Sans Arabic", Arial, sans-serif;
 }
 .erpg-fin-print__banner, .erpg-inv-print__banner {
 	display: flex;
