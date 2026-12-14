@@ -62,6 +62,7 @@ def after_install():
 	ensure_customer_balance_field_and_list_layout()
 	ensure_warehouse_stock_snapshot_fields_and_layout()
 	ensure_coa_settings_defaults()
+	ensure_ifrs_disclosure_fields()
 	ensure_pos_basics()
 	ensure_customer_codes_backfilled()
 	ensure_supplier_codes_backfilled()
@@ -103,6 +104,7 @@ def after_migrate():
 	ensure_customer_balance_field_and_list_layout()
 	ensure_warehouse_stock_snapshot_fields_and_layout()
 	ensure_coa_settings_defaults()
+	ensure_ifrs_disclosure_fields()
 	ensure_pos_basics()
 	ensure_customer_codes_backfilled()
 	ensure_supplier_codes_backfilled()
@@ -118,6 +120,51 @@ def _make_property_setter(args, ignore_validate=True):
 		return frappe.make_property_setter(args, ignore_validate=ignore_validate)
 	except frappe.DuplicateEntryError:
 		return None
+
+
+def ensure_ifrs_disclosure_fields():
+	"""Add IFRS disclosure classification fields on Chart of Account.
+
+	- ``oci_category``: SOCI grouping (IAS 1)
+	- ``fair_value_level``: IFRS 13 fair-value hierarchy
+	- ``ifrs18_category``: IFRS 18 P&L category override / MPM flag
+	"""
+	try:
+		from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+
+		create_custom_fields(
+			{
+				"Chart of Account": [
+					{
+						"fieldname": "oci_category",
+						"label": "OCI Category",
+						"fieldtype": "Select",
+						"options": "\nWill not be reclassified to profit or loss\nMay be reclassified to profit or loss",
+						"insert_after": "sub_account_type",
+						"no_copy": 1,
+					},
+					{
+						"fieldname": "fair_value_level",
+						"label": "Fair Value Level",
+						"fieldtype": "Select",
+						"options": "\nLevel 1\nLevel 2\nLevel 3",
+						"insert_after": "oci_category",
+						"no_copy": 1,
+					},
+					{
+						"fieldname": "ifrs18_category",
+						"label": "IFRS 18 Category",
+						"fieldtype": "Select",
+						"options": "\nOperating\nInvesting\nFinancing\nMPM",
+						"insert_after": "fair_value_level",
+						"no_copy": 1,
+					},
+				]
+			},
+			ignore_validate=True,
+		)
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Omnexa Accounting: ensure IFRS disclosure fields")
 
 
 def ensure_customer_codes_backfilled():
