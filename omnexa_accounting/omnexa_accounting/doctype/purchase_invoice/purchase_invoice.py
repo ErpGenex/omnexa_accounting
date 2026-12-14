@@ -129,6 +129,19 @@ class PurchaseInvoice(Document):
 					_("Row {0}: Item Code must match the selected Item.").format(row.idx),
 					title=_("Item"),
 				)
+			if getattr(self, "price_list", None) and not flt(row.rate):
+				from omnexa_accounting.api import get_item_price
+
+				price = get_item_price(
+					item=row.item,
+					price_list=self.price_list,
+					uom=getattr(row, "uom", None),
+					qty=row.qty,
+					supplier=self.supplier,
+					for_="buying",
+				)
+				if flt(price.get("price_rate")):
+					row.rate = flt(price["price_rate"])
 
 	def before_submit(self):
 		self._validate_approval_rule_on_submit()

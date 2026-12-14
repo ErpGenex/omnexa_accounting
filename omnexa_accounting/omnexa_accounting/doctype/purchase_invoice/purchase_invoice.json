@@ -34,6 +34,7 @@
   "return_against",
   "currency",
   "conversion_rate",
+  "price_list",
   "default_tax_rule",
   "tab_break_2",
   "payment_section",
@@ -153,14 +154,14 @@
    "fieldtype": "Link",
    "label": "Activity",
    "options": "Activity",
-   "description": "Activity dimension — propagates to Journal Entry lines."
+   "description": "Activity dimension \u2014 propagates to Journal Entry lines."
   },
   {
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
    "options": "Project",
-   "description": "Project allocation — propagates to Journal Entry lines."
+   "description": "Project allocation \u2014 propagates to Journal Entry lines."
   },
   {
    "fieldname": "reference",
@@ -284,6 +285,12 @@
    "fieldtype": "Float",
    "label": "Conversion Rate",
    "precision": "9"
+  },
+  {
+   "fieldname": "price_list",
+   "fieldtype": "Link",
+   "label": "Price List",
+   "options": "Price List"
   },
   {
    "fieldname": "default_tax_rule",

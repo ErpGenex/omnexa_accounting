@@ -3,6 +3,13 @@ frappe.ui.form.on("Purchase Invoice", {
 		if (!frm.is_new()) return;
 		await set_company_branch_defaults(frm);
 	},
+	price_list(frm) {
+		(frm.doc.items || []).forEach((r) => {
+			if (r.item && r.name) {
+				piApplyPriceList(frm, "Purchase Invoice Item", r.name, r);
+			}
+		});
+	},
 	async refresh(frm) {
 		if (frm.is_new()) {
 			if (!frm.doc.company || !frm.doc.branch) {
@@ -143,6 +150,8 @@ frappe.ui.form.on("Purchase Invoice Item", {
 		if (itemData?.message?.item_name) {
 			await frappe.model.set_value(cdt, cdn, "item_name", itemData.message.item_name);
 		}
+		const row2 = locals[cdt][cdn];
+		await piApplyPriceList(frm, cdt, cdn, row2);
 	},
 	async item_code(frm, cdt, cdn) {
 		const row = locals[cdt][cdn];
@@ -156,9 +165,37 @@ frappe.ui.form.on("Purchase Invoice Item", {
 			await frappe.model.set_value(cdt, cdn, "item", matches[0].name);
 			await frappe.model.set_value(cdt, cdn, "item_code", matches[0].item_code || "");
 			await frappe.model.set_value(cdt, cdn, "item_name", matches[0].item_name || "");
+			const row2 = locals[cdt][cdn];
+			await piApplyPriceList(frm, cdt, cdn, row2);
 		}
 	},
 });
+
+async function piApplyPriceList(frm, cdt, cdn, row) {
+	if (!frm.doc.price_list || !row || !row.item) return;
+	try {
+		const r = await frappe.call({
+			method: "omnexa_accounting.api.get_item_price",
+			args: {
+				item: row.item,
+				price_list: frm.doc.price_list,
+				uom: row.uom,
+				qty: row.qty,
+				supplier: frm.doc.supplier,
+				for_: "buying",
+			},
+		});
+		const rate = r && r.message ? flt(r.message.price_rate) : 0;
+		if (!rate || flt(row.rate) === rate) return;
+		await frappe.model.set_value(cdt, cdn, "rate", rate);
+		const amt = flt(row.qty) * rate;
+		if (amt) {
+			await frappe.model.set_value(cdt, cdn, "amount", Math.round(amt * 100) / 100);
+		}
+	} catch (e) {
+		// best-effort — never block item entry
+	}
+}
 
 async function set_company_branch_defaults(frm) {
 	const defaultCompany = frappe.defaults.get_user_default("Company");
