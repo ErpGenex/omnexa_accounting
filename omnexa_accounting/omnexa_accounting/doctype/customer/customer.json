@@ -13,6 +13,7 @@
   "status",
   "col_overview_1",
   "customer_type",
+  "customer_group",
   "trade_name",
   "default_currency",
   "tab_break_identity",
@@ -138,6 +139,13 @@
    "fieldtype": "Select",
    "label": "Customer Type",
    "options": "Company\nIndividual\nGovernment\nNon-Profit\nOther",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer_group",
+   "fieldtype": "Link",
+   "label": "Customer Group",
+   "options": "Customer Group",
    "in_list_view": 1
   },
   {
