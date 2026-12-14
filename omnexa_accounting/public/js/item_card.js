@@ -7,8 +7,24 @@ function is_bom_eligible(doc) {
 		["Traditional Product", "Kit"].includes(doc.product_type);
 }
 
+function omnexa_item_activity_query() {
+	const ctx = (frappe.boot && frappe.boot.omnexa_view_context) || {};
+	const args = {
+		query: "omnexa_core.omnexa_core.session_context.search_activities_for_link",
+	};
+	if (ctx.view_all_branches && ctx.company) {
+		args.company = ctx.company;
+	} else if (ctx.branch) {
+		args.branch = ctx.branch;
+	} else if (ctx.company) {
+		args.company = ctx.company;
+	}
+	return args;
+}
+
 frappe.ui.form.on("Item", {
 	refresh(frm) {
+		frm.set_query("activity", omnexa_item_activity_query);
 		if (frm.is_new()) return;
 
 		if (is_bom_eligible(frm.doc)) {
