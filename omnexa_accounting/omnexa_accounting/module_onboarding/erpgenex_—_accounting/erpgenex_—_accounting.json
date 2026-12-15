@@ -13,7 +13,7 @@
  "documentation_url": "https://frappe.io/framework",
  "idx": 0,
  "is_complete": 0,
- "modified": "2026-12-15 11:15:02.892515",
+ "modified": "2026-12-15 13:09:27.311526",
  "modified_by": "Administrator",
  "module": "Omnexa Accounting",
  "name": "ERPGENEX \u2014 Accounting",
@@ -23,10 +23,10 @@
    "step": "ERPGENEX-WS-accounting-01-page-accounting_workspace"
   },
   {
-   "step": "ERPGENEX-WS-accounting-02-page-activity_accounts"
+   "step": "ERPGENEX-WS-accounting-02-page-acct_executive_dashboard"
   },
   {
-   "step": "ERPGENEX-WS-accounting-03-page-activity_setup_wizard"
+   "step": "ERPGENEX-WS-accounting-03-page-accounting_close_dashboard"
   },
   {
    "step": "ERPGENEX-WS-accounting-04-page-finance_control_center"
