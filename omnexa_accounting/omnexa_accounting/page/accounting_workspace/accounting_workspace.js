@@ -385,6 +385,10 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		"التنبيهات والإجراءات المطلوبة": "Alerts & Required Actions",
 		"التحليل المالي للمشروعات": "Project Financial Analysis",
 		"الإيرادات مقابل المصروفات (6 أشهر)": "Revenue vs Expenses (6 months)",
+		"حركة النقدية — مقبوضات ومدفوعات (6 أشهر)": "Cash Movement — Receipts vs Payments (6 months)",
+		"حركة القيود — عدد القيود وقيمتها (6 أشهر)": "Journal Activity — Entry Count & Value (6 months)",
+		"مقبوضات": "Receipts", "مدفوعات": "Payments",
+		"عدد القيود": "Entry Count", "قيمة القيود": "Entry Value",
 		"أعلى المصروفات": "Top Expenses", "إدارة المخزون": "Inventory Management",
 		"أحدث العمليات": "Recent Operations", "الإجراءات السريعة": "Quick Actions",
 		"التقارير والتحليلات": "Reports & Analytics",
@@ -1171,6 +1175,12 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			'<div class="aws-cc-card"><h5 style="margin:0 0 10px;font-size:13px;color:#0f172a"><i class="fa fa-pie-chart" style="color:#2563eb"></i> ' + esc(tx("أعلى المصروفات")) + '</h5>' +
 			renderExpenseMix(data.expense_mix) + "</div></div></div>";
 
+		html += '<div class="aws-cc-section"><div class="aws-cc-grid2">' +
+			'<div class="aws-cc-card"><h5 style="margin:0 0 10px;font-size:13px;color:#0f172a"><i class="fa fa-money" style="color:#16a34a"></i> ' + esc(tx("حركة النقدية — مقبوضات ومدفوعات (6 أشهر)")) + '</h5>' +
+			'<div class="aws-cc-chart" id="aws-chart-cashflow"></div></div>' +
+			'<div class="aws-cc-card"><h5 style="margin:0 0 10px;font-size:13px;color:#0f172a"><i class="fa fa-book" style="color:#7c3aed"></i> ' + esc(tx("حركة القيود — عدد القيود وقيمتها (6 أشهر)")) + '</h5>' +
+			'<div class="aws-cc-chart" id="aws-chart-je"></div></div></div></div>';
+
 		// inventory
 		html += '<div class="aws-cc-section"><h4 class="aws-cc-secttl"><i class="fa fa-cube"></i> ' + esc(tx("إدارة المخزون")) + '</h4>' + renderInventoryPanel(data.inventory || {}) + "</div>";
 
@@ -1269,6 +1279,57 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 
 		// trend chart
 		renderTrendChart(data.trend);
+		renderCashflowChart(data.cashflow);
+		renderJeChart(data.journal_activity);
+	}
+
+	function renderCashflowChart(cf) {
+		var el = content.find("#aws-chart-cashflow")[0];
+		if (!el || !cf || !cf.labels || !cf.labels.length) return;
+		try {
+			if (!window.frappe || !frappe.Chart) return;
+			new frappe.Chart(el, {
+				data: {
+					labels: cf.labels.map(monthLabel),
+					datasets: [
+						{ name: tx("مقبوضات"), values: cf.received || [] },
+						{ name: tx("مدفوعات"), values: cf.paid || [] },
+					],
+				},
+				type: "bar",
+				height: 240,
+				colors: ["#16a34a", "#dc2626"],
+				truncateLegends: 0,
+				axisOptions: {
+					shortenYAxisNumbers: 1,
+					xAxisMode: "tick",
+					numberFormatter: function (v) { return fmtMoney(v); },
+				},
+				tooltipOptions: { formatTooltipY: function (v) { return fmtMoney(v); } },
+			});
+		} catch (e) { /* chart is progressive enhancement */ }
+	}
+
+	function renderJeChart(je) {
+		var el = content.find("#aws-chart-je")[0];
+		if (!el || !je || !je.labels || !je.labels.length) return;
+		try {
+			if (!window.frappe || !frappe.Chart) return;
+			new frappe.Chart(el, {
+				data: {
+					labels: je.labels.map(monthLabel),
+					datasets: [
+						{ name: tx("عدد القيود"), values: je.count || [] },
+						{ name: tx("قيمة القيود"), values: je.amount || [] },
+					],
+				},
+				type: "line",
+				height: 240,
+				colors: ["#7c3aed", "#0ea5e9"],
+				truncateLegends: 0,
+				axisOptions: { shortenYAxisNumbers: 1, xAxisMode: "tick" },
+			});
+		} catch (e) { /* chart is progressive enhancement */ }
 	}
 
 	function renderTrendChart(trend) {

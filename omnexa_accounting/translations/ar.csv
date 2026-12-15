@@ -377,7 +377,7 @@ Charged to Customer,Charged إلى العميل
 Charges,الرسوم
 Chart,مخطط
 Chart of Account,الملف الطبي من حساب
-Chart of Accounts,دليل الحسابات
+Chart of Accounts,دليل حسابات
 Cheque,Cheque
 Cheque Date,Cheque Date
 Cheque No.,Cheque No.
@@ -1127,7 +1127,7 @@ Invoice not found.,لم يُعثر على الفاتورة
 Invoice Qty exceeds ordered Qty for item {0}.,الفاتورة الكمية exceeds ordered الكمية لـ صنف {0}.
 Invoice Qty exceeds received Qty for item {0}.,الفاتورة الكمية exceeds مستلم الكمية لـ صنف {0}.
 Invoice Rate exceeds PO Rate for item {0}.,الفاتورة السعر exceeds أمر شراء السعر لـ صنف {0}.
-Invoice Wizard,الفاتورة معالج
+Invoice Wizard,معالج فواتير المبيعات والمشتريات
 Invoiced Qty,مُفوتر الكمية
 Invoices,الفواتير
 Iqama,Iqama
@@ -2737,3 +2737,7 @@ enter one serial per unit,أدخل سيريال لكل وحدة
 Warranty,الضمان
 Warranty period / terms,مدة أو شروط الضمان
 Clear,مسح
+Finance Transaction Wizard,معالج المعاملات المالية
+Partner Legal Print Center,مركز طباعة المستندات القانونية
+Project Dashboard,لوحة المشروع
+Project Wizard,معالج إضافة مشروع

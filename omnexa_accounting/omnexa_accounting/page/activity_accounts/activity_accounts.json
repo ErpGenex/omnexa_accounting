@@ -4,7 +4,7 @@
  "name": "activity-accounts",
  "page_name": "activity-accounts",
  "standard": "Yes",
- "title": "حسابات الأنشطة",
+ "title": "Activity Accounts",
  "icon": "es-line-activity",
  "roles": [
   {

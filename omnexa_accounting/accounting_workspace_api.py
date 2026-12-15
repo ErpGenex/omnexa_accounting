@@ -640,6 +640,8 @@ def get_command_center(
 
 	# ---------------- trend (monthly revenue vs expense) ----------------
 	ctx["trend"] = _monthly_trend(company, branch, activity)
+	ctx["cashflow"] = _monthly_cashflow(company, branch, activity)
+	ctx["journal_activity"] = _monthly_journal_activity(company, branch, activity)
 
 	# ---------------- expense mix ----------------
 	ctx["expense_mix"] = frappe.db.sql(
@@ -772,6 +774,92 @@ def _monthly_trend(company, branch, activity):
 		revenue.append(round(d.get("revenue", 0), 2))
 		expense.append(round(d.get("expense", 0), 2))
 	return {"labels": labels, "revenue": revenue, "expense": expense}
+
+
+def _pe_filters(company, branch, activity, frm=None, to=None):
+	"""WHERE fragments for Payment Entry queries."""
+	sql, params = ["pe.docstatus = 1", "pe.company = %s"], [company]
+	if frm:
+		sql.append("pe.posting_date >= %s")
+		params.append(frm)
+	if to:
+		sql.append("pe.posting_date <= %s")
+		params.append(to)
+	if branch:
+		sql.append("pe.branch = %s")
+		params.append(branch)
+	if activity:
+		sql.append("pe.activity = %s")
+		params.append(activity)
+	return " AND ".join(sql), params
+
+
+def _monthly_cashflow(company, branch, activity):
+	"""Last 6 calendar months of cash received vs paid (submitted Payment Entries)."""
+	where, params = _pe_filters(company, branch, activity)
+	rows = frappe.db.sql(
+		f"""SELECT DATE_FORMAT(pe.posting_date, '%%Y-%%m') m,
+				SUM(CASE WHEN pe.payment_purpose = 'Customer Receipt' THEN pe.paid_amount ELSE 0 END) rec,
+				SUM(CASE WHEN pe.payment_purpose IN ('Supplier Payment', 'Tax / Statutory') THEN pe.paid_amount ELSE 0 END) paid
+			FROM `tabPayment Entry` pe
+			WHERE {where} AND pe.posting_date >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
+			GROUP BY m ORDER BY m""",
+		params, as_dict=True,
+	)
+	data = {r["m"]: {"received": float(r.rec or 0), "paid": float(r.paid or 0)} for r in rows}
+	labels, received, paid = [], [], []
+	today = date.today()
+	y, mth = today.year, today.month
+	seq = []
+	for i in range(5, -1, -1):
+		mm = mth - i
+		yy = y
+		while mm <= 0:
+			mm += 12
+			yy -= 1
+		seq.append(f"{yy:04d}-{mm:02d}")
+	for ym in seq:
+		d = data.get(ym, {})
+		labels.append(ym)
+		received.append(round(d.get("received", 0), 2))
+		paid.append(round(d.get("paid", 0), 2))
+	return {"labels": labels, "received": received, "paid": paid}
+
+
+def _monthly_journal_activity(company, branch, activity):
+	"""Last 6 calendar months of journal-entry counts and debit volume."""
+	where, params = _je_filters(company, branch, activity, None, None)
+	rows = frappe.db.sql(
+		f"""SELECT DATE_FORMAT(je.posting_date, '%%Y-%%m') m,
+				COUNT(*) cnt,
+				COALESCE(SUM(t.total_debit),0) amt
+			FROM `tabJournal Entry` je
+			LEFT JOIN (
+				SELECT parent, SUM(debit) total_debit
+				FROM `tabJournal Entry Account` GROUP BY parent
+			) t ON t.parent = je.name
+			WHERE {where} AND je.posting_date >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
+			GROUP BY m ORDER BY m""",
+		params, as_dict=True,
+	)
+	data = {r["m"]: {"count": int(r.cnt or 0), "amount": float(r.amt or 0)} for r in rows}
+	labels, counts, amounts = [], [], []
+	today = date.today()
+	y, mth = today.year, today.month
+	seq = []
+	for i in range(5, -1, -1):
+		mm = mth - i
+		yy = y
+		while mm <= 0:
+			mm += 12
+			yy -= 1
+		seq.append(f"{yy:04d}-{mm:02d}")
+	for ym in seq:
+		d = data.get(ym, {})
+		labels.append(ym)
+		counts.append(d.get("count", 0))
+		amounts.append(round(d.get("amount", 0), 2))
+	return {"labels": labels, "count": counts, "amount": amounts}
 
 
 def _inventory_panel(company, branch, activity, frm, to, stock_rows):

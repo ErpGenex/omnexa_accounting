@@ -4,7 +4,7 @@
  "name": "chart-of-accounts",
  "page_name": "chart-of-accounts",
  "standard": "Yes",
- "title": "دليل حسابات",
+ "title": "Chart of Accounts",
  "icon": "es-line-chart",
  "roles": [
   {
