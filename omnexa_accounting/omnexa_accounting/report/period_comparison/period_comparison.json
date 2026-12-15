@@ -1,0 +1,68 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "doctype": "Report",
+ "filters": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "width": "180px"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "width": "180px"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity",
+   "width": "180px"
+  },
+  {
+   "fieldname": "p1_from",
+   "fieldtype": "Date",
+   "label": "Period 1 From",
+   "reqd": 1,
+   "width": "130px"
+  },
+  {
+   "fieldname": "p1_to",
+   "fieldtype": "Date",
+   "label": "Period 1 To",
+   "reqd": 1,
+   "width": "130px"
+  },
+  {
+   "fieldname": "p2_from",
+   "fieldtype": "Date",
+   "label": "Period 2 From",
+   "width": "130px"
+  },
+  {
+   "fieldname": "p2_to",
+   "fieldtype": "Date",
+   "label": "Period 2 To",
+   "width": "130px"
+  }
+ ],
+ "is_standard": "Yes",
+ "module": "Omnexa Accounting",
+ "name": "Period Comparison",
+ "ref_doctype": "Journal Entry",
+ "report_name": "Period Comparison",
+ "report_type": "Script Report",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Accounts Manager"},
+  {"role": "Accounts User"}
+ ],
+ "modified": "2026-12-15 00:00:00.000000",
+ "modified_by": "Administrator"
+}
