@@ -53,6 +53,7 @@ doctype_js = {
 	"Warehouse": "public/js/warehouse_form.js",
 	"Item": "public/js/item_card.js",
 	"Chart of Account": "public/js/gl_account_form.js",
+	"Journal Entry": "public/js/journal_entry_form.js",
 	"Sales Order": "public/js/sales_order.js",
 	"Sales Invoice": "public/js/sales_invoice.js",
 	"Sales Quotation": "public/js/sales_quotation.js",
