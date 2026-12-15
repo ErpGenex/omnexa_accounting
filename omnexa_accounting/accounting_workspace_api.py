@@ -279,7 +279,10 @@ def _class_balance(company, branch, activity, account_class, as_of=None):
 
 
 def _open_advances(company, branch, activity):
-	"""Outstanding balance of submitted employee advances (HR Salary Advance)."""
+	"""Outstanding balance of submitted employee advances (HR Salary Advance).
+	Returns 0 when the Omnexa Hr app is not installed on this server."""
+	if not frappe.db.exists("DocType", "HR Salary Advance"):
+		return 0.0
 	filters, params = ["docstatus = 1", "company = %s"], [company]
 	if branch:
 		filters.append("branch = %s")
@@ -292,7 +295,10 @@ def _open_advances(company, branch, activity):
 
 
 def _contractor_dues(company, branch):
-	"""Unpaid certified amounts on submitted Subcontract Payment Certificates."""
+	"""Unpaid certified amounts on submitted Subcontract Payment Certificates.
+	Returns 0 when the Omnexa Construction app is not installed."""
+	if not frappe.db.exists("DocType", "Subcontract Payment Certificate"):
+		return 0.0
 	filters, params = ["docstatus = 1", "company = %s"], [company]
 	if branch:
 		filters.append("branch = %s")
