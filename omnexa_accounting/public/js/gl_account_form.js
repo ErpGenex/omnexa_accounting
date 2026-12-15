@@ -1,21 +1,30 @@
-frappe.ui.form.on("GL Account", {
+frappe.ui.form.on("Chart of Account", {
 	setup(frm) {
 		frm.set_query("parent_account", () => ({
-			filters: {
-				company: frm.doc.company || "",
-				is_group: 1,
-			},
+			filters: parent_filters(frm),
 		}));
 	},
 	account_class(frm) {
 		apply_class_defaults(frm);
+		refresh_parent_query(frm);
+	},
+	main_account_type(frm) {
+		refresh_parent_query(frm);
+	},
+	sub_account_type(frm) {
+		refresh_parent_query(frm);
 	},
 	posting_type(frm) {
 		apply_posting_defaults(frm);
 	},
 	refresh(frm) {
 		apply_dynamic_visibility(frm);
-		if (frm.is_new()) return;
+		if (frm.is_new()) {
+			frm.add_custom_button(__("Preview Account Number"), () => preview_account_number(frm));
+			return;
+		}
+
+		frm.add_custom_button(__("Preview Account Number"), () => preview_account_number(frm));
 
 		frm.add_custom_button(__("Open General Ledger"), () => {
 			if (!frm.doc.company) {
@@ -54,6 +63,50 @@ frappe.ui.form.on("GL Account", {
 		});
 	},
 });
+
+function parent_filters(frm) {
+	const filters = {
+		company: frm.doc.company || "",
+		is_group: 1,
+	};
+	if (frm.doc.account_class) filters.account_class = frm.doc.account_class;
+	if (frm.doc.main_account_type) filters.main_account_type = frm.doc.main_account_type;
+	if (frm.doc.sub_account_type) filters.sub_account_type = frm.doc.sub_account_type;
+	return filters;
+}
+
+function refresh_parent_query(frm) {
+	if (!frm.fields_dict.parent_account) return;
+	frm.set_query("parent_account", () => ({ filters: parent_filters(frm) }));
+}
+
+async function preview_account_number(frm) {
+	if (!frm.doc.company) {
+		frappe.msgprint(__("Company is required."));
+		return;
+	}
+	const r = await frappe.call({
+		method: "omnexa_accounting.coa_desk_api.preview_account_number",
+		args: {
+			company: frm.doc.company,
+			account_class: frm.doc.account_class || null,
+			branch: frm.doc.branch || null,
+			activity: frm.doc.activity || null,
+			parent_account: frm.doc.parent_account || null,
+		},
+	});
+	const out = r.message || {};
+	const num = out.account_number;
+	if (num) {
+		frappe.msgprint({
+			title: __("Next Account Number"),
+			message: `<div style="font-family:monospace;font-size:16px;font-weight:700;color:#166e63">${frappe.utils.escape_html(num)}</div>`,
+			indicator: "blue",
+		});
+	} else {
+		frappe.msgprint(__("No numbering preview available for this scope."));
+	}
+}
 
 function apply_posting_defaults(frm) {
 	const postingType = (frm.doc.posting_type || "").trim();

@@ -28,7 +28,7 @@ frappe.form.link_formatters.Supplier = function (value, doc) {
 	return formatCodeName(supplierCode, supplierName, value);
 };
 
-frappe.form.link_formatters["GL Account"] = function (value, doc) {
+frappe.form.link_formatters["Chart of Account"] = function (value, doc) {
 	const accountNumber = doc?.account_number || "";
 	const accountName = doc?.account_name || value || "";
 	return formatCodeName(accountNumber, accountName, value);

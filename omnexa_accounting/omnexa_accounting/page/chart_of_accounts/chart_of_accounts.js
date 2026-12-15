@@ -585,7 +585,7 @@ frappe.pages["chart-of-accounts"].on_page_load = function (wrapper) {
 		});
 
 		$v.on("click", '[data-act="back-chart"]', () => { state.editing = null; switchTab("chart"); });
-		$v.on("click", '[data-act="open-doctype"]', () => { if (name) frappe.set_route("Form", "GL Account", name); });
+		$v.on("click", '[data-act="open-doctype"]', () => { if (name) frappe.set_route("Form", "Chart of Account", name); });
 		$v.on("click", '[data-act="preview-num"]', async function () {
 			const $hint = $v.find('[data-f="num-preview"]');
 			$hint.html(`<span style="color:#8a8172">${T("…", "…")}</span>`);
