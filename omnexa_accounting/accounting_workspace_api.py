@@ -262,6 +262,62 @@ def _cash_bank_split(company, branch, activity, as_of=None):
 	return _bal(cash_names), _bal(bank_names)
 
 
+def _class_balance(company, branch, activity, account_class, as_of=None):
+	"""Net JE-line balance (debit - credit) for accounts of ``account_class``.
+	Asset balances come out positive; Liability/Equity callers negate."""
+	where, params = _je_filters(company, branch, activity, None, as_of)
+	row = frappe.db.sql(
+		f"""SELECT COALESCE(SUM(jea.debit - jea.credit),0) bal
+			FROM `tabJournal Entry Account` jea
+			JOIN `tabJournal Entry` je ON je.name = jea.parent
+			JOIN `tabChart of Account` coa ON coa.name = jea.account
+			WHERE {where} AND coa.account_class = %s""",
+		params + [account_class],
+		as_dict=True,
+	)[0]
+	return float(row.bal or 0)
+
+
+def _open_advances(company, branch, activity):
+	"""Outstanding balance of submitted employee advances (HR Salary Advance)."""
+	filters, params = ["docstatus = 1", "company = %s"], [company]
+	if branch:
+		filters.append("branch = %s")
+		params.append(branch)
+	row = frappe.db.sql(
+		f"SELECT COALESCE(SUM(outstanding),0) bal FROM `tabHR Salary Advance` WHERE {' AND '.join(filters)}",
+		params, as_dict=True,
+	)[0]
+	return float(row.bal or 0)
+
+
+def _contractor_dues(company, branch):
+	"""Unpaid certified amounts on submitted Subcontract Payment Certificates."""
+	filters, params = ["docstatus = 1", "company = %s"], [company]
+	if branch:
+		filters.append("branch = %s")
+		params.append(branch)
+	row = frappe.db.sql(
+		f"""SELECT COALESCE(SUM(GREATEST(net_payable - previously_paid, 0)),0) bal
+			FROM `tabSubcontract Payment Certificate` WHERE {' AND '.join(filters)}""",
+		params, as_dict=True,
+	)[0]
+	return float(row.bal or 0)
+
+
+def _period_net_cashflow(company, branch, activity, frm, to):
+	"""Net cash movement (receipts - payments) inside the selected period."""
+	where, params = _pe_filters(company, branch, activity, frm, to)
+	row = frappe.db.sql(
+		f"""SELECT
+			COALESCE(SUM(CASE WHEN pe.payment_purpose = 'Customer Receipt' THEN pe.paid_amount ELSE 0 END),0) rec,
+			COALESCE(SUM(CASE WHEN pe.payment_purpose IN ('Supplier Payment', 'Tax / Statutory') THEN pe.paid_amount ELSE 0 END),0) paid
+			FROM `tabPayment Entry` pe WHERE {where}""",
+		params, as_dict=True,
+	)[0]
+	return float(row.rec or 0) - float(row.paid or 0)
+
+
 def _party_outstanding(doctype, company, branch, activity, as_of=None):
 	"""Outstanding amount. as_of=None → live outstanding_amount; else reconstruct
 	grand_total minus Payment-Entry allocations posted on/before as_of."""
@@ -539,6 +595,22 @@ def get_command_center(
 	prev_od_count, prev_overdue_pay = _overdue_payables(company, branch, activity, as_of=pto) if pto else (0, None)
 	od_rec_count, overdue_rec = _overdue_receivables(company, branch, activity)
 
+	# ---- extended financial KPIs (additive — spec phase 3) ----
+	total_assets = _class_balance(company, branch, activity, "Asset", as_of=to)
+	total_liab = -_class_balance(company, branch, activity, "Liability", as_of=to)
+	total_eq = -_class_balance(company, branch, activity, "Equity", as_of=to)
+	if pto:
+		prev_assets = _class_balance(company, branch, activity, "Asset", as_of=pto)
+		prev_liab = -_class_balance(company, branch, activity, "Liability", as_of=pto)
+		prev_eq = -_class_balance(company, branch, activity, "Equity", as_of=pto)
+	else:
+		prev_assets = prev_liab = prev_eq = None
+
+	open_adv = _open_advances(company, branch, activity)
+	ctr_dues = _contractor_dues(company, branch)
+	net_cf = _period_net_cashflow(company, branch, activity, frm, to)
+	prev_cf = _period_net_cashflow(company, branch, activity, pfrm, pto) if pfrm else None
+
 	ctx["kpis"] = [
 		_kpi("revenue", revenue, prev_revenue, "rp_pl"),
 		_kpi("expenses", expenses, prev_expenses, "rp_pl", invert=True),
@@ -550,6 +622,12 @@ def get_command_center(
 		_kpi("inventory", inv_value, prev_inv, "inv"),
 		_kpi("project_costs", proj_cost, prev_proj, "project"),
 		_kpi("overdue_pay", overdue_pay, prev_overdue_pay, "rp_ap", invert=True),
+		_kpi("total_assets", total_assets, prev_assets, "bs"),
+		_kpi("total_liabilities", total_liab, prev_liab, "bs"),
+		_kpi("total_equity", total_eq, prev_eq, "soce"),
+		_kpi("open_advances", open_adv, None, "adv"),
+		_kpi("contractor_dues", ctr_dues, None, "ctr"),
+		_kpi("cash_flow", net_cf, prev_cf, "cf"),
 	]
 
 	# ---------------- alerts & actions ----------------

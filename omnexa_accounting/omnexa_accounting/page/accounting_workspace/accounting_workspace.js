@@ -499,6 +499,30 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			ar: { label: "المستحقات المتأخرة", icon: "exclamation-triangle", tone: "bad", tooltip: "فواتير مشتريات متأخرة السداد وذمم عملاء متأخرة التحصيل" },
 			en: { label: "Overdue Payables", icon: "exclamation-triangle", tone: "bad", tooltip: "Overdue purchase invoices and overdue customer receivables" },
 		},
+		total_assets: {
+			ar: { label: "إجمالي الأصول", icon: "balance-scale", tone: "info", tooltip: "صافي رصيد حسابات الأصول من القيود المعتمدة حتى نهاية الفترة" },
+			en: { label: "Total Assets", icon: "balance-scale", tone: "info", tooltip: "Net balance of Asset accounts from submitted entries up to period end" },
+		},
+		total_liabilities: {
+			ar: { label: "إجمالي الالتزامات", icon: "balance-scale", tone: "warn", tooltip: "صافي رصيد حسابات الخصوم من القيود المعتمدة حتى نهاية الفترة" },
+			en: { label: "Total Liabilities", icon: "balance-scale", tone: "warn", tooltip: "Net balance of Liability accounts from submitted entries up to period end" },
+		},
+		total_equity: {
+			ar: { label: "حقوق الملكية", icon: "star", tone: "ok", tooltip: "صافي رصيد حسابات حقوق الملكية من القيود المعتمدة" },
+			en: { label: "Total Equity", icon: "star", tone: "ok", tooltip: "Net balance of Equity accounts from submitted entries" },
+		},
+		open_advances: {
+			ar: { label: "السلف المفتوحة", icon: "money", tone: "info", tooltip: "إجمالي المستحق غير المسدد على سلف الموظفين المعتمدة" },
+			en: { label: "Open Advances", icon: "money", tone: "info", tooltip: "Total outstanding on submitted employee advances" },
+		},
+		contractor_dues: {
+			ar: { label: "مستحقات المقاولين", icon: "hard-hat", tone: "warn", tooltip: "المبالغ المعتمدة غير المسددة في شهادات الدفع للمقاولين" },
+			en: { label: "Contractor Dues", icon: "hard-hat", tone: "warn", tooltip: "Certified unpaid amounts on subcontractor payment certificates" },
+		},
+		cash_flow: {
+			ar: { label: "صافي التدفق النقدي", icon: "exchange", tone: "info", tooltip: "صافي المقبوضات ناقص المدفوعات خلال الفترة المحددة" },
+			en: { label: "Net Cash Flow", icon: "exchange", tone: "info", tooltip: "Receipts minus payments inside the selected period" },
+		},
 	};
 
 	var OPS_LABELS = {
@@ -873,6 +897,11 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			bank: function () { showSection("bank"); },
 			inv: function () { frappe.set_route("query-report", "Inventory Valuation Summary"); },
 			project: function () { frappe.set_route("project-control-center"); },
+			bs: function () { frappe.set_route("query-report", "Balance Sheet"); },
+			soce: function () { frappe.set_route("query-report", "Statement of Changes in Equity"); },
+			adv: function () { frappe.set_route("List", "HR Salary Advance"); },
+			ctr: function () { frappe.set_route("List", "Subcontract Payment Certificate"); },
+			cf: function () { frappe.set_route("query-report", "Cash Flow Statement (Indirect)"); },
 		};
 		return map[t] || function () {};
 	}

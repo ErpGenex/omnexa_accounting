@@ -120,10 +120,14 @@ WORKSPACE_SECTIONS: list[tuple[str, list[WorkspaceLink]]] = [
 		],
 	),
 	(
-		"🤝 Customers & Suppliers",
+		"🤝 Customers, Suppliers & Contractors",
 		[
 			("DocType", "Customer", "Customers"),
 			("DocType", "Supplier", "Suppliers"),
+			("DocType", "Contractor Profile", "Contractor Profiles"),
+			("DocType", "Subcontractor Profile", "Subcontractor Profiles"),
+			("DocType", "IPC Certificate", "IPC Certificates"),
+			("DocType", "Subcontract Payment Certificate", "Subcontract Payment Certificates"),
 			("Report", "Receivables Aging", "Receivables"),
 			("Report", "Payables Aging", "Payables"),
 			("Report", "Overdue Receivables", "Overdue Receivables"),
