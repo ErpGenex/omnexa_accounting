@@ -338,5 +338,6 @@
  "sort_order": "ASC",
  "states": [],
  "track_changes": 1,
- "search_fields": "warehouse_name,warehouse_code,location_code"
+ "search_fields": "warehouse_name,warehouse_code,location_code",
+ "title_field": "warehouse_name"
 }

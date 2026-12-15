@@ -179,5 +179,6 @@
  "sort_order": "DESC",
  "states": [],
  "track_changes": 1,
- "title_field": "cost_center_name"
+ "title_field": "cost_center_name",
+ "search_fields": "cost_center_name,company"
 }
