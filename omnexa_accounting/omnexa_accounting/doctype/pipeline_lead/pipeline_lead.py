@@ -13,3 +13,4 @@ class PipelineLead(Document):
 		ensure_invoice_name(self, prefix="PIPEL-", digits=5)
 	def validate(self):
 		# Customers are shared masters — no company-equality check.
+		pass
