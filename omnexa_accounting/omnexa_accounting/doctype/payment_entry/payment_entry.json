@@ -134,7 +134,6 @@
    "label": "External Reference"
   },
   {
-   "default": "Other",
    "fieldname": "payment_purpose",
    "fieldtype": "Select",
    "label": "Payment Purpose",

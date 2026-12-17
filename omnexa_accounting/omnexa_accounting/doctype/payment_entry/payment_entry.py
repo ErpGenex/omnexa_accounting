@@ -23,6 +23,7 @@ class PaymentEntry(Document):
 		self._validate_party()
 		self._validate_bank_account()
 		self._validate_mode_of_payment()
+		self._set_payment_purpose()
 		self._validate_remittance_metadata()
 		self._validate_references()
 		self._validate_allocations()
@@ -36,6 +37,16 @@ class PaymentEntry(Document):
 		elif self.party_type == "Supplier":
 			if not frappe.db.exists("Supplier", self.party):
 				frappe.throw(_("Supplier {0} does not exist.").format(self.party), title=_("Party"))
+
+	def _set_payment_purpose(self):
+		if self.payment_purpose or not self.party_type:
+			return
+		if self.party_type == "Customer":
+			self.payment_purpose = "Customer Receipt"
+		elif self.party_type == "Supplier":
+			self.payment_purpose = "Supplier Payment"
+		else:
+			self.payment_purpose = "Other"
 
 	def on_submit(self):
 		assert_posting_date_open(self.company, self.posting_date)
