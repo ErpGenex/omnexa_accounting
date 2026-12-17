@@ -62,6 +62,7 @@ def after_install():
 	ensure_customer_balance_field_and_list_layout()
 	ensure_warehouse_stock_snapshot_fields_and_layout()
 	ensure_coa_settings_defaults()
+	ensure_account_types_seeded()
 	ensure_ifrs_disclosure_fields()
 	ensure_pos_basics()
 	ensure_customer_codes_backfilled()
@@ -85,6 +86,7 @@ def after_migrate():
 	from omnexa_accounting.utils.procurement_workflow import ensure_procurement_chain_workflows
 	from omnexa_accounting.utils.sales_workflow import ensure_sales_chain_workflows
 
+	ensure_account_types_seeded()
 	ensure_sales_chain_workflows()
 	ensure_procurement_chain_workflows()
 	ensure_ledger_workflows()
@@ -228,6 +230,25 @@ def ensure_journal_entry_entry_type_not_duplicate_custom_field():
 			frappe.get_traceback(), "Omnexa Accounting: remove duplicate Journal Entry entry_type CF"
 		)
 
+
+
+
+def ensure_account_types_seeded():
+	"""Seed Account Type records if missing.
+
+	the v1_0 patch only runs once per site and can be skipped when the
+	Account Type doctype is not synced yet at patch time (fresh installs),
+	leaving COA generation unable to resolve main/sub account types.
+	Idempotent — safe on every migrate.
+	"""
+	try:
+		from omnexa_accounting.patches.v1_0.seed_account_types import seed_account_types
+
+		if frappe.db.count("Account Type") == 0:
+			seed_account_types()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(),
+			"Omnexa Accounting: ensure_account_types_seeded")
 
 def ensure_accounting_roles():
 	for role_name in ("Accounts Manager", "Accounts User"):
