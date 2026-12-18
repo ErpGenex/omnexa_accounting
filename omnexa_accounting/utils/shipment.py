@@ -52,6 +52,7 @@ def create_shipment_from_invoice(doctype: str, docname: str, carrier=None):
 
 @frappe.whitelist()
 def update_shipment_tracking(shipment: str, tracking_number: str):
+	frappe.has_permission("Shipment", "write", throw=True)
 	if not frappe.db.exists("Shipment", shipment):
 		frappe.throw(_("Shipment not found."))
 	doc = frappe.get_doc("Shipment", shipment)
