@@ -852,3 +852,26 @@
 .sis-skinned .sis-tab-panel .section-head::before { height: 10px; width: 3px; }
 .sis-skinned .sis-tab-panel .form-section-description,
 .sis-skinned .sis-always .form-section-description { display: none; }
+
+/* ---------- full-width: neutralize generic multicol newspaper columns -----
+   form_layout_optimizer tags long forms with .omnexa-multicol
+   (column-width:460px). On this skinned form it squeezes the tab shell into
+   the first column and leaves dead space on the right. The studio tab
+   shell already manages its own responsive grid, so columns are disabled
+   here and the form always uses 100% of the content width. */
+.sis-skinned.omnexa-multicol,
+.sis-skinned .omnexa-multicol {
+	column-width: auto !important;
+	column-count: 1 !important;
+}
+.sis-skinned.omnexa-multicol > *,
+.sis-skinned .omnexa-multicol > * {
+	break-inside: auto;
+}
+/* belt & braces: the tab content/panels themselves must never be column
+   fragments even if the optimizer re-tags them after the skin loads */
+.sis-tab-panel.omnexa-multicol,
+.sis-always.omnexa-multicol {
+	column-width: auto !important;
+	column-count: 1 !important;
+}
