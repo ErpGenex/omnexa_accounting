@@ -14,6 +14,7 @@ def _carrier_tracking_url(carrier: str, tracking_number: str) -> str:
 
 @frappe.whitelist()
 def create_shipment_from_invoice(doctype: str, docname: str, carrier=None):
+	frappe.has_permission("Shipment", "create", throw=True)
 	if doctype not in ("Sales Invoice", "Purchase Invoice"):
 		frappe.throw(_("Only Sales/Purchase invoices can create shipments."))
 	if not frappe.db.exists(doctype, docname):

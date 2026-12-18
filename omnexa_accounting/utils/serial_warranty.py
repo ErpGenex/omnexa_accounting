@@ -440,6 +440,7 @@ def _reverse_stock_entry_serials(doc, purpose: str) -> None:
 def get_serial_context(item: str, warehouse: str | None = None,
                        sales_invoice: str | None = None, row_name: str | None = None):
     """Everything the popup needs for one invoice row."""
+    frappe.has_permission("Serial Number", "read", throw=True)
     meta = _item_meta(item)
     data = {
         "item": item,
@@ -470,6 +471,7 @@ def get_serial_context(item: str, warehouse: str | None = None,
 def validate_serials(item: str, serial_text: str, warehouse: str | None = None,
                      sales_invoice: str | None = None):
     """Per-serial validation for the popup (non-blocking report)."""
+    frappe.has_permission("Serial Number", "read", throw=True)
     serials = parse_serials(serial_text)
     results = []
     seen = set()
