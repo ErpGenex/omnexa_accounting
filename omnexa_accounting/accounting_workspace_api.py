@@ -912,7 +912,15 @@ def _monthly_cashflow(company, branch, activity):
 
 def _monthly_journal_activity(company, branch, activity):
 	"""Last 6 calendar months of journal-entry counts and debit volume."""
-	where, params = _je_filters(company, branch, activity, None, None)
+	where, params = _je_filters(company, branch, None, None, None)
+	if activity:
+		where += (
+			" AND (je.activity = %s OR EXISTS ("
+			"SELECT 1 FROM `tabJournal Entry Account` jea "
+			"WHERE jea.parent = je.name "
+			"AND COALESCE(NULLIF(jea.activity, ''), je.activity) = %s))"
+		)
+		params += [activity, activity]
 	rows = frappe.db.sql(
 		f"""SELECT DATE_FORMAT(je.posting_date, '%%Y-%%m') m,
 				COUNT(*) cnt,
