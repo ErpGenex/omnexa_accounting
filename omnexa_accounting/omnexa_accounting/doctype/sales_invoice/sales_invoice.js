@@ -323,10 +323,10 @@ function sisEnhanceSections(page) {
 // 7-card financial summary (reference design) — reads existing doc totals only,
 // derives paid/discount by subtraction for display; no calculation logic changed.
 var SIS_SUM_CARDS = [
-	{ key: "items", label: sisT("إجمالي الأصناف", "Items Total"), cls: "sis-card-default", fn: function (d) { return d.items_subtotal; } },
-	{ key: "discounts", label: sisT("إجمالي الخصومات", "Total Discounts"), cls: "sis-card-default", fn: function (d) { return flt(d.items_subtotal) - flt(d.net_total); } },
-	{ key: "taxes", label: sisT("إجمالي الضرائب", "Total Taxes"), cls: "sis-card-default", fn: function (d) { return d.tax_total; } },
-	{ key: "charges", label: sisT("مصاريف إضافية", "Extra Charges"), cls: "sis-card-default", fn: function (d) { return d.charges_total; } },
+	{ key: "items", label: sisT("إجمالي الأصناف", "Items Total"), cls: "sis-card-blue", fn: function (d) { return d.items_subtotal; } },
+	{ key: "discounts", label: sisT("إجمالي الخصومات", "Total Discounts"), cls: "sis-card-neutral", fn: function (d) { return flt(d.items_subtotal) - flt(d.net_total); } },
+	{ key: "taxes", label: sisT("إجمالي الضرائب", "Total Taxes"), cls: "sis-card-blue", fn: function (d) { return d.tax_total; } },
+	{ key: "charges", label: sisT("مصاريف إضافية", "Extra Charges"), cls: "sis-card-neutral", fn: function (d) { return d.charges_total; } },
 	{ key: "net", label: sisT("صافي الفاتورة", "Invoice Net"), cls: "sis-card-net", fn: function (d) { return d.grand_total; } },
 	{ key: "paid", label: sisT("إجمالي المدفوع", "Total Paid"), cls: "sis-card-paid", fn: function (d) { return flt(d.grand_total) - flt(d.outstanding_amount); } },
 	{ key: "remaining", label: sisT("المتبقي", "Remaining"), cls: "sis-card-remaining", fn: function (d) { return d.outstanding_amount; } },
@@ -393,7 +393,9 @@ function applyStudioTabs(frm) {
 	var hdrPanel = page.find('.sis-tab-panel[data-tab="header"]');
 	["eta_section", "items_section", "base_totals_section", "charges_section", "business_context_section"]
 		.forEach(function (df) {
-			var sec = hdrPanel.find('.form-section[data-fieldname="' + df + '"]');
+			// .children() only: sections parked inside .sis-bottom-grid cells
+			// must not be yanked back to panel level on re-renders
+			var sec = hdrPanel.children('.form-section[data-fieldname="' + df + '"]');
 			if (sec.length) hdrPanel.append(sec);
 		});
 	// accounting tab: taxes & payments sections first (prepend in reverse),
@@ -403,6 +405,22 @@ function applyStudioTabs(frm) {
 		var sec = acctPanel.find('.form-section[data-fieldname="' + df + '"]');
 		if (sec.length) acctPanel.prepend(sec);
 	});
+	// spec bottom band: right after the items grid — Totals Summary (43%)
+	// beside Additional Information (57%). Sections keep their real DOM so
+	// every binding/validation stays intact; the band is pure layout.
+	var itemsSecH = hdrPanel.find('.form-section[data-fieldname="items_section"]');
+	var totalsSecH = page.find('.sis-tab-panel[data-tab="notes"] .form-section[data-fieldname="totals_section"]');
+	if (itemsSecH.length && totalsSecH.length && !hdrPanel.find(".sis-bottom-grid").length) {
+		var bottomGrid = $('<div class="sis-bottom-grid">' +
+			'<div class="sis-bottom-totals"></div>' +
+			'<div class="sis-bottom-additional"></div></div>');
+		bottomGrid.find(".sis-bottom-totals").append(totalsSecH);
+		hdrPanel.find('.form-section[data-fieldname="base_totals_section"], .form-section[data-fieldname="charges_section"], .form-section[data-fieldname="business_context_section"]')
+			.each(function () {
+				bottomGrid.find(".sis-bottom-additional").append($(this));
+			});
+		itemsSecH.after(bottomGrid);
+	}
 	// "Currency and Price List" section only ships readonly base totals —
 	// pull the real currency fields into it so the section isn't empty
 	var btSec = hdrPanel.find('.form-section[data-fieldname="base_totals_section"]');
