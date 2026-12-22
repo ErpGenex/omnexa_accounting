@@ -875,3 +875,13 @@
 	column-width: auto !important;
 	column-count: 1 !important;
 }
+
+/* ---------- tab content must fill the shell width --------------------------
+   .sis-tab-shell uses align-items:flex-start (legacy of the vertical-rail
+   layout). In the horizontal-bar layout that prevents .sis-tab-content from
+   stretching, so the active panel shrank to its max-content (~1245px) and
+   left ~600px dead on the right. Force full width. */
+.sis-skinned .sis-tab-content {
+	width: 100%;
+	align-self: stretch;
+}
