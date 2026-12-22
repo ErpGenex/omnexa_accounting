@@ -5,90 +5,88 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "tab_break_overview",
-  "company",
-  "branch",
   "eta_section",
   "eta_billing_type",
+  "customer",
   "posting_date",
   "due_date",
-  "column_break_header_1",
-  "customer",
+  "sales_representative",
   "activity",
   "project",
   "reference",
   "external_reference",
-  "column_break_header_2",
   "sales_quotation",
   "sales_order",
   "delivery_note",
-  "tab_break_1",
+  "is_return",
+  "amended_from",
+  "return_against",
+  "workflow_state",
   "business_context_section",
   "service_contract",
   "project_contract",
   "pm_wbs_task",
-  "column_break_context_1",
   "tourism_booking",
-  "column_break_context_2",
+  "column_break_context_1",
   "work_order",
   "subcontract_work_order",
   "audit_engagement",
-  "is_return",
-  "return_against",
+  "column_break_context_3",
+  "party_activity",
+  "column_break_context_6",
+  "party_kind",
+  "company",
+  "branch",
+  "base_totals_section",
   "currency",
   "conversion_rate",
   "price_list",
   "default_tax_rule",
-  "tab_break_2",
-  "payment_section",
-  "payment_schedule",
-  "tab_break_3",
+  "tax_category",
+  "set_warehouse",
+  "payment_mode",
   "items_section",
+  "update_stock",
   "items",
   "charges_section",
   "charges",
   "charges_total",
-  "tab_break_4",
-  "totals_section",
-  "net_total",
-  "tax_total",
-  "grand_total",
-  "credit_limit_override_approved",
-  "credit_limit_override_reason",
-  "outstanding_amount",
-  "tab_break_5",
-  "base_totals_section",
-  "base_net_total",
-  "base_tax_total",
   "column_break_omnexa_1",
-  "base_grand_total",
-  "amended_from",
-  "workflow_state",
-  "pos_profile",
-  "is_pos",
-  "pos_section",
-  "shipment_record",
-  "shipment_carrier",
-  "posting_stock_entry",
-  "set_warehouse",
-  "update_stock",
-  "total_qty",
+  "totals_section",
   "total_items",
+  "total_qty",
   "items_subtotal",
-  "payment_mode",
-  "tax_breakdown_summary",
-  "shipping_cost",
+  "payment_terms_text",
   "invoice_tax_amount",
   "project_task_reference",
   "project_reference",
+  "shipment_carrier",
   "shipment_reference",
+  "net_total",
+  "tax_total",
   "tax_amount_manual",
+  "tax_breakdown_summary",
   "tax_rate",
-  "tax_category",
-  "tax_shipping_section",
+  "grand_total",
+  "outstanding_amount",
+  "base_net_total",
+  "base_tax_total",
+  "base_grand_total",
   "posting_journal_entry",
+  "payment_section",
+  "payment_schedule",
+  "credit_limit_override_approved",
+  "credit_limit_override_reason",
+  "pos_section",
+  "shipment_record",
+  "posting_stock_entry",
+  "is_pos",
+  "pos_profile",
+  "shipping_cost",
   "attachments_section",
-  "supporting_attachment"
+  "general_notes",
+  "supporting_attachment",
+  "sec_attachments"
  ],
  "fields": [
   {
@@ -97,26 +95,11 @@
    "label": "Customer"
   },
   {
-   "fieldname": "company",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Company",
-   "options": "Company",
-   "reqd": 1,
-   "hidden": 1,
-   "read_only": 1,
-   "in_standard_filter": 0
-  },
-  {
-   "fieldname": "branch",
-   "fieldtype": "Link",
-   "label": "Branch",
-   "options": "Branch",
-   "reqd": 1,
-   "in_list_view": 1,
-   "hidden": 1,
-   "read_only": 1,
-   "in_standard_filter": 0
+   "fieldname": "eta_billing_type",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Billing Type",
+   "options": "Regular\nE-Invoice\nE-Receipt"
   },
   {
    "fieldname": "customer",
@@ -127,68 +110,6 @@
    "reqd": 1
   },
   {
-   "fieldname": "activity",
-   "fieldtype": "Link",
-   "label": "Activity",
-   "options": "Activity",
-   "description": "Activity dimension \u2014 propagates to Journal Entry lines."
-  },
-  {
-   "fieldname": "project",
-   "fieldtype": "Link",
-   "label": "Project",
-   "options": "Project",
-   "description": "Project allocation \u2014 propagates to Journal Entry lines."
-  },
-  {
-   "fieldname": "is_pos",
-   "fieldtype": "Check",
-   "label": "Is POS",
-   "reqd": 0,
-   "default": "0",
-   "read_only": 0,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
-  },
-  {
-   "fieldname": "pos_profile",
-   "fieldtype": "Link",
-   "label": "POS Profile",
-   "options": "POS Profile",
-   "reqd": 0,
-   "read_only": 0,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "depends_on": "eval:doc.is_pos==1",
-   "bold": 0,
-   "fetch_if_empty": 0
-  },
-  {
-   "default": "0",
-   "fieldname": "is_return",
-   "fieldtype": "Check",
-   "label": "Is Return (Credit Note)"
-  },
-  {
-   "fieldname": "column_break_header_1",
-   "fieldtype": "Column Break"
-  },
-  {
-   "default": "Today",
    "fieldname": "posting_date",
    "fieldtype": "Date",
    "in_list_view": 1,
@@ -201,27 +122,18 @@
    "label": "Due Date"
   },
   {
-   "fieldname": "amended_from",
+   "fieldname": "activity",
    "fieldtype": "Link",
-   "label": "Amended From",
-   "no_copy": 1,
-   "options": "Sales Invoice",
-   "print_hide": 1,
-   "read_only": 1,
-   "search_index": 1
+   "label": "Activity",
+   "options": "Activity",
+   "description": "Activity dimension — propagates to Journal Entry lines."
   },
   {
-   "depends_on": "eval:doc.is_return",
-   "fieldname": "return_against",
+   "fieldname": "project",
    "fieldtype": "Link",
-   "label": "Return Against",
-   "options": "Sales Invoice"
-  },
-  {
-   "collapsible": 1,
-   "fieldname": "business_context_section",
-   "fieldtype": "Section Break",
-   "label": "References & Chain"
+   "label": "Project",
+   "options": "Project",
+   "description": "Project allocation — propagates to Journal Entry lines."
   },
   {
    "fieldname": "reference",
@@ -252,13 +164,125 @@
    "options": "Delivery Note"
   },
   {
-   "default": "Regular",
-   "description": "Regular: no ETA submission. Electronic Invoice: B2B ETA invoice. Electronic Receipt: POS-style ETA receipt.",
-   "fieldname": "eta_billing_type",
-   "fieldtype": "Select",
-   "in_standard_filter": 1,
-   "label": "Billing Type",
-   "options": "Regular\nE-Invoice\nE-Receipt"
+   "default": "0",
+   "fieldname": "is_return",
+   "fieldtype": "Check",
+   "label": "Is Return (Credit Note)"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Sales Invoice",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "depends_on": "eval:doc.is_return",
+   "fieldname": "return_against",
+   "fieldtype": "Link",
+   "label": "Return Against",
+   "options": "Sales Invoice"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Workflow State",
+   "no_copy": 1,
+   "options": "Workflow State",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "business_context_section",
+   "fieldtype": "Section Break",
+   "label": "References & Chain"
+  },
+  {
+   "fieldname": "service_contract",
+   "fieldtype": "Data",
+   "label": "Service Contract (Optional Ref.)"
+  },
+  {
+   "fieldname": "project_contract",
+   "fieldtype": "Data",
+   "label": "Project Contract (Optional Ref.)"
+  },
+  {
+   "fieldname": "pm_wbs_task",
+   "fieldtype": "Data",
+   "label": "PM WBS Task (Optional Ref.)"
+  },
+  {
+   "fieldname": "tourism_booking",
+   "fieldtype": "Data",
+   "label": "Tourism Booking (Optional Ref.)"
+  },
+  {
+   "fieldname": "column_break_context_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Data",
+   "label": "Work Order (Optional Ref.)"
+  },
+  {
+   "fieldname": "subcontract_work_order",
+   "fieldtype": "Data",
+   "label": "Subcontract Work Order (Optional Ref.)"
+  },
+  {
+   "fieldname": "audit_engagement",
+   "fieldtype": "Data",
+   "label": "Audit Engagement (Optional Ref.)"
+  },
+  {
+   "fieldname": "column_break_context_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "party_activity",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Party Activity"
+  },
+  {
+   "fieldname": "column_break_context_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "party_kind",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Party Kind"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "in_standard_filter": 0
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "reqd": 1,
+   "in_list_view": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "in_standard_filter": 0
   },
   {
    "fieldname": "base_totals_section",
@@ -291,10 +315,6 @@
    "fieldtype": "Link",
    "label": "Default Tax Rule",
    "options": "Tax Rule"
-  },
-  {
-   "fieldname": "column_break_header_2",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "tax_category",
@@ -435,15 +455,19 @@
    "fetch_if_empty": 0
   },
   {
+   "fieldname": "column_break_omnexa_1",
+   "fieldtype": "Column Break"
+  },
+  {
    "collapsible": 1,
    "fieldname": "totals_section",
    "fieldtype": "Section Break",
    "label": "Totals"
   },
   {
-   "fieldname": "total_qty",
-   "fieldtype": "Float",
-   "label": "Total Qty",
+   "fieldname": "total_items",
+   "fieldtype": "Int",
+   "label": "Total Items",
    "reqd": 0,
    "read_only": 1,
    "hidden": 0,
@@ -458,9 +482,9 @@
    "fetch_if_empty": 0
   },
   {
-   "fieldname": "total_items",
-   "fieldtype": "Int",
-   "label": "Total Items",
+   "fieldname": "total_qty",
+   "fieldtype": "Float",
+   "label": "Total Qty",
    "reqd": 0,
    "read_only": 1,
    "hidden": 0,
@@ -492,6 +516,92 @@
    "fetch_if_empty": 0
   },
   {
+   "fieldname": "invoice_tax_amount",
+   "fieldtype": "Currency",
+   "label": "Invoice Tax Amount",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "project_task_reference",
+   "fieldtype": "Data",
+   "label": "Project Task Reference",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "project_reference",
+   "fieldtype": "Data",
+   "label": "Project Reference",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "shipment_carrier",
+   "fieldtype": "Link",
+   "label": "Shipment Carrier",
+   "options": "Shipment Carrier",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "shipment_reference",
+   "fieldtype": "Data",
+   "label": "Shipment Reference",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
    "fieldname": "net_total",
    "fieldtype": "Currency",
    "label": "Net Total",
@@ -502,6 +612,58 @@
    "fieldtype": "Currency",
    "label": "Tax Total",
    "read_only": 1
+  },
+  {
+   "fieldname": "tax_amount_manual",
+   "fieldtype": "Currency",
+   "label": "Tax Amount",
+   "reqd": 0,
+   "read_only": 1,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "tax_breakdown_summary",
+   "fieldtype": "Small Text",
+   "label": "Tax Breakdown",
+   "reqd": 0,
+   "read_only": 1,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "tax_rate",
+   "fieldtype": "Percent",
+   "label": "Tax Rate (%)",
+   "reqd": 0,
+   "default": "0",
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
   },
   {
    "fieldname": "grand_total",
@@ -516,10 +678,6 @@
    "in_list_view": 1,
    "label": "Outstanding Amount",
    "read_only": 1
-  },
-  {
-   "fieldname": "column_break_omnexa_1",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "base_net_total",
@@ -559,98 +717,6 @@
    "fetch_if_empty": 0
   },
   {
-   "fieldname": "tax_shipping_section",
-   "fieldtype": "Section Break",
-   "label": "Taxes and Charges"
-  },
-  {
-   "fieldname": "tax_rate",
-   "fieldtype": "Percent",
-   "label": "Tax Rate (%)",
-   "reqd": 0,
-   "default": "0",
-   "read_only": 0,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
-  },
-  {
-   "fieldname": "tax_amount_manual",
-   "fieldtype": "Currency",
-   "label": "Tax Amount",
-   "reqd": 0,
-   "read_only": 1,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
-  },
-  {
-   "fieldname": "invoice_tax_amount",
-   "fieldtype": "Currency",
-   "label": "Invoice Tax Amount",
-   "reqd": 0,
-   "read_only": 0,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
-  },
-  {
-   "fieldname": "tax_breakdown_summary",
-   "fieldtype": "Small Text",
-   "label": "Tax Breakdown",
-   "reqd": 0,
-   "read_only": 1,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
-  },
-  {
-   "fieldname": "shipping_cost",
-   "fieldtype": "Currency",
-   "label": "Shipping Cost",
-   "reqd": 0,
-   "default": "0",
-   "read_only": 0,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
-  },
-  {
    "fieldname": "payment_section",
    "fieldtype": "Section Break",
    "label": "Payment Terms"
@@ -676,7 +742,7 @@
   {
    "fieldname": "pos_section",
    "fieldtype": "Section Break",
-   "label": "Shipping",
+   "label": "Shipping & Delivery",
    "reqd": 0,
    "read_only": 0,
    "hidden": 0,
@@ -709,24 +775,6 @@
    "fetch_if_empty": 0
   },
   {
-   "fieldname": "shipment_carrier",
-   "fieldtype": "Link",
-   "label": "Shipment Carrier",
-   "options": "Shipment Carrier",
-   "reqd": 0,
-   "read_only": 0,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
-  },
-  {
    "fieldname": "posting_stock_entry",
    "fieldtype": "Link",
    "label": "Posting Stock Entry",
@@ -745,10 +793,48 @@
    "fetch_if_empty": 0
   },
   {
-   "fieldname": "shipment_reference",
-   "fieldtype": "Data",
-   "label": "Shipment Reference",
+   "fieldname": "is_pos",
+   "fieldtype": "Check",
+   "label": "Is POS",
    "reqd": 0,
+   "default": "0",
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "pos_profile",
+   "fieldtype": "Link",
+   "label": "POS Profile",
+   "options": "POS Profile",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "depends_on": "eval:doc.is_pos==1",
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "shipping_cost",
+   "fieldtype": "Currency",
+   "label": "Shipping Cost",
+   "reqd": 0,
+   "default": "0",
    "read_only": 0,
    "hidden": 0,
    "in_list_view": 0,
@@ -779,48 +865,9 @@
    "fetch_if_empty": 0
   },
   {
-   "fieldname": "service_contract",
-   "fieldtype": "Data",
-   "label": "Service Contract (Optional Ref.)"
-  },
-  {
-   "fieldname": "project_contract",
-   "fieldtype": "Data",
-   "label": "Project Contract (Optional Ref.)"
-  },
-  {
-   "fieldname": "pm_wbs_task",
-   "fieldtype": "Data",
-   "label": "PM WBS Task (Optional Ref.)"
-  },
-  {
-   "fieldname": "tourism_booking",
-   "fieldtype": "Data",
-   "label": "Tourism Booking (Optional Ref.)"
-  },
-  {
-   "fieldname": "column_break_context_1",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "work_order",
-   "fieldtype": "Data",
-   "label": "Work Order (Optional Ref.)"
-  },
-  {
-   "fieldname": "subcontract_work_order",
-   "fieldtype": "Data",
-   "label": "Subcontract Work Order (Optional Ref.)"
-  },
-  {
-   "fieldname": "audit_engagement",
-   "fieldtype": "Data",
-   "label": "Audit Engagement (Optional Ref.)"
-  },
-  {
-   "fieldname": "project_reference",
-   "fieldtype": "Data",
-   "label": "Project Reference",
+   "fieldname": "general_notes",
+   "fieldtype": "Small Text",
+   "label": "General Notes",
    "reqd": 0,
    "read_only": 0,
    "hidden": 0,
@@ -833,61 +880,28 @@
    "unique": 0,
    "bold": 0,
    "fetch_if_empty": 0
-  },
-  {
-   "fieldname": "project_task_reference",
-   "fieldtype": "Data",
-   "label": "Project Task Reference",
-   "reqd": 0,
-   "read_only": 0,
-   "hidden": 0,
-   "in_list_view": 0,
-   "allow_in_quick_entry": 0,
-   "print_hide": 0,
-   "report_hide": 0,
-   "translatable": 0,
-   "non_negative": 0,
-   "unique": 0,
-   "bold": 0,
-   "fetch_if_empty": 0
-  },
-  {
-   "fieldname": "column_break_context_2",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "party_activity",
-   "fieldtype": "Data",
-   "hidden": 1,
-   "label": "Party Activity"
-  },
-  {
-   "fieldname": "party_kind",
-   "fieldtype": "Data",
-   "hidden": 1,
-   "label": "Party Kind"
-  },
-  {
-   "allow_on_submit": 1,
-   "fieldname": "workflow_state",
-   "fieldtype": "Link",
-   "hidden": 1,
-   "label": "Workflow State",
-   "no_copy": 1,
-   "options": "Workflow State",
-   "print_hide": 1,
-   "read_only": 1,
-   "in_list_view": 1
-  },
-  {
-   "fieldname": "sec_attachments",
-   "fieldtype": "Section Break",
-   "label": "Attachments"
   },
   {
    "fieldname": "supporting_attachment",
    "fieldtype": "Attach",
    "label": "Supporting Attachment",
+   "reqd": 0,
+   "read_only": 0,
+   "hidden": 0,
+   "in_list_view": 0,
+   "allow_in_quick_entry": 0,
+   "print_hide": 0,
+   "report_hide": 0,
+   "translatable": 0,
+   "non_negative": 0,
+   "unique": 0,
+   "bold": 0,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "sec_attachments",
+   "fieldtype": "Section Break",
+   "label": "Attachments",
    "reqd": 0,
    "read_only": 0,
    "hidden": 0,

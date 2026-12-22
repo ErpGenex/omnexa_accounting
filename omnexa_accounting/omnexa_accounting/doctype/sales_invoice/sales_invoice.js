@@ -78,10 +78,135 @@ function applyStudioSkin(frm) {
 	setTimeout(() => scope.find(".form-page").addClass("sis-skinned"), 300);
 }
 
+// ---------------------------------------------------------------------------
+// Live totals — mirrors sales_invoice.py::_set_amounts so the Totals Summary
+// card, the 7 summary cards and read-only total fields update while editing,
+// before the server-side validate() runs on save.
+// ---------------------------------------------------------------------------
+
+var SIS_TAX_RULES = null;
+
+function sisLoadTaxRules(done) {
+	if (SIS_TAX_RULES) {
+		done();
+		return;
+	}
+	frappe.db
+		.get_list("Tax Rule", {
+			fields: ["name", "rate", "tax_type", "tax_category", "valid_from", "valid_to"],
+			limit_page_length: 0,
+		})
+		.then((r) => {
+			SIS_TAX_RULES = {};
+			(r.message || []).forEach((t) => {
+				SIS_TAX_RULES[t.name] = t;
+			});
+			done();
+		})
+		.catch(() => {
+			SIS_TAX_RULES = {};
+			done();
+		});
+}
+
+function sisRuleTax(ruleName, base, breakdown, label) {
+	var rule = ruleName && SIS_TAX_RULES && SIS_TAX_RULES[ruleName];
+	if (!rule || rule.tax_type !== "standard" || !flt(rule.rate)) return 0;
+	var amt = base * flt(rule.rate) / 100;
+	var key = (label || rule.tax_category || "Uncategorized") + "|" + flt(rule.rate);
+	breakdown[key] = flt(breakdown[key]) + amt;
+	return amt;
+}
+
+function sisCalcTotals(frm) {
+	if (frm._sisCalcing) return;
+	var doc = frm.doc;
+	if (!doc) return;
+	sisLoadTaxRules(function () {
+		frm._sisCalcing = true;
+		try {
+			var itemsNet = 0, net = 0, tax = 0, tqty = 0, titems = 0;
+			var breakdown = {};
+			(doc.items || []).forEach(function (row) {
+				var line = flt(row.qty) * flt(row.rate);
+				var dp = flt(row.discount_percentage);
+				if (dp) line = line * (1 - dp / 100);
+				if (flt(row.amount) !== line) {
+					frappe.model.set_value(row.doctype, row.name, "amount", line);
+				}
+				itemsNet += line;
+				net += line;
+				tqty += flt(row.qty);
+				titems += 1;
+				tax += sisRuleTax(row.tax_rule || doc.default_tax_rule, line, breakdown);
+			});
+			if (!doc.default_tax_rule && flt(doc.tax_rate)) {
+				var mt = itemsNet * flt(doc.tax_rate) / 100;
+				tax += mt;
+				var mk = (doc.tax_category || "Manual") + "|" + flt(doc.tax_rate);
+				breakdown[mk] = flt(breakdown[mk]) + mt;
+			}
+			var shipping = flt(doc.shipping_cost);
+			net += shipping;
+			var charges = 0;
+			(doc.charges || []).forEach(function (c) {
+				var amt = flt(c.amount);
+				charges += amt;
+				if (amt) {
+					tax += sisRuleTax(c.tax_rule, amt, breakdown, __("Charge") + ": " + (c.description || ""));
+				}
+			});
+			net += charges;
+			var invTax = flt(doc.invoice_tax_amount);
+			if (invTax) {
+				tax += invTax;
+				breakdown[__("Invoice Level Tax") + "|0"] = flt(breakdown[__("Invoice Level Tax") + "|0"]) + invTax;
+			}
+			var grand = net + tax;
+			var oldPaid = Math.max(flt(doc.grand_total) - flt(doc.outstanding_amount), 0);
+			var outstanding = frm.is_new() ? grand : Math.max(grand - oldPaid, 0);
+			var lines = Object.keys(breakdown)
+				.sort()
+				.map(function (k) {
+					var p = k.split("|");
+					var rate = flt(p[1]);
+					return rate ? p[0] + " (" + rate + "%)" : p[0];
+				});
+			var summaryText = lines.length
+				? lines.map(function (l, i) {
+						var k = Object.keys(breakdown).sort()[i];
+						return l + ": " + flt(breakdown[k]).toFixed(2);
+					}).join("\n")
+				: __("No tax applied");
+			var sets = {
+				total_items: titems,
+				total_qty: tqty,
+				items_subtotal: itemsNet,
+				charges_total: charges,
+				net_total: net,
+				tax_total: tax,
+				tax_amount_manual: tax,
+				tax_breakdown_summary: summaryText,
+				grand_total: grand,
+				outstanding_amount: outstanding,
+			};
+			Object.keys(sets).forEach(function (fn) {
+				frm.set_value(fn, sets[fn]);
+			});
+			sisUpdateTotalsStatic(frm);
+		} finally {
+			frm._sisCalcing = false;
+		}
+	});
+}
+
 frappe.ui.form.on("Sales Invoice", {
 	onload(frm) {
 		applyStudioSkin(frm);
 		applyStudioTabs(frm);
+		sisLoadTaxRules(function () {
+			sisCalcTotals(frm);
+		});
 	},
 	onload_post_render(frm) {
 		applyStudioTabs(frm);
@@ -91,6 +216,7 @@ frappe.ui.form.on("Sales Invoice", {
 		applyStudioTabs(frm);
 		resolvePartyScope(frm);
 		ensureInvoiceCurrency(frm);
+		sisApplyCurrencySymbols(frm);
 	},
 	company(frm) {
 		resolvePartyScope(frm);
@@ -98,6 +224,56 @@ frappe.ui.form.on("Sales Invoice", {
 	},
 	currency(frm) {
 		onInvoiceCurrencyChange(frm);
+		sisApplyCurrencySymbols(frm);
+	},
+	items(frm) {
+		sisCalcTotals(frm);
+	},
+	charges(frm) {
+		sisCalcTotals(frm);
+	},
+	shipping_cost(frm) {
+		sisCalcTotals(frm);
+	},
+	invoice_tax_amount(frm) {
+		sisCalcTotals(frm);
+	},
+	tax_rate(frm) {
+		sisCalcTotals(frm);
+	},
+	default_tax_rule(frm) {
+		sisLoadTaxRules(function () {
+			sisCalcTotals(frm);
+		});
+	},
+});
+
+// child-table cell edits feed the same totals pipeline
+frappe.ui.form.on("Sales Invoice Item", {
+	qty(frm, cdt, cdn) {
+		sisCalcTotals(frm);
+	},
+	rate(frm, cdt, cdn) {
+		sisCalcTotals(frm);
+	},
+	discount_percentage(frm, cdt, cdn) {
+		sisCalcTotals(frm);
+	},
+	tax_rule(frm, cdt, cdn) {
+		sisLoadTaxRules(function () {
+			sisCalcTotals(frm);
+		});
+	},
+});
+
+frappe.ui.form.on("Sales Invoice Charge", {
+	amount(frm, cdt, cdn) {
+		sisCalcTotals(frm);
+	},
+	tax_rule(frm, cdt, cdn) {
+		sisLoadTaxRules(function () {
+			sisCalcTotals(frm);
+		});
 	},
 });
 
@@ -119,8 +295,7 @@ var SIS_TAB_DEFS = [
 	},
 	{
 		key: "accounting", label: sisT("الحسابات والأبعاد", "Accounting & Dimensions"), icon: "calculator",
-		sections: ["tax_shipping_section", "payment_section"],
-		moveOut: { shipping_cost: "shipping" },
+		sections: ["payment_section"],
 		moveIn: ["payment_mode", "default_tax_rule", "tax_category"],
 	},
 	{
@@ -135,6 +310,8 @@ var SIS_TAB_DEFS = [
 		moveIn: ["supporting_attachment"],
 	},
 ];
+
+// Sales Representative is inside the 4-col Customer grid — no special handling needed
 
 // nothing stays outside the tabs — totals live inside the notes tab,
 // the 7 summary cards remain pinned at the bottom of the form
@@ -323,17 +500,192 @@ function sisEnhanceSections(page) {
 // 7-card financial summary (reference design) — reads existing doc totals only,
 // derives paid/discount by subtraction for display; no calculation logic changed.
 var SIS_SUM_CARDS = [
-	{ key: "items", label: sisT("إجمالي الأصناف", "Items Total"), cls: "sis-card-blue", fn: function (d) { return d.items_subtotal; } },
-	{ key: "discounts", label: sisT("إجمالي الخصومات", "Total Discounts"), cls: "sis-card-neutral", fn: function (d) { return flt(d.items_subtotal) - flt(d.net_total); } },
-	{ key: "taxes", label: sisT("إجمالي الضرائب", "Total Taxes"), cls: "sis-card-blue", fn: function (d) { return d.tax_total; } },
-	{ key: "charges", label: sisT("مصاريف إضافية", "Extra Charges"), cls: "sis-card-neutral", fn: function (d) { return d.charges_total; } },
-	{ key: "net", label: sisT("صافي الفاتورة", "Invoice Net"), cls: "sis-card-net", fn: function (d) { return d.grand_total; } },
-	{ key: "paid", label: sisT("إجمالي المدفوع", "Total Paid"), cls: "sis-card-paid", fn: function (d) { return flt(d.grand_total) - flt(d.outstanding_amount); } },
-	{ key: "remaining", label: sisT("المتبقي", "Remaining"), cls: "sis-card-remaining", fn: function (d) { return d.outstanding_amount; } },
+	{ key: "items", label: sisT("إجمالي الأصناف", "Items Total"), cls: "sis-card-blue", icon: "☷", fn: function (d) { return d.items_subtotal; } },
+	{ key: "discounts", label: sisT("إجمالي الخصومات", "Total Discounts"), cls: "sis-card-neutral", icon: "％", fn: function (d) { return flt(d.items_subtotal) - flt(d.net_total); } },
+	{ key: "taxes", label: sisT("إجمالي الضرائب", "Total Taxes"), cls: "sis-card-blue", icon: "％", fn: function (d) { return d.tax_total; } },
+	{ key: "charges", label: sisT("مصاريف إضافية", "Extra Charges"), cls: "sis-card-neutral", icon: "＋", fn: function (d) { return d.charges_total; } },
+	{ key: "net", label: sisT("صافي الفاتورة", "Invoice Net"), cls: "sis-card-net", icon: "▤", fn: function (d) { return d.grand_total; } },
+	{ key: "paid", label: sisT("إجمالي المدفوع", "Total Paid"), cls: "sis-card-paid", icon: "●", fn: function (d) { return flt(d.grand_total) - flt(d.outstanding_amount); } },
+	{ key: "remaining", label: sisT("المتبقي", "Remaining"), cls: "sis-card-remaining", icon: "◷", fn: function (d) { return d.outstanding_amount; } },
 ];
 
 function sisMoney(v) {
 	return frappe.format(v || 0, { fieldtype: "Currency" });
+}
+
+// Currency symbol chip inside money inputs of the Totals Summary card —
+// renders values like "ج.م 1,260.00" per the reference design.
+function sisCurrencySymbol(cur) {
+	try {
+		var parts = new Intl.NumberFormat(undefined, {
+			style: "currency",
+			currency: cur || "EGP",
+			currencyDisplay: "narrowSymbol",
+		}).formatToParts(1);
+		var p = parts.filter(function (x) { return x.type === "currency"; })[0];
+		return p ? p.value : cur || "";
+	} catch (e) {
+		return cur || "";
+	}
+}
+
+function sisApplyCurrencySymbols(frm) {
+	var cur = (frm.doc && frm.doc.currency) || frappe.boot.sysdefaults.currency || "EGP";
+	var sym = sisCurrencySymbol(cur);
+	var scope = frm.layout && frm.layout.wrapper ? frm.layout.wrapper : $(frm.wrapper);
+	scope.find('.sis-bottom-totals .frappe-control[data-fieldtype="Currency"] .control-input').each(function () {
+		var wrap = $(this);
+		var ro = wrap.find(".control-value").first();
+		if (ro.length && ro.is(":visible")) {
+			// read-only currency already renders "£ or ج.م 1,260.00" — no chip needed
+			wrap.find(".sis-cur-sym").remove();
+			return;
+		}
+		var input = wrap.find("input").first();
+		if (!input.length) return;
+		if (!wrap.find(".sis-cur-sym").length) {
+			input.before('<span class="sis-cur-sym"></span>');
+		}
+		wrap.find(".sis-cur-sym").text(sym);
+	});
+}
+
+// ---------------------------------------------------------------------------
+// Customer card — spec rows: row 1 gives Customer the widest track, rows
+// 2-3 are four equal fields, row 4 holds the return/credit-note fields.
+// Real controls are reparented into row wrappers (bindings untouched).
+// ---------------------------------------------------------------------------
+var SIS_ETA_ROWS = [
+	["eta_billing_type", "customer", "posting_date", "due_date"],
+	["sales_representative", "activity", "project", "reference"],
+	["external_reference", "sales_quotation", "sales_order", "delivery_note"],
+	["is_return", "amended_from", "return_against", "workflow_state"],
+];
+
+function sisLayoutCustomerCard(frm, page) {
+	var sec = page.find('.form-section[data-fieldname="eta_section"]').first();
+	if (!sec.length) return;
+	var body = sec.children(".section-body");
+	if (!body.length) return;
+	body.removeClass("hide");
+	if (!body.find(".sis-eta-rows").length) {
+		body.append('<div class="sis-eta-rows"></div>');
+	}
+	var wrap = body.find(".sis-eta-rows");
+	SIS_ETA_ROWS.forEach(function (fields, idx) {
+		var row = wrap.find('.sis-eta-row[data-row="' + idx + '"]');
+		if (!row.length) {
+			row = $('<div class="sis-eta-row' + (idx === 0 ? " sis-eta-row--lead" : "") + '" data-row="' + idx + '"></div>');
+			wrap.append(row);
+		}
+		fields.forEach(function (fn) {
+			var ctrl = body.find('.frappe-control[data-fieldname="' + fn + '"]').first();
+			if (ctrl.length) row.append(ctrl);
+		});
+	});
+	// unmapped controls stay visible in the last row
+	var lastRow = wrap.find('.sis-eta-row').last();
+	body.find(".frappe-control").each(function () {
+		var ctrl = $(this);
+		if (ctrl.closest(".sis-eta-rows").length) return;
+		lastRow.append(ctrl);
+	});
+	body.find(".form-column").each(function () {
+		var col = $(this);
+		col.toggleClass("sis-empty-col", !col.find(".frappe-control").length);
+	});
+}
+
+// ---------------------------------------------------------------------------
+// Totals card — two inner columns per spec: calculation details on one side,
+// final values & balance on the other. Real DocType controls are reparented
+// (bindings untouched); Total Discounts / Total Paid / Remaining are display
+// rows derived with the same formulas as the 7 summary cards.
+// ---------------------------------------------------------------------------
+var SIS_TOTALS_COL1 = [
+	"total_items", "total_qty", "items_subtotal",
+	"tax_total", "tax_amount_manual", "invoice_tax_amount",
+	"tax_rate", "tax_breakdown_summary",
+	"payment_terms_text", "project_task_reference", "project_reference",
+	"shipment_carrier", "shipment_reference",
+	"base_net_total", "base_tax_total", "base_grand_total", "posting_journal_entry",
+];
+var SIS_TOTALS_COL2 = ["net_total", "grand_total", "outstanding_amount"];
+
+function sisTotalsStaticRow(label, key) {
+	return $('<div class="frappe-control sis-totals-static" data-fieldname="' + key + '">' +
+		'<div class="form-group">' +
+		'<div class="clearfix"><label class="control-label">' + label + '</label><span class="help"></span></div>' +
+		'<div class="control-input-wrapper"><div class="control-input">' +
+		'<b class="sis-static-val">0.00</b>' +
+		'</div></div></div></div>');
+}
+
+function sisLayoutTotalsCard(frm, page) {
+	var sec = page.find('.sis-bottom-totals .form-section[data-fieldname="totals_section"]');
+	if (!sec.length) sec = page.find('.form-section[data-fieldname="totals_section"]');
+	if (!sec.length) return;
+	var body = sec.children(".section-body");
+	if (!body.length) return;
+	body.removeClass("hide");
+	if (!body.find(".sis-totals-cols").length) {
+		body.append('<div class="sis-totals-cols">' +
+			'<div class="sis-tcol" data-col="1"></div>' +
+			'<div class="sis-tcol" data-col="2"></div></div>');
+	}
+	var col1 = body.find('.sis-tcol[data-col="1"]');
+	var col2 = body.find('.sis-tcol[data-col="2"]');
+	SIS_TOTALS_COL1.forEach(function (fn) {
+		var ctrl = body.find('.frappe-control[data-fieldname="' + fn + '"]').first();
+		if (ctrl.length) col1.append(ctrl);
+	});
+	SIS_TOTALS_COL2.forEach(function (fn) {
+		var ctrl = body.find('.frappe-control[data-fieldname="' + fn + '"]').first();
+		if (ctrl.length) col2.append(ctrl);
+	});
+	// anything not mapped stays visible at the end of column 1
+	body.find(".frappe-control").each(function () {
+		var ctrl = $(this);
+		if (ctrl.closest(".sis-totals-cols").length) return;
+		if (ctrl.hasClass("sis-totals-static")) return;
+		col1.append(ctrl);
+	});
+	// static display rows — rebuilt each pass so they keep their spec slots
+	col1.find('.sis-totals-static').remove();
+	col2.find('.sis-totals-static').remove();
+	var anchor1 = col1.find('.frappe-control[data-fieldname="items_subtotal"]');
+	var row1 = sisTotalsStaticRow(sisT("إجمالي الخصومات", "Total Discounts"), "sis_total_discounts");
+	if (anchor1.length) anchor1.after(row1); else col1.append(row1);
+	var anchor2 = col2.find('.frappe-control[data-fieldname="outstanding_amount"]');
+	var row2 = sisTotalsStaticRow(sisT("إجمالي المدفوع", "Total Paid"), "sis_total_paid")
+		.add(sisTotalsStaticRow(sisT("المتبقي", "Remaining"), "sis_total_remaining"));
+	if (anchor2.length) anchor2.after(row2); else col2.append(row2);
+	// emptied native columns collapse away
+	body.find(".form-column").each(function () {
+		var col = $(this);
+		col.toggleClass("sis-empty-col", !col.find(".frappe-control").length);
+	});
+}
+
+function sisUpdateTotalsStatic(frm) {
+	var doc = frm.doc || {};
+	var disc = 0;
+	(doc.items || []).forEach(function (r) {
+		disc += flt(r.qty) * flt(r.rate) * flt(r.discount_percentage) / 100;
+	});
+	var grand = flt(doc.grand_total);
+	var out = flt(doc.outstanding_amount);
+	var vals = {
+		sis_total_discounts: disc,
+		sis_total_paid: Math.max(grand - out, 0),
+		sis_total_remaining: out,
+	};
+	var scope = frm.layout && frm.layout.wrapper ? frm.layout.wrapper : $(frm.wrapper);
+	scope.find(".sis-totals-static").each(function () {
+		var key = $(this).attr("data-fieldname");
+		// frappe.format(Currency) already returns "£ or ج.م 1,260.00" markup
+		$(this).find(".sis-static-val").html(sisMoney(vals[key] || 0));
+	});
 }
 
 function sisUpdateSummaryCards(frm, page) {
@@ -351,8 +703,12 @@ function sisUpdateSummaryCards(frm, page) {
 		try { val = c.fn(frm.doc || {}); } catch (e) { val = 0; }
 		cards.append(
 			'<div class="sis-sum-card ' + c.cls + '">' +
-			'<div class="sis-sum-label">' + c.label + "</div>" +
-			'<div class="sis-sum-value">' + sisMoney(val) + "</div></div>"
+			'<span class="sis-sum-ico">' + c.icon + '</span>' +
+			'<div>' +
+			'<span class="sis-sum-label">' + c.label + "</span>" +
+			'<strong class="sis-sum-value">' + sisMoney(val) + "</strong>" +
+			"</div>" +
+			"</div>"
 		);
 	});
 }
@@ -401,7 +757,7 @@ function applyStudioTabs(frm) {
 	// accounting tab: taxes & payments sections first (prepend in reverse),
 	// moved-in accounting fields stay in .sis-extra at the end
 	var acctPanel = page.find('.sis-tab-panel[data-tab="accounting"]');
-	["payment_section", "tax_shipping_section"].forEach(function (df) {
+	["payment_section"].forEach(function (df) {
 		var sec = acctPanel.find('.form-section[data-fieldname="' + df + '"]');
 		if (sec.length) acctPanel.prepend(sec);
 	});
@@ -421,12 +777,18 @@ function applyStudioTabs(frm) {
 			});
 		itemsSecH.after(bottomGrid);
 	}
+	// the section-order pass above re-appends eta/items to the panel end on
+	// every run — pin the bottom band back directly under the items grid
+	var bottomGridEl = hdrPanel.find(".sis-bottom-grid");
+	if (bottomGridEl.length && itemsSecH.length) {
+		bottomGridEl.insertAfter(itemsSecH);
+	}
 	// "Currency and Price List" section only ships readonly base totals —
 	// pull the real currency fields into it so the section isn't empty
 	var btSec = hdrPanel.find('.form-section[data-fieldname="base_totals_section"]');
 	if (btSec.length) {
 		var btBody = btSec.children(".section-body");
-		["conversion_rate", "currency"].forEach(function (fn) { // prepend order → currency first
+		["conversion_rate", "currency", "price_list"].forEach(function (fn) { // prepend order → currency first
 			var ctrl = page.find('.frappe-control[data-fieldname="' + fn + '"]');
 			if (ctrl.length && !ctrl.closest(".form-section").is(btSec)) {
 				ctrl.addClass("sis-moved");
@@ -445,6 +807,10 @@ function applyStudioTabs(frm) {
 		$(this).toggleClass("sis-empty-section", $(this).find(".frappe-control").length === 0);
 	});
 	sisUpdateSummaryCards(frm, page);
+	sisLayoutCustomerCard(frm, page);
+	sisLayoutTotalsCard(frm, page);
+	sisUpdateTotalsStatic(frm);
+	sisApplyCurrencySymbols(frm);
 	// field controls can be (re)placed into the wrong section body late in
 	// the render cycle — heal on every completed render + once DOM settles
 	if (!page.data("sis-heal-bound")) {
@@ -452,18 +818,30 @@ function applyStudioTabs(frm) {
 		$(frm.wrapper).on("render_complete", function () {
 			sisHealSectionPlacement(frm, page);
 			sisPlaceUpdateStock(page);
+			sisLayoutCustomerCard(frm, page);
+			sisLayoutTotalsCard(frm, page);
+			sisUpdateTotalsStatic(frm);
+			sisApplyCurrencySymbols(frm);
 		});
 	}
 	setTimeout(function () {
 		if (page.data("sis-shell")) {
 			sisHealSectionPlacement(frm, page);
 			sisPlaceUpdateStock(page);
+			sisLayoutCustomerCard(frm, page);
+			sisLayoutTotalsCard(frm, page);
+			sisUpdateTotalsStatic(frm);
+			sisApplyCurrencySymbols(frm);
 		}
 	}, 700);
 	setTimeout(function () {
 		if (page.data("sis-shell")) {
 			sisHealSectionPlacement(frm, page);
 			sisPlaceUpdateStock(page);
+			sisLayoutCustomerCard(frm, page);
+			sisLayoutTotalsCard(frm, page);
+			sisUpdateTotalsStatic(frm);
+			sisApplyCurrencySymbols(frm);
 		}
 	}, 2500);
 	var shell = page.data("sis-shell");

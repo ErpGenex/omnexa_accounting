@@ -70,7 +70,7 @@ def after_install():
 	ensure_item_codes_backfilled()
 	ensure_gl_account_fallback_numbers_backfilled()
 	ensure_employee_codes_backfilled()
-	ensure_sales_invoice_no_duplicate_custom_fields()
+	ensure_sales_invoice_obsolete_custom_fields_removed()
 	_run_post_install_auto_bootstrap()
 
 
@@ -113,6 +113,7 @@ def after_migrate():
 	ensure_item_codes_backfilled()
 	ensure_gl_account_fallback_numbers_backfilled()
 	ensure_employee_codes_backfilled()
+	ensure_sales_invoice_obsolete_custom_fields_removed()
 	_run_post_install_auto_bootstrap()
 
 
@@ -360,6 +361,24 @@ def ensure_sales_invoice_no_duplicate_custom_fields():
 	):
 		if cf["fieldname"] in dt_fields:
 			frappe.delete_doc("Custom Field", cf["name"], force=True)
+
+
+def ensure_sales_invoice_obsolete_custom_fields_removed():
+	"""Drop legacy Sales Invoice layout Custom Fields that are now native
+	DocFields or were intentionally removed from the DocType.
+
+	The ensure_* layout helpers above still recreate Custom Fields on every
+	migrate; anything shadowing a native DocField is removed here, and the
+	retired "tax_shipping_section" break is deleted explicitly so the
+	"Taxes and Shipping" section cannot reappear.
+	"""
+	for cf in frappe.get_all(
+		"Custom Field",
+		filters={"dt": "Sales Invoice", "fieldname": "tax_shipping_section"},
+		fields=["name"],
+	):
+		frappe.delete_doc("Custom Field", cf["name"], force=True)
+	ensure_sales_invoice_no_duplicate_custom_fields()
 
 def ensure_posting_link_fields():
 	"""Add link fields used by UI to open posting entries."""

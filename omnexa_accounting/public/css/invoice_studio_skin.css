@@ -108,21 +108,21 @@
 .sis-skinned .grid-heading-row th,
 .sis-skinned thead.grid-heading-row th {
 	background: #EEF4FF;
-	color: #172554;
+	color: #073B91;
 	font-weight: 700;
 	font-size: 13px;
 	border: 1px solid #DCE5F2;
-	height: 42px;
+	height: 44px;
 }
 .sis-skinned .grid-body .grid-row td,
 .sis-skinned .grid-row td {
 	border: 1px solid #DCE5F2;
 	vertical-align: middle;
-	height: 44px;
+	height: 50px;
 }
 .sis-skinned .grid-body .grid-row:hover td,
 .sis-skinned .grid-row:hover td {
-	background: #F4F8FD;
+	background: #F7FAFF;
 }
 .sis-skinned .grid-add-row,
 .sis-skinned .grid-add-row-btn {
@@ -132,6 +132,26 @@
 .sis-skinned .grid-empty-row td {
 	color: #64748B;
 }
+
+/* Spec column widths for Sales Invoice items table */
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-heading-row th:nth-child(1),
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-row td:nth-child(1) { width: 5%; min-width: 60px; }
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-heading-row th:nth-child(2),
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-row td:nth-child(2) { width: 6%; min-width: 70px; }
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-heading-row th:nth-child(3),
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-row td:nth-child(3) { width: 16%; min-width: 160px; }
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-heading-row th:nth-child(4),
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-row td:nth-child(4) { width: 27%; min-width: 250px; }
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-heading-row th:nth-child(5),
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-row td:nth-child(5) { width: 9%; min-width: 80px; }
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-heading-row th:nth-child(6),
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-row td:nth-child(6) { width: 9%; min-width: 80px; }
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-heading-row th:nth-child(7),
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-row td:nth-child(7) { width: 11%; min-width: 100px; }
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-heading-row th:nth-child(8),
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-row td:nth-child(8) { width: 12%; min-width: 110px; }
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-heading-row th:nth-child(9),
+.sis-skinned .frappe-control[data-fieldname="items"] .grid-row td:nth-child(9) { width: 5%; min-width: 60px; }
 
 /* ---------- primary actions ---------- */
 .sis-skinned .page-actions .btn-primary,
@@ -283,48 +303,51 @@
 }
 
 /* ---------- four-column field grid inside sections ---------- */
+/* Direct-child scoping (> .form-section) keeps .sis-bottom-grid cells out of
+   this rule — totals/additional sections carry their own layouts. The extra
+   .form-page class beats omnexa_core's .omnexa-layout-complex grid rules. */
 @media (min-width: 992px) {
-	.sis-skinned .sis-tab-panel .section-body,
-	.sis-skinned .sis-always .section-body {
+	.form-page.sis-skinned .sis-tab-panel > .form-section .section-body,
+	.form-page.sis-skinned .sis-always > .form-section .section-body {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 12px 16px;
 		align-items: start;
 	}
-	.sis-skinned .sis-tab-panel .form-column,
-	.sis-skinned .sis-always .form-column { display: contents; }
-	.sis-skinned .sis-tab-panel .section-body > .frappe-control,
-	.sis-skinned .sis-always .section-body > .frappe-control { min-width: 0; }
-	.sis-skinned .sis-tab-panel .section-body > .frappe-control[data-fieldtype="Table"],
-	.sis-skinned .sis-tab-panel .section-body > .frappe-control[data-fieldtype="HTML"],
-	.sis-skinned .sis-tab-panel .section-body > .frappe-control[data-fieldtype="Section Break"],
-	.sis-skinned .sis-tab-panel .section-body > .frappe-control[data-fieldtype="Column Break"],
-	.sis-skinned .sis-tab-panel .section-body > .frappe-control[data-fieldtype="Tab Break"],
-	.sis-skinned .sis-always .section-body > .frappe-control[data-fieldtype="Table"],
-	.sis-skinned .sis-always .section-body > .frappe-control[data-fieldtype="HTML"],
-	.sis-skinned .sis-always .section-body > .frappe-control[data-fieldtype="Section Break"],
-	.sis-skinned .sis-always .section-body > .frappe-control[data-fieldtype="Column Break"],
-	.sis-skinned .sis-always .section-body > .frappe-control[data-fieldtype="Tab Break"] {
+	.form-page.sis-skinned .sis-tab-panel > .form-section .form-column,
+	.form-page.sis-skinned .sis-always > .form-section .form-column { display: contents; }
+	.form-page.sis-skinned .sis-tab-panel > .form-section .section-body > .frappe-control,
+	.form-page.sis-skinned .sis-always > .form-section .section-body > .frappe-control { min-width: 0; }
+	.form-page.sis-skinned .sis-tab-panel > .form-section .section-body > .frappe-control[data-fieldtype="Table"],
+	.form-page.sis-skinned .sis-tab-panel > .form-section .section-body > .frappe-control[data-fieldtype="HTML"],
+	.form-page.sis-skinned .sis-tab-panel > .form-section .section-body > .frappe-control[data-fieldtype="Section Break"],
+	.form-page.sis-skinned .sis-tab-panel > .form-section .section-body > .frappe-control[data-fieldtype="Column Break"],
+	.form-page.sis-skinned .sis-tab-panel > .form-section .section-body > .frappe-control[data-fieldtype="Tab Break"],
+	.form-page.sis-skinned .sis-always > .form-section .section-body > .frappe-control[data-fieldtype="Table"],
+	.form-page.sis-skinned .sis-always > .form-section .section-body > .frappe-control[data-fieldtype="HTML"],
+	.form-page.sis-skinned .sis-always > .form-section .section-body > .frappe-control[data-fieldtype="Section Break"],
+	.form-page.sis-skinned .sis-always > .form-section .section-body > .frappe-control[data-fieldtype="Column Break"],
+	.form-page.sis-skinned .sis-always > .form-section .section-body > .frappe-control[data-fieldtype="Tab Break"] {
 		grid-column: 1 / -1;
 	}
-	.sis-skinned .sis-tab-panel .section-body > .form-column-description,
-	.sis-skinned .sis-always .section-body > .form-column-description { grid-column: 1 / -1; }
+	.form-page.sis-skinned .sis-tab-panel > .form-section .section-body > .form-column-description,
+	.form-page.sis-skinned .sis-always > .form-section .section-body > .form-column-description { grid-column: 1 / -1; }
 }
 
 @media (min-width: 768px) and (max-width: 991px) {
-	.sis-skinned .sis-tab-panel .section-body,
-	.sis-skinned .sis-always .section-body {
+	.form-page.sis-skinned .sis-tab-panel > .form-section .section-body,
+	.form-page.sis-skinned .sis-always > .form-section .section-body {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 12px 16px;
 		align-items: start;
 	}
-	.sis-skinned .sis-tab-panel .form-column,
-	.sis-skinned .sis-always .form-column { display: contents; }
-	.sis-skinned .sis-tab-panel .section-body > .frappe-control[data-fieldtype="Table"],
-	.sis-skinned .sis-tab-panel .section-body > .frappe-control[data-fieldtype="HTML"],
-	.sis-skinned .sis-always .section-body > .frappe-control[data-fieldtype="Table"],
-	.sis-skinned .sis-always .section-body > .frappe-control[data-fieldtype="HTML"] {
+	.form-page.sis-skinned .sis-tab-panel > .form-section .form-column,
+	.form-page.sis-skinned .sis-always > .form-section .form-column { display: contents; }
+	.form-page.sis-skinned .sis-tab-panel > .form-section .section-body > .frappe-control[data-fieldtype="Table"],
+	.form-page.sis-skinned .sis-tab-panel > .form-section .section-body > .frappe-control[data-fieldtype="HTML"],
+	.form-page.sis-skinned .sis-always > .form-section .section-body > .frappe-control[data-fieldtype="Table"],
+	.form-page.sis-skinned .sis-always > .form-section .section-body > .frappe-control[data-fieldtype="HTML"] {
 		grid-column: 1 / -1;
 	}
 	.sis-extra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -332,6 +355,12 @@
 }
 
 @media (max-width: 767px) {
+	.sis-eta-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 12px;
+	}
+	.sis-totals-cols { grid-template-columns: minmax(0, 1fr); }
 	.sis-tab-shell { flex-direction: column; direction: inherit; }
 	.sis-tabnav {
 		flex: none;
@@ -342,10 +371,10 @@
 	}
 	.sis-tab-btn { width: auto; flex: 1 1 auto; text-align: center; }
 	.sis-extra { grid-template-columns: 1fr; }
-	.sis-skinned .sis-tab-panel .section-body,
-	.sis-skinned .sis-always .section-body { display: block; }
-	.sis-skinned .sis-tab-panel .form-column,
-	.sis-skinned .sis-always .form-column { display: block; }
+	.form-page.sis-skinned .sis-tab-panel > .form-section .section-body,
+	.form-page.sis-skinned .sis-always > .form-section .section-body { display: block; }
+	.form-page.sis-skinned .sis-tab-panel > .form-section .form-column,
+	.form-page.sis-skinned .sis-always > .form-section .form-column { display: block; }
 }
 
 .sis-empty-col { display: none !important; }
@@ -378,6 +407,288 @@
 	box-shadow: 0 0 0 2px rgba(40,101,232,.12);
 }
 
+/* ---------- Totals Summary as label|value rows (42.8% column) ---------- */
+.sis-bottom-totals .form-section[data-fieldname="totals_section"] {
+	background: #FFFFFF;
+	border: 1px solid #DCE5F2;
+	border-radius: 17px;
+	box-shadow: 0 1px 3px #e5ebf8, 0 8px 24px #2553a00a;
+	overflow: hidden;
+}
+.sis-bottom-totals .form-section[data-fieldname="totals_section"] .section-head {
+	height: 50px;
+	background: linear-gradient(90deg, #eaf1ff, #f1f5ff);
+	border-bottom: 1px solid #d8e3f8;
+	display: flex;
+	align-items: center;
+	padding: 0 20px;
+	gap: 13px;
+	color: #063a9b;
+	font-size: 17px;
+	font-weight: 750;
+	margin: 0;
+}
+.sis-bottom-totals .form-section[data-fieldname="totals_section"] .section-head::before {
+	background: #0757D9;
+}
+.sis-bottom-totals .form-section[data-fieldname="totals_section"] .section-head::after { display: none; }
+.sis-bottom-totals .form-section[data-fieldname="totals_section"] .section-body {
+	display: block;
+	padding: 8px 3.8% 14px;
+}
+/* two inner columns: calculation details | final values & balance */
+.sis-totals-cols {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 6px 34px;
+	align-items: start;
+}
+@media (max-width: 1350px) {
+	.sis-totals-cols { grid-template-columns: minmax(0, 1fr); }
+}
+.sis-tcol .frappe-control { margin: 0; min-width: 0; }
+.sis-tcol .frappe-control .form-group {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 38px;
+	min-width: 0;
+	padding: 5px 2px;
+	border-bottom: 1px solid #e5ebf8;
+}
+.sis-tcol .frappe-control .clearfix {
+	flex: 0 0 44%;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.sis-tcol .control-label {
+	font-size: 12.5px;
+	font-weight: 500;
+	color: #475569;
+	margin: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.sis-tcol .control-input-wrapper { flex: 1 1 auto; min-width: 0; }
+.sis-tcol .control-input input { text-align: left; min-width: 0; width: 100%; }
+.sis-tcol .frappe-control[data-fieldtype="Currency"] .control-input input,
+.sis-tcol .frappe-control[data-fieldtype="Float"] .control-input input,
+.sis-tcol .frappe-control[data-fieldtype="Int"] .control-input input,
+.sis-tcol .frappe-control[data-fieldtype="Percent"] .control-input input {
+	text-align: right;
+}
+.sis-tcol .frappe-control .sis-static-val {
+	font-weight: 700;
+	color: #073B91;
+	font-size: 14px;
+	white-space: nowrap;
+}
+/* Grand Total — prominent but light, per identity rules */
+.sis-tcol .frappe-control[data-fieldname="grand_total"] .form-group {
+	background: #EEF4FF;
+	border: 1px solid #DCE5F2;
+	border-radius: 10px;
+	padding: 9px 12px;
+	min-height: 46px;
+}
+.sis-tcol .frappe-control[data-fieldname="grand_total"] .control-label {
+	color: #0757D9;
+	font-size: 14px;
+	font-weight: 700;
+}
+.sis-tcol .frappe-control[data-fieldname="grand_total"] .control-input input {
+	color: #073B91;
+	font-size: 18px;
+	font-weight: 700;
+	text-align: right;
+}
+.sis-tcol .frappe-control[data-fieldname="grand_total"] .sis-cur-sym {
+	color: #0757D9;
+	font-size: 15px;
+	font-weight: 700;
+}
+/* Tax Amount / Tax Rate / breakdown — light-blue readable sub-block */
+.sis-tcol .frappe-control[data-fieldname="tax_amount_manual"] .form-group,
+.sis-tcol .frappe-control[data-fieldname="tax_rate"] .form-group,
+.sis-tcol .frappe-control[data-fieldname="tax_breakdown_summary"] .form-group {
+	background: #F5F8FF;
+	border-radius: 8px;
+	padding: 6px 10px;
+	border-bottom: 0;
+}
+/* currency symbol chip: "ج.م 1,260.00" style values */
+.sis-bottom-totals .form-section[data-fieldname="totals_section"] .frappe-control[data-fieldtype="Currency"] .control-input {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.sis-bottom-totals .form-section[data-fieldname="totals_section"] .frappe-control[data-fieldtype="Currency"] .control-input input {
+	flex: 1 1 auto;
+	min-width: 0;
+	text-align: right;
+}
+.sis-bottom-totals .frappe-control .sis-cur-sym {
+	color: #073B91;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+/* ---------- Bottom grid: 42.8% Totals | 57.2% Additional ---------- */
+.sis-bottom-grid {
+	display: grid;
+	grid-template-columns: 42.8fr 57.2fr;
+	gap: 1.3%;
+	margin-top: 13px;
+}
+
+/* ---------- Additional Information column (57.2%) ---------- */
+.sis-bottom-additional .form-section {
+	background: #FFFFFF;
+	border: 1px solid #DCE5F2;
+	border-radius: 17px;
+	box-shadow: 0 1px 3px #e5ebf8, 0 8px 24px #2553a00a;
+	overflow: hidden;
+	margin-bottom: 11px;
+}
+.sis-bottom-additional .form-section:last-child {
+	margin-bottom: 0;
+}
+.sis-bottom-additional .form-section .section-head {
+	height: 50px;
+	background: linear-gradient(90deg, #eaf1ff, #f1f5ff);
+	border-bottom: 1px solid #d8e3f8;
+	display: flex;
+	align-items: center;
+	padding: 0 20px;
+	gap: 13px;
+	color: #063a9b;
+	font-size: 17px;
+	font-weight: 750;
+	margin: 0;
+}
+.sis-bottom-additional .form-section .section-head::before {
+	background: #0757D9;
+}
+.sis-bottom-additional .form-section .section-head::after { display: none; }
+.sis-bottom-additional .form-section .section-body {
+	display: flex;
+	flex-direction: column;
+	padding: 0 1.8% 10px;
+}
+.sis-bottom-additional .form-section .form-column {
+	display: contents;
+}
+
+/* Currency and Price List - two fields in one row */
+.sis-bottom-additional .form-section[data-fieldname="base_totals_section"] .section-body {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2.8%;
+	padding-bottom: 18px;
+	border-bottom: 1px solid #e3eaf8;
+}
+.sis-bottom-additional .form-section[data-fieldname="base_totals_section"] .frappe-control {
+	min-width: 0;
+}
+.sis-bottom-additional .form-section[data-fieldname="base_totals_section"] .frappe-control .control-label {
+	font-weight: 600;
+	margin: 0 0 7px 1px;
+}
+
+/* Expenses & Charges */
+.sis-bottom-additional .form-section[data-fieldname="charges_section"] .section-body {
+	padding: 12px 0 14px;
+	border-bottom: 1px solid #e5ebf8;
+}
+.sis-bottom-additional .form-section[data-fieldname="charges_section"] .frappe-control {
+	margin: 0;
+}
+.sis-bottom-additional .form-section[data-fieldname="charges_section"] .frappe-control .control-label {
+	display: none;
+}
+.sis-bottom-additional .form-section[data-fieldname="charges_section"] .grid-heading-row th {
+	background: #edf3ff;
+	color: #092f83;
+	font-weight: 700;
+	font-size: 13px;
+	height: 44px;
+	border-right: 1px solid #d4e0f8;
+}
+.sis-bottom-additional .form-section[data-fieldname="charges_section"] .grid-body .grid-row td {
+	height: 49px;
+	text-align: center;
+	border-top: 1px solid #dbe5f8;
+	border-right: 1px solid #dbe5f8;
+}
+.sis-bottom-additional .form-section[data-fieldname="charges_section"] .grid-body .grid-row:hover td {
+	background: #F7FAFF;
+}
+.sis-bottom-additional .form-section[data-fieldname="charges_section"] .grid-empty-row td {
+	color: #64748B;
+}
+
+/* Supporting Attachment */
+.sis-bottom-additional .form-section[data-fieldname="sec_attachments"] .section-body {
+	display: flex;
+	flex-direction: column;
+	padding: 12px 3px 14px;
+	border-bottom: 1px solid #e5ebf8;
+}
+.sis-bottom-additional .form-section[data-fieldname="sec_attachments"] .frappe-control[data-fieldtype="Attach"] {
+	min-height: auto;
+	border: none;
+	border-radius: 0;
+	display: block;
+}
+.sis-bottom-additional .form-section[data-fieldname="sec_attachments"] .frappe-control .control-label {
+	font-weight: 700;
+	color: #063a9b;
+	margin-bottom: 12px;
+}
+.sis-bottom-additional .form-section[data-fieldname="sec_attachments"] .frappe-control .btn {
+	background: #fff;
+	border: 1px solid #d8e2f5;
+	border-radius: 9px;
+	padding: 7px 12px;
+	font-weight: 650;
+	color: #172554;
+}
+.sis-bottom-additional .form-section[data-fieldname="sec_attachments"] .frappe-control .btn:hover {
+	background: #f5f8ff;
+}
+
+/* General Notes */
+.sis-bottom-additional .form-section[data-fieldname="attachments_section"] .section-body {
+	padding: 13px 0;
+	border-bottom: 1px solid #e5ebf8;
+}
+.sis-bottom-additional .form-section[data-fieldname="attachments_section"] .frappe-control textarea {
+	min-height: 62px;
+	border: 1px solid #d2ddf1;
+	border-radius: 10px;
+	padding: 12px;
+	resize: vertical;
+}
+.sis-bottom-additional .form-section[data-fieldname="attachments_section"] .frappe-control .control-label {
+	font-weight: 750;
+	margin-bottom: 8px;
+}
+
+/* Note Info */
+.sis-bottom-additional .form-section[data-fieldname="attachments_section"] .form-column {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 42px;
+	padding: 0 3px;
+	color: #063a9b;
+	font-weight: 700;
+}
+
 /* ---------- vertical tab nav (reference: light rail, right edge, icons) --- */
 .sis-tabnav {
 	flex-basis: 176px;
@@ -404,33 +715,65 @@
 }
 .sis-tab-btn.sis-active .sis-tab-ico { color: #FFFFFF; }
 
-/* ---------- 7-card financial summary (persistent, above totals fields) ----- */
+/* ---------- 7-card financial summary (metrics strip at bottom) ---------- */
 .sis-summary-cards {
+	margin-top: 13px;
+	padding: 12px 0 0;
+	border-top: 1px solid #e5ebf8;
 	display: grid;
 	grid-template-columns: repeat(7, minmax(0, 1fr));
 	gap: 10px;
-	margin-bottom: 14px;
 }
 .sis-sum-card {
-	background: #EEF4FF;
-	border: 1px solid #DCE5F2;
-	border-radius: 14px;
-	padding: 10px 12px;
-	text-align: center;
+	height: 74px;
+	border: 1px solid #d5e1fa;
+	border-radius: 15px;
+	background: #eff3ff;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0 12px;
+	text-align: left;
+	min-width: 0;
 }
-.sis-sum-label { font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 4px; }
-.sis-sum-value { font-size: 15px; font-weight: 700; color: #172554; }
+.sis-sum-label {
+	display: block;
+	font-size: 11px;
+	color: #0d2c72;
+	white-space: nowrap;
+	margin-bottom: 7px;
+}
+.sis-sum-value {
+	display: block;
+	font-size: 15px;
+	font-weight: 700;
+	color: #082d85;
+	white-space: nowrap;
+}
 .sis-card-blue .sis-sum-label, .sis-card-blue .sis-sum-value { color: #073B91; }
-.sis-card-neutral { background: #F1F4FC; }
+.sis-card-neutral { background: #F1F4FC; border-color: #d5e1fa; }
 .sis-card-neutral .sis-sum-label, .sis-card-neutral .sis-sum-value { color: #334155; }
-.sis-card-net { background: #DCEAFF; border-color: #9CBDF8; }
+.sis-card-net { background: #dce8ff; border-color: #91b5ff; }
 .sis-card-net .sis-sum-label, .sis-card-net .sis-sum-value { color: #0757D9; }
-.sis-card-paid { background: #E8F8EF; border-color: #B9E4CB; }
-.sis-card-paid .sis-sum-value { color: #15803D; }
-.sis-card-remaining { background: #FFF4E5; border-color: #F0D9A8; }
-.sis-card-remaining .sis-sum-value { color: #C2410C; }
+.sis-card-paid { background: #e1f8ef; border-color: #a7e8ce; }
+.sis-card-paid .sis-sum-value { color: #078d59; }
+.sis-card-remaining { background: #fff3df; border-color: #ffdda2; }
+.sis-card-remaining .sis-sum-value { color: #d34b00; }
 
-@media (max-width: 991px) {
+/* Summary card icon */
+.sis-sum-ico {
+	font-size: 21px;
+	color: #075bdc;
+	flex: 0 0 auto;
+	width: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.sis-card-paid .sis-sum-ico { color: #078d59; }
+.sis-card-remaining .sis-sum-ico { color: #d34b00; }
+
+@media (max-width: 1000px) {
 	.sis-summary-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
@@ -505,66 +848,81 @@
 .sis-tabnav { order: -1; }
 
 /* ==========================================================================
-   Unified 4-column field grid inside tab panels (desktop)
-   Sections flatten so all controls flow into one RTL-aware grid — customer
-   fields naturally occupy the trailing (4th) columns.
+   Customer card — spec grid: Customer is the widest field; uniform 40px
+   controls; comfortable row rhythm. Scoped to eta_section only.
    ========================================================================== */
 @media (min-width: 992px) {
-	.sis-tab-panel.sis-active {
+	.form-page.sis-skinned .sis-tab-panel > .form-section[data-fieldname="eta_section"] .section-body {
+		display: block;
+	}
+	.sis-eta-rows { display: flex; flex-direction: column; gap: 18px; }
+	.sis-eta-row {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 12px 18px;
+		gap: 12px 16px;
 		align-items: start;
 	}
-	.sis-tab-panel .form-section { display: contents; }
-	.sis-tab-panel .section-head {
-		grid-column: 1 / -1;
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		font-size: 14px;
-		font-weight: 700;
-		color: #172554;
-		padding: 10px 4px 8px;
-		border-bottom: 1px solid #DCE5F2;
-		margin-bottom: 2px;
-	}
-	.sis-tab-panel .section-head::before { position: static; inset: auto; width: 4px; height: 16px; border-radius: 3px; }
-	.sis-tab-panel .section-head::after { display: none; }
-	.sis-tab-panel .form-section-description { grid-column: 1 / -1; }
-	.sis-tab-panel .section-body { display: contents; }
-	.sis-tab-panel .form-column { display: contents; }
-	.sis-tab-panel .frappe-control { min-width: 0; }
-	.sis-tab-panel .sis-extra { grid-column: 1 / -1; }
-	.sis-tab-panel .frappe-control[data-fieldtype="Table"],
-	.sis-tab-panel .frappe-control[data-fieldtype="HTML"],
-	.sis-tab-panel .frappe-control[data-fieldtype="Section Break"],
-	.sis-tab-panel .frappe-control[data-fieldtype="Column Break"],
-	.sis-tab-panel .frappe-control[data-fieldtype="Tab Break"],
-	.sis-tab-panel .frappe-control[data-fieldtype="Attach"] {
-		grid-column: 1 / -1;
+	/* row 1: Customer is the widest field */
+	.sis-eta-row--lead {
+		grid-template-columns: 1fr 1.7fr 1fr 1fr;
 	}
 }
 @media (min-width: 768px) and (max-width: 991px) {
-	.sis-tab-panel.sis-active {
+	.form-page.sis-skinned .sis-tab-panel > .form-section[data-fieldname="eta_section"] .section-body {
+		display: block;
+	}
+	.sis-eta-rows { display: flex; flex-direction: column; gap: 16px; }
+	.sis-eta-row {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 12px 16px;
 		align-items: start;
 	}
-	.sis-tab-panel .form-section { display: contents; }
-	.sis-tab-panel .section-head { grid-column: 1 / -1; padding: 8px 4px 6px; border-bottom: 1px solid #DCE5F2; }
-	.sis-tab-panel .section-head::before { position: static; width: 4px; height: 16px; }
-	.sis-tab-panel .section-head::after { display: none; }
-	.sis-tab-panel .form-section-description { grid-column: 1 / -1; }
-	.sis-tab-panel .section-body { display: contents; }
-	.sis-tab-panel .form-column { display: contents; }
-	.sis-tab-panel .frappe-control { min-width: 0; }
-	.sis-tab-panel .sis-extra { grid-column: 1 / -1; }
-	.sis-tab-panel .frappe-control[data-fieldtype="Table"],
-	.sis-tab-panel .frappe-control[data-fieldtype="HTML"],
-	.sis-tab-panel .frappe-control[data-fieldtype="Attach"] {
-		grid-column: 1 / -1;
+	.sis-eta-row--lead .frappe-control[data-fieldname="customer"] {
+		grid-column: span 2;
+	}
+}
+.sis-skinned .form-section[data-fieldname="eta_section"] .control-input input,
+.sis-skinned .form-section[data-fieldname="eta_section"] .control-input select {
+	height: 40px;
+	border-radius: 8px;
+}
+.sis-skinned .form-section[data-fieldname="eta_section"] .control-label {
+	font-size: 12.5px;
+	font-weight: 500;
+	color: #334155;
+	margin-bottom: 5px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Card layout — every top-level .form-section is a white card and each
+   card's .section-body uses the 4/2/1-col field grids defined above.
+   Sections inside .sis-bottom-grid keep their own totals/additional skins.
+   ========================================================================== */
+@media (min-width: 992px) {
+	.sis-skinned .sis-tab-panel > .form-section,
+	.sis-skinned .sis-always > .form-section {
+		background: #FFFFFF;
+		border: 1px solid #DCE5F2;
+		border-radius: 16px;
+		padding: 22px 24px;
+		margin-bottom: 14px;
+		box-shadow: 0 1px 3px rgba(23, 35, 51, .05);
+	}
+	.sis-skinned .sis-tab-panel > .form-section > .section-head,
+	.sis-skinned .sis-always > .form-section > .section-head {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 17px;
+		font-weight: 700;
+		color: #073B91;
+		padding: 0 0 14px;
+		border-bottom: none;
+		margin-bottom: 14px;
 	}
 }
 
@@ -604,46 +962,28 @@
 	color: #64748B;
 }
 
-/* specificity fix: flattening must beat the earlier .section-body grid rules */
-@media (min-width: 992px) {
-	.sis-skinned .sis-tab-panel.sis-active {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 12px 18px;
-		align-items: start;
+/* card polish for sections on smaller screens too */
+@media (max-width: 991px) {
+	.sis-skinned .sis-tab-panel > .form-section,
+	.sis-skinned .sis-always > .form-section {
+		background: #FFFFFF;
+		border: 1px solid #DCE5F2;
+		border-radius: 16px;
+		padding: 18px 18px;
+		margin-bottom: 14px;
+		box-shadow: 0 1px 3px rgba(23, 35, 51, .05);
 	}
-	.sis-skinned .sis-tab-panel .form-section { display: contents; }
-	.sis-skinned .sis-tab-panel .section-body { display: contents; }
-	.sis-skinned .sis-tab-panel .form-column { display: contents; }
-	.sis-skinned .sis-tab-panel .section-head { grid-column: 1 / -1; }
-	.sis-skinned .sis-tab-panel .form-section-description { grid-column: 1 / -1; }
-	.sis-skinned .sis-tab-panel .sis-extra { grid-column: 1 / -1; }
-	.sis-skinned .sis-tab-panel .frappe-control[data-fieldtype="Table"],
-	.sis-skinned .sis-tab-panel .frappe-control[data-fieldtype="HTML"],
-	.sis-skinned .sis-tab-panel .frappe-control[data-fieldtype="Section Break"],
-	.sis-skinned .sis-tab-panel .frappe-control[data-fieldtype="Column Break"],
-	.sis-skinned .sis-tab-panel .frappe-control[data-fieldtype="Tab Break"],
-	.sis-skinned .sis-tab-panel .frappe-control[data-fieldtype="Attach"] {
-		grid-column: 1 / -1;
-	}
-}
-@media (min-width: 768px) and (max-width: 991px) {
-	.sis-skinned .sis-tab-panel.sis-active {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 12px 16px;
-		align-items: start;
-	}
-	.sis-skinned .sis-tab-panel .form-section { display: contents; }
-	.sis-skinned .sis-tab-panel .section-body { display: contents; }
-	.sis-skinned .sis-tab-panel .form-column { display: contents; }
-	.sis-skinned .sis-tab-panel .section-head { grid-column: 1 / -1; }
-	.sis-skinned .sis-tab-panel .form-section-description { grid-column: 1 / -1; }
-	.sis-skinned .sis-tab-panel .sis-extra { grid-column: 1 / -1; }
-	.sis-skinned .sis-tab-panel .frappe-control[data-fieldtype="Table"],
-	.sis-skinned .sis-tab-panel .frappe-control[data-fieldtype="HTML"],
-	.sis-skinned .sis-tab-panel .frappe-control[data-fieldtype="Attach"] {
-		grid-column: 1 / -1;
+	.sis-skinned .sis-tab-panel > .form-section > .section-head,
+	.sis-skinned .sis-always > .form-section > .section-head {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 16px;
+		font-weight: 700;
+		color: #073B91;
+		padding: 0 0 12px;
+		border-bottom: none;
+		margin-bottom: 12px;
 	}
 }
 
@@ -691,14 +1031,17 @@
    replaces section collapsing, and .hide{display:none!important} would
    otherwise blank items/references bodies */
 @media (min-width: 768px) {
-	.sis-skinned .sis-tab-panel .section-body.hide,
-	.sis-skinned .sis-always .section-body.hide { display: contents !important; }
+	.sis-skinned .sis-tab-panel .form-section:not(.sis-collapsed) > .section-body.hide,
+	.sis-skinned .sis-always .form-section:not(.sis-collapsed) > .section-body.hide { display: contents !important; }
 }
 @media (max-width: 767px) {
-	.sis-skinned .sis-tab-panel .section-body.hide,
-	.sis-skinned .sis-always .section-body.hide { display: block !important; }
+	.sis-skinned .sis-tab-panel .form-section:not(.sis-collapsed) > .section-body.hide,
+	.sis-skinned .sis-always .form-section:not(.sis-collapsed) > .section-body.hide { display: block !important; }
 }
 .sis-skinned .section-head .collapse-indicator { display: none !important; }
+/* omnexa_core injects its own collapse button — the skin's .sis-chev is the
+   single collapse arrow, so hide the duplicate */
+.sis-skinned .section-head .omnexa-collapse-btn { display: none !important; }
 
 /* ---------- collapsible tab sections -------------------------------------- */
 .sis-skinned .sis-tab-panel .section-head,
@@ -1016,7 +1359,7 @@
 	.sis-skinned.sis-tabbed .tab-pane .frappe-control[data-fieldtype="Table"] { grid-column: 1 / -1; }
 }
 /* native tab panes also need the omnexa table-section exemption */
-.sis-skinned.sis-tabbed .tab-pane .form-section.omnexa-has-table-section .section-body {
+.sis-skinned.sis-tabbed .tab-pane .form-section.omnexa-has-table-section:not(.sis-collapsed) .section-body {
 	display: contents !important;
 }
 /* summary cards strip for native-tab invoices (same markup as SIS) */
