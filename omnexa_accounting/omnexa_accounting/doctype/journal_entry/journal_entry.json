@@ -35,21 +35,6 @@
  ],
  "fields": [
   {
-   "fieldname": "tab_break_overview",
-   "fieldtype": "Tab Break",
-   "label": "Overview"
-  },
-  {
-   "fieldname": "tab_break_1",
-   "fieldtype": "Tab Break",
-   "label": "Details"
-  },
-  {
-   "fieldname": "tab_break_2",
-   "fieldtype": "Tab Break",
-   "label": "Further"
-  },
-  {
    "fieldname": "identity_section",
    "fieldtype": "Section Break",
    "label": "Journal header"
@@ -66,32 +51,6 @@
    "in_standard_filter": 0
   },
   {
-   "default": "Today",
-   "fieldname": "posting_date",
-   "fieldtype": "Date",
-   "in_list_view": 1,
-   "label": "Posting Date",
-   "reqd": 1
-  },
-  {
-   "fieldname": "remarks",
-   "fieldtype": "Small Text",
-   "label": "Remarks"
-  },
-  {
-   "fieldname": "column_break_identity_1",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "reference",
-   "fieldtype": "Data",
-   "label": "Reference"
-  },
-  {
-   "fieldname": "column_break_identity_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "branch",
    "fieldtype": "Link",
    "label": "Branch",
@@ -103,20 +62,21 @@
    "in_standard_filter": 0
   },
   {
-   "fieldname": "activity",
-   "fieldtype": "Link",
-   "options": "Activity",
-   "label": "Activity",
-   "insert_after": "branch",
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "label": "Posting Date",
+   "reqd": 1
   },
   {
-   "default": "0",
-   "description": "Cutover / opening balance entry; allowed to post when fiscal period is frozen (controlled)",
-   "fieldname": "is_opening",
-   "fieldtype": "Check",
-   "label": "Is Opening Entry"
+   "fieldname": "column_break_identity_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Reference"
   },
   {
    "fieldname": "external_reference",
@@ -132,6 +92,22 @@
    "options": "Standard\nAdjustment\nReversal\nOpening\nClosing\nOther"
   },
   {
+   "fieldname": "column_break_identity_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "default": "0",
+   "description": "Cutover / opening balance entry; allowed to post when fiscal period is frozen (controlled)",
+   "fieldname": "is_opening",
+   "fieldtype": "Check",
+   "label": "Is Opening Entry"
+  },
+  {
    "fieldname": "accounts_section",
    "fieldtype": "Section Break",
    "label": ""
@@ -142,6 +118,11 @@
    "label": "Accounts Grid",
    "options": "Journal Entry Account",
    "reqd": 1
+  },
+  {
+   "fieldname": "control_section",
+   "fieldtype": "Section Break",
+   "label": "Control"
   },
   {
    "fieldname": "amended_from",
@@ -164,11 +145,6 @@
    "print_hide": 1,
    "read_only": 1,
    "in_list_view": 1
-  },
-  {
-   "fieldname": "control_section",
-   "fieldtype": "Section Break",
-   "label": "Control"
   },
   {
    "fieldname": "sla_due",
@@ -307,6 +283,15 @@
    "unique": 0,
    "bold": 0,
    "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "options": "Activity",
+   "label": "Activity",
+   "insert_after": "branch",
+   "in_list_view": 1,
+   "in_standard_filter": 1
   }
  ],
  "grid_page_length": 50,
