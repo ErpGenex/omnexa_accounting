@@ -883,9 +883,12 @@
 	}
 }
 .sis-skinned .form-section[data-fieldname="eta_section"] .control-input input,
-.sis-skinned .form-section[data-fieldname="eta_section"] .control-input select {
+.sis-skinned .form-section[data-fieldname="eta_section"] .control-input select,
+.sis-skinned .form-section[data-fieldname="eta_section"] .control-input textarea {
 	height: 40px;
 	border-radius: 8px;
+	width: 100%;
+	max-width: none !important;
 }
 .sis-skinned .form-section[data-fieldname="eta_section"] .control-label {
 	font-size: 12.5px;
