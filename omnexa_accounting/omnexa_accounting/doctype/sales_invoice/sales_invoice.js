@@ -603,7 +603,6 @@ function sisLayoutCustomerCard(frm, page) {
 var SIS_TOTALS_COL1 = [
 	"update_stock", "total_items", "total_qty", "items_subtotal",
 	"payment_mode", "invoice_tax_amount",
-	"project_task_reference", "project_reference",
 	"shipment_carrier", "shipment_reference",
 ];
 var SIS_TOTALS_TAX = ["tax_amount_manual", "tax_rate", "tax_breakdown_summary"];
@@ -611,6 +610,7 @@ var SIS_TOTALS_REMOVE = [
 	"net_total", "tax_total", "outstanding_amount",
 	"base_net_total", "base_tax_total", "base_grand_total",
 	"posting_journal_entry", "payment_terms_text",
+	"project_task_reference", "project_reference",
 ];
 
 function sisLayoutTotalsCard(frm, page) {
