@@ -558,8 +558,6 @@ function sisApplyCurrencySymbols(frm) {
 var SIS_ETA_ROWS = [
 	["eta_billing_type", "customer", "posting_date", "due_date"],
 	["sales_representative", "activity", "project", "reference"],
-	["external_reference", "sales_quotation", "sales_order", "delivery_note"],
-	["is_return", "amended_from", "return_against", "workflow_state"],
 ];
 
 function sisLayoutCustomerCard(frm, page) {
