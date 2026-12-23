@@ -667,6 +667,11 @@ function sisLayoutTotalsCard(frm, page) {
 	});
 	var shipRef = col1.find('.frappe-control[data-fieldname="shipment_reference"]');
 	if (shipRef.length) shipRef.after(taxBox); else col1.append(taxBox);
+	// Tax Breakdown header toggles the box open/closed (template behaviour)
+	taxBox.find(".sis-tax-head").off("click.sisTax").on("click.sisTax", function () {
+		taxBox.toggleClass("sis-tax-collapsed");
+		taxBox.find(".sis-tax-head b").text(taxBox.hasClass("sis-tax-collapsed") ? "‹" : "›");
+	});
 	// Grand Total closes the card as the dark bar
 	var grand = col1.find('.frappe-control[data-fieldname="grand_total"]').first();
 	if (grand.length) col1.append(grand);

@@ -436,112 +436,140 @@
 	display: block;
 	padding: 8px 3.8% 14px;
 }
-/* user request: two-column layout — labels column | values column.
-   Each .frappe-control is a full-width row split 1fr|1fr (label|value);
-   the outer .sis-totals-cols stays a single column so rows use the
-   whole card width. */
+/* Totals rows — fixed two-column grid per spec:
+   58% labels | 42% values, 12px gap, 40px min row height, bottom border. */
 .sis-totals-cols {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 0;
 	align-items: start;
 }
-.sis-tcol:empty { display: none; }
-.sis-tcol .frappe-control {
+.sis-bottom-totals .sis-tcol:empty { display: none; }
+.sis-bottom-totals .sis-tcol .frappe-control {
 	margin: 0;
 	min-width: 0;
 	order: 0;
-	grid-column: 1 / -1;
 	display: grid;
-	grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
-	gap: 10px;
+	grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+	gap: 12px;
 	align-items: center;
-	height: 39px;
-	min-height: 39px;
+	width: 100%;
+	min-width: 0;
+	min-height: 40px;
+	box-sizing: border-box;
+	padding: 1px 8px;
 	border-bottom: 1px solid #e5ebf8;
 }
-.sis-tcol .frappe-control[data-fieldname="payment_mode"] {
-	height: 34px;
-	min-height: 34px;
-}
-.sis-tcol .frappe-control .form-group {
+.sis-bottom-totals .sis-tcol .frappe-control .form-group {
 	display: contents;
 }
-.sis-tcol .frappe-control .clearfix {
+/* ---- label column (58%) ---- */
+.sis-bottom-totals .sis-tcol .frappe-control .clearfix {
 	display: flex;
 	align-items: center;
 	min-width: 0;
 }
-.sis-tcol .frappe-control .control-label,
-.sis-tcol .frappe-control .label-text {
+.sis-bottom-totals .sis-tcol .frappe-control .control-label,
+.sis-bottom-totals .sis-tcol .frappe-control .label-text {
 	margin: 0;
+	flex: 1 1 auto;
+	min-width: 0;
+	width: 100%;
 	font-size: 13px;
 	font-weight: 500;
 	color: #475569;
 	text-align: start;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+	white-space: normal;
+	overflow-wrap: break-word;
+	line-height: 1.4;
 }
-.sis-tcol .frappe-control .control-input-wrapper {
+/* ---- value column (42%) ---- */
+.sis-bottom-totals .sis-tcol .frappe-control .control-input-wrapper {
 	display: flex;
+	align-items: center;
 	justify-content: flex-end;
 	min-width: 0;
+	width: 100%;
 }
-.sis-tcol .frappe-control .control-input input,
-.sis-tcol .frappe-control .control-input select,
-.sis-tcol .frappe-control .control-value {
-	text-align: end;
+.sis-bottom-totals .sis-tcol .frappe-control .control-input {
+	min-width: 0;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+.sis-bottom-totals .form-section .sis-tcol .frappe-control .control-input input,
+.sis-bottom-totals .form-section .sis-tcol .frappe-control .control-input select {
+	width: 100%;
+	min-width: 0;
+	min-height: 0 !important;
+	height: 36px !important;
+	box-sizing: border-box;
+	border-radius: 8px;
+}
+.sis-bottom-totals .sis-tcol .frappe-control .control-input {
+	padding-top: 0;
+	padding-bottom: 0;
+}
+.sis-bottom-totals .sis-tcol .frappe-control .control-value {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 5px;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+	min-width: 0;
+	min-height: 0;
+	height: 36px;
+	box-sizing: border-box;
+}
+.sis-bottom-totals .sis-tcol .frappe-control .control-input input,
+.sis-bottom-totals .sis-tcol .frappe-control .control-input select,
+.sis-bottom-totals .sis-tcol .frappe-control .control-value {
 	font-size: 14px;
 	font-weight: 600;
 	color: #073B91;
-	min-width: 0;
 }
-/* Check fields (Update Stock) keep a plain inline row — no label|value split */
-.sis-tcol .frappe-control[data-fieldtype="Check"] {
-	display: block;
-	height: 39px;
-	min-height: 39px;
-	border-bottom: 1px solid #e5ebf8;
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Currency"] .control-input input,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Float"] .control-input input,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Int"] .control-input input,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Percent"] .control-input input,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Currency"] .control-value,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Float"] .control-value,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Int"] .control-value,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Percent"] .control-value {
+	text-align: end;
 }
-.sis-tcol .frappe-control[data-fieldtype="Check"] .form-group {
-	display: flex;
-	align-items: center;
-	height: 100%;
-	padding: 0 3px;
+.sis-bottom-totals .sis-tcol .frappe-control .help-box {
+	display: none;
 }
-.sis-tcol .control-label {
-	font-size: 12.5px;
-	font-weight: 500;
-	color: #475569;
-	margin: 0;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-}
-.sis-tcol .control-input-wrapper { flex: 1 1 auto; min-width: 0; }
-.sis-tcol .control-input input { text-align: left; min-width: 0; width: 100%; }
-.sis-tcol .frappe-control[data-fieldtype="Currency"] .control-input input,
-.sis-tcol .frappe-control[data-fieldtype="Float"] .control-input input,
-.sis-tcol .frappe-control[data-fieldtype="Int"] .control-input input,
-.sis-tcol .frappe-control[data-fieldtype="Percent"] .control-input input {
-	text-align: right;
-}
-.sis-tcol .frappe-control .sis-static-val {
+.sis-bottom-totals .sis-tcol .frappe-control .sis-static-val {
 	font-weight: 700;
 	color: #073B91;
 	font-size: 14px;
 	white-space: nowrap;
 }
+/* Check fields (Update Stock) keep a plain inline row */
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Check"] {
+	display: block;
+	min-height: 40px;
+	border-bottom: 1px solid #e5ebf8;
+}
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Check"] .form-group {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	padding: 3px 8px;
+}
 /* Grand Total — reference template: solid blue bar, white text */
-.sis-tcol .frappe-control[data-fieldname="grand_total"] {
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] {
 	display: block;
 	margin-top: 6px;
 	height: auto;
 	min-height: 0;
 	border-bottom: 0;
 }
-.sis-tcol .frappe-control[data-fieldname="grand_total"] .form-group {
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] .form-group {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -552,33 +580,33 @@
 	border-radius: 11px;
 	padding: 0 14px;
 }
-.sis-tcol .frappe-control[data-fieldname="grand_total"] .control-label,
-.sis-tcol .frappe-control[data-fieldname="grand_total"] .label-text {
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] .control-label,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] .label-text {
 	color: #FFFFFF;
 	font-size: 17px;
 	font-weight: 750;
 	flex: 0 0 auto;
 }
-.sis-tcol .frappe-control[data-fieldname="grand_total"] .control-input input,
-.sis-tcol .frappe-control[data-fieldname="grand_total"] .control-value {
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] .control-input input,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] .control-value {
 	color: #FFFFFF;
 	font-size: 19px;
 	font-weight: 750;
 	text-align: right;
 }
-.sis-tcol .frappe-control[data-fieldname="grand_total"] .sis-cur-sym {
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] .sis-cur-sym {
 	color: #FFFFFF;
 	font-size: 15px;
 	font-weight: 700;
 }
 /* Tax Breakdown — reference template's light-blue sub-panel */
-.sis-tax-box {
+.sis-bottom-totals .sis-tax-box {
 	margin-top: 10px;
 	background: #EDF3FF;
 	border-radius: 12px;
 	padding: 6px 10px 4px;
 }
-.sis-tax-head {
+.sis-bottom-totals .sis-tax-head {
 	height: 30px;
 	display: flex;
 	align-items: center;
@@ -586,17 +614,22 @@
 	color: #073A9B;
 	font-weight: 750;
 	font-size: 13px;
+	cursor: pointer;
+	user-select: none;
 }
-.sis-tax-box .frappe-control {
+.sis-bottom-totals .sis-tax-box.sis-tax-collapsed .frappe-control {
+	display: none;
+}
+.sis-bottom-totals .sis-tax-box .frappe-control {
 	height: 29px;
 	min-height: 29px;
 	border-bottom: 0;
 }
-.sis-tax-box .frappe-control[data-fieldtype="Small Text"] {
+.sis-bottom-totals .sis-tax-box .frappe-control[data-fieldtype="Small Text"] {
 	height: auto;
 	min-height: 0;
 }
-.sis-tax-box .frappe-control[data-fieldtype="Small Text"] textarea {
+.sis-bottom-totals .sis-tax-box .frappe-control[data-fieldtype="Small Text"] textarea {
 	height: 46px;
 	font-size: 12px;
 	border: 0;
