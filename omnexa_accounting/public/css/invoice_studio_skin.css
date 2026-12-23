@@ -551,8 +551,6 @@
 	box-shadow: none;
 	resize: none;
 }
-/* fields the reference template doesn't render stay in DOM, hidden */
-.sis-totals-hide { display: none !important; }
 /* currency symbol chip: "ج.م 1,260.00" style values */
 .sis-bottom-totals .form-section[data-fieldname="totals_section"] .frappe-control[data-fieldtype="Currency"] .control-input {
 	display: flex;
@@ -1478,6 +1476,26 @@
 		align-items: center;
 		gap: 10px;
 		flex-wrap: wrap;
+	}
+	/* General Notes — template's simple textarea with heading */
+	.sis-notes-wrapper {
+		grid-column: 1 / -1;
+		margin-top: 10px;
+	}
+	.sis-notes-wrapper::before {
+		content: "▤ ملاحظات عامة";
+		display: block;
+		font-weight: 750;
+		color: #063a9b;
+		margin-bottom: 8px;
+		font-size: 13px;
+	}
+	.sis-notes-wrapper .frappe-control textarea {
+		height: 62px;
+		border: 1px solid #D2DDF1;
+		border-radius: 10px;
+		padding: 12px;
+		resize: vertical;
 	}
 }
 

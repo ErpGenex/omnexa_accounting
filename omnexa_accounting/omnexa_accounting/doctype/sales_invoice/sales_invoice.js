@@ -607,7 +607,7 @@ var SIS_TOTALS_COL1 = [
 	"shipment_carrier", "shipment_reference",
 ];
 var SIS_TOTALS_TAX = ["tax_amount_manual", "tax_rate", "tax_breakdown_summary"];
-var SIS_TOTALS_HIDDEN = [
+var SIS_TOTALS_REMOVE = [
 	"net_total", "tax_total", "outstanding_amount",
 	"base_net_total", "base_tax_total", "base_grand_total",
 	"posting_journal_entry",
@@ -658,10 +658,10 @@ function sisLayoutTotalsCard(frm, page) {
 	// Grand Total closes the card as the dark bar
 	var grand = col1.find('.frappe-control[data-fieldname="grand_total"]').first();
 	if (grand.length) col1.append(grand);
-	// fields the template doesn't render — kept in DOM, hidden
-	SIS_TOTALS_HIDDEN.forEach(function (fn) {
+	// fields the template doesn't render — remove them from the totals body
+	SIS_TOTALS_REMOVE.forEach(function (fn) {
 		var ctrl = col1.find('.frappe-control[data-fieldname="' + fn + '"]').first();
-		if (ctrl.length) ctrl.addClass("sis-totals-hide");
+		if (ctrl.length) ctrl.remove();
 	});
 	// emptied native columns collapse away
 	body.find(".form-column").each(function () {
@@ -769,15 +769,28 @@ function applyStudioTabs(frm) {
 	// every binding/validation stays intact; the band is pure layout.
 	var itemsSecH = hdrPanel.find('.form-section[data-fieldname="items_section"]');
 	var totalsSecH = page.find('.sis-tab-panel[data-tab="notes"] .form-section[data-fieldname="totals_section"]');
+	var notesSecH = page.find('.sis-tab-panel[data-tab="notes"] .form-section[data-fieldname="attachments_section"]');
 	if (itemsSecH.length && totalsSecH.length && !hdrPanel.find(".sis-bottom-grid").length) {
 		var bottomGrid = $('<div class="sis-bottom-grid">' +
 			'<div class="sis-bottom-totals"></div>' +
 			'<div class="sis-bottom-additional"></div></div>');
 		bottomGrid.find(".sis-bottom-totals").append(totalsSecH);
-		hdrPanel.find('.form-section[data-fieldname="base_totals_section"], .form-section[data-fieldname="charges_section"], .form-section[data-fieldname="business_context_section"]')
-			.each(function () {
-				bottomGrid.find(".sis-bottom-additional").append($(this));
-			});
+		// pull General Notes from notes tab into Additional (reference template)
+		var notesWrap = null;
+		if (notesSecH.length) {
+			var genNotes = notesSecH.find('.frappe-control[data-fieldname="general_notes"]');
+			if (genNotes.length) {
+				notesWrap = $('<div class="sis-notes-wrapper"></div>');
+				notesWrap.append(genNotes);
+			}
+		}
+		bottomGrid.find(".sis-bottom-additional").append(
+			hdrPanel.find('.form-section[data-fieldname="base_totals_section"]'),
+			hdrPanel.find('.form-section[data-fieldname="charges_section"]'),
+			hdrPanel.find('.form-section[data-fieldname="business_context_section"]')
+		);
+		// General Notes goes last (template order)
+		if (notesWrap) bottomGrid.find(".sis-bottom-additional").append(notesWrap);
 		itemsSecH.after(bottomGrid);
 	}
 	// the section-order pass above re-appends eta/items to the panel end on
