@@ -455,6 +455,13 @@
 	padding: 0 3px;
 	border-bottom: 1px solid #e5ebf8;
 }
+.sis-tcol .frappe-control[data-fieldname="payment_mode"] .form-group {
+	height: 34px;
+	min-height: 34px;
+}
+.sis-tcol .frappe-control[data-fieldname="payment_mode"] .control-input select {
+	height: 34px;
+}
 .sis-tcol .frappe-control .clearfix {
 	flex: 0 0 55%;
 	min-width: 0;

@@ -602,7 +602,7 @@ function sisLayoutCustomerCard(frm, page) {
 // summary cards below already surface their values.
 var SIS_TOTALS_COL1 = [
 	"update_stock", "total_items", "total_qty", "items_subtotal",
-	"payment_terms_text", "invoice_tax_amount",
+	"payment_mode", "invoice_tax_amount",
 	"project_task_reference", "project_reference",
 	"shipment_carrier", "shipment_reference",
 ];
@@ -610,7 +610,7 @@ var SIS_TOTALS_TAX = ["tax_amount_manual", "tax_rate", "tax_breakdown_summary"];
 var SIS_TOTALS_REMOVE = [
 	"net_total", "tax_total", "outstanding_amount",
 	"base_net_total", "base_tax_total", "base_grand_total",
-	"posting_journal_entry",
+	"posting_journal_entry", "payment_terms_text",
 ];
 
 function sisLayoutTotalsCard(frm, page) {
@@ -629,6 +629,12 @@ function sisLayoutTotalsCard(frm, page) {
 	var col2 = body.find('.sis-tcol[data-col="2"]');
 	col2.find(".frappe-control").appendTo(col1);
 	col2.addClass("sis-empty-col");
+	// pull payment_mode from accounting tab into totals (reference template)
+	var paymentMode = page.find('.frappe-control[data-fieldname="payment_mode"]');
+	if (paymentMode.length && !paymentMode.closest('.sis-bottom-totals').length) {
+		paymentMode.addClass("sis-moved");
+		col1.append(paymentMode);
+	}
 	SIS_TOTALS_COL1.forEach(function (fn) {
 		var ctrl = body.find('.frappe-control[data-fieldname="' + fn + '"]').first();
 		if (!ctrl.length) ctrl = page.find('.frappe-control[data-fieldname="' + fn + '"]').first();
@@ -642,6 +648,12 @@ function sisLayoutTotalsCard(frm, page) {
 		col1.append(ctrl);
 	});
 	col1.find('.sis-totals-static').remove();
+	// explicitly reorder payment_mode to come after items_subtotal (template order)
+	var pm = col1.find('.frappe-control[data-fieldname="payment_mode"]');
+	var is = col1.find('.frappe-control[data-fieldname="items_subtotal"]');
+	if (pm.length && is.length) pm.insertAfter(is);
+	// relabel payment_mode as "Payment Terms" (template uses this label)
+	pm.find('.control-label, .label-text').text(sisT("شروط الدفع", "Payment Terms"));
 	// Tax Breakdown box — template's light-blue sub-panel before Grand Total
 	var taxBox = col1.find(".sis-tax-box").first();
 	if (!taxBox.length) {
