@@ -457,23 +457,15 @@ function sisHealSectionPlacement(frm, page) {
 	});
 }
 
-// Update Stock checkbox sits directly under the items grid
+// Update Stock checkbox lives as the first line of the Totals Summary card
 function sisPlaceUpdateStock(page) {
-	var hdrPanel = page.find('.sis-tab-panel[data-tab="header"]');
-	var itemsSec = hdrPanel.find('.form-section[data-fieldname="items_section"]');
+	var totalsBody = page.find('.form-section[data-fieldname="totals_section"] .section-body');
 	var usNode = page.find('.frappe-control[data-fieldname="update_stock"]');
-	if (!itemsSec.length || !usNode.length) return;
-	if (usNode.closest(".form-section").is(itemsSec)) return;
-	var itemsCtrl = itemsSec.find('.frappe-control[data-fieldname="items"]');
-	if (!itemsCtrl.length) return; // items grid not rendered yet — retry later
-	var anchor = itemsCtrl.parent("form").length ? itemsCtrl.parent("form") : itemsCtrl;
+	if (!totalsBody.length || !usNode.length) return;
+	if (usNode.closest('.form-section').is('[data-fieldname="totals_section"]')) return;
 	var moveNode = usNode.parent("form").length ? usNode.parent("form") : usNode;
 	usNode.addClass("sis-moved");
-	anchor.after(moveNode);
-	var oldCol = usNode.closest(".form-column");
-	if (oldCol.length) {
-		oldCol.toggleClass("sis-empty-col", !oldCol.find(".frappe-control").length);
-	}
+	totalsBody.prepend(moveNode);
 }
 
 // every tab section gets a click-to-collapse head (chevron indicator).
@@ -555,9 +547,12 @@ function sisApplyCurrencySymbols(frm) {
 // 2-3 are four equal fields, row 4 holds the return/credit-note fields.
 // Real controls are reparented into row wrappers (bindings untouched).
 // ---------------------------------------------------------------------------
+// Customer card — template grid: three rows of four equal columns.
+// Real controls are reparented into row wrappers (bindings untouched).
 var SIS_ETA_ROWS = [
-	["eta_billing_type", "customer", "posting_date", "due_date"],
+	["eta_billing_type", "posting_date", "due_date", "customer"],
 	["sales_representative", "activity", "project", "reference"],
+	["external_reference", "sales_quotation", "sales_order", "delivery_note"],
 ];
 
 function sisLayoutCustomerCard(frm, page) {
@@ -573,7 +568,7 @@ function sisLayoutCustomerCard(frm, page) {
 	SIS_ETA_ROWS.forEach(function (fields, idx) {
 		var row = wrap.find('.sis-eta-row[data-row="' + idx + '"]');
 		if (!row.length) {
-			row = $('<div class="sis-eta-row' + (idx === 0 ? " sis-eta-row--lead" : "") + '" data-row="' + idx + '"></div>');
+			row = $('<div class="sis-eta-row" data-row="' + idx + '"></div>');
 			wrap.append(row);
 		}
 		fields.forEach(function (fn) {
@@ -600,24 +595,23 @@ function sisLayoutCustomerCard(frm, page) {
 // (bindings untouched); Total Discounts / Total Paid / Remaining are display
 // rows derived with the same formulas as the 7 summary cards.
 // ---------------------------------------------------------------------------
+// Totals card — reference template: a single column of label|value lines
+// (Update Stock → Shipment Reference), a light-blue Tax Breakdown box
+// (Tax Amount / Tax Rate / breakdown text), then the dark Grand Total bar.
+// Fields the template doesn't show stay in the DOM but hidden — the 7
+// summary cards below already surface their values.
 var SIS_TOTALS_COL1 = [
-	"total_items", "total_qty", "items_subtotal",
-	"tax_total", "tax_amount_manual", "invoice_tax_amount",
-	"tax_rate", "tax_breakdown_summary",
-	"payment_terms_text", "project_task_reference", "project_reference",
+	"update_stock", "total_items", "total_qty", "items_subtotal",
+	"payment_terms_text", "invoice_tax_amount",
+	"project_task_reference", "project_reference",
 	"shipment_carrier", "shipment_reference",
-	"base_net_total", "base_tax_total", "base_grand_total", "posting_journal_entry",
 ];
-var SIS_TOTALS_COL2 = ["net_total", "grand_total", "outstanding_amount"];
-
-function sisTotalsStaticRow(label, key) {
-	return $('<div class="frappe-control sis-totals-static" data-fieldname="' + key + '">' +
-		'<div class="form-group">' +
-		'<div class="clearfix"><label class="control-label">' + label + '</label><span class="help"></span></div>' +
-		'<div class="control-input-wrapper"><div class="control-input">' +
-		'<b class="sis-static-val">0.00</b>' +
-		'</div></div></div></div>');
-}
+var SIS_TOTALS_TAX = ["tax_amount_manual", "tax_rate", "tax_breakdown_summary"];
+var SIS_TOTALS_HIDDEN = [
+	"net_total", "tax_total", "outstanding_amount",
+	"base_net_total", "base_tax_total", "base_grand_total",
+	"posting_journal_entry",
+];
 
 function sisLayoutTotalsCard(frm, page) {
 	var sec = page.find('.sis-bottom-totals .form-section[data-fieldname="totals_section"]');
@@ -633,13 +627,12 @@ function sisLayoutTotalsCard(frm, page) {
 	}
 	var col1 = body.find('.sis-tcol[data-col="1"]');
 	var col2 = body.find('.sis-tcol[data-col="2"]');
+	col2.find(".frappe-control").appendTo(col1);
+	col2.addClass("sis-empty-col");
 	SIS_TOTALS_COL1.forEach(function (fn) {
 		var ctrl = body.find('.frappe-control[data-fieldname="' + fn + '"]').first();
+		if (!ctrl.length) ctrl = page.find('.frappe-control[data-fieldname="' + fn + '"]').first();
 		if (ctrl.length) col1.append(ctrl);
-	});
-	SIS_TOTALS_COL2.forEach(function (fn) {
-		var ctrl = body.find('.frappe-control[data-fieldname="' + fn + '"]').first();
-		if (ctrl.length) col2.append(ctrl);
 	});
 	// anything not mapped stays visible at the end of column 1
 	body.find(".frappe-control").each(function () {
@@ -648,16 +641,28 @@ function sisLayoutTotalsCard(frm, page) {
 		if (ctrl.hasClass("sis-totals-static")) return;
 		col1.append(ctrl);
 	});
-	// static display rows — rebuilt each pass so they keep their spec slots
 	col1.find('.sis-totals-static').remove();
-	col2.find('.sis-totals-static').remove();
-	var anchor1 = col1.find('.frappe-control[data-fieldname="items_subtotal"]');
-	var row1 = sisTotalsStaticRow(sisT("إجمالي الخصومات", "Total Discounts"), "sis_total_discounts");
-	if (anchor1.length) anchor1.after(row1); else col1.append(row1);
-	var anchor2 = col2.find('.frappe-control[data-fieldname="outstanding_amount"]');
-	var row2 = sisTotalsStaticRow(sisT("إجمالي المدفوع", "Total Paid"), "sis_total_paid")
-		.add(sisTotalsStaticRow(sisT("المتبقي", "Remaining"), "sis_total_remaining"));
-	if (anchor2.length) anchor2.after(row2); else col2.append(row2);
+	// Tax Breakdown box — template's light-blue sub-panel before Grand Total
+	var taxBox = col1.find(".sis-tax-box").first();
+	if (!taxBox.length) {
+		taxBox = $('<div class="sis-tax-box">' +
+			'<div class="sis-tax-head"><span>' + sisT("التفاصيل الضريبية", "Tax Breakdown") + '</span><b>›</b></div>' +
+			'</div>');
+	}
+	SIS_TOTALS_TAX.forEach(function (fn) {
+		var ctrl = col1.find('.frappe-control[data-fieldname="' + fn + '"]').first();
+		if (ctrl.length) taxBox.append(ctrl);
+	});
+	var shipRef = col1.find('.frappe-control[data-fieldname="shipment_reference"]');
+	if (shipRef.length) shipRef.after(taxBox); else col1.append(taxBox);
+	// Grand Total closes the card as the dark bar
+	var grand = col1.find('.frappe-control[data-fieldname="grand_total"]').first();
+	if (grand.length) col1.append(grand);
+	// fields the template doesn't render — kept in DOM, hidden
+	SIS_TOTALS_HIDDEN.forEach(function (fn) {
+		var ctrl = col1.find('.frappe-control[data-fieldname="' + fn + '"]').first();
+		if (ctrl.length) ctrl.addClass("sis-totals-hide");
+	});
 	// emptied native columns collapse away
 	body.find(".form-column").each(function () {
 		var col = $(this);
