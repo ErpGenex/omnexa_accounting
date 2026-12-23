@@ -490,6 +490,10 @@
 	justify-content: flex-end;
 	min-width: 0;
 	width: 100%;
+	/* clear column separator: divider line + tinted value rail */
+	border-inline-start: 1px solid #E4EAF5;
+	padding-inline-start: 14px;
+	background: #F8FAFF;
 }
 .sis-bottom-totals .sis-tcol .frappe-control .control-input {
 	min-width: 0;
