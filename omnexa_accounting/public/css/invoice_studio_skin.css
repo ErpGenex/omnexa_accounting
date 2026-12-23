@@ -437,7 +437,9 @@
 	padding: 8px 3.8% 14px;
 }
 /* Totals rows — fixed two-column grid per spec:
-   70% labels | 30% values, 12px gap, 40px min row height, bottom border. */
+   42% labels | 58% values, 12px gap, 40px min row height, bottom border.
+   Every .frappe-control shares the identical grid template, so all
+   label/value columns align across rows regardless of field type. */
 .sis-totals-cols {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -450,7 +452,7 @@
 	min-width: 0;
 	order: 0;
 	display: grid;
-	grid-template-columns: minmax(0, 70fr) minmax(0, 30fr);
+	grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
 	gap: 12px;
 	align-items: center;
 	width: 100%;
@@ -512,8 +514,21 @@
 	border-radius: 8px;
 }
 .sis-bottom-totals .sis-tcol .frappe-control .control-input {
-	padding-top: 0;
-	padding-bottom: 0;
+	padding: 0;
+}
+/* Link fields wrap their input in .link-field — stretch it like a bare input */
+.sis-bottom-totals .sis-tcol .frappe-control .control-input .link-field {
+	width: 100%;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+}
+.sis-bottom-totals .sis-tcol .frappe-control .control-input .link-field .awesomplete {
+	width: 100%;
+	min-width: 0;
+}
+.sis-bottom-totals .sis-tcol .frappe-control .control-input .link-field input {
+	flex: 1 1 auto;
 }
 .sis-bottom-totals .sis-tcol .frappe-control .control-value {
 	display: inline-flex;
@@ -553,17 +568,47 @@
 	font-size: 14px;
 	white-space: nowrap;
 }
-/* Check fields (Update Stock) keep a plain inline row */
+/* Check fields (Update Stock) — same 42/58 grid: label text in the label
+   column, the toggle pinned to the right edge of the value column. */
 .sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Check"] {
-	display: block;
+	display: grid;
+	grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+	gap: 12px;
+	align-items: center;
+	width: 100%;
+	min-width: 0;
 	min-height: 40px;
+	box-sizing: border-box;
+	padding: 1px 8px;
 	border-bottom: 1px solid #e5ebf8;
 }
-.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Check"] .form-group {
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Check"] .checkbox,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Check"] .checkbox label {
+	display: contents;
+}
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Check"] .label-area {
+	grid-column: 1;
+	grid-row: 1;
+	min-width: 0;
+	font-size: 13px;
+	font-weight: 500;
+	color: #475569;
+	line-height: 1.4;
+	white-space: normal;
+	overflow-wrap: break-word;
+}
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Check"] .input-area {
+	grid-column: 2;
+	grid-row: 1;
+	justify-self: end;
 	display: flex;
 	align-items: center;
-	height: 100%;
-	padding: 3px 8px;
+}
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Check"] .disp-area,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Check"] .help-box,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Check"] .tooltip-content,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Check"] .help {
+	display: none;
 }
 /* Grand Total — reference template: solid blue bar, white text */
 .sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] {
@@ -651,6 +696,10 @@
 	flex: 1 1 auto;
 	min-width: 0;
 	text-align: right;
+}
+/* keep the currency chip hugging the amount at the right edge */
+.sis-bottom-totals .form-section[data-fieldname="totals_section"] .frappe-control[data-fieldtype="Currency"] .control-input .sis-cur-sym {
+	order: 2;
 }
 .sis-bottom-totals .frappe-control .sis-cur-sym {
 	color: #073B91;
