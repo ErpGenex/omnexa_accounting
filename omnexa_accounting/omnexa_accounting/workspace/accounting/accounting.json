@@ -1320,38 +1320,38 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-15 21:27:32.850348",
+ "modified": "2026-12-19 13:22:14.472601",
  "modified_by": "Administrator",
  "module": "Omnexa Accounting",
  "name": "Accounting",
  "number_cards": [
   {
-   "label": "GL accounts",
+   "label": "GL Accounts",
    "number_card_name": "GL Accounts-1"
   },
   {
-   "label": "Journal entries",
+   "label": "Journal Entries",
    "number_card_name": "Journal Entries"
   },
   {
-   "label": "Payment entries",
+   "label": "Payment Entries",
    "number_card_name": "Payment Entries"
   },
   {
-   "label": "Bank reconciliations",
+   "label": "Bank Reconciliations",
    "number_card_name": "Bank Reconciliations"
-  },
-  {
-   "label": "Fiscal years",
-   "number_card_name": "Fiscal Years"
-  },
-  {
-   "label": "Tax rules",
-   "number_card_name": "Tax Rules"
   },
   {
    "label": "Budgets",
    "number_card_name": "Budgets"
+  },
+  {
+   "label": "Fiscal Years",
+   "number_card_name": "Fiscal Years"
+  },
+  {
+   "label": "Tax Rules",
+   "number_card_name": "Tax Rules"
   },
   {
    "label": "Account Mapping Profile",
