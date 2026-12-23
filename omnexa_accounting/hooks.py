@@ -28,7 +28,7 @@ add_to_apps_screen = [
 # app_include_css = "/assets/omnexa_accounting/css/omnexa_accounting.css"
 app_include_css = [
 	"/assets/omnexa_accounting/css/financial_reports.css",
-	"/assets/omnexa_accounting/css/invoice_studio_skin.css?v=20261223b",
+	"/assets/omnexa_accounting/css/invoice_studio_skin.css?v=20261223c",
 ]
 app_include_js = [
 	"/assets/omnexa_accounting/js/link_formatters.js",

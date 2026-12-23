@@ -133,6 +133,13 @@
 	color: #64748B;
 }
 
+/* Expanded item row (.form-in-grid): grid rows stretch every field to the
+   tallest cell — center each field's content vertically inside that height. */
+.sis-skinned .form-in-grid .frappe-control {
+	display: flex;
+	align-items: center;
+}
+
 /* Spec column widths for Sales Invoice items table */
 .sis-skinned .frappe-control[data-fieldname="items"] .grid-heading-row th:nth-child(1),
 .sis-skinned .frappe-control[data-fieldname="items"] .grid-row td:nth-child(1) { width: 5%; min-width: 60px; }
