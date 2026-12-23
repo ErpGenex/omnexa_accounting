@@ -72,6 +72,7 @@ frappe.ui.form.on("Purchase Invoice", {
 		});
 	},
 	setup(frm) {
+		if (window.OmnexaOrgScope) OmnexaOrgScope.load();
 		frm.set_query("project_reference", () => {
 			const filters = {};
 			if (frm.doc.company) filters.company = frm.doc.company;
@@ -93,6 +94,10 @@ frappe.ui.form.on("Purchase Invoice", {
 		frm.set_query("set_warehouse", () => {
 			const filters = { disabled: 0 };
 			if (frm.doc.company) filters.company = frm.doc.company;
+			// Untagged + system-activity warehouses stay eligible (mirrors
+			// activity_coherence._check_warehouse).
+			const actF = window.OmnexaOrgScope && OmnexaOrgScope.activityIn(frm.doc.activity, true);
+			if (actF) filters.activity = actF;
 			return { filters };
 		});
 		frm.set_query("shipment_carrier", () => {

@@ -99,13 +99,22 @@ def search_suppliers(company: str | None = None, txt: str | None = None, page_le
 
 
 @frappe.whitelist()
-def get_default_warehouse(company: str | None = None):
-	"""Default (non-group, prefer Main) warehouse for automatic stock posting."""
+def get_default_warehouse(
+	company: str | None = None,
+	activity: str | None = None,
+	branch: str | None = None,
+):
+	"""Default (non-group, prefer Main) warehouse for automatic stock posting.
+
+	``activity``/``branch`` keep the pick coherent with the document's org
+	scope — a warehouse tagged with another activity would fail save-time
+	activity-coherence validation.
+	"""
 	company = (company or "").strip() or _scope_company()
 	if not company:
 		return None
 	from omnexa_accounting.inventory.positions import default_warehouse
-	return default_warehouse(company)
+	return default_warehouse(company, activity=activity, branch=branch)
 
 
 @frappe.whitelist()

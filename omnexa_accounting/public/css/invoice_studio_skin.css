@@ -1704,3 +1704,51 @@
 }
 @media (max-width: 991px) { .sis-skinned.sis-tabbed .pi-summary-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .sis-skinned.sis-tabbed .pi-summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Grand Total: single-line label ------------------------------- */
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] .control-label,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] .label-text {
+	white-space: nowrap;
+	flex: 0 0 auto;
+}
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] .control-input-wrapper {
+	flex: 0 0 auto;
+	width: auto;
+	min-width: 0;
+}
+
+/* ---------- premium single-arrow selects --------------------------------- */
+/* Frappe already hides the native arrow (appearance:none) and renders one
+   .select-icon chevron — keep exactly that single arrow, vertically centered,
+   brand-tinted on focus, with room for the text. */
+.sis-skinned .frappe-control .control-input {
+	position: relative;
+}
+.sis-skinned .frappe-control[data-fieldtype="Select"][data-fieldname] .control-input select,
+.sis-skinned .frappe-control[data-fieldtype="Select"][data-fieldname] select {
+	padding-right: 30px;
+}
+.sis-skinned .frappe-control[data-fieldtype="Select"] .select-icon {
+	top: 50%;
+	right: 10px;
+	transform: translateY(-50%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #64748B;
+	transition: color .15s ease;
+}
+.sis-skinned .frappe-control[data-fieldtype="Select"] .select-icon svg,
+.sis-skinned .frappe-control[data-fieldtype="Select"] .select-icon .icon {
+	width: 14px;
+	height: 14px;
+}
+.sis-skinned .frappe-control[data-fieldtype="Select"] .control-input select:focus ~ .select-icon,
+.sis-skinned .frappe-control[data-fieldtype="Select"] select:focus ~ .select-icon {
+	color: #2563EB;
+}
+
+/* ---------- Payment Terms: values aligned left ---------------------------- */
+.sis-bottom-totals .frappe-control[data-fieldname="payment_mode"] .control-input select {
+	text-align: left;
+}

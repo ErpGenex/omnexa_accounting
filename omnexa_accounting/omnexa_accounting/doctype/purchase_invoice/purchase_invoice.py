@@ -59,7 +59,11 @@ class PurchaseInvoice(Document):
 			return
 		if not getattr(self, "set_warehouse", None):
 			from omnexa_accounting.inventory import default_warehouse
-			self.set_warehouse = default_warehouse(self.company)
+			self.set_warehouse = default_warehouse(
+				self.company,
+				activity=getattr(self, "activity", None),
+				branch=getattr(self, "branch", None),
+			)
 		if (
 			self.is_new()
 			and self.set_warehouse

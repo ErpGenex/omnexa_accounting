@@ -96,7 +96,11 @@ class SalesInvoice(Document):
 			int(getattr(self, "update_stock", 0) or 0) or auto_flow
 		):
 			from omnexa_accounting.inventory import default_warehouse
-			self.set_warehouse = default_warehouse(self.company)
+			self.set_warehouse = default_warehouse(
+				self.company,
+				activity=getattr(self, "activity", None),
+				branch=getattr(self, "branch", None),
+			)
 		if (
 			auto_flow
 			and self.set_warehouse

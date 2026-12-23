@@ -16,11 +16,37 @@ frappe.ui.form.on("Stock Entry", {
 	},
 
 	setup(frm) {
+		if (window.OmnexaOrgScope) OmnexaOrgScope.load();
 		frm.set_query("item", "items", () => ({
 			filters: {
 				disabled: 0,
 			},
 		}));
+		// Warehouse pickers mirror save-time coherence: source warehouses must
+		// match the doc activity (untagged + system-tagged stay eligible);
+		// transfer *targets* may belong to another activity on the same branch.
+		const TRANSFER_PURPOSES = [
+			"Material Transfer",
+			"Material Receipt",
+			"Send to Subcontractor",
+			"Material Transfer for Manufacture",
+		];
+		const whQuery = (role) => () => {
+			const filters = { disabled: 0 };
+			if (frm.doc.company) filters.company = frm.doc.company;
+			const isTransferTarget = role === "t" && TRANSFER_PURPOSES.includes(frm.doc.purpose);
+			if (isTransferTarget) {
+				if (frm.doc.branch) filters.branch = ["in", [frm.doc.branch, ""]];
+			} else {
+				const actF = window.OmnexaOrgScope && OmnexaOrgScope.activityIn(frm.doc.activity, true);
+				if (actF) filters.activity = actF;
+			}
+			return { filters };
+		};
+		frm.set_query("from_warehouse", whQuery("from"));
+		frm.set_query("to_warehouse", whQuery("to"));
+		frm.set_query("s_warehouse", "items", whQuery("s"));
+		frm.set_query("t_warehouse", "items", whQuery("t"));
 	},
 });
 

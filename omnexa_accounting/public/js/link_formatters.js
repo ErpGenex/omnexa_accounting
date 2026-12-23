@@ -33,3 +33,66 @@ frappe.form.link_formatters["Chart of Account"] = function (value, doc) {
 	const accountName = doc?.account_name || value || "";
 	return formatCodeName(accountNumber, accountName, value);
 };
+
+/* ---------------------------------------------------------------------------
+ * Org-scope link filters
+ * Keeps desk link pickers coherent with save-time org validation:
+ *  - untagged masters ("") are always eligible;
+ *  - masters tagged with the document activity are eligible;
+ *  - masters tagged with a *system* activity (is_system=1) are treated as
+ *    untagged by activity_coherence, so they stay eligible too.
+ * System activity names are cached per browser session.
+ * ------------------------------------------------------------------------- */
+window.OmnexaOrgScope = (function () {
+	const SYS_KEY = "omx_system_activities_v1";
+	let _sys; // undefined = not loaded yet
+
+	function _cached() {
+		if (_sys !== undefined) return _sys;
+		try {
+			const v = JSON.parse(sessionStorage.getItem(SYS_KEY) || "null");
+			_sys = Array.isArray(v) ? v : [];
+		} catch (e) {
+			_sys = [];
+		}
+		return _sys;
+	}
+
+	function load() {
+		if (_sys !== undefined) return Promise.resolve(_sys);
+		return frappe.db
+			.get_list("Activity", {
+				filters: { is_system: 1 },
+				fields: ["name"],
+				limit_page_length: 0,
+			})
+			.then((rows) => {
+				_sys = (rows || []).map((r) => r.name);
+				try {
+					sessionStorage.setItem(SYS_KEY, JSON.stringify(_sys));
+				} catch (e) {}
+				return _sys;
+			})
+			.catch(() => {
+				_sys = [];
+				return _sys;
+			});
+	}
+
+	/* ``activity`` ``in`` filter matching validation semantics, or null when
+	   no activity constraint applies. includeSystem=false mirrors validators
+	   that do NOT exempt system-tagged masters (e.g. Project). */
+	function activityIn(activity, includeSystem) {
+		const act = (activity || "").trim();
+		if (!act) return null;
+		const allowed = ["", act];
+		if (includeSystem !== false) {
+			for (const s of _cached()) {
+				if (!allowed.includes(s)) allowed.push(s);
+			}
+		}
+		return ["in", allowed];
+	}
+
+	return { load, activityIn, systemActivities: _cached };
+})();

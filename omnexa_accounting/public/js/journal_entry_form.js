@@ -1,14 +1,43 @@
 /* Journal Entry — live balance summary + account picker hardening.
  * Additive UI only: no posting logic changes; server validation untouched.
  */
+function _je_row(frm, cdt, cdn) {
+	const bag = locals[cdt];
+	if (bag && bag[cdn]) return bag[cdn];
+	return ((frm.doc.accounts) || []).find((r) => r.name === cdn);
+}
+
+/* Row activity is the only activity that constrains account/project picks
+   (journal_entry._validate_accounts compares against row.activity only). */
+function _je_activity_filter(frm, cdt, cdn, includeSystem) {
+	const row = _je_row(frm, cdt, cdn) || {};
+	if (!window.OmnexaOrgScope) return null;
+	return OmnexaOrgScope.activityIn(row.activity, includeSystem);
+}
+
 frappe.ui.form.on("Journal Entry", {
 	setup(frm) {
-		frm.set_query("accounts.account", () => ({
-			filters: {
+		if (window.OmnexaOrgScope) OmnexaOrgScope.load();
+		frm.set_query("accounts.account", (doc, cdt, cdn) => {
+			const filters = {
 				company: frm.doc.company || "",
 				is_group: 0,
-			},
-		}));
+			};
+			// Untagged + system-activity accounts stay eligible; a dynamically
+			// tagged account must match the row activity (validation parity).
+			const actF = _je_activity_filter(frm, cdt, cdn, true);
+			if (actF) filters.activity = actF;
+			return { filters };
+		});
+		frm.set_query("project", "accounts", (doc, cdt, cdn) => {
+			const filters = {};
+			if (frm.doc.company) filters.company = frm.doc.company;
+			// Project activity is NOT exempted for system tags by validation —
+			// only untagged or exactly-matching projects are pickable.
+			const actF = _je_activity_filter(frm, cdt, cdn, false);
+			if (actF) filters.activity = actF;
+			return { filters };
+		});
 	},
 	refresh(frm) {
 		render_balance_bar(frm);
@@ -17,7 +46,16 @@ frappe.ui.form.on("Journal Entry", {
 		refresh_account_queries(frm);
 		render_balance_bar(frm);
 	},
-	accounts_add(frm) { render_balance_bar(frm); },
+	accounts_add(frm) {
+		// Adopt the document activity on new rows — per-line overrides remain
+		// possible for genuine inter-activity entries.
+		const rows = frm.doc.accounts || [];
+		const row = rows[rows.length - 1];
+		if (row && !row.activity && frm.doc.activity) {
+			frappe.model.set_value(row.doctype, row.name, "activity", frm.doc.activity);
+		}
+		render_balance_bar(frm);
+	},
 	accounts_remove(frm) { render_balance_bar(frm); },
 	accounts_on_form_created(frm) {
 		// child grid events bubble through the parent form
@@ -28,6 +66,39 @@ frappe.ui.form.on("Journal Entry Account", {
 	debit(frm) { render_balance_bar(frm); },
 	credit(frm) { render_balance_bar(frm); },
 	accounts_row_remove(frm) { render_balance_bar(frm); },
+	project(frm, cdt, cdn) {
+		const row = _je_row(frm, cdt, cdn);
+		if (!row || !row.project) return;
+		frappe.db.get_value("Project", row.project, "activity").then((r) => {
+			const p_activity = r && r.message ? r.message.activity : null;
+			if (!p_activity) return;
+			if (!row.activity) {
+				frappe.model.set_value(cdt, cdn, "activity", p_activity);
+			} else if (row.activity !== p_activity) {
+				frappe.msgprint({
+					message: __("Project {0} belongs to activity {1}, but this row is scoped to {2}.", [
+						row.project, p_activity, row.activity,
+					]),
+					indicator: "orange",
+					title: __("Activity"),
+				});
+			}
+		});
+	},
+	account(frm, cdt, cdn) {
+		// Adopt a dynamically-tagged account's activity when the row has none.
+		const row = _je_row(frm, cdt, cdn);
+		if (!row || !row.account || row.activity) return;
+		frappe.db.get_value("Chart of Account", row.account, ["activity"]).then((r) => {
+			const acc_activity = r && r.message ? r.message.activity : null;
+			if (!acc_activity) return;
+			frappe.db.get_value("Activity", acc_activity, "is_system").then((s) => {
+				if (s && s.message && !s.message.is_system) {
+					frappe.model.set_value(cdt, cdn, "activity", acc_activity);
+				}
+			});
+		});
+	},
 });
 
 function refresh_account_queries(frm) {

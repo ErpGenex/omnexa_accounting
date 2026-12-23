@@ -1,5 +1,6 @@
 frappe.ui.form.on("Sales Invoice", {
 	async onload(frm) {
+		if (window.OmnexaOrgScope) OmnexaOrgScope.load();
 		if (!frm.is_new()) {
 			return;
 		}
@@ -119,9 +120,23 @@ frappe.ui.form.on("Sales Invoice", {
 			return { filters };
 		});
 
+		frm.set_query("project", () => {
+			const filters = {};
+			if (frm.doc.company) filters.company = frm.doc.company;
+			// Only projects coherent with the document activity are pickable —
+			// untagged projects stay eligible (matches validate_org_dimensions).
+			if (frm.doc.activity) filters.activity = ["in", [frm.doc.activity, ""]];
+			return { filters };
+		});
+
 		frm.set_query("set_warehouse", () => {
 			const filters = { disabled: 0 };
 			if (frm.doc.company) filters.company = frm.doc.company;
+			// Untagged warehouses are shared; warehouses tagged with a *system*
+			// activity are also treated as untagged by validation — keep them
+			// eligible (mirrors activity_coherence._check_warehouse).
+			const actF = window.OmnexaOrgScope && OmnexaOrgScope.activityIn(frm.doc.activity, true);
+			if (actF) filters.activity = actF;
 			return { filters };
 		});
 		frm.set_query("price_list", () => ({ filters: { disabled: 0 } }));
@@ -178,6 +193,26 @@ frappe.ui.form.on("Sales Invoice", {
 			return;
 		}
 		apply_sales_invoice_due_date_default(frm);
+	},
+	async project(frm) {
+		// Keep the document activity coherent with the chosen project —
+		// save-time validators reject mismatches (validate_org_dimensions).
+		const project = frm.doc.project;
+		if (!project) return;
+		const p_activity = await frappe.db.get_value("Project", project, "activity");
+		if (!p_activity) return;
+		if (!frm.doc.activity) {
+			frm.set_value("activity", p_activity);
+		} else if (frm.doc.activity !== p_activity) {
+			frappe.msgprint({
+				title: __("Activity mismatch"),
+				message: __(
+					"Project {0} belongs to activity {1}, but this invoice is scoped to {2}. Pick a project from activity {2} or change the top-bar activity.",
+					[project, p_activity, frm.doc.activity]
+				),
+				indicator: "orange",
+			});
+		}
 	},
 	price_list(frm) {
 		// re-price all item rows through Item Price / Pricing Rule
@@ -384,7 +419,11 @@ async function ensure_default_warehouse(frm) {
 	try {
 		const r = await frappe.call({
 			method: "omnexa_accounting.utils.party_search.get_default_warehouse",
-			args: { company: frm.doc.company },
+			args: {
+				company: frm.doc.company,
+				activity: frm.doc.activity || null,
+				branch: frm.doc.branch || null,
+			},
 		});
 		const wh = r?.message;
 		if (wh) {

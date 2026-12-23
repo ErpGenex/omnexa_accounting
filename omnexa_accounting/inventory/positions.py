@@ -27,21 +27,51 @@ def _conditions(item: str, warehouse: str | None, company: str | None, extra: st
 	return " AND ".join(conditions), params
 
 
-def default_warehouse(company: str) -> str | None:
-	"""Deterministic fallback warehouse: active, non-group, prefer Main type."""
+def default_warehouse(
+	company: str,
+	activity: str | None = None,
+	branch: str | None = None,
+) -> str | None:
+	"""Deterministic fallback warehouse: active, non-group, prefer Main type.
+
+	When ``activity`` is given, warehouses tagged with a *different* activity
+	are excluded (they would fail activity-coherence on save); untagged
+	warehouses stay eligible. ``branch`` is only a ranking hint.
+	"""
+	activity = (activity or "").strip() or None
+	branch = (branch or "").strip() or None
+	fields = ["name", "warehouse_type"]
+	for col in ("activity", "branch"):
+		if frappe.db.has_column("Warehouse", col):
+			fields.append(col)
 	rows = frappe.get_all(
 		"Warehouse",
 		filters={"company": company, "disabled": 0, "is_group": 0},
-		fields=["name", "warehouse_type"],
+		fields=fields,
 		order_by="name ASC",
 		limit_page_length=50,
 	)
 	if not rows:
 		return None
-	for row in rows:
-		if row.warehouse_type == "Main":
-			return row.name
-	return rows[0].name
+
+	def _score(row) -> tuple[int, int, int] | None:
+		wh_activity = (row.activity or "").strip()
+		if activity:
+			if wh_activity and wh_activity != activity:
+				return None
+			act_score = 0 if wh_activity == activity else 1
+		else:
+			act_score = 0 if not wh_activity else 1
+		wh_branch = (row.branch or "").strip()
+		branch_score = 0 if (not branch or not wh_branch or wh_branch == branch) else 1
+		main_score = 0 if row.warehouse_type == "Main" else 1
+		return (act_score, branch_score, main_score)
+
+	candidates = [(s, r) for r in rows if (s := _score(r)) is not None]
+	if not candidates:
+		return None
+	candidates.sort(key=lambda pair: pair[0])
+	return candidates[0][1].name
 
 
 def net_qty(item: str, warehouse: str | None = None, company: str | None = None) -> float:

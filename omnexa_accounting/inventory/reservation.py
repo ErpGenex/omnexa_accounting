@@ -110,9 +110,9 @@ def cancel_reservation(name: str) -> None:
 # Sales Order integration (opt-in via Omnexa Stock Settings)
 # ---------------------------------------------------------------------------
 
-def _default_warehouse(company: str) -> str | None:
+def _default_warehouse(company: str, activity: str | None = None, branch: str | None = None) -> str | None:
 	from omnexa_accounting.inventory.positions import default_warehouse
-	return default_warehouse(company)
+	return default_warehouse(company, activity=activity, branch=branch)
 
 
 def _order_warehouse(row, doc) -> str | None:
@@ -120,7 +120,7 @@ def _order_warehouse(row, doc) -> str | None:
 		getattr(row, "warehouse", None)
 		or getattr(doc, "set_warehouse", None)
 		or getattr(doc, "warehouse", None)
-		or _default_warehouse(doc.company)
+		or _default_warehouse(doc.company, activity=getattr(doc, "activity", None), branch=getattr(doc, "branch", None))
 	)
 
 
