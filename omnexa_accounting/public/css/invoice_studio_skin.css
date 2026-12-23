@@ -444,7 +444,7 @@
 	align-items: start;
 }
 .sis-tcol:empty { display: none; }
-.sis-tcol .frappe-control { margin: 0; min-width: 0; }
+.sis-tcol .frappe-control { margin: 0; min-width: 0; order: 0; }
 .sis-tcol .frappe-control .form-group {
 	display: flex;
 	align-items: center;
@@ -896,6 +896,7 @@
 		gap: 12px 16px;
 		align-items: start;
 	}
+	.sis-eta-row .frappe-control { order: 0; }
 }
 @media (min-width: 768px) and (max-width: 991px) {
 	.form-page.sis-skinned .sis-tab-panel > .form-section[data-fieldname="eta_section"] .section-body {
@@ -1340,6 +1341,144 @@
 	.sis-bottom-totals label { flex: none; text-align: start; }
 	.sis-bottom-totals .control-input input,
 	.sis-bottom-totals .control-input select { text-align: start; }
+}
+
+/* ==========================================================================
+   Additional Information — reference template: ONE panel with a gradient
+   heading, sub-titles (.sub style) and a shared two-column field flow.
+   Sections flatten to display:contents so heads + fields become grid items
+   of the cell; tables/attaches span the full panel width.
+   ========================================================================== */
+@media (min-width: 992px) {
+	.sis-bottom-additional {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 4px 16px;
+		align-items: start;
+		background: #FFFFFF;
+		border: 1px solid #DCE5F2;
+		border-radius: 17px;
+		box-shadow: 0 1px 3px #e5ebf8, 0 8px 24px #2553a00a;
+		padding: 0 18px 16px;
+		overflow: hidden;
+	}
+	.sis-additional-head {
+		grid-column: 1 / -1;
+		height: 50px;
+		margin: 0 -18px 10px;
+		padding: 0 20px;
+		background: linear-gradient(90deg, #eaf1ff, #f1f5ff);
+		border-bottom: 1px solid #d8e3f8;
+		display: flex;
+		align-items: center;
+		gap: 13px;
+		color: #063a9b;
+		font-size: 17px;
+		font-weight: 750;
+		cursor: pointer;
+		user-select: none;
+	}
+	.sis-additional-head .sis-add-chev {
+		margin-inline-start: auto;
+	}
+	.sis-skinned .sis-tab-panel .sis-bottom-additional.sis-additional-collapsed .form-section .section-body,
+	.sis-skinned .sis-tab-panel .sis-bottom-additional.sis-additional-collapsed .form-section .form-section-description,
+	.layout-main-section .omnexa-form-optimized .form-page.sis-skinned .sis-tab-panel .sis-bottom-additional.sis-additional-collapsed .form-section .section-body {
+		display: none !important;
+	}
+	.sis-bottom-additional.sis-additional-collapsed .sis-add-chev {
+		transform: rotate(180deg);
+	}
+	/* sections dissolve into the shared panel grid */
+	.sis-bottom-additional .form-section,
+	.sis-bottom-additional .form-section .section-body,
+	.sis-bottom-additional .form-section .form-column,
+	.sis-bottom-additional .form-section .form-column > form,
+	.sis-bottom-additional .form-section .section-body > .row {
+		display: contents;
+	}
+	/* sub-titles like the template's .sub / .expense-title */
+	.sis-bottom-additional .section-head {
+		grid-column: 1 / -1;
+		height: auto;
+		background: transparent;
+		border-bottom: 0;
+		padding: 14px 2px 8px;
+		margin: 0;
+		gap: 10px;
+		color: #073a9b;
+		font-size: 14px;
+		font-weight: 750;
+	}
+	.sis-bottom-additional .section-head::before,
+	.sis-bottom-additional .section-head::after { display: none; }
+	.sis-bottom-additional .section-head .sis-chev {
+		border-top-color: #0757D9;
+	}
+	/* field cells inside the shared flow — omnexa_core pins currency-section
+	   fields with order/grid-column for its own layout; reset so DOM order
+	   and the shared 2-col flow win inside the unified panel */
+	.layout-main-section .omnexa-form-optimized .form-page.sis-skinned.sis-tabbed .sis-bottom-additional .frappe-control {
+		order: 0;
+		grid-column: auto;
+	}
+	.sis-bottom-additional .frappe-control {
+		min-width: 0;
+		margin: 0;
+		order: 0;
+	}
+	.sis-bottom-additional .frappe-control .form-group {
+		min-height: 38px;
+	}
+	.sis-bottom-additional .frappe-control .control-label {
+		font-size: 12.5px;
+		font-weight: 500;
+		color: #475569;
+		margin: 0 0 5px 1px;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	/* wide controls keep full panel width */
+	.sis-bottom-additional .frappe-control[data-fieldtype="Table"],
+	.sis-bottom-additional .frappe-control[data-fieldtype="HTML"],
+	.sis-bottom-additional .frappe-control[data-fieldtype="Section Break"],
+	.sis-bottom-additional .frappe-control[data-fieldtype="Column Break"],
+	.sis-bottom-additional .frappe-control[data-fieldtype="Tab Break"],
+	.sis-bottom-additional .frappe-control[data-fieldtype="Attach"],
+	.sis-bottom-additional .frappe-control[data-fieldtype="Text Editor"],
+	.sis-bottom-additional .frappe-control[data-fieldtype="Small Text"],
+	.sis-bottom-additional .frappe-control[data-fieldname="charges_total"],
+	.sis-bottom-additional .frappe-control[data-fieldname="general_notes"] {
+		grid-column: 1 / -1;
+	}
+	/* Expenses & Charges table — template .expense box */
+	.sis-bottom-additional .frappe-control[data-fieldname="charges"] .grid-body,
+	.sis-bottom-additional .frappe-control[data-fieldname="charges"] .grid-heading-row {
+		border-radius: 0;
+	}
+	.sis-bottom-additional .frappe-control[data-fieldname="charges"] {
+		border: 1px solid #CBDCFF;
+		border-radius: 11px;
+		overflow: hidden;
+	}
+	.sis-bottom-additional .frappe-control[data-fieldname="charges"] .grid-heading-row {
+		background: #EDF3FF;
+	}
+	.sis-bottom-additional .frappe-control[data-fieldname="charges"] .grid-heading-row th {
+		color: #0D2E78;
+		font-weight: 700;
+		border-color: #D5E2FA;
+	}
+	.sis-bottom-additional .frappe-control[data-fieldname="charges"] .grid-body .grid-row td {
+		border-color: #DBE5F8;
+	}
+	/* supporting attachment — template's attach row */
+	.sis-bottom-additional .frappe-control[data-fieldname="supporting_attachment"] .control-input-wrapper {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		flex-wrap: wrap;
+	}
 }
 
 /* ==========================================================================

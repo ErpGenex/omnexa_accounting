@@ -786,6 +786,19 @@ function applyStudioTabs(frm) {
 	if (bottomGridEl.length && itemsSecH.length) {
 		bottomGridEl.insertAfter(itemsSecH);
 	}
+	// unified "Additional Information" panel head (reference template) —
+	// click collapses every sub-section body inside the cell
+	var addCell = hdrPanel.find(".sis-bottom-additional");
+	if (addCell.length && !addCell.find(".sis-additional-head").length) {
+		addCell.prepend(
+			'<div class="sis-additional-head">' +
+			'<span>' + sisT("معلومات إضافية", "Additional Information") + '</span>' +
+			'<span class="sis-chev sis-add-chev"></span></div>'
+		);
+		addCell.find(".sis-additional-head").on("click", function () {
+			addCell.toggleClass("sis-additional-collapsed");
+		});
+	}
 	// "Currency and Price List" section only ships readonly base totals —
 	// pull the real currency fields into it so the section isn't empty
 	var btSec = hdrPanel.find('.form-section[data-fieldname="base_totals_section"]');
