@@ -437,7 +437,7 @@
 	padding: 8px 3.8% 14px;
 }
 /* Totals rows — fixed two-column grid per spec:
-   58% labels | 42% values, 12px gap, 40px min row height, bottom border. */
+   70% labels | 30% values, 12px gap, 40px min row height, bottom border. */
 .sis-totals-cols {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -450,7 +450,7 @@
 	min-width: 0;
 	order: 0;
 	display: grid;
-	grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+	grid-template-columns: minmax(0, 70fr) minmax(0, 30fr);
 	gap: 12px;
 	align-items: center;
 	width: 100%;
