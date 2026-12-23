@@ -154,6 +154,8 @@
    "fieldtype": "Link",
    "label": "Activity",
    "options": "Activity",
+   "hidden": 1,
+   "read_only": 1,
    "description": "Activity dimension \u2014 propagates to Journal Entry lines."
   },
   {
