@@ -489,7 +489,7 @@
 .sis-bottom-totals .sis-tcol .frappe-control .control-input-wrapper {
 	display: flex;
 	align-items: center;
-	justify-content: flex-end;
+	justify-content: flex-start;
 	min-width: 0;
 	width: 100%;
 	/* clear column separator: divider line + tinted value rail */
@@ -502,7 +502,7 @@
 	width: 100%;
 	display: flex;
 	align-items: center;
-	justify-content: flex-end;
+	justify-content: flex-start;
 }
 .sis-bottom-totals .form-section .sis-tcol .frappe-control .control-input input,
 .sis-bottom-totals .form-section .sis-tcol .frappe-control .control-input select {
@@ -533,7 +533,7 @@
 .sis-bottom-totals .sis-tcol .frappe-control .control-value {
 	display: inline-flex;
 	align-items: center;
-	justify-content: flex-end;
+	justify-content: flex-start;
 	gap: 5px;
 	white-space: nowrap;
 	font-variant-numeric: tabular-nums;
@@ -557,7 +557,7 @@
 .sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Float"] .control-value,
 .sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Int"] .control-value,
 .sis-bottom-totals .sis-tcol .frappe-control[data-fieldtype="Percent"] .control-value {
-	text-align: end;
+	text-align: start;
 }
 .sis-bottom-totals .sis-tcol .frappe-control .help-box {
 	display: none;
@@ -636,6 +636,10 @@
 	font-weight: 750;
 	flex: 0 0 auto;
 }
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] .control-input-wrapper,
+.sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] .control-value {
+	justify-content: flex-end;
+}
 .sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] .control-input input,
 .sis-bottom-totals .sis-tcol .frappe-control[data-fieldname="grand_total"] .control-value {
 	color: #FFFFFF;
@@ -695,11 +699,7 @@
 .sis-bottom-totals .form-section[data-fieldname="totals_section"] .frappe-control[data-fieldtype="Currency"] .control-input input {
 	flex: 1 1 auto;
 	min-width: 0;
-	text-align: right;
-}
-/* keep the currency chip hugging the amount at the right edge */
-.sis-bottom-totals .form-section[data-fieldname="totals_section"] .frappe-control[data-fieldtype="Currency"] .control-input .sis-cur-sym {
-	order: 2;
+	text-align: start;
 }
 .sis-bottom-totals .frappe-control .sis-cur-sym {
 	color: #073B91;
