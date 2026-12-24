@@ -370,6 +370,28 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 	}
 	NAV = NAV.filter(navVisible);
 
+	// key → {label, group} for the breadcrumb bar
+	var NAV_META = {};
+	(function () {
+		var grp = "";
+		NAV.forEach(function (it) {
+			if (it.header) { grp = it.header; return; }
+			NAV_META[it.key] = { label: it.label, group: grp };
+		});
+	})();
+	function updateCrumb(key) {
+		if (key === "dashboard") {
+			crumbBar.text(tx("الرئيسية"));
+			return;
+		}
+		var m = NAV_META[key];
+		var parts = [tx("الرئيسية")];
+		if (m && m.group) parts.push(tx(m.group));
+		if (m) parts.push(tx(m.label));
+		var sep = '<span style="margin:0 8px;color:#cbd5e1">/</span>';
+		crumbBar.html(parts.map(function (p) { return "<span>" + esc(p) + "</span>"; }).join(sep));
+	}
+
 	// ---------- i18n (system language: frappe.boot.lang) ----------
 
 	var LANG = (frappe.boot && frappe.boot.lang) === "en" ? "en" : "ar";
@@ -486,6 +508,9 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		"لا توجد بيانات للمعاينة.": "No data for preview.", "فتح التقرير الكامل": "Open Full Report",
 		"يفتح التقرير الكامل في وحدة التقارير — بعض التقارير تتطلب تحديد فلاتر أولاً.":
 			"Opens the full report in the reporting module — some reports require filters first.",
+		"بحث في السجلات…": "Search records…", "لا توجد نتائج مطابقة.": "No matching results.",
+		"إجراءات": "Actions", "اعتماد": "Submit", "إلغاء": "Cancel",
+		"تعذر تنفيذ الإجراء": "Action failed",
 	};
 	function tx(s) { return LANG === "en" ? (EN[s] || s) : s; }
 
@@ -918,10 +943,18 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		color: "#334155", "overflow-y": "auto", "padding": "12px 0",
 		"border-right": "1px solid #e2e8f0",
 	});
+	var contentWrap = $('<div></div>').css({
+		flex: 1, display: "flex", "flex-direction": "column", overflow: "hidden",
+	});
+	var crumbBar = $('<div class="aws-crumb"></div>').css({
+		padding: "10px 20px", "background-color": "#ffffff",
+		"border-bottom": "1px solid #e2e8f0", "font-size": "12px", color: "#64748b",
+	});
 	var content = $('<div class="aws-content"></div>').css({
 		flex: 1, "overflow-y": "auto", "padding": "20px", "background-color": "#f8fafc",
 	});
-	page.main.append(sidebar).append(content);
+	contentWrap.append(crumbBar).append(content);
+	page.main.append(sidebar).append(contentWrap);
 
 	NAV.forEach(function (item) {
 		if (item.header) {
@@ -973,6 +1006,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 	function showSection(key) {
 		if (HR_ONLY_KEYS[key] && !canSeePayroll) key = "dashboard";
 		state.section = key;
+		updateCrumb(key);
 		highlight(key);
 		var cfg = SECTIONS[key];
 		if (!cfg) return;
@@ -1615,6 +1649,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			var header =
 				'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">' +
 				'<h4 style="margin:0">' + esc(tx(cfg.title)) + '</h4><span id="aws-count" style="font-size:12px;color:#94a3b8;margin-inline-start:10px"></span>' +
+				'<input class="aws-sec-search form-control input-sm" placeholder="' + esc(tx("بحث في السجلات…")) + '" style="height:30px;font-size:12px;max-width:240px;margin:0 12px">' +
 				'<div>' +
 				(canNew ? '<button class="btn btn-primary btn-sm aws-new" style="margin-left:8px">' + esc(tx("+ جديد")) + "</button>" : "") +
 				'<button class="btn btn-default btn-sm aws-all">' + esc(tx("عرض الكل")) + "</button>" +
@@ -1631,19 +1666,31 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			var fields = ["name", "modified", "docstatus"].concat(cols);
 			if (fmap.workflow_state) fields.push("workflow_state");
 			var showStatus = !!(meta.is_submittable || fmap.workflow_state);
+			var canW = canWrite(cfg.doctype);
+			var showActions = canW && !!meta.is_submittable;
+			var searchFields = ["name"].concat(cols);
+			var lastQ = "";
 
-			Promise.all([
-				callAPI("frappe.client.get_list", {
+			function loadRows(q) {
+				lastQ = q || "";
+				var listArgs = {
 					doctype: cfg.doctype,
 					fields: JSON.stringify(fields),
 					order_by: "modified desc",
 					limit_page_length: 15,
-				}),
-				callAPI("frappe.client.get_count", {
-					doctype: cfg.doctype,
-					filters: "{}",
-				}).catch(function () { return null; }),
-			]).then(function (res) {
+				};
+				if (lastQ) {
+					listArgs.or_filters = JSON.stringify(
+						searchFields.map(function (f) { return [f, "like", "%" + lastQ + "%"]; })
+					);
+				}
+				Promise.all([
+					callAPI("frappe.client.get_list", listArgs),
+					callAPI("frappe.client.get_count", {
+						doctype: cfg.doctype,
+						filters: "{}",
+					}).catch(function () { return null; }),
+				]).then(function (res) {
 				var rows = res[0];
 				var total = res[1];
 				if (total !== null && total !== undefined) {
@@ -1655,8 +1702,8 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 				if (!rows || !rows.length) {
 					var empty = '<div style="padding:34px;text-align:center;color:#94a3b8">' +
 						'<i class="fa fa-inbox" style="font-size:26px;display:block;margin-bottom:8px"></i>' +
-						esc(tx("لا توجد سجلات بعد.")) +
-						(canNew ? '<div style="margin-top:12px"><button class="btn btn-primary btn-sm aws-new-empty">' + esc(tx("+ إنشاء أول سجل")) + "</button></div>" : "") +
+						esc(tx(lastQ ? "لا توجد نتائج مطابقة." : "لا توجد سجلات بعد.")) +
+						(canNew && !lastQ ? '<div style="margin-top:12px"><button class="btn btn-primary btn-sm aws-new-empty">' + esc(tx("+ إنشاء أول سجل")) + "</button></div>" : "") +
 						"</div>";
 					wrap.html(empty);
 					wrap.find(".aws-new-empty").on("click", function () { newDoc(cfg.doctype); });
@@ -1669,13 +1716,25 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 					var label = fmap[f] && fmap[f].label ? fmap[f].label : f;
 					html += "<th>" + esc(typeof __ === "function" ? __(label) : label) + "</th>";
 				});
-				html += "<th>" + esc(tx("آخر تعديل")) + "</th></tr></thead><tbody>";
+				html += "<th>" + esc(tx("آخر تعديل")) + "</th>";
+				if (showActions) html += "<th>" + esc(tx("إجراءات")) + "</th>";
+				html += "</tr></thead><tbody>";
 				rows.forEach(function (r) {
 					html += '<tr class="aws-row" data-name="' + esc(r.name) + '" style="cursor:pointer">';
 					html += "<td><b>" + esc(r.name) + "</b></td>";
 					if (showStatus) html += "<td>" + statusBadge(r, !!fmap.workflow_state) + "</td>";
 					cols.forEach(function (f) { html += "<td>" + fmtField(r[f], fmap[f].fieldtype) + "</td>"; });
 					html += "<td style='color:#94a3b8;font-size:12px'>" + fmtField(r.modified, "Datetime") + "</td>";
+					if (showActions) {
+						html += "<td style='white-space:nowrap'>";
+						if (r.docstatus === 0) {
+							html += '<button class="btn btn-xs btn-primary aws-act" data-act="submit" data-name="' + esc(r.name) + '">' + esc(tx("اعتماد")) + "</button> ";
+						}
+						if (r.docstatus === 1) {
+							html += '<button class="btn btn-xs btn-default aws-act" data-act="cancel" data-name="' + esc(r.name) + '">' + esc(tx("إلغاء")) + "</button>";
+						}
+						html += "</td>";
+					}
 					html += "</tr>";
 				});
 				html += "</tbody></table>";
@@ -1683,11 +1742,42 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 				wrap.find(".aws-row").on("click", function () {
 					openDoc(cfg.doctype, $(this).attr("data-name"));
 				});
+				wrap.find(".aws-act").on("click", function (e) {
+					e.stopPropagation();
+					var name = $(this).attr("data-name");
+					var isSubmit = $(this).attr("data-act") === "submit";
+					frappe.confirm(
+						(isSubmit ? L("هل أنت متأكد من اعتماد ", "Submit ") : L("هل أنت متأكد من إلغاء ", "Cancel ")) + name + "؟",
+						function () {
+							var args = isSubmit
+								? { doc: JSON.stringify({ doctype: cfg.doctype, name: name }) }
+								: { doctype: cfg.doctype, name: name };
+							frappe.call({
+								method: isSubmit ? "frappe.client.submit" : "frappe.client.cancel",
+								args: args,
+								callback: function () { loadRows(lastQ); },
+								error: function (r) {
+									frappe.msgprint({ message: (r._server_messages || tx("تعذر تنفيذ الإجراء")), indicator: "red" });
+								},
+							});
+						}
+					);
+				});
 			}).catch(function (e) {
 				content.find(".aws-table-wrap").html(
 					'<div style="color:#991b1b;padding:20px">' + esc(tx("تعذر تحميل السجلات: ")) + esc(e.message || e) + "</div>"
 				);
 			});
+			}
+
+			var searchTimer = null;
+			content.find(".aws-sec-search").on("input", function () {
+				var q = $(this).val();
+				clearTimeout(searchTimer);
+				searchTimer = setTimeout(function () { loadRows(q); }, 350);
+			});
+
+			loadRows("");
 		}).catch(function (e) {
 			content.find(".aws-table-wrap").html(
 				'<div style="color:#991b1b;padding:20px">' + esc(tx("خطأ في تعريف النوع: ")) + esc(e.message || e) + "</div>"
