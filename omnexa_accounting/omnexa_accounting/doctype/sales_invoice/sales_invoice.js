@@ -553,6 +553,7 @@ var SIS_ETA_ROWS = [
 	["eta_billing_type", "posting_date", "due_date", "customer"],
 	["sales_representative", "activity", "project", "reference"],
 	["external_reference", "sales_quotation", "sales_order", "delivery_note"],
+	["set_warehouse", "workflow_state"],
 ];
 
 function sisLayoutCustomerCard(frm, page) {
