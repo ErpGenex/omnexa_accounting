@@ -275,6 +275,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		finwizard: { title: "معالج المعاملات المالية", kind: "page", route: "finance-transaction-wizard" },
 		invwizard: { title: "معالج الفواتير", kind: "page", route: "invoice-wizard" },
 		setup: { title: "إعداد النشاط", kind: "setup" },
+		periods: { title: "الفترات المحاسبية", kind: "periods" },
 	};
 
 	var NAV = [
@@ -333,6 +334,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		{ header: "الرقابة والتدقيق" },
 		{ label: "حالات الرقابة", key: "auditfindings" },
 		{ label: "قواعد الرقابة", key: "auditrules" },
+		{ label: "الفترات المحاسبية", key: "periods" },
 		{ header: "القوائم المالية" },
 		{ label: "قائمة الدخل", key: "rp_pl" },
 		{ label: "الميزانية العمومية", key: "rp_bs" },
@@ -355,6 +357,18 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		{ header: "الإعداد" },
 		{ label: "معالج إعداد النشاط", key: "setup" },
 	];
+
+	// Payroll/salary sections are HR-confidential — visible only to HR roles,
+	// system managers and administrators. Accountants keep full GL access
+	// without seeing compensation data.
+	var HR_ONLY_KEYS = { payroll: 1, salary: 1 };
+	var canSeePayroll = (frappe.user_roles || []).some(function (r) {
+		return ["System Manager", "HR Manager", "HR User", "Administrator"].indexOf(r) !== -1;
+	});
+	function navVisible(item) {
+		return item.header || !HR_ONLY_KEYS[item.key] || canSeePayroll;
+	}
+	NAV = NAV.filter(navVisible);
 
 	// ---------- i18n (system language: frappe.boot.lang) ----------
 
@@ -794,6 +808,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 	}
 
 	function showSection(key) {
+		if (HR_ONLY_KEYS[key] && !canSeePayroll) key = "dashboard";
 		state.section = key;
 		highlight(key);
 		var cfg = SECTIONS[key];
@@ -804,6 +819,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			else if (cfg.kind === "report") renderReport(cfg);
 			else if (cfg.kind === "page") renderPage(cfg);
 			else if (cfg.kind === "setup") renderSetup(cfg);
+			else if (cfg.kind === "periods") renderPeriods(cfg);
 			else renderDashboard(cfg);
 		} catch (e) {
 			showError(e);
@@ -1519,6 +1535,49 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			frappe.set_route(cfg.route);
 		});
 		content.find(".aws-back").on("click", function () { renderDashboard(); });
+	}
+
+	function renderPeriods() {
+		content.html('<div class="aws-table-wrap"><div style="color:#64748b;padding:20px">' + esc(tx("جارٍ التحميل…")) + "</div></div>");
+		callAPI("omnexa_accounting.accounting_workspace_api.get_fiscal_periods", {})
+			.then(function (res) {
+				var rows = (res && res.periods) || [];
+				var canManage = !!(res && res.can_manage);
+				var h = '<div style="max-width:900px">' +
+					"<h4>" + esc(tx("الفترات المحاسبية")) + "</h4>" +
+					'<p style="color:#64748b">' + esc(tx("الفترة المقفلة تمنع أي ترحيل جديد على تاريخها. إقفال الفترة وإعادة فتحها يتم من مستند السنة المالية مع ضوابط الصلاحيات والفصل بين المهام.")) + "</p>";
+				if (!rows.length) {
+					h += '<div class="aws-empty">' + esc(tx("لا توجد فترات معرفة.")) + "</div>";
+				} else {
+					h += '<div class="aws-tbl-wrap"><table class="aws-tbl" style="width:100%"><thead><tr>' +
+						"<th>" + esc(tx("السنة المالية")) + "</th><th>" + esc(tx("الفترة")) + "</th>" +
+						"<th>" + esc(tx("من")) + "</th><th>" + esc(tx("إلى")) + "</th>" +
+						"<th>" + esc(tx("الحالة")) + "</th><th>" + esc(tx("أقفلها")) + "</th><th></th></tr></thead><tbody>";
+					rows.forEach(function (r) {
+						var badge = r.frozen
+							? '<span style="background:#fee2e2;color:#991b1b;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600">' + esc(tx("مقفلة")) + "</span>"
+							: '<span style="background:#dcfce7;color:#166534;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600">' + esc(tx("مفتوحة")) + "</span>";
+						var meta = r.frozen
+							? esc((r.frozen_by || "") + (r.frozen_on ? " · " + r.frozen_on.slice(0, 10) : ""))
+							: "—";
+						h += "<tr><td>" + esc(r.fiscal_year) + "</td><td>" + esc(r.period_name || "—") +
+							"</td><td>" + esc(r.start) + "</td><td>" + esc(r.end) +
+							"</td><td>" + badge + "</td><td style='font-size:12px;color:#64748b'>" + meta + "</td>" +
+							'<td><button class="btn btn-default btn-xs aws-open-fy" data-name="' + esc(r.fiscal_year) + '">' + esc(tx("فتح")) + "</button></td></tr>";
+					});
+					h += "</tbody></table></div>";
+					if (!canManage) {
+						h += '<p style="color:#94a3b8;font-size:12px;margin-top:8px">' + esc(tx("تعديل حالة الفترة يتطلب صلاحية Accounts Manager أو System Manager.")) + "</p>";
+					}
+				}
+				h += '<button class="btn btn-default aws-back" style="margin-top:14px">' + esc(tx("رجوع")) + "</button></div>";
+				content.html(h);
+				content.find(".aws-open-fy").on("click", function () {
+					frappe.set_route("Form", "Fiscal Year", $(this).attr("data-name"));
+				});
+				content.find(".aws-back").on("click", function () { renderDashboard(); });
+			})
+			.catch(function (e) { showError(e); });
 	}
 
 	function renderSetup() {

@@ -1135,3 +1135,44 @@ def _op(dt, name, d, docstatus, owner, workflow_state, project, party, amount, s
 		"amount": round(amount, 2), "sub": sub or "",
 		"docstatus": docstatus, "wstate": _clean_status(workflow_state or ""),
 	}
+
+
+@frappe.whitelist()
+def get_fiscal_periods() -> dict:
+	"""Fiscal year periods with freeze status — read-only visibility for the
+	workspace. Freeze/unfreeze stays inside the Fiscal Year form which enforces
+	Accounts/System Manager permission and separation-of-duties."""
+	frappe.has_permission("Fiscal Year", "read", throw=True)
+	rows = frappe.get_all(
+		"Fiscal Year Period",
+		fields=[
+			"name", "parent", "period_name", "period_start_date",
+			"period_end_date", "frozen", "frozen_by", "frozen_on",
+		],
+		order_by="period_start_date asc",
+		limit_page_length=500,
+	)
+	years = {r.parent for r in rows}
+	yinfo = {}
+	for y in years:
+		yinfo[y] = frappe.db.get_value(
+			"Fiscal Year", y,
+			["company", "activity", "year_start_date", "year_end_date"],
+			as_dict=True,
+		) or {}
+	out = []
+	for r in rows:
+		y = yinfo.get(r.parent) or {}
+		out.append({
+			"name": r.name,
+			"fiscal_year": r.parent,
+			"company": y.get("company"),
+			"activity": y.get("activity"),
+			"period_name": r.period_name,
+			"start": str(r.period_start_date),
+			"end": str(r.period_end_date),
+			"frozen": bool(r.frozen),
+			"frozen_by": r.frozen_by,
+			"frozen_on": str(r.frozen_on) if r.frozen_on else "",
+		})
+	return {"periods": out, "can_manage": _can_manager()}
