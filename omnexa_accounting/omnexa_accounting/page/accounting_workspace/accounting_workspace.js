@@ -482,6 +482,10 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		"كل الفروع": "All Branches",
 		"ابحث في الأقسام…": "Search sections…", "لا توجد سجلات بعد.": "No records yet.",
 		"+ إنشاء أول سجل": "+ Create first record", "إرشاد:": "Tip:",
+		"إجمالي السجلات: ": "Total records: ", "جارٍ تحميل المعاينة…": "Loading preview…",
+		"لا توجد بيانات للمعاينة.": "No data for preview.", "فتح التقرير الكامل": "Open Full Report",
+		"يفتح التقرير الكامل في وحدة التقارير — بعض التقارير تتطلب تحديد فلاتر أولاً.":
+			"Opens the full report in the reporting module — some reports require filters first.",
 	};
 	function tx(s) { return LANG === "en" ? (EN[s] || s) : s; }
 
@@ -554,6 +558,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 	}
 
 	function loadChecklist() {
+		if (localStorage.getItem("aws_beginner_hide") === "1") return;
 		callAPI("omnexa_accounting.accounting_workspace_api.get_beginner_checklist", {}).then(function (cl) {
 			cl = cl || {};
 			var steps = [
@@ -584,7 +589,10 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			var card = $(html);
 			content.find(".aws-cc").prepend(card);
 			card.find(".aws-beginner-step").on("click", function () { showSection($(this).attr("data-key")); });
-			card.find(".aws-beginner-hide").on("click", function () { card.remove(); });
+			card.find(".aws-beginner-hide").on("click", function () {
+				localStorage.setItem("aws_beginner_hide", "1");
+				card.remove();
+			});
 		}).catch(function () { /* checklist is best-effort */ });
 	}
 
@@ -802,6 +810,41 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
 		}
 		return esc(v);
+	}
+
+	// Field-type aware cell formatting — raw values are meaningless to a
+	// beginner (Check=0/1, ISO dates, English select keys).
+	function fmtField(v, ftype) {
+		if (v === null || v === undefined || v === "") return "—";
+		if (ftype === "Check") {
+			return v ? '<span style="color:#16a34a;font-weight:700">✓</span>'
+				: '<span style="color:#cbd5e1">—</span>';
+		}
+		if (ftype === "Date" || ftype === "Datetime") {
+			try { return esc(frappe.datetime.str_to_user(String(v))); }
+			catch (e) { return esc(String(v).slice(0, 10)); }
+		}
+		if (ftype === "Percent") {
+			var p = parseFloat(v);
+			return isNaN(p) ? esc(v) : p + "%";
+		}
+		if (["Float", "Currency", "Int", "Long Int"].indexOf(ftype) !== -1) {
+			var n = parseFloat(v);
+			return isNaN(n) ? esc(v)
+				: n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+		}
+		return fmt(v);
+	}
+
+	// Lifecycle badge for list rows — draft/submitted/cancelled plus the
+	// workflow state when the DocType has one.
+	function statusBadge(r, hasWorkflow) {
+		if (r.docstatus === 2) return '<span class="aws-chip bad">' + esc(tx("ملغي")) + "</span>";
+		if (r.docstatus === 1) return '<span class="aws-chip ok">' + esc(tx("معتمد")) + "</span>";
+		var w = r.workflow_state;
+		if (w) return '<span class="aws-chip info">' + esc(w) + "</span>";
+		if (hasWorkflow) return '<span class="aws-chip warn">' + esc(tx("مسودة")) + "</span>";
+		return '<span class="aws-chip muted">—</span>';
 	}
 
 	function canCreate(doctype) {
@@ -1571,7 +1614,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 
 			var header =
 				'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">' +
-				'<h4 style="margin:0">' + esc(tx(cfg.title)) + "</h4>" +
+				'<h4 style="margin:0">' + esc(tx(cfg.title)) + '</h4><span id="aws-count" style="font-size:12px;color:#94a3b8;margin-inline-start:10px"></span>' +
 				'<div>' +
 				(canNew ? '<button class="btn btn-primary btn-sm aws-new" style="margin-left:8px">' + esc(tx("+ جديد")) + "</button>" : "") +
 				'<button class="btn btn-default btn-sm aws-all">' + esc(tx("عرض الكل")) + "</button>" +
@@ -1585,14 +1628,29 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			var fmap = {};
 			(meta.fields || []).forEach(function (d) { fmap[d.fieldname] = d; });
 			var cols = cfg.fields.filter(function (f) { return fmap[f]; });
-			var fields = ["name", "modified"].concat(cols);
+			var fields = ["name", "modified", "docstatus"].concat(cols);
+			if (fmap.workflow_state) fields.push("workflow_state");
+			var showStatus = !!(meta.is_submittable || fmap.workflow_state);
 
-			callAPI("frappe.client.get_list", {
-				doctype: cfg.doctype,
-				fields: JSON.stringify(fields),
-				order_by: "modified desc",
-				limit_page_length: 15,
-			}).then(function (rows) {
+			Promise.all([
+				callAPI("frappe.client.get_list", {
+					doctype: cfg.doctype,
+					fields: JSON.stringify(fields),
+					order_by: "modified desc",
+					limit_page_length: 15,
+				}),
+				callAPI("frappe.client.get_count", {
+					doctype: cfg.doctype,
+					filters: "{}",
+				}).catch(function () { return null; }),
+			]).then(function (res) {
+				var rows = res[0];
+				var total = res[1];
+				if (total !== null && total !== undefined) {
+					content.find("#aws-count").text(
+						esc(tx("إجمالي السجلات: ")) + Number(total).toLocaleString("en-US")
+					);
+				}
 				var wrap = content.find(".aws-table-wrap");
 				if (!rows || !rows.length) {
 					var empty = '<div style="padding:34px;text-align:center;color:#94a3b8">' +
@@ -1606,16 +1664,18 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 				}
 				var html = '<table class="table table-bordered table-hover" style="background:#fff">';
 				html += "<thead><tr><th>" + esc(tx("الاسم")) + "</th>";
+				if (showStatus) html += "<th>" + esc(tx("الحالة")) + "</th>";
 				cols.forEach(function (f) {
 					var label = fmap[f] && fmap[f].label ? fmap[f].label : f;
-					html += "<th>" + esc(label) + "</th>";
+					html += "<th>" + esc(typeof __ === "function" ? __(label) : label) + "</th>";
 				});
 				html += "<th>" + esc(tx("آخر تعديل")) + "</th></tr></thead><tbody>";
 				rows.forEach(function (r) {
 					html += '<tr class="aws-row" data-name="' + esc(r.name) + '" style="cursor:pointer">';
 					html += "<td><b>" + esc(r.name) + "</b></td>";
-					cols.forEach(function (f) { html += "<td>" + fmt(r[f]) + "</td>"; });
-					html += "<td style='color:#94a3b8;font-size:12px'>" + esc((r.modified || "").slice(0, 10)) + "</td>";
+					if (showStatus) html += "<td>" + statusBadge(r, !!fmap.workflow_state) + "</td>";
+					cols.forEach(function (f) { html += "<td>" + fmtField(r[f], fmap[f].fieldtype) + "</td>"; });
+					html += "<td style='color:#94a3b8;font-size:12px'>" + fmtField(r.modified, "Datetime") + "</td>";
 					html += "</tr>";
 				});
 				html += "</tbody></table>";
@@ -1636,18 +1696,75 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 	}
 
 	function renderReport(cfg) {
-		content.html(
-			'<div style="max-width:560px">' +
-			"<h4>" + esc(tx(cfg.title)) + "</h4>" +
-			'<p style="color:#64748b">' + esc(tx("يفتح التقرير الكامل في وحدة التقارير.")) + "</p>" +
-			'<button class="btn btn-primary aws-open-report">' + esc(tx("فتح التقرير")) + "</button>" +
-			'<button class="btn btn-default aws-back" style="margin-right:8px">' + esc(tx("رجوع")) + "</button>" +
-			"</div>"
-		);
-		content.find(".aws-open-report").on("click", function () {
-			frappe.set_route("query-report", cfg.report);
+		content.html('<div class="aws-table-wrap"><div style="color:#64748b;padding:20px">' + esc(tx("جارٍ تحميل المعاينة…")) + "</div></div>");
+
+		var defCompany = "";
+		try {
+			defCompany = frappe.defaults.get_user_default("Company") || frappe.defaults.get_user_default("company") || "";
+		} catch (e) { /* no default company */ }
+		var previewFilters = {};
+		if (defCompany) previewFilters.company = defCompany;
+
+		callAPI("frappe.desk.query_report.run", {
+			report_name: cfg.report,
+			filters: JSON.stringify(previewFilters),
+		}).then(function (res) {
+			res = res || {};
+			var cols = res.columns || [];
+			var rows = res.result || [];
+			var html = '<div style="max-width:100%">';
+			html += "<h4>" + esc(tx(cfg.title)) + "</h4>";
+			html += '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:12px;line-height:1.7">' +
+				'<div style="color:#92400e"><span class="fa fa-lightbulb-o"></span> <b>' + esc(tx("إرشاد:")) + "</b> " +
+				esc(L("معاينة أول النتائج بدون فلاتر — التقرير الكامل يتيح تحديد الفترة والفرع والعملة.", "Preview of unfiltered results — the full report lets you set period, branch and currency.")) + "</div></div>";
+			if (res.message) {
+				html += '<div style="color:#b45309;font-size:12px;margin-bottom:10px">' + esc(res.message) + "</div>";
+			}
+			if (!cols.length || !rows.length) {
+				html += '<div style="padding:30px;text-align:center;color:#94a3b8;background:#fff;border:1px solid #e6eaf0;border-radius:10px">' + esc(tx("لا توجد بيانات للمعاينة.")) + "</div>";
+			} else {
+				var isObj = rows.length && !Array.isArray(rows[0]);
+				html += '<div class="aws-tbl-wrap" style="background:#fff;border:1px solid #e6eaf0;border-radius:10px;overflow:hidden"><table class="aws-tbl" style="width:100%"><thead><tr>';
+				cols.forEach(function (c) { html += "<th>" + esc(c.label || c.fieldname || "") + "</th>"; });
+				html += "</tr></thead><tbody>";
+				rows.slice(0, 8).forEach(function (r) {
+					html += "<tr>";
+					cols.forEach(function (c, i) {
+						var v = isObj ? r[c.fieldname] : r[i];
+						html += "<td>" + fmtField(v, c.fieldtype) + "</td>";
+					});
+					html += "</tr>";
+				});
+				html += "</tbody></table></div>";
+				if (rows.length > 8) {
+					html += '<div style="font-size:11px;color:#94a3b8;margin-top:6px">' +
+						esc(L("يتم عرض أول 8 صفوف من أصل ", "Showing first 8 of ")) + rows.length +
+						esc(L(" — التقرير الكامل يعرض كل النتائج.", " rows — the full report shows everything.")) + "</div>";
+				}
+			}
+			html += '<div style="margin-top:14px">' +
+				'<button class="btn btn-primary btn-sm aws-open-report">' + esc(tx("فتح التقرير الكامل")) + "</button>" +
+				'<button class="btn btn-default btn-sm aws-back" style="margin-inline-start:8px">' + esc(tx("رجوع")) + "</button></div></div>";
+			content.html(html);
+			content.find(".aws-open-report").on("click", function () {
+				frappe.set_route("query-report", cfg.report);
+			});
+			content.find(".aws-back").on("click", function () { renderDashboard(); });
+		}).catch(function () {
+			// Reports with mandatory filters can't preview — fall back to the launcher.
+			content.html(
+				'<div style="max-width:560px">' +
+				"<h4>" + esc(tx(cfg.title)) + "</h4>" +
+				'<p style="color:#64748b">' + esc(tx("يفتح التقرير الكامل في وحدة التقارير — بعض التقارير تتطلب تحديد فلاتر أولاً.")) + "</p>" +
+				'<button class="btn btn-primary aws-open-report">' + esc(tx("فتح التقرير")) + "</button>" +
+				'<button class="btn btn-default aws-back" style="margin-right:8px">' + esc(tx("رجوع")) + "</button>" +
+				"</div>"
+			);
+			content.find(".aws-open-report").on("click", function () {
+				frappe.set_route("query-report", cfg.report);
+			});
+			content.find(".aws-back").on("click", function () { renderDashboard(); });
 		});
-		content.find(".aws-back").on("click", function () { renderDashboard(); });
 	}
 
 	function renderPage(cfg) {
