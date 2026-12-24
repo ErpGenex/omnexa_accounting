@@ -107,6 +107,19 @@
    "label": "Reference Name"
   },
   {
+   "fieldname": "project_contract",
+   "fieldtype": "Link",
+   "label": "Project Contract",
+   "options": "Project Contract"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "description": "Project allocation — propagates to Journal Entry lines."
+  },
+  {
    "fieldname": "result",
    "fieldtype": "Select",
    "label": "Result",

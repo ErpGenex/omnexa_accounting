@@ -139,7 +139,7 @@ class SalesInvoice(Document):
 			sq = frappe.db.get_value(
 				"Sales Quotation",
 				self.sales_quotation,
-				["company", "customer", "docstatus"],
+				["company", "customer", "docstatus", "project"],
 				as_dict=True,
 			)
 			if not sq:
@@ -155,7 +155,7 @@ class SalesInvoice(Document):
 			so = frappe.db.get_value(
 				"Sales Order",
 				self.sales_order,
-				["company", "customer", "docstatus"],
+				["company", "customer", "docstatus", "project"],
 				as_dict=True,
 			)
 			if not so:
@@ -171,7 +171,7 @@ class SalesInvoice(Document):
 			dn = frappe.db.get_value(
 				"Delivery Note",
 				self.delivery_note,
-				["company", "customer", "docstatus", "sales_order"],
+				["company", "customer", "docstatus", "sales_order", "project"],
 				as_dict=True,
 			)
 			if not dn:
@@ -188,6 +188,11 @@ class SalesInvoice(Document):
 					_("Delivery Note must belong to the same Sales Order linked on this invoice."),
 					title=_("Sales chain"),
 				)
+		if not self.get("project"):
+			for ref in (locals().get("dn"), locals().get("so"), locals().get("sq")):
+				if ref and ref.get("project"):
+					self.project = ref.project
+					break
 
 	def _apply_due_date_from_party(self):
 		if self.due_date or self.is_return or not self.customer:

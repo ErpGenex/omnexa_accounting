@@ -47,7 +47,7 @@ class PurchaseOrder(Document):
 			pr = frappe.db.get_value(
 				"Purchase Request",
 				self.purchase_request,
-				["company", "docstatus"],
+				["company", "docstatus", "project_contract"],
 				as_dict=True,
 			)
 			if not pr:
@@ -56,6 +56,12 @@ class PurchaseOrder(Document):
 				frappe.throw(_("Purchase Request must belong to the same company."), title=_("Purchase Request"))
 			if pr.docstatus != 1:
 				frappe.throw(_("Purchase Request must be submitted."), title=_("Purchase Request"))
+			if pr.project_contract:
+				if not self.get("project_contract"):
+					self.project_contract = pr.project_contract
+				if not self.get("project"):
+					self.project = frappe.db.get_value(
+						"Project Contract", pr.project_contract, "project")
 		if not self.items:
 			frappe.throw(_("Purchase Order requires at least one item."), title=_("Items"))
 		self._sync_and_validate_line_items()

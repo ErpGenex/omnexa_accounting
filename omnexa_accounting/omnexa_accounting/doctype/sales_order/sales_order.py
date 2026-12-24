@@ -21,6 +21,8 @@ class SalesOrder(Document):
 			frappe.throw(_("Sales Order requires at least one item."), title=_("Items"))
 		validate_branch_company(self)
 		self._validate_sales_quotation_link()
+		if self.sales_quotation and not self.get("project"):
+			self.project = frappe.db.get_value("Sales Quotation", self.sales_quotation, "project")
 		if self.expected_delivery_date and getdate(self.expected_delivery_date) < getdate(self.transaction_date):
 			frappe.throw(_("Expected Delivery Date cannot be before Order Date."), title=_("Dates"))
 		if self.default_tax_rule and frappe.db.get_value("Tax Rule", self.default_tax_rule, "company") != self.company:

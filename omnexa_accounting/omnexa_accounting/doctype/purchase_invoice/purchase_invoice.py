@@ -44,6 +44,7 @@ class PurchaseInvoice(Document):
 		apply_multi_currency_to_invoice(self)
 		self._validate_payment_schedule()
 		self._validate_accounts_and_dimensions()
+		self._propagate_project_from_procurement()
 		self._validate_project_links()
 		self._validate_stock_flow()
 		self._set_outstanding_amount()
@@ -208,6 +209,18 @@ class PurchaseInvoice(Document):
 						_("Row {0}: Cost Center belongs to a different company.").format(row.idx),
 						title=_("Cost Center"),
 					)
+
+	def _propagate_project_from_procurement(self):
+		if self.get("project"):
+			return
+		for dt, ref in (("Purchase Order", self.get("po_reference")),
+		                ("Purchase Receipt", self.get("goods_receipt_reference"))):
+			if not ref:
+				continue
+			project = frappe.db.get_value(dt, ref, "project")
+			if project:
+				self.project = project
+				return
 
 	def _validate_project_links(self):
 		if self.project_reference and frappe.db.exists("DocType", "Project Contract"):

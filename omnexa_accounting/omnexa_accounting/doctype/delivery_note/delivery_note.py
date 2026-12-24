@@ -81,11 +81,13 @@ class DeliveryNote(Document):
 		so = frappe.db.get_value(
 			"Sales Order",
 			self.sales_order,
-			["customer", "company", "branch"],
+			["customer", "company", "branch", "project"],
 			as_dict=True,
 		)
 		if not so:
 			frappe.throw(_("Sales Order does not exist."), title=_("Sales Order"))
+		if not self.get("project") and so.project:
+			self.project = so.project
 		if so.customer != self.customer:
 			frappe.throw(_("Customer must match the Sales Order."), title=_("Customer"))
 		if so.company != self.company:

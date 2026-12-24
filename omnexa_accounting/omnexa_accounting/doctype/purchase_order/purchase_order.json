@@ -294,6 +294,13 @@
    "fetch_if_empty": 0,
    "collapsible": 0,
    "permlevel": 0
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "description": "Project allocation — propagates to Journal Entry lines."
   }
  ],
  "grid_page_length": 50,

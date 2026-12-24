@@ -91,6 +91,13 @@
    "reqd": 1
   },
   {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "description": "Project allocation — propagates to Journal Entry lines."
+  },
+  {
    "fieldname": "reference",
    "fieldtype": "Data",
    "label": "Reference"

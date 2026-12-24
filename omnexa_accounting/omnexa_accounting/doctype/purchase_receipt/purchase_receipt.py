@@ -36,6 +36,8 @@ class PurchaseReceipt(Document):
 					_("Purchase Receipt branch must match Purchase Order branch."),
 					title=_("Branch"),
 				)
+			if not self.project and po.get("project"):
+				self.project = po.project
 			for row in po.items:
 				order_item_map[row.item_code] = flt(row.qty)
 		for row in self.items:
