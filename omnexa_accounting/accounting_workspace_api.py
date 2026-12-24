@@ -1176,3 +1176,40 @@ def get_fiscal_periods() -> dict:
 			"frozen_on": str(r.frozen_on) if r.frozen_on else "",
 		})
 	return {"periods": out, "can_manage": _can_manager()}
+
+
+@frappe.whitelist()
+def get_beginner_checklist(company: str | None = None) -> dict:
+	"""Read-only onboarding checklist for the Accounting Workspace.
+
+	Counts key master data and first transactions so a beginner accountant
+	can see what is already set up and what to do next. Same role gate as
+	the rest of the workspace API; every count is best-effort.
+	"""
+	frappe.has_permission("Journal Entry", "read", throw=True)
+	company = _company([company] if company else None)
+	scoped = {"company": company} if company else {}
+
+	def _count(doctype: str, extra: dict | None = None) -> int:
+		try:
+			return frappe.db.count(doctype, {**scoped, **(extra or {})})
+		except Exception:
+			return 0
+
+	return {
+		"company": company,
+		"companies": frappe.db.count("Company"),
+		"fiscal_years": frappe.db.count("Fiscal Year"),
+		"accounts": _count("Chart of Account", {"is_group": 0}),
+		"customers": _count("Customer"),
+		"suppliers": _count("Supplier"),
+		"items": _count("Item"),
+		"warehouses": _count("Warehouse"),
+		"modes_of_payment": _count("Mode of Payment"),
+		"bank_accounts": _count("Bank Account"),
+		"si_draft": _count("Sales Invoice", {"docstatus": 0}),
+		"si_submitted": _count("Sales Invoice", {"docstatus": 1}),
+		"pi_submitted": _count("Purchase Invoice", {"docstatus": 1}),
+		"je_submitted": _count("Journal Entry", {"docstatus": 1}),
+		"pe_submitted": _count("Payment Entry", {"docstatus": 1}),
+	}

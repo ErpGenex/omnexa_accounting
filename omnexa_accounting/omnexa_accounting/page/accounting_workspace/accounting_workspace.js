@@ -480,8 +480,113 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		"معتمد": "Submitted", "مسودة": "Draft", "ملغي": "Cancelled",
 		"مكتمل": "Completed", "قيد الانتظار": "Pending", "معلق": "On Hold",
 		"كل الفروع": "All Branches",
+		"ابحث في الأقسام…": "Search sections…", "لا توجد سجلات بعد.": "No records yet.",
+		"+ إنشاء أول سجل": "+ Create first record", "إرشاد:": "Tip:",
 	};
 	function tx(s) { return LANG === "en" ? (EN[s] || s) : s; }
+
+	// ---------- beginner guidance ----------
+
+	var SALES_FLOW = L(
+		"سلسلة المبيعات: عرض سعر ← أمر بيع ← إذن تسليم ← فاتورة مبيعات ← سند قبض",
+		"Sales chain: Quotation → Sales Order → Delivery Note → Invoice → Receipt"
+	);
+	var PURCH_FLOW = L(
+		"سلسلة المشتريات: عرض سعر ← أمر شراء ← إشعار استلام ← فاتورة مشتريات ← سند دفع",
+		"Purchasing chain: Quotation → Purchase Order → Receipt → Invoice → Payment"
+	);
+	var HELP = {
+		sinv: { desc: L("فاتورة مبيعات للعميل — المعتمد منها يُرحّل الإيراد وينشئ ذمة مدينة على العميل.", "Customer sales invoice — submitted ones post revenue and create a receivable."), flow: SALES_FLOW },
+		sq: { desc: L("عرض سعر أولي للعميل — لا يُرحّل أي حسابات. حوّله لأمر بيع عند موافقة العميل.", "Initial customer quote — posts no accounting. Convert to a Sales Order on customer approval."), flow: SALES_FLOW },
+		so: { desc: L("أمر بيع مؤكد من العميل — تلتزم به الكميات والأسعار قبل التسليم والفوترة.", "Confirmed customer order — commits quantities and prices before delivery and billing."), flow: SALES_FLOW },
+		dn: { desc: L("إذن تسليم — يخصم الكميات من المخزون عند اعتماد المستودع للتسليم.", "Delivery note — deducts quantities from stock once the warehouse submits it."), flow: SALES_FLOW },
+		pinv: { desc: L("فاتورة مشتريات من المورد — المعتمد منها يُرحّل المصروف/الأصل وينشئ ذمة دائنة.", "Supplier purchase invoice — submitted ones post expense/asset and create a payable."), flow: PURCH_FLOW },
+		pq: { desc: L("طلب عرض سعر من الموردين — لا يُرحّل حسابات.", "Request for supplier quotations — posts no accounting."), flow: PURCH_FLOW },
+		po: { desc: L("أمر شراء مؤكد للمورد — المرجع الذي تُقاس عليه الاستلامات والفواتير.", "Confirmed purchase order — the reference receipts and invoices are measured against."), flow: PURCH_FLOW },
+		pr: { desc: L("إشعار استلام بضاعة — يزيد رصيد المخزون وقد يُستخدم لاحقاً في فاتورة المشتريات.", "Goods receipt — increases stock and can later feed the purchase invoice."), flow: PURCH_FLOW },
+		je: { desc: L("قيد يومية يدوي — للتصحيحات والقيود غير المرتبطة بمستند. مسودة ← Submit للاعتماد.", "Manual journal entry — for corrections and entries not tied to a document. Draft → Submit to post."), flow: L("بعد الاعتماد يدخل القيد في ميزان المراجعة والقوائم المالية فوراً.", "Once submitted, the entry flows into the Trial Balance and financial statements immediately.") },
+		pe: { desc: L("سند قبض أو دفع — يسوّي ذمم عميل/مورد ويرحّل حركة نقدية أو بنكية.", "Receipt or payment voucher — settles a party balance and posts a cash/bank movement."), flow: L("أنواعه: Receive (قبض من عميل) أو Pay (دفع لمورد/مصروف).", "Types: Receive (from a customer) or Pay (to a supplier/expense).") },
+		finwizard: { desc: L("معالج ينشئ مستند القبض/الدفع الصحيح حسب الحالة — فاتورة، سلفة، مصروف، أو دفعة مقدمة.", "Wizard that creates the right receipt/payment document for the case — invoice, advance, expense, or prepayment."), flow: L("اختر نوع العملية ← حدد الطرف والمبلغ ← راجع القيد الناتج ← اعتماد.", "Pick the operation → set party & amount → review the resulting entry → submit.") },
+		invwizard: { desc: L("معالج فاتورة خطوة بخطوة — مناسب للمبتدئين لإنشاء فاتورة مبيعات أو مشتريات سليمة.", "Step-by-step invoice wizard — beginner-friendly way to create a clean sales or purchase invoice.") },
+		bank: { desc: L("الحسابات البنكية المرتبطة بدليل الحسابات — تُستخدم في سندات الدفع والقبض والتسويات.", "Bank accounts linked to the chart of accounts — used by payment entries and reconciliation."), flow: L("قبل الاستخدام: أنشئ الحساب البنكي ← اربطه بحساب GL ← عرّف طريقة الدفع.", "Before use: create the bank account → link its GL account → define the mode of payment.") },
+		treasury: { desc: L("حسابات الخزينة للنقدية الداخلية — بديل عن البنوك للمبالغ الصغيرة.", "Internal cash accounts — alternative to banks for small amounts."), flow: L("الفرق عن البنك: لا توجد كشوف حسابات بنكية — الرصيد يُدار يدوياً.", "Unlike banks: no statements — the balance is managed manually.") },
+		mop: { desc: L("طرق الدفع المتاحة (نقدي، تحويل، شيك...) — تُختار في سندات القبض والصرف.", "Available payment methods (cash, transfer, cheque...) — chosen on receipt/payment entries."), flow: L("أنشئ طريقة دفع لكل وسيلة فعلية تستخدمها الشركة.", "Create one mode of payment per method your company actually uses.") },
+		bankrec: { desc: L("تسوية أرصدة كشف البنك مع دفاتر النظام — تُظهر الفروق غير المطابقة.", "Reconcile bank statement balances against the books — surfaces unmatched differences."), flow: L("استورد الكشف ← طابق الحركات ← اعتمد التسوية ← الفرق يجب أن يصبح صفراً.", "Import the statement → match movements → submit → the difference must reach zero.") },
+		bankimp: { desc: L("استيراد كشوف حساب بنكي من ملف — خطوة أولى قبل التسوية البنكية.", "Import a bank statement file — the first step before bank reconciliation."), flow: L("الملف ← تحقق من الحركات المستوردة ← انتقل للتسوية البنكية.", "File → verify imported rows → move to Bank Reconciliation.") },
+		taxcat: { desc: L("فئات ضريبية جاهزة (معفى/خاضع/صفرية) تُستخدم في قواعد الضرائب.", "Ready tax treatments (exempt/taxable/zero-rated) used by tax rules."), flow: L("عادة لا تحتاج إنشاء — عدّل القواعد فقط عند تغيّر النظام الضريبي.", "Usually nothing to create — only adjust rules when the tax regime changes.") },
+		taxrule: { desc: L("قواعد حساب الضريبة على الفواتير — النسبة، السريان، ونوع الضريبة.", "Invoice tax calculation rules — rate, validity window, tax type."), flow: L("لكل شركة قاعدة — مثال: ض.ق.م 14% سارية من تاريخ التفعيل.", "One rule per company — e.g. 14% VAT effective from activation date.") },
+		fiscal: { desc: L("السنوات المالية وفتراتها — القفل يمنع الترحيل على فترة مغلقة.", "Fiscal years and their periods — closing a period blocks new postings to it."), flow: L("أنشئ سنة مالية ← عرّف 12 فترة ← أغلق الفترة بعد المراجعة.", "Create a fiscal year → define 12 periods → close each after review.") },
+		purchbudget: { desc: L("ميزانيات المشتريات لكل فرع/نشاط — مرجع رقابي للمشتريات.", "Purchase budgets per branch/activity — a control reference for buying."), flow: L("تُقارن بالمشتريات الفعلية في تقارير الرقابة.", "Compared against actual purchases in control reports.") },
+		landed: { desc: L("تكاليف الوصول (شحن/جمارك/تأمين) تُوزع على بنود الفاتورة لتكلفة المخزون الحقيقية.", "Landed costs (freight/customs/insurance) allocated onto invoice lines for true stock cost."), flow: L("فاتورة مشتريات ← قسّط التكاليف على البنود ← يؤثر على تقييم المخزون.", "Purchase invoice → allocate charges to lines → affects inventory valuation.") },
+		financing: { desc: L("أقساط تمويل الأصول — جدول سداد مرتبط بأصل أو التزام تمويلي.", "Asset financing installments — a repayment schedule tied to an asset or financing liability."), flow: L("يُنشأ من مستند التمويل ← تُرحّل الأقساط كقيود دفع.", "Created from the financing document → installments post as payment entries.") },
+		stockledger: { desc: L("حركة المخزون اليومية — وارد/منصرف لكل صنف ومستودع مع المرجع.", "Daily stock movements — in/out per item & warehouse with the source document."), flow: L("للقراءة فقط — التصحيح يكون بمستند عكسي وليس تعديلاً مباشراً.", "Read-only — correct via a reversal document, never by editing.") },
+		einvoice: { desc: L("حالات إرسال الفواتير للمنظومة الإلكترونية (مصلحة الضرائب) — UUID والحالة.", "E-invoice submission status to the tax authority — UUID and state."), flow: L("الفاتورة المعتمدة تُرسل تلقائياً أو يدوياً ← تابع الحالة هنا.", "Submitted invoices send automatically or manually — track status here.") },
+		item: { desc: L("بطاقة الصنف — السعر، وحدة القياس، المخزون، والحد الأدنى لإعادة الطلب.", "Item master — price, UOM, stock settings, reorder level."), flow: L("أنشئ الصنف ← اربطه بحساب إيراد/مصروف ← حدد المستودع الافتراضي.", "Create the item → link revenue/expense account → set default warehouse.") },
+		warehouse: { desc: L("المستودعات ومواقع التخزين — كل حركة مخزون تتم داخل مستودع.", "Warehouses and storage locations — every stock movement happens inside one."), flow: L("أنشئ مستودعاً لكل موقع فعلي ← الفرع الرئيسي عادةً SM-HO.", "Create one per physical location — usually the head-office branch.") },
+		stock: { desc: L("حركات المخزون (استلام/صرف/تحويل/جرد) — تُنشئ قيوداً محاسبية تلقائياً.", "Stock entries (receipt/issue/transfer/reconciliation) — auto-create accounting entries."), flow: L("نوع الحركة يحدد الأثر: تحويل بين مستودعات لا يؤثر على الحسابات.", "Entry type decides impact: warehouse-to-warehouse transfer has no GL effect.") },
+		payroll: { desc: L("مسير رواتب دورة كاملة — حضور وخصومات وأقساط ← قسائم ← قيد محاسبي.", "Full payroll cycle — attendance & deductions → salary slips → accounting entry."), flow: L("جهّز الموظفين ← أنشئ مسير ← راجع القسائم ← اعتمده للترحيل.", "Prepare employees → create entry → review slips → submit to post.") },
+		salary: { desc: L("قسائم الرواتب الناتجة عن مسير الرواتب — كل قسيمة مرتبطة بموظف.", "Salary slips produced by a payroll entry — each linked to an employee."), flow: L("تُنشأ تلقائياً — لا تنشئها يدوياً إلا للحالات الخاصة.", "Auto-created — create manually only for special cases.") },
+		employee: { desc: L("بطاقة الموظف — البيانات الوظيفية والرواتب والإجازات.", "Employee master — job, payroll and leave data."), flow: L("أنشئ الموظف ← حدد الفرع/القسم/المدير ← فعّل حسابه الوظيفي.", "Create the employee → set branch/department/manager → activate payroll account.") },
+		customer: { desc: L("بطاقة العميل — بيانات التواصل، حدود الائتمان، وربط حساب ذمم العملاء.", "Customer master — contact data, credit limit, receivable account link."), flow: L("أنشئ العميل ← حد ائتمان ← الفواتير تُنشأ باسمه مباشرة.", "Create the customer → set credit limit → invoices are raised against it.") },
+		supplier: { desc: L("بطاقة المورد — بيانات التواصل، شروط الدفع، وربط حساب ذمم الموردين.", "Supplier master — contact data, payment terms, payable account link."), flow: L("أنشئ المورد ← شروط الدفع ← أوامر الشراء تُنشأ باسمه.", "Create the supplier → set payment terms → POs are raised against it.") },
+		activity: { desc: L("الأنشطة التجارية (صحة/تعليم/إنشاءات...) — بُعد تحليلي يوسم كل المستندات.", "Business activities (health/education/construction...) — an analytical dimension tagging every document."), flow: L("يُختار من الشريط العلوي ← يفلتر كل شاشات مساحة العمل.", "Pick it from the top bar — it filters every workspace screen.") },
+		project: { desc: L("مركز تحكم المشروع — العقد، BOQ، المستخلصات، الموارد، والتقارير المالية.", "Project control center — contract, BOQ, IPCs, resources, financial reports."), flow: L("يفتح في صفحة مستقلة — ابدأ من معالج المشروع لمشروع جديد.", "Opens a standalone page — use the Project Wizard for a new project.") },
+		costcenter: { desc: L("مراكز التكلفة — بُعد تحليلي لتجميع المصروفات (إدارات/مشاريع/فروع).", "Cost centers — analytical dimension grouping expenses (departments/projects/branches)."), flow: L("أنشئ مركز تكلفة لكل إدارة أو موقع إنفاق مستقل.", "Create one per department or independent spending location.") },
+		budget: { desc: L("الميزانيات السنوية — مقارنة الفعلي بالمخطط في تقرير Budget vs Actual.", "Annual budgets — actual vs plan compared in the Budget vs Actual report."), flow: L("أنشئ ميزانية للفترة ← حدد الحسابات/مراكز التكلفة ← قارن دورياً.", "Create a budget for the period → pick accounts/cost centers → compare periodically.") },
+		gl: { desc: L("دليل الحسابات — كل قيد يرحّل على حسابات هنا. المجموعات لا تستقبل قيوداً.", "Chart of accounts — every entry posts to accounts here. Groups never take entries."), flow: L("الحسابات الطرفية فقط تُستخدم في القيود — لا تغيّر الحسابات التي لها حركات.", "Only leaf accounts are used in entries — don't rename accounts that have movements.") },
+		accttype: { desc: L("تصنيفات الحسابات (أصول/خصوم/إيرادات/مصروفات) — تحدد التقارير التي يظهر فيها الحساب.", "Account classifications (asset/liability/revenue/expense) — decide which reports show the account."), flow: L("إعداد نادراً ما يتغير — راجعته مع المحاسب الأول.", "Rarely changes — review with the chief accountant.") },
+		auditfindings: { desc: L("نتائج قواعد الرقابة الآلية — كل حالة تشير لمستند يحتاج مراجعة.", "Automated control-rule findings — each points to a document needing review."), flow: L("افتح الحالة ← راجع المستند ← علّمها محلولة أو أنشئ إجراء تصحيحي.", "Open the finding → review the document → mark resolved or create a corrective action.") },
+		auditrules: { desc: L("قواعد الرقابة الدورية — تفحص القيود والفواتير وتنتج حالات تلقائياً.", "Periodic control rules — scan entries & invoices and auto-produce findings."), flow: L("فعّل القاعدة ← جدولة تشغيلها ← راجع النتائج في حالات الرقابة.", "Activate the rule → schedule its run → review output in Control Findings.") },
+		periods: { desc: L("الفترات المحاسبية وسنة إقفالها — الفترة المقفلة تمنع أي ترحيل جديد.", "Accounting periods and their closing — a closed period blocks all new postings."), flow: L("أقفل فترة فقط بعد إقفال ميزان المراجعة والمراجعة الشهرية.", "Close a period only after the trial balance ties out and monthly review is done.") },
+		projwizard: { desc: L("معالج إنشاء مشروع — يجهّز العقد والـBOQ والميزانية والموارد خطوة بخطوة.", "Project creation wizard — sets up contract, BOQ, budget and resources step by step."), flow: L("اسم المشروع ← العقد ← بنود BOQ ← الفريق ← اعتماد.", "Project name → contract → BOQ lines → team → submit.") },
+		projdash: { desc: L("لوحة متابعة المشروع — مؤشرات سريعة للتقدم والتكلفة والربحية.", "Project monitoring dashboard — quick KPIs for progress, cost and profitability."), flow: L("تُحدَّث من المستندات — لا تُدخل بيانات يدوياً.", "Updated from documents — never entered manually.") },
+	};
+
+	function sectionHelpHtml(key) {
+		var h = HELP[key];
+		if (!h) return "";
+		var html = '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:12px;line-height:1.7">' +
+			'<div style="color:#92400e"><span class="fa fa-lightbulb-o"></span> <b>' + esc(tx("إرشاد:")) + "</b> " + esc(h.desc) + "</div>";
+		if (h.flow) {
+			html += '<div style="color:#78350f;margin-top:4px"><span class="fa fa-arrow-right"></span> ' + esc(h.flow) + "</div>";
+		}
+		return html + "</div>";
+	}
+
+	function loadChecklist() {
+		callAPI("omnexa_accounting.accounting_workspace_api.get_beginner_checklist", {}).then(function (cl) {
+			cl = cl || {};
+			var steps = [
+				{ label: L("سنة مالية معتمدة", "Fiscal year set"), done: (cl.fiscal_years || 0) > 0, key: "fiscal" },
+				{ label: L("دليل حسابات جاهز", "Chart of accounts ready"), done: (cl.accounts || 0) > 0, key: "gl" },
+				{ label: L("العملاء والموردون", "Customers & suppliers"), done: (cl.customers || 0) > 0 && (cl.suppliers || 0) > 0, key: "customer" },
+				{ label: L("الأصناف والمستودعات", "Items & warehouses"), done: (cl.items || 0) > 0 && (cl.warehouses || 0) > 0, key: "item" },
+				{ label: L("أول فاتورة مبيعات معتمدة", "First submitted sales invoice"), done: (cl.si_submitted || 0) > 0, key: "sinv" },
+				{ label: L("أول سند قبض/دفع", "First payment entry"), done: (cl.pe_submitted || 0) > 0, key: "pe" },
+				{ label: L("قيد يومية معتمد", "First journal entry"), done: (cl.je_submitted || 0) > 0, key: "je" },
+			];
+			var done = steps.filter(function (s) { return s.done; }).length;
+			var pct = Math.round((done / steps.length) * 100);
+			var html = '<div class="aws-cc-card aws-beginner" style="margin-bottom:16px;border-right:4px solid #2563eb">' +
+				'<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+				'<div><b style="font-size:14px">' + esc(L("دليل البداية — محاسب جديد", "Getting Started — New Accountant")) + "</b>" +
+				'<span style="font-size:12px;color:#64748b;margin-inline-start:10px">' + done + " / " + steps.length + "</span></div>" +
+				'<button class="btn btn-default btn-xs aws-beginner-hide" style="font-size:11px">' + esc(L("إخفاء", "Hide")) + "</button></div>" +
+				'<div class="aws-prog" style="margin:10px 0"><i style="width:' + pct + '%;background:#16a34a"></i></div>' +
+				'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px">';
+			steps.forEach(function (s) {
+				html += '<div class="aws-beginner-step" data-key="' + s.key + '" style="display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid #e6eaf0;border-radius:8px;cursor:pointer;font-size:12px;' + (s.done ? "background:#f0fdf4;border-color:#bbf7d0" : "background:#fff") + '">' +
+					'<span class="fa ' + (s.done ? "fa-check-circle" : "fa-circle-o") + '" style="color:' + (s.done ? "#16a34a" : "#94a3b8") + '"></span>' +
+					'<span style="color:#334155">' + esc(s.label) + "</span></div>";
+			});
+			html += "</div><div style='font-size:11px;color:#94a3b8;margin-top:8px'>" +
+				esc(L("اضغط على أي خطوة للانتقال إلى الشاشة المناسبة — تتحدث الحالة تلقائياً عند إنشاء السجلات.", "Click any step to jump to its screen — status updates automatically as records are created.")) + "</div></div>";
+			var card = $(html);
+			content.find(".aws-cc").prepend(card);
+			card.find(".aws-beginner-step").on("click", function () { showSection($(this).attr("data-key")); });
+			card.find(".aws-beginner-hide").on("click", function () { card.remove(); });
+		}).catch(function () { /* checklist is best-effort */ });
+	}
 
 	var PERIOD_TXT = {
 		month: { ar: "هذا الشهر", en: "This Month" },
@@ -778,7 +883,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 	NAV.forEach(function (item) {
 		if (item.header) {
 			sidebar.append(
-				$('<div></div>').text(tx(item.header)).css({
+				$('<div class="aws-nav-header"></div>').text(tx(item.header)).css({
 					padding: "14px 20px 4px", "font-size": "11px", "font-weight": 700,
 					color: "#94a3b8", "letter-spacing": "0.05em",
 				})
@@ -795,6 +900,21 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		el.on("mouseleave", function () { if (state.section !== item.key) el.css("background-color", "transparent"); });
 		sidebar.append(el);
 	});
+
+	var navSearch = $('<input type="text" class="aws-nav-search" placeholder="' + esc(tx("ابحث في الأقسام…")) + '">').css({
+		width: "calc(100% - 24px)", margin: "4px 12px 10px", padding: "7px 10px",
+		"font-size": "12px", border: "1px solid #e2e8f0", "border-radius": "8px",
+		outline: "none", "box-sizing": "border-box",
+	});
+	navSearch.on("input", function () {
+		var q = ($(this).val() || "").trim();
+		sidebar.find(".aws-nav-item").each(function () {
+			var hit = !q || ($(this).text() || "").indexOf(q) !== -1;
+			$(this).toggle(hit);
+		});
+		sidebar.find(".aws-nav-header").toggle(!q);
+	});
+	sidebar.prepend(navSearch);
 
 	function highlight(key) {
 		sidebar.find(".aws-nav-item").each(function () {
@@ -813,6 +933,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		highlight(key);
 		var cfg = SECTIONS[key];
 		if (!cfg) return;
+		cfg._key = key;
 		content.empty();
 		try {
 			if (cfg.kind === "doctype") renderDoctype(cfg);
@@ -1435,6 +1556,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		}).then(function (data) {
 			data = data || {};
 			renderCC(data);
+			loadChecklist();
 		}).catch(function (e) { showError(e); });
 	}
 
@@ -1454,7 +1576,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 				(canNew ? '<button class="btn btn-primary btn-sm aws-new" style="margin-left:8px">' + esc(tx("+ جديد")) + "</button>" : "") +
 				'<button class="btn btn-default btn-sm aws-all">' + esc(tx("عرض الكل")) + "</button>" +
 				"</div></div>";
-			content.html(header + '<div class="aws-table-wrap"><div style="color:#64748b;padding:20px">' + esc(tx("جارٍ التحميل…")) + "</div></div>");
+			content.html(header + sectionHelpHtml(cfg._key) + '<div class="aws-table-wrap"><div style="color:#64748b;padding:20px">' + esc(tx("جارٍ التحميل…")) + "</div></div>");
 
 			content.find(".aws-new").on("click", function () { newDoc(cfg.doctype); });
 			content.find(".aws-all").on("click", function () { listAll(cfg.doctype); });
@@ -1473,7 +1595,13 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			}).then(function (rows) {
 				var wrap = content.find(".aws-table-wrap");
 				if (!rows || !rows.length) {
-					wrap.html('<div style="padding:30px;text-align:center;color:#94a3b8">' + esc(tx("لا توجد سجلات")) + "</div>");
+					var empty = '<div style="padding:34px;text-align:center;color:#94a3b8">' +
+						'<i class="fa fa-inbox" style="font-size:26px;display:block;margin-bottom:8px"></i>' +
+						esc(tx("لا توجد سجلات بعد.")) +
+						(canNew ? '<div style="margin-top:12px"><button class="btn btn-primary btn-sm aws-new-empty">' + esc(tx("+ إنشاء أول سجل")) + "</button></div>" : "") +
+						"</div>";
+					wrap.html(empty);
+					wrap.find(".aws-new-empty").on("click", function () { newDoc(cfg.doctype); });
 					return;
 				}
 				var html = '<table class="table table-bordered table-hover" style="background:#fff">';
@@ -1526,6 +1654,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		content.html(
 			'<div style="max-width:560px">' +
 			"<h4>" + esc(tx(cfg.title)) + "</h4>" +
+			sectionHelpHtml(cfg._key) +
 			'<p style="color:#64748b">' + esc(tx("يفتح في صفحة مستقلة داخل النظام.")) + "</p>" +
 			'<button class="btn btn-primary aws-open-page">' + esc(tx("فتح")) + "</button>" +
 			'<button class="btn btn-default aws-back" style="margin-right:8px">' + esc(tx("رجوع")) + "</button>" +
@@ -1545,6 +1674,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 				var canManage = !!(res && res.can_manage);
 				var h = '<div style="max-width:900px">' +
 					"<h4>" + esc(tx("الفترات المحاسبية")) + "</h4>" +
+					sectionHelpHtml("periods") +
 					'<p style="color:#64748b">' + esc(tx("الفترة المقفلة تمنع أي ترحيل جديد على تاريخها. إقفال الفترة وإعادة فتحها يتم من مستند السنة المالية مع ضوابط الصلاحيات والفصل بين المهام.")) + "</p>";
 				if (!rows.length) {
 					h += '<div class="aws-empty">' + esc(tx("لا توجد فترات معرفة.")) + "</div>";
@@ -1584,6 +1714,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 		content.html(
 			'<div style="max-width:560px">' +
 			"<h4>" + esc(tx("معالج إعداد النشاط")) + "</h4>" +
+			sectionHelpHtml("setup") +
 			'<p style="color:#64748b">' + esc(tx("يحدد نشاط الشركة (صحة/تعليم/إنشاءات/خدمات...) ويفعّل الحقول والاقتراحات المناسبة.")) + "</p>" +
 			'<button class="btn btn-primary aws-wizard">' + esc(tx("فتح المعالج")) + "</button>" +
 			'<button class="btn btn-default aws-back" style="margin-right:8px">' + esc(tx("رجوع")) + "</button>" +
