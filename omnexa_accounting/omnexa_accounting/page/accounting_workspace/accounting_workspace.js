@@ -510,6 +510,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			"Opens the full report in the reporting module — some reports require filters first.",
 		"بحث في السجلات…": "Search records…", "لا توجد نتائج مطابقة.": "No matching results.",
 		"إجراءات": "Actions", "اعتماد": "Submit", "إلغاء": "Cancel",
+		"طباعة": "Print",
 		"تعذر تنفيذ الإجراء": "Action failed",
 	};
 	function tx(s) { return LANG === "en" ? (EN[s] || s) : s; }
@@ -988,9 +989,23 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			var hit = !q || ($(this).text() || "").indexOf(q) !== -1;
 			$(this).toggle(hit);
 		});
-		sidebar.find(".aws-nav-header").toggle(!q);
-	});
+			sidebar.find(".aws-nav-header").toggle(!q);
+		});
 	sidebar.prepend(navSearch);
+
+	// Keyboard: "/" focuses the section search, Esc clears it.
+	$(document).off("keydown.awsshortcut").on("keydown.awsshortcut", function (e) {
+		var inp = content.find(".aws-sec-search");
+		if (!inp.length) return;
+		if (e.key === "/" && e.target !== inp[0]) {
+			e.preventDefault();
+			inp.trigger("focus");
+		} else if (e.key === "Escape" && inp.val()) {
+			inp.val("");
+			inp.trigger("input");
+			inp.trigger("blur");
+		}
+	});
 
 	function highlight(key) {
 		sidebar.find(".aws-nav-item").each(function () {
@@ -1667,7 +1682,7 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 			if (fmap.workflow_state) fields.push("workflow_state");
 			var showStatus = !!(meta.is_submittable || fmap.workflow_state);
 			var canW = canWrite(cfg.doctype);
-			var showActions = canW && !!meta.is_submittable;
+			var showActions = true;
 			var searchFields = ["name"].concat(cols);
 			var lastQ = "";
 
@@ -1727,12 +1742,13 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 					html += "<td style='color:#94a3b8;font-size:12px'>" + fmtField(r.modified, "Datetime") + "</td>";
 					if (showActions) {
 						html += "<td style='white-space:nowrap'>";
-						if (r.docstatus === 0) {
+						if (r.docstatus === 0 && meta.is_submittable && canW) {
 							html += '<button class="btn btn-xs btn-primary aws-act" data-act="submit" data-name="' + esc(r.name) + '">' + esc(tx("اعتماد")) + "</button> ";
 						}
-						if (r.docstatus === 1) {
-							html += '<button class="btn btn-xs btn-default aws-act" data-act="cancel" data-name="' + esc(r.name) + '">' + esc(tx("إلغاء")) + "</button>";
+						if (r.docstatus === 1 && canW) {
+							html += '<button class="btn btn-xs btn-default aws-act" data-act="cancel" data-name="' + esc(r.name) + '">' + esc(tx("إلغاء")) + "</button> ";
 						}
+						html += '<button class="btn btn-xs btn-default aws-print" data-name="' + esc(r.name) + '" title="' + esc(tx("طباعة")) + '"><span class="fa fa-print"></span></button>';
 						html += "</td>";
 					}
 					html += "</tr>";
@@ -1741,6 +1757,16 @@ frappe.pages["accounting-workspace"].on_page_load = function (wrapper) {
 				wrap.html(html);
 				wrap.find(".aws-row").on("click", function () {
 					openDoc(cfg.doctype, $(this).attr("data-name"));
+				});
+				wrap.find(".aws-print").on("click", function (e) {
+					e.stopPropagation();
+					var name = $(this).attr("data-name");
+					window.open(
+						"/printview?doctype=" + encodeURIComponent(cfg.doctype) +
+						"&name=" + encodeURIComponent(name) +
+						"&_lang=" + encodeURIComponent(frappe.boot.lang || "ar"),
+						"_blank"
+					);
 				});
 				wrap.find(".aws-act").on("click", function (e) {
 					e.stopPropagation();
