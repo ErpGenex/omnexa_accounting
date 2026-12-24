@@ -25,19 +25,45 @@ from frappe.utils import flt
 from omnexa_accounting.utils.invoice_posting import (
 	_company_default,
 	_find_existing_posting_je,
+	_gl_row_activity,
 	_make_je,
 	_party_gl_account,
 	_reference_for_invoice,
 )
 
 
+def _activity_scoped_gl(company: str, activity: str | None, suffix: str) -> str | None:
+	"""Per-activity GL account by naming convention (e.g. ``SIM-A4-INT-AR``).
+
+	Multi-activity companies keep a mini-chart per activity; party and bank
+	legs should post to the activity-scoped account so JE rows stay coherent
+	with the account's activity tag and can carry project/activity dims.
+	"""
+	if not company or not activity:
+		return None
+	name = f"{activity}-{suffix}"
+	if not frappe.db.exists("Chart of Account", name):
+		return None
+	row = frappe.db.get_value(
+		"Chart of Account", name, ["company", "activity"], as_dict=True
+	)
+	if not row or row.company != company or (row.activity or "") != activity:
+		return None
+	return name
+
+
 def _bank_gl(payment_entry) -> str | None:
 	"""Resolve the cash/bank GL for the payment instrument."""
 	company = payment_entry.company
+	activity = getattr(payment_entry, "activity", None)
 	bank_account = getattr(payment_entry, "bank_account", None)
 	if bank_account:
 		gl = frappe.db.get_value("Bank Account", bank_account, "gl_account")
 		if gl:
+			if activity and _gl_row_activity(gl) and _gl_row_activity(gl) != activity:
+				scoped = _activity_scoped_gl(company, activity, "BANK")
+				if scoped:
+					return scoped
 			return gl
 	mode_of_payment = getattr(payment_entry, "mode_of_payment", None)
 	mop_type = frappe.db.get_value("Mode of Payment", mode_of_payment, "type") if mode_of_payment else None
@@ -52,6 +78,11 @@ def _allocated_total(payment_entry) -> float:
 
 def _party_account(payment_entry) -> str | None:
 	company = payment_entry.company
+	activity = getattr(payment_entry, "activity", None)
+	suffix = "INT-AR" if payment_entry.party_type == "Customer" else "INT-AP"
+	scoped = _activity_scoped_gl(company, activity, suffix)
+	if scoped:
+		return scoped
 	if payment_entry.party_type == "Customer":
 		return _party_gl_account(payment_entry.party, "Customer") \
 			or _company_default(company, "default_receivable_gl")
@@ -59,6 +90,18 @@ def _party_account(payment_entry) -> str | None:
 		return _party_gl_account(payment_entry.party, "Supplier") \
 			or _company_default(company, "default_trade_payable_gl")
 	return None
+
+
+def _line_dims(account: str | None, dims: dict) -> dict:
+	"""Drop activity/project dims when the resolved GL belongs to a different
+	non-system activity — JE row dims must stay coherent with the account tag
+	(otherwise Journal Entry validation rejects the auto-posted entry)."""
+	if not dims.get("activity") or not account:
+		return dims
+	acc_activity = _gl_row_activity(account)
+	if acc_activity and acc_activity != dims["activity"]:
+		return {k: v for k, v in dims.items() if k not in ("activity", "project")}
+	return dims
 
 
 def _advances_account(payment_entry) -> str | None:
@@ -117,31 +160,35 @@ def post_payment_entry_gl(payment_entry) -> str | None:
 
 	lines: list[dict] = []
 	if purpose == "Customer Receipt":
-		lines.append({"account": bank_gl, "debit": paid, "credit": 0, **dims})
+		lines.append({"account": bank_gl, "debit": paid, "credit": 0,
+		              **_line_dims(bank_gl, dims)})
 		if allocated:
-			lines.append({"account": party_gl, "debit": 0, "credit": allocated, **party_dims})
+			lines.append({"account": party_gl, "debit": 0, "credit": allocated,
+			              **_line_dims(party_gl, party_dims)})
 		if unallocated:
 			lines.append(
 				{
 					"account": advances_gl or party_gl,
 					"debit": 0,
 					"credit": unallocated,
-					**party_dims,
+					**_line_dims(advances_gl or party_gl, party_dims),
 				}
 			)
 	else:  # Supplier Payment
 		if allocated:
-			lines.append({"account": party_gl, "debit": allocated, "credit": 0, **party_dims})
+			lines.append({"account": party_gl, "debit": allocated, "credit": 0,
+			              **_line_dims(party_gl, party_dims)})
 		if unallocated:
 			lines.append(
 				{
 					"account": advances_gl or party_gl,
 					"debit": unallocated,
 					"credit": 0,
-					**party_dims,
+					**_line_dims(advances_gl or party_gl, party_dims),
 				}
 			)
-		lines.append({"account": bank_gl, "debit": 0, "credit": paid, **dims})
+		lines.append({"account": bank_gl, "debit": 0, "credit": paid,
+		              **_line_dims(bank_gl, dims)})
 
 	if not lines or abs(sum(l["debit"] for l in lines) - sum(l["credit"] for l in lines)) > 0.01:
 		frappe.log_error(
